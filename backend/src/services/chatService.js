@@ -300,6 +300,49 @@ async function handleChat(message, userId = null, userRole = null) {
   if (state) {
     state.history.push({ role: 'user', text: message, timestamp: Date.now() });
   }
+
+  // Prioritaskan respons cerdas dari AI Service (Engine A + RAG Gemini + CSV Pricelist)
+  try {
+    const aiRes = await ai.chat(message);
+    if (aiRes && aiRes.status === 'success' && aiRes.reply) {
+      const actions = [];
+      if (aiRes.next_action === 'open_booking') {
+        actions.push({ type: 'open_booking', label: 'Pesan Sekarang', path: '/booking' });
+      } else if (aiRes.next_action === 'open_status') {
+        actions.push({ type: 'open_status', label: 'Cek Status Pengerjaan', path: '/status' });
+      } else if (aiRes.next_action === 'open_complaint') {
+        actions.push({ type: 'open_complaint', label: 'Ajukan Komplain Garansi', path: '/claims' });
+      }
+
+      const doneDirect = async (payload, rute) => {
+        await logInference({
+          text: message, intent: aiRes.intent, confidence: aiRes.confidence, endpoint: '/ai/answer', rute,
+          fallback: false, latency: Date.now() - t0, modelVersion: '2.0.0',
+        });
+        if (state && payload.jawaban) {
+          state.history.push({ role: 'bot', text: payload.jawaban, timestamp: Date.now() });
+        }
+        return {
+          intent: aiRes.intent,
+          confidence: aiRes.confidence,
+          rute,
+          entities: state ? state.entities : {},
+          ...payload,
+        };
+      };
+
+      return await doneDirect({
+        jawaban: aiRes.reply,
+        aksi: actions.length ? actions : undefined,
+        intent: aiRes.intent,
+        confidence: aiRes.confidence,
+        fallback: false,
+        quick_replies: ['Tanya harga lain', 'Pesan servis', 'Cek status pesanan'],
+      }, aiRes.intent || 'ai_service_rag');
+    }
+  } catch (err) {
+    console.warn('[chatService] ai-service /chat dilewati, beralih ke alur lokal:', err.message);
+  }
   
   let pred;
   try {
