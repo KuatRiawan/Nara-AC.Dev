@@ -59,6 +59,7 @@ Thumbs.db
 *.swo
 
 # AI / Runtime Artifacts
+ai-service-backup/
 ai-service/chroma_db/
 ai-service/models/*.joblib
 
@@ -93,6 +94,11 @@ remotion/
 demo-workspace/node_modules/
 demo-workspace/.build/
 demo-workspace/demo-out/
+
+# Agent
+.agents/
+.claude/
+skills-lock.json
 
 
 

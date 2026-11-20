@@ -1,0 +1,30 @@
+{
+  "model_name": "SVM (LinearSVC)",
+  "best_params": {
+    "clf__estimator__C": 5.0,
+    "clf__estimator__class_weight": null
+  },
+  "classes": [
+    "booking",
+    "keluhan",
+    "tanya_layanan",
+    "tanya_status"
+  ],
+  "confidence_threshold": 0.55,
+  "routing_map": {
+    "tanya_layanan": "LAYER_2_GEMINI_RAG",
+    "booking": "UI_FORM_BOOKING_&_ENGINE_B",
+    "tanya_status": "UI_CEK_STATUS_ORDER",
+    "keluhan": "UI_FORM_KOMPLAIN_GARANSI"
+  },
+  "metrics_test": {
+    "Model": "SVM (LinearSVC)",
+    "Best CV F1": 0.9567,
+    "Test Accuracy": 0.955,
+    "Test Precision (W)": 0.9606,
+    "Test Recall (W)": 0.955,
+    "Test F1-Weighted": 0.9547,
+    "Stress-Test Acc (%)": 100.0,
+    "Avg Conf Stress (%)": 90.3
+  }
+}

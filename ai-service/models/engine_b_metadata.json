@@ -1,0 +1,54 @@
+{
+  "model_name": "Gradient Boosting",
+  "cv_r2_score": 0.8535,
+  "features": [
+    "tipe_customer",
+    "tipe_ac",
+    "kapasitas_pk",
+    "usia_ac_tahun",
+    "keluhan_utama",
+    "penggantian_sparepart",
+    "freon_ditambahkan"
+  ],
+  "targets": [
+    "total_biaya",
+    "durasi_menit"
+  ],
+  "valid_categories": {
+    "tipe_customer": [
+      "Bisnis/Kantor",
+      "Rumah Tangga"
+    ],
+    "tipe_ac": [
+      "Cassette",
+      "Split Inverter",
+      "Split Standard",
+      "Standing Floor"
+    ],
+    "keluhan_utama": [
+      "AC Kurang Dingin",
+      "AC Mati Total / Error",
+      "Bocor Air / Menetes",
+      "Cuci Rutin / Berdebu",
+      "Suara Berisik / Bau"
+    ]
+  },
+  "metrics_test": {
+    "total_biaya": {
+      "Model": "Gradient Boosting",
+      "MAE (Test)": 4778.27,
+      "RMSE (Test)": 8601.76,
+      "R2 (Train)": 0.9973,
+      "R2 (Test)": 0.9949,
+      "Gap R2": 0.0025
+    },
+    "durasi_menit": {
+      "Model": "Gradient Boosting",
+      "MAE (Test)": 9.72,
+      "RMSE (Test)": 13.3,
+      "R2 (Train)": 0.7941,
+      "R2 (Test)": 0.7349,
+      "Gap R2": 0.0591
+    }
+  }
+}

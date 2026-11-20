@@ -32,46 +32,49 @@ flowchart LR
 
 Model NLP NARA AC dilatih untuk mengenali **20 kelas intensi (intents)** spesifik industri perawatan pendingin ruangan:
 
-| Kategori Intent | Deskripsi Fungsional | Contoh Frasa Masukan Pelanggan |
-|---|---|---|
-| `greeting` | Salam pembuka, sapaan, dan sapaan islami | *"Halo selamat pagi", "Assalamualaikum min"* |
-| `tanya_layanan` | Pertanyaan seputar jenis paket servis AC | *"Layanan apa saja yang ada di Nara AC?"* |
-| `tanya_harga` | Pertanyaan seputar tarif dan estimasi biaya | *"Berapa biaya cuci AC 1 PK di daerah Sleman?"* |
-| `booking_service` | Niat melakukan pemesanan jadwal servis | *"Mau pesan servis cuci AC untuk besok jam 10"* |
-| `tanya_status` | Pengecekan progres pesanan atau teknisi | *"Cek status booking saya nomor INV/20261017/0001"* |
-| `batalkan_booking` | Permintaan pembatalan pemesanan | *"Saya mau batalkan jadwal servis besok"* |
-| `ubah_jadwal` | Permintaan penjadwalan ulang kunjungan | *"Bisa geser jam kunjungannya ke sore jam 3?"* |
-| `keluhan_ac` | Pelaporan gejala teknis atau kerusakan AC | *"AC saya netes air dan hembusan anginnya bau"* |
-| `tanya_garansi` | Pertanyaan masa garansi dan klaim servis | *"Apakah ada garansi cuci AC kalau masih bocor?"* |
-| `feedback` | Testimoni, ulasan, atau apresiasi kerja | *"Teknisinya ramah dan kerjanya sangat bersih, terima kasih"* |
-| `tanya_teknisi` | Konfirmasi identitas teknisi yang bertugas | *"Siapa nama teknisi yang mau datang ke rumah saya?"* |
-| `tanya_area_layanan` | Pengecekan cakupan wilayah jangkauan | *"Apakah melayani area Bantul dan Kulon Progo?"* |
-| `tanya_pembayaran` | Informasi nomor rekening transfer dan bukti | *"Pembayarannya transfer ke rekening bank apa ya?"* |
-| `tanya_prosedur` | SOP tahapan pengerjaan dan waktu pengerjaan| *"Berapa lama estimasi pengerjaan cuci besar?"* |
-| `konfirmasi` | Persetujuan atas tawaran jadwal atau biaya | *"Oke saya setuju jadwal tersebut"* |
-| `penolakan` | Penolakan tawaran jadwal atau opsi layanan | *"Tidak jadi min, terima kasih"* |
-| `human_handoff` | Permintaan berbicara langsung dengan manusia | *"Tolong hubungkan saya dengan admin manusia"* |
-| `admin_query` | Perintah manajemen operasional dari staf | *"Tampilkan ringkasan order hari ini"* |
-| `tech_query` | Permintaan data dari teknisi lapangan | *"Kirimkan detail alamat pelanggan order #105"* |
-| `lainnya` | Pesan di luar cakupan operasional pendingin | *"Cuaca hari ini panas sekali ya"* |
+| Kategori Intent      | Deskripsi Fungsional                         | Contoh Frasa Masukan Pelanggan                                |
+| -------------------- | -------------------------------------------- | ------------------------------------------------------------- |
+| `greeting`           | Salam pembuka, sapaan, dan sapaan islami     | _"Halo selamat pagi", "Assalamualaikum min"_                  |
+| `tanya_layanan`      | Pertanyaan seputar jenis paket servis AC     | _"Layanan apa saja yang ada di Nara AC?"_                     |
+| `tanya_harga`        | Pertanyaan seputar tarif dan estimasi biaya  | _"Berapa biaya cuci AC 1 PK di daerah Sleman?"_               |
+| `booking_service`    | Niat melakukan pemesanan jadwal servis       | _"Mau pesan servis cuci AC untuk besok jam 10"_               |
+| `tanya_status`       | Pengecekan progres pesanan atau teknisi      | _"Cek status booking saya nomor INV/20261017/0001"_           |
+| `batalkan_booking`   | Permintaan pembatalan pemesanan              | _"Saya mau batalkan jadwal servis besok"_                     |
+| `ubah_jadwal`        | Permintaan penjadwalan ulang kunjungan       | _"Bisa geser jam kunjungannya ke sore jam 3?"_                |
+| `keluhan_ac`         | Pelaporan gejala teknis atau kerusakan AC    | _"AC saya netes air dan hembusan anginnya bau"_               |
+| `tanya_garansi`      | Pertanyaan masa garansi dan klaim servis     | _"Apakah ada garansi cuci AC kalau masih bocor?"_             |
+| `feedback`           | Testimoni, ulasan, atau apresiasi kerja      | _"Teknisinya ramah dan kerjanya sangat bersih, terima kasih"_ |
+| `tanya_teknisi`      | Konfirmasi identitas teknisi yang bertugas   | _"Siapa nama teknisi yang mau datang ke rumah saya?"_         |
+| `tanya_area_layanan` | Pengecekan cakupan wilayah jangkauan         | _"Apakah melayani area Bantul dan Kulon Progo?"_              |
+| `tanya_pembayaran`   | Informasi nomor rekening transfer dan bukti  | _"Pembayarannya transfer ke rekening bank apa ya?"_           |
+| `tanya_prosedur`     | SOP tahapan pengerjaan dan waktu pengerjaan  | _"Berapa lama estimasi pengerjaan cuci besar?"_               |
+| `konfirmasi`         | Persetujuan atas tawaran jadwal atau biaya   | _"Oke saya setuju jadwal tersebut"_                           |
+| `penolakan`          | Penolakan tawaran jadwal atau opsi layanan   | _"Tidak jadi min, terima kasih"_                              |
+| `human_handoff`      | Permintaan berbicara langsung dengan manusia | _"Tolong hubungkan saya dengan admin manusia"_                |
+| `admin_query`        | Perintah manajemen operasional dari staf     | _"Tampilkan ringkasan order hari ini"_                        |
+| `tech_query`         | Permintaan data dari teknisi lapangan        | _"Kirimkan detail alamat pelanggan order #105"_               |
+| `lainnya`            | Pesan di luar cakupan operasional pendingin  | _"Cuaca hari ini panas sekali ya"_                            |
 
 ### Aturan Ekstraksi Entitas Otomatis (`extract_entities`)
+
 Sistem secara cerdas mengekstraksi parameter bisnis penting dari teks bebas:
+
 - **Daya AC (PK):** Mendeteksi `0.5 PK`, `1/2 PK`, `1 PK`, `1.5 PK`, `2 PK`.
 - **Tipe AC:** Mendeteksi `Split`, `Cassette`, `Standing`, `Inverter`.
-- **Jumlah Unit:** Mendeteksi angka eksplisit (*"2 unit"*, *"tiga buah AC"*).
-- **Format Tanggal & Waktu:** Mendeteksi hari (*"besok"*, *"lusa"*, *"Senin depan"*) dan jam kunjungan (*"jam 10 pagi"*, *"14:00"*).
+- **Jumlah Unit:** Mendeteksi angka eksplisit (_"2 unit"_, _"tiga buah AC"_).
+- **Format Tanggal & Waktu:** Mendeteksi hari (_"besok"_, _"lusa"_, _"Senin depan"_) dan jam kunjungan (_"jam 10 pagi"_, _"14:00"_).
 - **Nomor Invoice / Kode Booking:** Regex format `INV/\d{8}/\d+` atau format kode acak.
 
 ---
 
-## 3. Batasan Keamanan & Etika AI (*AI Safety Boundaries*)
+## 3. Batasan Keamanan & Etika AI (_AI Safety Boundaries_)
 
 Sesuai aturan bisnis ketat NARA AC, modul AI **DILARANG KERAS** mengambil keputusan berikut secara mandiri tanpa verifikasi sistem backend atau admin:
+
 1. **Dilarang Menyatakan Booking Berhasil:** AI hanya boleh mengonfirmasi bahwa permintaan telah dicatat dan menunggu konfirmasi ketersediaan teknisi.
 2. **Dilarang Memvalidasi Pembayaran:** AI tidak boleh menyatakan bukti transfer sah atau invoice telah lunas sebelum tercatat di basis data oleh admin/bank.
 3. **Dilarang Memberikan Diskon Ilegal:** AI tidak memiliki wewenang menegosiasikan harga di luar katalog resmi.
-4. **Wajib Eskalasi Manusia:** Jika skor kepercayaan (*confidence score*) di bawah `0.55` atau pelanggan mengekspresikan kemarahan/klaim garansi sengketa, AI wajib menyalakan flag `is_escalated_to_admin: true` dan meneruskan percakapan ke admin manusia.
+4. **Wajib Eskalasi Manusia:** Jika skor kepercayaan (_confidence score_) di bawah `0.55` atau pelanggan mengekspresikan kemarahan/klaim garansi sengketa, AI wajib menyalakan flag `is_escalated_to_admin: true` dan meneruskan percakapan ke admin manusia.
 
 ---
 
@@ -100,18 +103,18 @@ flowchart TD
 
 ---
 
-## 5. Model Peramalan Permintaan Servis (*Demand Forecasting*)
+## 5. Model Peramalan Permintaan Servis (_Demand Forecasting_)
 
 - **Algoritma:** Ridge Regression dengan regularisasi L2 (`alpha=1.0`)
 - **Variabel Masukan (Fitur):**
-  - Rata-rata permintaan 7 hari sebelumnya (*Lag 7* dan *Lag 14*)
-  - Hari dalam seminggu (*Day of Week* — mendeteksi lonjakan di akhir pekan)
-  - Bulan dalam tahun (*Seasonality* — mendeteksi musim kemarau dan kenaikan suhu)
+  - Rata-rata permintaan 7 hari sebelumnya (_Lag 7_ dan _Lag 14_)
+  - Hari dalam seminggu (_Day of Week_ — mendeteksi lonjakan di akhir pekan)
+  - Bulan dalam tahun (_Seasonality_ — mendeteksi musim kemarau dan kenaikan suhu)
 - **Cakupan Proyeksi:** Peramalan permintaan order servis harian untuk **14 hari ke depan**.
 - **Metrik Evaluasi Model:**
-  - *Mean Absolute Error* (MAE): `< 1.85 order/hari`
-  - *Root Mean Squared Error* (RMSE): `< 2.40 order/hari`
-- **Manfaat Bisnis:** Memberikan rekomendasi jumlah teknisi *on-duty* kepada admin dispatcher untuk menghindari kelebihan kapasitas (*burnout*) atau kekurangan teknisi di hari puncak pemesanan.
+  - _Mean Absolute Error_ (MAE): `< 1.85 order/hari`
+  - _Root Mean Squared Error_ (RMSE): `< 2.40 order/hari`
+- **Manfaat Bisnis:** Memberikan rekomendasi jumlah teknisi _on-duty_ kepada admin dispatcher untuk menghindari kelebihan kapasitas (_burnout_) atau kekurangan teknisi di hari puncak pemesanan.
 
 ---
 
@@ -120,10 +123,10 @@ flowchart TD
 Dashboard Streamlit (`data-science/dashboard.py`) terdiri dari 4 tab analitik utama:
 
 1. **📈 Operasional Riil:**
-   - Memantau total booking, pendapatan kumulatif, rasio penyelesaian servis (*completion rate*), dan grafik beban kerja per teknisi.
+   - Memantau total booking, pendapatan kumulatif, rasio penyelesaian servis (_completion rate_), dan grafik beban kerja per teknisi.
 2. **🔮 AI Demand Forecasting:**
    - Grafik interaktif deret waktu yang membandingkan tren permintaan historis dengan proyeksi permintaan 14 hari ke depan lengkap dengan batas estimasi ketidakpastian.
 3. **📦 Inventaris & Feedback:**
-   - Analisis perputaran stok suku cadang gudang (freon R32, R410A, kapasitor 25uF/35uF), peringatan stok di bawah batas minimum (*safety stock*), dan sebaran ulasan kepuasan pelanggan (CSAT / NPS).
+   - Analisis perputaran stok suku cadang gudang (freon R32, R410A, kapasitor 25uF/35uF), peringatan stok di bawah batas minimum (_safety stock_), dan sebaran ulasan kepuasan pelanggan (CSAT / NPS).
 4. **🏢 Proyek B2B & RFM Pelanggan:**
-   - Visualisasi matriks segmentasi pelanggan berdasarkan *Recency*, *Frequency*, dan *Monetary* (Segmen: *Champions*, *Loyal*, *At Risk*, *Lost*) serta pemantauan siklus pemeliharaan kontrak gedung B2B.
+   - Visualisasi matriks segmentasi pelanggan berdasarkan _Recency_, _Frequency_, dan _Monetary_ (Segmen: _Champions_, _Loyal_, _At Risk_, _Lost_) serta pemantauan siklus pemeliharaan kontrak gedung B2B.

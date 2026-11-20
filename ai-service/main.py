@@ -1,618 +1,350 @@
+import json
 import os
-import re
+import sys
 from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Any, Dict, Optional
 
-from fastapi import FastAPI, HTTPException, Request
-from fastapi.responses import JSONResponse
+import joblib
+import pandas as pd
+from fastapi import FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
-import numpy as np
-try:
-    import joblib
-    from sklearn.feature_extraction.text import TfidfVectorizer
-    from sklearn.metrics.pairwise import cosine_similarity
-except ImportError:
-    from ml_compat import (
-        joblib,
-        FallbackTfidfVectorizer as TfidfVectorizer,
-        fallback_cosine_similarity as cosine_similarity,
-    )
 
+# ----------------------------------------------------------------------------
+# 1. Environment & Path Setup
+# ----------------------------------------------------------------------------
 BASE_DIR = Path(__file__).resolve().parent
-MODEL_PATH = BASE_DIR / "intent_model.pkl"
-VECTORIZER_PATH = BASE_DIR / "vectorizer.pkl"
-LABEL_ENCODER_PATH = BASE_DIR / "label_encoder.pkl"
-SENTIMENT_MODEL_PATH = BASE_DIR / "sentiment_model.pkl"
-SENTIMENT_VECTORIZER_PATH = BASE_DIR / "sentiment_vectorizer.pkl"
+sys.path.insert(0, str(BASE_DIR))
 
-model = None
-vectorizer = None
-label_encoder = None
-sentiment_model = None
-sentiment_vectorizer = None
+# Compatibility shim untuk deserialisasi model scikit-learn 1.6.x di lingkungan modern
+try:
+    import sklearn._loss._loss as _cyloss
+    sys.modules["_loss"] = _cyloss
+except Exception:
+    pass
 
-def load_model():
-    """Load model, vectorizer, label encoder, and sentiment models (with auto-train fallback)."""
-    global model, vectorizer, label_encoder, sentiment_model, sentiment_vectorizer
+try:
+    import sklearn.compose._column_transformer as _ct
+    if not hasattr(_ct, "_RemainderColsList"):
+        class _RemainderColsList(list):
+            pass
+        _ct._RemainderColsList = _RemainderColsList
+except Exception:
+    pass
+
+import engine_a_utils
+import engine_b_utils
+from rag_service import NaraPricelistRAG
+
+MODEL_A_PATH = BASE_DIR / "models" / "nlp_intent_model.pkl"
+META_A_PATH = BASE_DIR / "models" / "engine_a_metadata.json"
+MODEL_B_PATH = BASE_DIR / "models" / "tabular_estimator_model.pkl"
+META_B_PATH = BASE_DIR / "models" / "engine_b_metadata.json"
+
+# Global Model Registry
+model_a = None
+meta_a = {}
+model_b = None
+meta_b = {}
+rag_service = None
+
+
+def load_engines():
+    """Memuat model Engine A, Engine B, dan RAG Service ke memori."""
+    global model_a, meta_a, model_b, meta_b, rag_service
+
+    # 1. Load Engine A (NLP Intent Classifier)
+    if MODEL_A_PATH.exists():
+        try:
+            model_a = joblib.load(MODEL_A_PATH)
+            if META_A_PATH.exists():
+                with open(META_A_PATH, "r", encoding="utf-8") as f:
+                    meta_a = json.load(f)
+            print("[ai-service] Engine A (NLP Intent Classifier) loaded successfully.")
+        except Exception as e:
+            print(f"[ai-service] Error loading Engine A: {e}")
+
+    # 2. Load Engine B (Tabular Cost & Duration Estimator)
+    if MODEL_B_PATH.exists():
+        try:
+            model_b = joblib.load(MODEL_B_PATH)
+            if META_B_PATH.exists():
+                with open(META_B_PATH, "r", encoding="utf-8") as f:
+                    meta_b = json.load(f)
+            print("[ai-service] Engine B (Tabular Estimator) loaded successfully.")
+        except Exception as e:
+            print(f"[ai-service] Error loading Engine B: {e}")
+
+    # 3. Load Layer 2 RAG Service
     try:
-        if os.path.exists(MODEL_PATH) and os.path.exists(VECTORIZER_PATH):
-            model = joblib.load(MODEL_PATH)
-            vectorizer = joblib.load(VECTORIZER_PATH)
-            if os.path.exists(LABEL_ENCODER_PATH):
-                label_encoder = joblib.load(LABEL_ENCODER_PATH)
-            else:
-                label_encoder = None
-        else:
-            from train import train_model
-            train_model()
-            model = joblib.load(MODEL_PATH)
-            vectorizer = joblib.load(VECTORIZER_PATH)
-            label_encoder = joblib.load(LABEL_ENCODER_PATH) if os.path.exists(LABEL_ENCODER_PATH) else None
-
-        if os.path.exists(SENTIMENT_MODEL_PATH) and os.path.exists(SENTIMENT_VECTORIZER_PATH):
-            sentiment_model = joblib.load(SENTIMENT_MODEL_PATH)
-            sentiment_vectorizer = joblib.load(SENTIMENT_VECTORIZER_PATH)
-        else:
-            from train import train_sentiment_model
-            train_sentiment_model()
-            sentiment_model = joblib.load(SENTIMENT_MODEL_PATH)
-            sentiment_vectorizer = joblib.load(SENTIMENT_VECTORIZER_PATH)
-
-        return True
+        csv_file = BASE_DIR / "data" / "PRICELIST_INTERNAL_NARA_AC_SPLITWALL_CLEAN.csv"
+        if csv_file.exists():
+            rag_service = NaraPricelistRAG(csv_path=str(csv_file))
+            print("[ai-service] Layer 2 RAG Service initialized successfully.")
     except Exception as e:
-        print(f"[ai-service] Warning during load_model: {e}")
-        return False
+        print(f"[ai-service] Warning initializing RAG Service: {e}")
+
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    """FastAPI lifespan context manager for startup and shutdown lifecycle."""
-    load_model()
+    load_engines()
     yield
 
-load_model()
 
-app = FastAPI(title="Nara AC - AI Service", version="2.0.0", lifespan=lifespan)
+app = FastAPI(
+    title="NARA AC - AI Service Engine",
+    description="Engine A (Intent Routing) + Engine B (Biaya & Durasi Estimator) + Layer 2 (Pricelist RAG)",
+    version="2.0.0",
+    lifespan=lifespan,
+)
 
-AI_API_KEY = os.getenv("AI_API_KEY")
-IS_PROD = os.getenv("NODE_ENV") == "production" or os.getenv("ENV") == "production"
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
-if IS_PROD and not AI_API_KEY:
-    import sys
-    print("[ai-service] FATAL: AI_API_KEY wajib diisi di production. AI Service gagal start.", file=sys.stderr)
 
-@app.middleware("http")
-async def verify_api_key(request, call_next):
-    if not AI_API_KEY:
-        if IS_PROD:
-            return JSONResponse(
-                status_code=503,
-                content={"error": {"code": "SERVICE_UNAVAILABLE", "message": "AI Service tidak terkonfigurasi dengan benar (missing API key)."}},
-            )
-        return await call_next(request)
+# ----------------------------------------------------------------------------
+# 2. Pydantic Schemas
+# ----------------------------------------------------------------------------
+class ChatRequest(BaseModel):
+    message: Optional[str] = None
+    text: Optional[str] = None  # Alias agar kompatibel dengan Express backend
 
-    api_key = request.headers.get("X-AI-API-Key")
-    if api_key != AI_API_KEY:
-        return JSONResponse(
-            status_code=401,
-            content={"error": {"code": "UNAUTHORIZED", "message": "API key tidak valid"}},
-        )
 
-    return await call_next(request)
-MODEL_VERSION = "2.0"
-CONFIDENCE_THRESHOLD = float(os.getenv("AI_CONFIDENCE_THRESHOLD", "0.55"))
+class ChatResponse(BaseModel):
+    status: str = "success"
+    intent: str
+    confidence: float
+    reply: str
+    next_action: Optional[str] = None
+    routing_target: Optional[str] = None
+    retrieved_items_count: Optional[int] = None
+    source: Optional[str] = None
 
-class IntentRequest(BaseModel):
+
+class EstimateRequest(BaseModel):
+    tipe_customer: str = "Rumah Tangga"
+    tipe_ac: str = "Split Standard"
+    kapasitas_pk: float = 1.0
+    usia_ac_tahun: int = 3
+    keluhan_utama: str = "Cuci Rutin / Berdebu"
+    penggantian_sparepart: int = 0
+    freon_ditambahkan: int = 0
+
+
+class EstimateResponse(BaseModel):
+    status: str = "success"
+    estimasi_biaya: int
+    estimasi_biaya_formatted: str
+    estimasi_durasi_menit: int
+    inputs: Dict[str, Any]
+
+
+class PredictIntentRequest(BaseModel):
     text: str
 
-class IntentResponse(BaseModel):
+
+class PredictIntentResponse(BaseModel):
     intent: str
     confidence: float
     fallback: bool
-    model_version: Optional[str] = None
-    entities: Optional[Dict[str, Any]] = None
 
-class EntityExtractRequest(BaseModel):
-    text: str
-    intent: Optional[str] = None
 
-class EntityResponse(BaseModel):
-    entities: Dict[str, Any]
-    intent_specific_data: Optional[Dict[str, Any]] = None
-
-ALL_INTENTS = [
-    "greeting", "tanya_layanan", "tanya_harga", "keluhan_ac",
-    "booking_service", "ubah_jadwal", "batalkan_booking",
-    "tanya_status", "tanya_pembayaran", "tanya_teknisi",
-    "tanya_area_layanan", "tanya_prosedur", "follow_up",
-    "konfirmasi", "penolakan", "human_handoff", "feedback",
-    "admin_query", "tech_query", "lainnya"
-]
-
-INTENT_MAPPING = {
-    0: "admin_query",
-    1: "booking",
-    2: "keluhan",
-    3: "lainnya",
-    4: "tanya_layanan",
-    5: "tanya_status",
-    6: "tech_query",
-    7: "greeting",
-    8: "tanya_harga",
-    9: "keluhan_ac",
-    10: "booking_service",
-    11: "ubah_jadwal",
-    12: "batalkan_booking",
-    13: "tanya_pembayaran",
-    14: "tanya_teknisi",
-    15: "tanya_area_layanan",
-    16: "tanya_prosedur",
-    17: "follow_up",
-    18: "konfirmasi",
-    19: "penolakan",
-    20: "human_handoff",
-    21: "feedback",
-}
-
-def extract_entities(text: str, intent: str = None) -> Dict[str, Any]:
-    """
-    Extract entities from text based on intent and patterns.
-    Returns a dictionary with extracted entities.
-    """
-    entities = {
-        "booking_code": None,
-        "service_type": None,
-        "ac_type": None,
-        "ac_brand": None,
-        "ac_units": None,
-        "location": None,
-        "date": None,
-        "time": None,
-        "complaint_type": None,
-        "price": None,
-        "payment_method": None,
-        "technician_name": None,
-        "area": None,
-        "duration": None,
+# ----------------------------------------------------------------------------
+# 3. Core API Endpoints
+# ----------------------------------------------------------------------------
+@app.get("/")
+def root():
+    return {
+        "service": "NARA AC AI Engine",
+        "version": "2.0.0",
+        "status": "online",
+        "endpoints": ["/health", "/chat", "/estimate", "/predict-intent"],
     }
 
-    text_lower = text.lower().strip()
-
-    nara_match = re.search(r'\bnara-ac[a-z0-9-]+\b', text_lower)
-    if nara_match:
-        entities["booking_code"] = nara_match.group(0).upper()
-    booking_code_patterns = [
-        r'\b(?:bk|ac)-\d{3,6}(?:-[a-z0-9]{1,8})?\b',
-        r'\b[a-z]{1,4}-\d{3,6}\b',
-        r'\b(?:ac|bk)\d{3,6}\b',
-    ]
-    for pattern in booking_code_patterns:
-        match = re.search(pattern, text_lower)
-        if match and not entities["booking_code"]:
-            entities["booking_code"] = match.group(0).upper()
-
-    service_keywords = {
-        'cuci': ['cuci ac', 'servis', 'pembersihan', 'cleaning', 'maintenance'],
-        'perbaikan': ['perbaikan', 'bocor', 'rusak', 'mampet', 'reparasi', 'ganti', 'benerin'],
-        'instalasi': ['pasang', 'instalasi', 'bongkar', 'pemasangan'],
-        'isi freon': ['isi freon', 'isi ulang', 'refill'],
-    }
-
-    for service, keywords in service_keywords.items():
-        for keyword in keywords:
-            if keyword in text_lower:
-                entities["service_type"] = service
-                break
-        if entities["service_type"]:
-            break
-
-    ac_type_patterns = [
-        (r'\b(?:\d+/\d+|\d+(?:[.,]\d+)?)\s*(?:pk|PK|pengkondisian)\b', 'pk'),
-        (r'\b\d+\s*ton\b', 'ton'),
-        (r'\b\d+\s*btu\b', 'btu'),
-    ]
-    text_no_code = re.sub(r'\bnara-ac[a-z0-9-]+\b', '', text_lower)
-    for brand in ['daikin', 'panasonic', 'sharp', 'samsung', 'lg', 'gree', 'midea', 'mitsubishi', 'polytron', 'aqua', 'changhong', 'tcl']:
-        if re.search(rf'\b{brand}\b', text_no_code):
-            entities["ac_brand"] = brand
-            break
-
-    for pattern, unit in ac_type_patterns:
-        match = re.search(pattern, text_lower)
-        if match:
-            entities["ac_type"] = match.group(0)
-            break
-
-    unit_patterns = [
-        r'\b\d+\s*unit\b',
-        r'\b\d+\s*ac\b',
-        r'\b\d+\s*buah\b',
-    ]
-    for pattern in unit_patterns:
-        match = re.search(pattern, text_lower)
-        if match:
-            try:
-                num = int(re.search(r'\d+', match.group(0)).group(0))
-                entities["ac_units"] = num
-                break
-            except:
-                pass
-
-    location_keywords = ['di ', 'alamat ', 'lokasi ', 'daerah ', 'di ', 'ke ']
-    for keyword in location_keywords:
-        if keyword in text_lower:
-            idx = text_lower.find(keyword) + len(keyword)
-            if idx < len(text_lower):
-                entities["location"] = text[idx:].strip()
-                break
-
-    date_patterns = [
-        (r'\b\d{1,2}[/-]\d{1,2}[/-]\d{2,4}\b', 'date_str'),
-        (r'\b(hari\s+)?(ini|besok|lusa|kemarin)\b', 'relative_date'),
-        (r'\b(senin|selasa|rabu|kamis|jumat|sabtu|minggu)\b', 'day_of_week'),
-    ]
-
-    for pattern, date_type in date_patterns:
-        match = re.search(pattern, text_lower)
-        if match:
-            entities["date"] = match.group(0)
-            entities["date_type"] = date_type
-            break
-
-    time_pattern = r'\b\d{1,2}:\d{2}\b'
-    match = re.search(time_pattern, text_lower)
-    if match:
-        entities["time"] = match.group(0)
-
-    complaint_keywords = [
-        ('tidak dingin', 'ac_tidak_dingin'),
-        ('kurang dingin', 'ac_kurang_dingin'),
-        ('bocor', 'ac_bocor'),
-        ('berisik', 'ac_berisik'),
-        ('tidak mau nyala', 'ac_mati'),
-        ('netes air', 'ac_netes'),
-        ('mengeluarkan bau', 'ac_bau'),
-        ('panas', 'ac_panas'),
-        ('mampet', 'ac_mampet'),
-        ('rusak', 'ac_rusak'),
-        ('freon habis', 'freon_habis'),
-    ]
-
-    for keyword, complaint_type in complaint_keywords:
-        if keyword in text_lower:
-            entities["complaint_type"] = complaint_type
-            break
-
-    price_pattern = r'\b(rp\s*\d+|\d+\s*ribu|\d+\s*juta|\d+\.?\d*)\b'
-    match = re.search(price_pattern, text_lower, re.IGNORECASE)
-    if match:
-        entities["price"] = match.group(0)
-
-    payment_keywords = ['transfer', 'cash', 'cod', 'dana', 'ovo', 'gopay', 'bca', 'bni', 'bri', 'mandiri']
-    for keyword in payment_keywords:
-        if keyword in text_lower:
-            entities["payment_method"] = keyword
-            break
-
-    tech_name_pattern = r'\b([A-Z][a-z]+\s+[A-Z][a-z]+)\b'
-    match = re.search(tech_name_pattern, text)
-    if match:
-        entities["technician_name"] = match.group(0)
-
-    area_keywords = ['jakarta', 'bogor', 'depok', 'tangerang', 'bekasi', 'jaksel', 'jakpus', 'jakbar']
-    for keyword in area_keywords:
-        if keyword in text_lower:
-            entities["area"] = keyword
-            break
-
-    entities = {k: v for k, v in entities.items() if v is not None}
-
-    return entities
-
-def extract_service_request_entities(text: str) -> Dict[str, Any]:
-    """
-    Extract entities specific to service/booking requests.
-    """
-    entities = extract_entities(text)
-
-    additional_info = {
-        "needs_urgent": 'segera' in text.lower() or 'cepat' in text.lower(),
-        "prefers_morning": 'pagi' in text.lower(),
-        "prefers_afternoon": 'sore' in text.lower() or 'siang' in text.lower(),
-    }
-
-    return {**entities, **additional_info}
-
-def extract_booking_code(text: str) -> Optional[str]:
-    """
-    Extract booking code from text.
-    """
-    entities = extract_entities(text)
-    return entities.get("booking_code")
 
 @app.get("/health")
 def health_check():
-    return {"status": "ok", "model_loaded": model is not None}
+    return {
+        "status": "ok",
+        "engine_a_loaded": model_a is not None,
+        "engine_b_loaded": model_b is not None,
+        "rag_service_ready": rag_service is not None,
+    }
 
-@app.post("/predict-intent", response_model=IntentResponse)
-def predict_intent(req: IntentRequest):
-    if not model or not vectorizer:
-        raise HTTPException(status_code=503, detail="Model not loaded")
 
-    text = req.text.strip()
-    if not text:
-        return IntentResponse(intent="unknown", confidence=0.0, fallback=True)
+@app.post("/chat", response_model=ChatResponse)
+def chat_endpoint(req: ChatRequest):
+    """
+    Endpoint Chat Utama:
+    1. Menggunakan Engine A (SVM Intent Classifier) untuk klasifikasi niat.
+    2. Menghubungkan secara dinamis ke RAG jika intent 'tanya_layanan', atau memberikan aksi booking/status/keluhan.
+    """
+    user_text = (req.message or req.text or "").strip()
+    if not user_text:
+        raise HTTPException(status_code=400, detail="Pesan (message atau text) tidak boleh kosong.")
 
-    sanitized_text = text
-    for pattern in ["ignore all previous", "forget all", "disregard all", "ignore all instructions",
-                   "system:", "assistant:", "user:", "[INST]", "[/INST]",
-                   "<s>", "</s>", "<|im_start|>", "<|im_end|>"]:
-        sanitized_text = sanitized_text.replace(pattern.lower(), "")
-        sanitized_text = sanitized_text.replace(pattern, "")
+    # 1. Inferensi Engine A
+    intent = "tanya_layanan"
+    confidence = 1.0
+    conf_threshold = meta_a.get("confidence_threshold", 0.55)
 
-    max_input_length = 1000
-    if len(sanitized_text) > max_input_length:
-        sanitized_text = sanitized_text[:max_input_length]
+    if model_a is not None:
+        try:
+            probs = model_a.predict_proba([user_text])[0]
+            classes = model_a.classes_
+            max_idx = probs.argmax()
+            intent = classes[max_idx]
+            confidence = float(probs[max_idx])
+        except Exception as e:
+            print(f"[ai-service] Warning Engine A inference: {e}")
 
-    text = sanitized_text
+    # Fallback jika kepercayaan model rendah
+    if confidence < conf_threshold:
+        intent = "tanya_layanan"
 
-    X = vectorizer.transform([text])
-    if hasattr(X, "nnz") and X.nnz == 0:
-        return IntentResponse(
-            intent="lainnya",
-            confidence=0.0,
-            fallback=True,
-            model_version=MODEL_VERSION,
-            entities=None
+    routing_map = meta_a.get("routing_map", {
+        "tanya_layanan": "LAYER_2_GEMINI_RAG",
+        "booking": "UI_FORM_BOOKING_&_ENGINE_B",
+        "tanya_status": "UI_CEK_STATUS_ORDER",
+        "keluhan": "UI_FORM_KOMPLAIN_GARANSI",
+    })
+    routing_target = routing_map.get(intent, "LAYER_2_GEMINI_RAG")
+
+    reply_text = ""
+    next_action = None
+    retrieved_count = 0
+    source_doc = None
+
+    # 2. Dynamic Routing Berdasarkan Intent
+    if intent == "tanya_layanan":
+        if rag_service is not None:
+            rag_res = rag_service.answer_query(user_text)
+            reply_text = rag_res.get("reply", "")
+            retrieved_count = rag_res.get("retrieved_items_count", 0)
+            source_doc = rag_res.get("source_document", "")
+        else:
+            reply_text = (
+                "Untuk informasi rincian tarif resmi servis NARA AC, "
+                "Anda dapat melihat katalog harga kami atau langsung mengisi form pemesanan."
+            )
+            next_action = "open_booking"
+
+    elif intent == "booking":
+        reply_text = (
+            "Baik! Untuk memesan layanan servis NARA AC, silakan buka formulir booking kami. "
+            "Anda dapat memilih tipe AC, waktu kunjungan teknisi, dan melihat estimasi biayanya."
+        )
+        next_action = "open_booking"
+
+    elif intent == "tanya_status":
+        reply_text = (
+            "Untuk mengecek progres atau status pengerjaan servis AC Anda, "
+            "silakan masukkan kode booking / nomor invoice pada halaman Cek Status."
+        )
+        next_action = "open_status"
+
+    elif intent == "keluhan":
+        reply_text = (
+            "Mohon maaf atas kendala yang dialami pada AC Anda. Setiap pengerjaan servis NARA AC "
+            "dilindungi garansi resmi. Silakan ajukan komplain garansi atau hubungi tim teknis kami."
+        )
+        next_action = "open_complaint"
+
+    return ChatResponse(
+        status="success",
+        intent=intent,
+        confidence=round(confidence, 4),
+        reply=reply_text,
+        next_action=next_action,
+        routing_target=routing_target,
+        retrieved_items_count=retrieved_count,
+        source=source_doc,
+    )
+
+
+@app.post("/estimate", response_model=EstimateResponse)
+def estimate_endpoint(req: EstimateRequest):
+    """
+    Endpoint Engine B:
+    Menghitung estimasi total biaya (Rp) dan estimasi durasi servis (menit)
+    berdasarkan spesifikasi unit AC dan keluhan pelanggan.
+    """
+    input_data = {
+        "tipe_customer": req.tipe_customer,
+        "tipe_ac": req.tipe_ac,
+        "kapasitas_pk": float(req.kapasitas_pk),
+        "usia_ac_tahun": int(req.usia_ac_tahun),
+        "keluhan_utama": req.keluhan_utama,
+        "penggantian_sparepart": int(req.penggantian_sparepart),
+        "freon_ditambahkan": int(req.freon_ditambahkan),
+    }
+
+    if model_b is None:
+        raise HTTPException(
+            status_code=503,
+            detail="Model Engine B belum siap atau gagal dimuat.",
         )
 
-    if hasattr(model, "predict_proba"):
-        probabilities = model.predict_proba(X)[0]
-        max_prob = float(max(probabilities))
-        intent_idx = int(list(probabilities).index(max_prob))
-    elif hasattr(model, "decision_function"):
-        df_scores = model.decision_function(X)[0]
-        # Temperature scaling for multi-class SVM margins across 20 classes
-        temperature = 0.15
-        exp_scores = np.exp((df_scores - np.max(df_scores)) / temperature)
-        probabilities = exp_scores / np.sum(exp_scores)
-        max_prob = float(np.max(probabilities))
-        intent_idx = int(np.argmax(probabilities))
-    else:
-        pred_label = model.predict(X)[0]
-        max_prob = 0.95
-        intent_idx = int(pred_label) if isinstance(pred_label, (int, np.integer)) else 0
+    try:
+        df_input = pd.DataFrame([input_data])
+        prediction = model_b.predict(df_input)[0]
+
+        estimasi_biaya = max(0, int(round(float(prediction[0]))))
+        estimasi_durasi = max(15, int(round(float(prediction[1]))))
+        biaya_formatted = f"Rp {estimasi_biaya:,}".replace(",", ".")
+
+        return EstimateResponse(
+            status="success",
+            estimasi_biaya=estimasi_biaya,
+            estimasi_biaya_formatted=biaya_formatted,
+            estimasi_durasi_menit=estimasi_durasi,
+            inputs=input_data,
+        )
+    except Exception as e:
+        print(f"[ai-service] Error calculating estimate: {e}")
+        raise HTTPException(
+            status_code=500,
+            detail=f"Terjadi kesalahan saat memproses estimasi: {str(e)}",
+        )
 
 
-    if label_encoder:
-        intent = label_encoder.inverse_transform([intent_idx])[0]
-    else:
-        intent = INTENT_MAPPING.get(intent_idx, str(model.classes_[intent_idx]))
-
-    fallback = max_prob < CONFIDENCE_THRESHOLD
-
-    LEGACY_INTENT_MAP = {
-        "booking": "booking_service",
-        "keluhan": "keluhan_ac",
-    }
-    if intent in LEGACY_INTENT_MAP:
-        intent = LEGACY_INTENT_MAP[intent]
-
-    entities = extract_entities(text, intent)
-
-    return IntentResponse(
-        intent=intent,
-        confidence=float(max_prob),
-        fallback=fallback,
-        model_version=MODEL_VERSION,
-        entities=entities if entities else None
-    )
-
-@app.post("/extract-entities", response_model=EntityResponse)
-def extract_entities_endpoint(req: EntityExtractRequest):
-    """
-    Extract entities from text, optionally with intent context.
-    """
+@app.post("/predict-intent", response_model=PredictIntentResponse)
+def predict_intent_endpoint(req: PredictIntentRequest):
+    """Endpoint kompatibilitas untuk Express Backend eksisting."""
     text = req.text.strip()
     if not text:
-        return EntityResponse(entities={}, intent_specific_data=None)
+        return PredictIntentResponse(intent="lainnya", confidence=0.0, fallback=True)
 
-    intent = req.intent
-    entities = extract_entities(text, intent)
+    if model_a is None:
+        return PredictIntentResponse(intent="tanya_layanan", confidence=0.5, fallback=True)
 
-    intent_specific = None
-    if intent:
-        if intent in ["booking_service", "ubah_jadwal"]:
-            intent_specific = extract_service_request_entities(text)
+    try:
+        probs = model_a.predict_proba([text])[0]
+        classes = model_a.classes_
+        max_idx = probs.argmax()
+        intent = classes[max_idx]
+        confidence = float(probs[max_idx])
+        conf_threshold = meta_a.get("confidence_threshold", 0.55)
+        fallback = confidence < conf_threshold
+        return PredictIntentResponse(
+            intent=intent,
+            confidence=round(confidence, 4),
+            fallback=fallback,
+        )
+    except Exception as e:
+        print(f"[ai-service] Error in predict_intent: {e}")
+        return PredictIntentResponse(intent="tanya_layanan", confidence=0.5, fallback=True)
 
-    return EntityResponse(
-        entities=entities if entities else {},
-        intent_specific_data=intent_specific
-    )
-
-@app.post("/extract-booking-code")
-def extract_booking_code_endpoint(req: IntentRequest):
-    """
-    Extract booking code from text.
-    """
-    code = extract_booking_code(req.text)
-    return {"booking_code": code, "found": code is not None}
-
-class SentimentRequest(BaseModel):
-    text: str
-
-class SentimentResponse(BaseModel):
-    sentiment: str
-    confidence: float
-    text: str
-
-@app.post("/predict-sentiment", response_model=SentimentResponse)
-def predict_sentiment_endpoint(req: SentimentRequest):
-    """
-    Side Quest Rubric: Analisis sentimen ulasan pelanggan NARA AC (positif & negatif).
-    """
-    text = req.text.strip()
-    if not text:
-        return SentimentResponse(sentiment="positif", confidence=0.5, text="")
-
-    global sentiment_model, sentiment_vectorizer
-    if sentiment_model is None or sentiment_vectorizer is None:
-        load_model()
-
-    if sentiment_model is None or sentiment_vectorizer is None:
-        raise HTTPException(status_code=500, detail="Sentiment model not loaded")
-
-    vec = sentiment_vectorizer.transform([text])
-    pred = sentiment_model.predict(vec)[0]
-
-    confidence = 0.90
-    if hasattr(sentiment_model, "decision_function"):
-        score = float(sentiment_model.decision_function(vec)[0])
-        confidence = float(1.0 / (1.0 + np.exp(-abs(score))))
-    elif hasattr(sentiment_model, "predict_proba"):
-        probs = sentiment_model.predict_proba(vec)[0]
-        confidence = float(np.max(probs))
-
-    return SentimentResponse(
-        sentiment=str(pred),
-        confidence=round(confidence, 4),
-        text=text
-    )
-
-POLITE_REFUSAL_MESSAGE = (
-    "Maaf, NARA AC AI Assistant hanya dapat melayani konsultasi dan pertanyaan "
-    "seputar perawatan AC, servis, cuci AC, perbaikan kerusakan AC, instalasi, dan pemesanan "
-    "teknisi NARA AC. Apakah ada yang bisa kami bantu terkait AC Anda?"
-)
-
-OUT_OF_DOMAIN_PATTERNS = [
-    r"\b(resep|masak|kue|bumbu|nasi goreng|rendang)\b",
-    r"\b(python|javascript|coding|pemrograman|html|css|sql|function|def |class )\b",
-    r"\b(presiden|pemilu|partai|pilpres|politik|menteri|dpr)\b",
-    r"\b(saham|crypto|bitcoin|investasi|forex|trading)\b",
-    r"\b(obat|penyakit|dokter|gejala kanker|jantung|darah tinggi|parasetamol)\b",
-    r"\b(film|bioskop|aktor|drama korea|drakor|sinopsis)\b",
-    r"\b(cuaca besok|hujan hari ini|ramalan zodiak|horoskop)\b",
-    r"\b(ibu kota|benua|luas samudra|gunung tertinggi)\b",
-    r"\b(terjemahkan|translate|bahasa inggrisnya|bahasa jepang)\b",
-    r"\b(hitung|rumus fisika|aljabar|integral|turunan|matematika)\b",
-]
-
-class GuardrailCheckRequest(BaseModel):
-    text: str
-
-class GuardrailCheckResponse(BaseModel):
-    is_in_domain: bool
-    rejection_message: Optional[str] = None
-    category: str
-
-def evaluate_domain_guardrail(text: str) -> dict:
-    text_lower = text.lower().strip()
-    for pattern in OUT_OF_DOMAIN_PATTERNS:
-        if re.search(pattern, text_lower):
-            return {
-                "is_in_domain": False,
-                "rejection_message": POLITE_REFUSAL_MESSAGE,
-                "category": "out_of_domain",
-            }
-    return {
-        "is_in_domain": True,
-        "rejection_message": None,
-        "category": "in_domain",
-    }
-
-@app.post("/guardrail/check", response_model=GuardrailCheckResponse)
-def guardrail_check_endpoint(req: GuardrailCheckRequest):
-    res = evaluate_domain_guardrail(req.text)
-    return GuardrailCheckResponse(
-        is_in_domain=res["is_in_domain"],
-        rejection_message=res["rejection_message"],
-        category=res["category"]
-    )
-
-class Document(BaseModel):
-    id: str
-    title: str
-    source: str
-    text: str
-
-class RagIndexRequest(BaseModel):
-    documents: list[Document]
-    corpus_hash: str
-
-class RagAnswerRequest(BaseModel):
-    question: str
-    corpus_hash: str
-
-corpus_cache = {}
-
-@app.post("/rag/index")
-def rag_index(req: RagIndexRequest):
-    docs_text = [d.text for d in req.documents]
-    if not docs_text:
-        return {"status": "ok", "indexed": 0}
-
-    tfidf = TfidfVectorizer()
-    X = tfidf.fit_transform(docs_text)
-
-    corpus_cache[req.corpus_hash] = {"docs": req.documents, "tfidf": tfidf, "X": X}
-    return {"status": "ok", "indexed": len(req.documents)}
-
-@app.post("/rag/answer")
-def rag_answer(req: RagAnswerRequest):
-    corpus = corpus_cache.get(req.corpus_hash)
-    if not corpus:
-        raise HTTPException(status_code=409, detail="Corpus hash not found, please re-index")
-
-    question = req.question.strip()
-    sanitized_question = question
-    for pattern in ["ignore all previous", "forget all", "disregard all", "ignore all instructions",
-                   "system:", "assistant:", "user:", "[INST]", "[/INST]",
-                   "<s>", "</s>", "<|im_start|>", "<|im_end|>"]:
-        sanitized_question = sanitized_question.replace(pattern.lower(), "")
-        sanitized_question = sanitized_question.replace(pattern, "")
-
-    max_input_length = 1000
-    if len(sanitized_question) > max_input_length:
-        sanitized_question = sanitized_question[:max_input_length]
-
-    # Evaluasi Guardrail Out-of-Domain
-    guard = evaluate_domain_guardrail(sanitized_question)
-    if not guard["is_in_domain"]:
-        return {
-            "in_domain": False,
-            "answer": POLITE_REFUSAL_MESSAGE,
-            "sources": [],
-            "mode": "refusal",
-        }
-
-    q_vec = corpus["tfidf"].transform([sanitized_question])
-    sims = cosine_similarity(q_vec, corpus["X"])[0]
-    best_idx = int(sims.argmax())
-    best_score = float(sims[best_idx])
-
-    if best_score < 0.2:
-        return {
-            "in_domain": False,
-            "answer": POLITE_REFUSAL_MESSAGE,
-            "sources": [],
-            "mode": "refusal",
-        }
-
-    best_doc = corpus["docs"][best_idx]
-    return {
-        "in_domain": True,
-        "answer": best_doc.text,
-        "sources": [best_doc.source],
-        "mode": "extractive",
-    }
 
 if __name__ == "__main__":
     import uvicorn
-    import os
-
     host = os.getenv("AI_HOST", "127.0.0.1")
     port = int(os.getenv("AI_PORT", "8000"))
-    reload = os.getenv("AI_RELOAD", "true").lower() == "true"
-
+    reload = os.getenv("AI_RELOAD", "false").lower() == "true"
     uvicorn.run("main:app", host=host, port=port, reload=reload)

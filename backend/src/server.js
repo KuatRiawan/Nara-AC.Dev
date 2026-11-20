@@ -18,3 +18,4 @@ async function main() {
 }
 
 main().catch((e) => { console.error('Gagal start:', e); process.exit(1); });
+

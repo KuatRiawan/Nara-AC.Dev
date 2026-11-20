@@ -1,0 +1,611 @@
+# DAFTAR HARGA DAN LAYANAN RESMI CV. NARA TEKNINDOTAMA (NARA AC)
+
+## KETENTUAN UMUM:
+- Jam Operasional: Setiap hari 08.00 - 17.00 WIB.
+- Area Layanan: DIY Yogyakarta (Sleman, Kota Yogyakarta, Bantul, Kulon Progo, Gunungkidul).
+- Garansi Cuci AC: 14 hari sampai 45 hari (tergantung paket cuci).
+- Garansi Perbaikan / Penggantian Sparepart: 30 hari.
+- Garansi Instalasi / Pasang Baru: 30 hari.
+
+## KATALOG LAYANAN & TARIF:
+
+### Cuci Biasa (0.5PK - 1PK) - Rumah
+- Kode: SRV-CUCI-01
+- Kategori: cuci
+- Biaya: Rp 75.000
+- Estimasi Durasi: 60 menit
+- Garansi: 14 hari
+- Deskripsi: Pembersihan standar filter, evaporator indoor, kondensor outdoor, dan cek tekanan freon untuk rumah tinggal (0.5PK - 1PK).
+
+### Cuci Foam / Sabun (0.5PK - 1PK) - Rumah
+- Kode: SRV-CUCI-051-RMH-FOAM
+- Kategori: cuci
+- Biaya: Rp 115.000
+- Estimasi Durasi: 75 menit
+- Garansi: 14 hari
+- Deskripsi: Pencucian intensif menggunakan chemical foam/sabun pembersih kerak evaporator & sterilisasi anti jamur (0.5PK - 1PK).
+
+### Cuci Semi Overhaul (0.5PK - 1PK) - Rumah
+- Kode: SRV-CUCI-CORE
+- Kategori: cuci
+- Biaya: Rp 200.000
+- Estimasi Durasi: 90 menit
+- Garansi: 30 hari
+- Deskripsi: Pembersihan mendalam dengan pelepasan talang air dan fan blower untuk menuntaskan kebocoran dan bau apek (0.5PK - 1PK).
+
+### Cuci Overhaul (0.5PK - 1PK) - Rumah
+- Kode: SRV-CUCI-FREON
+- Kategori: cuci
+- Biaya: Rp 350.000
+- Estimasi Durasi: 120 menit
+- Garansi: 45 hari
+- Deskripsi: Bongkar total seluruh unit indoor dan perendaman chemical wash evaporator untuk performa dingin maksimal seperti baru (0.5PK - 1PK).
+
+### Cuci Biasa (0.5PK - 1PK) - Kantor / Perusahaan
+- Kode: SRV-CUCI-051-KTR-BIASA
+- Kategori: cuci
+- Biaya: Rp 95.000
+- Estimasi Durasi: 60 menit
+- Garansi: 14 hari
+- Deskripsi: Pembersihan standar filter & evaporator AC kantor/perusahaan komersial (0.5PK - 1PK).
+
+### Cuci Foam / Sabun (0.5PK - 1PK) - Kantor / Perusahaan
+- Kode: SRV-CUCI-051-KTR-FOAM
+- Kategori: cuci
+- Biaya: Rp 150.000
+- Estimasi Durasi: 75 menit
+- Garansi: 14 hari
+- Deskripsi: Pencucian menggunakan foaming agent khusus AC kantor dengan intensitas pemakaian tinggi (0.5PK - 1PK).
+
+### Cuci Semi Overhaul (0.5PK - 1PK) - Kantor / Perusahaan
+- Kode: SRV-CUCI-051-KTR-SEMIOH
+- Kategori: cuci
+- Biaya: Rp 250.000
+- Estimasi Durasi: 90 menit
+- Garansi: 30 hari
+- Deskripsi: Cuci semi overhaul talang air & blower rotor untuk AC area kantor/perusahaan (0.5PK - 1PK).
+
+### Cuci Overhaul (0.5PK - 1PK) - Kantor / Perusahaan
+- Kode: SRV-CUCI-051-KTR-OH
+- Kategori: cuci
+- Biaya: Rp 450.000
+- Estimasi Durasi: 120 menit
+- Garansi: 45 hari
+- Deskripsi: Overhaul bongkar total indoor AC kantor/perusahaan, chemical wash menyeluruh (0.5PK - 1PK).
+
+### Cuci Biasa (0.5PK - 1PK) - Apartemen
+- Kode: SRV-CUCI-051-APT-BIASA
+- Kategori: cuci
+- Biaya: Rp 110.000
+- Estimasi Durasi: 60 menit
+- Garansi: 14 hari
+- Deskripsi: Pembersihan standar AC apartemen dengan SOP proteksi interior ruangan (0.5PK - 1PK).
+
+### Cuci Foam / Sabun (0.5PK - 1PK) - Apartemen
+- Kode: SRV-CUCI-051-APT-FOAM
+- Kategori: cuci
+- Biaya: Rp 130.000
+- Estimasi Durasi: 75 menit
+- Garansi: 14 hari
+- Deskripsi: Pencucian busa pembersih bakteri & jamur unit AC unit hunian apartemen (0.5PK - 1PK).
+
+### Cuci Semi Overhaul (0.5PK - 1PK) - Apartemen
+- Kode: SRV-CUCI-051-APT-SEMIOH
+- Kategori: cuci
+- Biaya: Rp 220.000
+- Estimasi Durasi: 90 menit
+- Garansi: 30 hari
+- Deskripsi: Semi overhaul talang air & fan indoor AC apartemen, anti tetesan air ke dinding (0.5PK - 1PK).
+
+### Cuci Overhaul (0.5PK - 1PK) - Apartemen
+- Kode: SRV-CUCI-051-APT-OH
+- Kategori: cuci
+- Biaya: Rp 400.000
+- Estimasi Durasi: 120 menit
+- Garansi: 45 hari
+- Deskripsi: Overhaul unit AC apartemen dengan pencucian chemical wash tuntas (0.5PK - 1PK).
+
+### Cuci Biasa (0.5PK - 1PK) - Gedung / Korporasi
+- Kode: SRV-CUCI-051-PRS-BIASA
+- Kategori: cuci
+- Biaya: Rp 120.000
+- Estimasi Durasi: 60 menit
+- Garansi: 14 hari
+- Deskripsi: Pembersihan rutin standar unit AC gedung komersial / korporasi (0.5PK - 1PK).
+
+### Cuci Foam / Sabun (0.5PK - 1PK) - Gedung / Korporasi
+- Kode: SRV-CUCI-051-PRS-FOAM
+- Kategori: cuci
+- Biaya: Rp 150.000
+- Estimasi Durasi: 75 menit
+- Garansi: 14 hari
+- Deskripsi: Cuci sabun/foam khusus untuk unit AC gedung korporasi dengan heavy duty usage (0.5PK - 1PK).
+
+### Cuci Semi Overhaul (0.5PK - 1PK) - Gedung / Korporasi
+- Kode: SRV-CUCI-051-PRS-SEMIOH
+- Kategori: cuci
+- Biaya: Rp 250.000
+- Estimasi Durasi: 90 menit
+- Garansi: 30 hari
+- Deskripsi: Semi overhaul talang & rotor fan AC korporasi / gedung komersial (0.5PK - 1PK).
+
+### Cuci Overhaul (0.5PK - 1PK) - Gedung / Korporasi
+- Kode: SRV-CUCI-051-PRS-OH
+- Kategori: cuci
+- Biaya: Rp 450.000
+- Estimasi Durasi: 120 menit
+- Garansi: 45 hari
+- Deskripsi: Overhaul cuci total unit AC korporasi / gedung komersial (0.5PK - 1PK).
+
+### Tambah Freon R32 / 10 PSI (0.5PK - 1PK)
+- Kode: SRV-FREON-051-R32-10PSI
+- Kategori: perbaikan
+- Biaya: Rp 45.000
+- Estimasi Durasi: 30 menit
+- Garansi: 30 hari
+- Deskripsi: Penambahan refrigeran R32 per 10 PSI untuk AC ukuran 0.5PK sampai 1PK.
+
+### Isi Ulang Freon R32 / 150 PSI (0.5PK - 1PK)
+- Kode: SRV-FREON-01
+- Kategori: perbaikan
+- Biaya: Rp 500.000
+- Estimasi Durasi: 60 menit
+- Garansi: 30 hari
+- Deskripsi: Pengisian ulang freon R32 dari kosong (0 PSI) hingga tekanan penuh standar pabrikan 150 PSI (0.5PK - 1PK).
+
+### Tambah Freon R410A / 10 PSI (0.5PK - 1PK)
+- Kode: SRV-FREON-051-R410-10PSI
+- Kategori: perbaikan
+- Biaya: Rp 45.000
+- Estimasi Durasi: 30 menit
+- Garansi: 30 hari
+- Deskripsi: Penambahan refrigeran ramah lingkungan R410A per 10 PSI untuk AC 0.5PK - 1PK.
+
+### Isi Ulang Freon R410A / 150 PSI (0.5PK - 1PK)
+- Kode: SRV-FREON-051-R410-150PSI
+- Kategori: perbaikan
+- Biaya: Rp 500.000
+- Estimasi Durasi: 60 menit
+- Garansi: 30 hari
+- Deskripsi: Pengisian ulang freon R410A murni total hingga 150 PSI untuk AC ukuran 0.5PK - 1PK.
+
+### Tambah Freon R22 / 10 PSI (0.5PK - 1PK)
+- Kode: SRV-FREON-051-R22-10PSI
+- Kategori: perbaikan
+- Biaya: Rp 40.000
+- Estimasi Durasi: 30 menit
+- Garansi: 30 hari
+- Deskripsi: Penambahan refrigeran R22 per 10 PSI untuk unit AC model lama 0.5PK - 1PK.
+
+### Isi Ulang Freon R22 / 150 PSI (0.5PK - 1PK)
+- Kode: SRV-FREON-051-R22-150PSI
+- Kategori: perbaikan
+- Biaya: Rp 450.000
+- Estimasi Durasi: 60 menit
+- Garansi: 30 hari
+- Deskripsi: Pengisian ulang komplit refrigeran R22 kapasitas penuh untuk AC 0.5PK - 1PK.
+
+### Pasang AC (0.5PK - 1PK) - Rumah
+- Kode: SRV-INST-051-RMH-PASANG
+- Kategori: instalasi
+- Biaya: Rp 300.000
+- Estimasi Durasi: 120 menit
+- Garansi: 30 hari
+- Deskripsi: Jasa pemasangan unit AC baru/bekas di rumah, termasuk proses vakum dan pengetesan pipa (0.5PK - 1PK).
+
+### Bongkar AC (0.5PK - 1PK) - Rumah
+- Kode: SRV-BONGKAR-01
+- Kategori: instalasi
+- Biaya: Rp 150.000
+- Estimasi Durasi: 60 menit
+- Garansi: 14 hari
+- Deskripsi: Jasa pembongkaran unit AC indoor & outdoor rumah dengan pump down freon aman (0.5PK - 1PK).
+
+### Pasang AC (0.5PK - 1PK) - Kantor / Perusahaan
+- Kode: SRV-INST-051-KTR-PASANG
+- Kategori: instalasi
+- Biaya: Rp 350.000
+- Estimasi Durasi: 120 menit
+- Garansi: 30 hari
+- Deskripsi: Instalasi pemasangan unit AC di area kantor/perusahaan sesuai standar K3 (0.5PK - 1PK).
+
+### Bongkar AC (0.5PK - 1PK) - Kantor / Perusahaan
+- Kode: SRV-INST-051-KTR-BONGKAR
+- Kategori: instalasi
+- Biaya: Rp 200.000
+- Estimasi Durasi: 60 menit
+- Garansi: 14 hari
+- Deskripsi: Jasa bongkar unit AC kantor/perusahaan dengan penguncian freon pump down (0.5PK - 1PK).
+
+### Pasang AC (0.5PK - 1PK) - Apartemen
+- Kode: SRV-INST-051-APT-PASANG
+- Kategori: instalasi
+- Biaya: Rp 350.000
+- Estimasi Durasi: 120 menit
+- Garansi: 30 hari
+- Deskripsi: Instalasi unit AC di apartemen dengan izin kerja gedung dan vakum pipa instalasi (0.5PK - 1PK).
+
+### Bongkar AC (0.5PK - 1PK) - Apartemen
+- Kode: SRV-INST-051-APT-BONGKAR
+- Kategori: instalasi
+- Biaya: Rp 200.000
+- Estimasi Durasi: 60 menit
+- Garansi: 14 hari
+- Deskripsi: Bongkar unit AC di apartemen rapi dan aman tanpa merusak wallpaper atau plafon (0.5PK - 1PK).
+
+### Pasang AC (0.5PK - 1PK) - Gedung / Korporasi
+- Kode: SRV-INST-051-PRS-PASANG
+- Kategori: instalasi
+- Biaya: Rp 350.000
+- Estimasi Durasi: 120 menit
+- Garansi: 30 hari
+- Deskripsi: Pemasangan AC di gedung korporasi komersial (0.5PK - 1PK).
+
+### Bongkar AC (0.5PK - 1PK) - Gedung / Korporasi
+- Kode: SRV-INST-051-PRS-BONGKAR
+- Kategori: instalasi
+- Biaya: Rp 150.000
+- Estimasi Durasi: 60 menit
+- Garansi: 14 hari
+- Deskripsi: Pelepasan unit AC gedung korporasi komersial (0.5PK - 1PK).
+
+### Cuci Biasa (1.5PK - 2PK) - Rumah
+- Kode: SRV-CUCI-152-RMH-BIASA
+- Kategori: cuci
+- Biaya: Rp 100.000
+- Estimasi Durasi: 60 menit
+- Garansi: 14 hari
+- Deskripsi: Pembersihan standar filter, evaporator, blower, dan kondensor untuk unit AC besar 1.5PK - 2PK di rumah.
+
+### Cuci Foam / Sabun (1.5PK - 2PK) - Rumah
+- Kode: SRV-CUCI-152-RMH-FOAM
+- Kategori: cuci
+- Biaya: Rp 150.000
+- Estimasi Durasi: 75 menit
+- Garansi: 14 hari
+- Deskripsi: Cuci foam/sabun kimia pembersih khusus kerak dan jamur membandel AC 1.5PK - 2PK di rumah.
+
+### Cuci Semi Overhaul (1.5PK - 2PK) - Rumah
+- Kode: SRV-CUCI-152-RMH-SEMIOH
+- Kategori: cuci
+- Biaya: Rp 230.000
+- Estimasi Durasi: 90 menit
+- Garansi: 30 hari
+- Deskripsi: Cuci semi overhaul talang air & blower indoor AC kapasitas 1.5PK - 2PK di rumah.
+
+### Cuci Overhaul (1.5PK - 2PK) - Rumah
+- Kode: SRV-CUCI-152-RMH-OH
+- Kategori: cuci
+- Biaya: Rp 400.000
+- Estimasi Durasi: 130 menit
+- Garansi: 45 hari
+- Deskripsi: Bongkar total cuci overhaul kimia komprehensif AC 1.5PK - 2PK di rumah tinggal.
+
+### Cuci Biasa (1.5PK - 2PK) - Kantor / Perusahaan
+- Kode: SRV-CUCI-152-KTR-BIASA
+- Kategori: cuci
+- Biaya: Rp 120.000
+- Estimasi Durasi: 60 menit
+- Garansi: 14 hari
+- Deskripsi: Cuci berkala standar AC kapasitas 1.5PK - 2PK pada area kantor / tempat usaha.
+
+### Cuci Foam / Sabun (1.5PK - 2PK) - Kantor / Perusahaan
+- Kode: SRV-CUCI-152-KTR-FOAM
+- Kategori: cuci
+- Biaya: Rp 150.000
+- Estimasi Durasi: 75 menit
+- Garansi: 14 hari
+- Deskripsi: Pencucian busa pembersih bakteri AC kantor 1.5PK - 2PK dengan jam kerja aktif tinggi.
+
+### Cuci Semi Overhaul (1.5PK - 2PK) - Kantor / Perusahaan
+- Kode: SRV-CUCI-152-KTR-SEMIOH
+- Kategori: cuci
+- Biaya: Rp 250.000
+- Estimasi Durasi: 90 menit
+- Garansi: 30 hari
+- Deskripsi: Semi overhaul talang air dan blower indoor unit AC 1.5PK - 2PK kantor / perusahaan.
+
+### Cuci Overhaul (1.5PK - 2PK) - Kantor / Perusahaan
+- Kode: SRV-CUCI-152-KTR-OH
+- Kategori: cuci
+- Biaya: Rp 450.000
+- Estimasi Durasi: 130 menit
+- Garansi: 45 hari
+- Deskripsi: Overhaul cuci total chemical soak indoor unit AC 1.5PK - 2PK kantor / perusahaan.
+
+### Cuci Biasa (1.5PK - 2PK) - Apartemen
+- Kode: SRV-CUCI-152-APT-BIASA
+- Kategori: cuci
+- Biaya: Rp 135.000
+- Estimasi Durasi: 60 menit
+- Garansi: 14 hari
+- Deskripsi: Pembersihan AC 1.5PK - 2PK unit apartemen dengan SOP higienis dan terproteksi.
+
+### Cuci Foam / Sabun (1.5PK - 2PK) - Apartemen
+- Kode: SRV-CUCI-152-APT-FOAM
+- Kategori: cuci
+- Biaya: Rp 150.000
+- Estimasi Durasi: 75 menit
+- Garansi: 14 hari
+- Deskripsi: Pencucian foam / sabun disinfektan untuk AC 1.5PK - 2PK di apartemen.
+
+### Cuci Semi Overhaul (1.5PK - 2PK) - Apartemen
+- Kode: SRV-CUCI-152-APT-SEMIOH
+- Kategori: cuci
+- Biaya: Rp 240.000
+- Estimasi Durasi: 90 menit
+- Garansi: 30 hari
+- Deskripsi: Semi overhaul talang air dan kipas blower indoor AC 1.5PK - 2PK apartemen.
+
+### Cuci Overhaul (1.5PK - 2PK) - Apartemen
+- Kode: SRV-CUCI-152-APT-OH
+- Kategori: cuci
+- Biaya: Rp 450.000
+- Estimasi Durasi: 130 menit
+- Garansi: 45 hari
+- Deskripsi: Overhaul tuntas pembersihan menyeluruh AC 1.5PK - 2PK unit apartemen.
+
+### Cuci Biasa (1.5PK - 2PK) - Gedung / Korporasi
+- Kode: SRV-CUCI-152-PRS-BIASA
+- Kategori: cuci
+- Biaya: Rp 150.000
+- Estimasi Durasi: 60 menit
+- Garansi: 14 hari
+- Deskripsi: Pembersihan standar AC komersial 1.5PK - 2PK di fasilitas korporasi / perusahaan.
+
+### Cuci Foam / Sabun (1.5PK - 2PK) - Gedung / Korporasi
+- Kode: SRV-CUCI-152-PRS-FOAM
+- Kategori: cuci
+- Biaya: Rp 170.000
+- Estimasi Durasi: 75 menit
+- Garansi: 14 hari
+- Deskripsi: Pencucian foam sabun intensif AC 1.5PK - 2PK gedung perusahaan.
+
+### Cuci Semi Overhaul (1.5PK - 2PK) - Gedung / Korporasi
+- Kode: SRV-CUCI-152-PRS-SEMIOH
+- Kategori: cuci
+- Biaya: Rp 250.000
+- Estimasi Durasi: 90 menit
+- Garansi: 30 hari
+- Deskripsi: Semi overhaul pelepasan talang drainase AC 1.5PK - 2PK gedung perusahaan.
+
+### Cuci Overhaul (1.5PK - 2PK) - Gedung / Korporasi
+- Kode: SRV-CUCI-152-PRS-OH
+- Kategori: cuci
+- Biaya: Rp 450.000
+- Estimasi Durasi: 130 menit
+- Garansi: 45 hari
+- Deskripsi: Overhaul bongkar total indoor AC 1.5PK - 2PK gedung korporasi / perusahaan.
+
+### Tambah Freon R32 / 10 PSI (1.5PK - 2PK)
+- Kode: SRV-FREON-152-R32-10PSI
+- Kategori: perbaikan
+- Biaya: Rp 65.000
+- Estimasi Durasi: 30 menit
+- Garansi: 30 hari
+- Deskripsi: Penambahan refrigeran R32 per 10 PSI untuk AC ukuran besar 1.5PK - 2PK.
+
+### Isi Ulang Freon R32 / 150 PSI (1.5PK - 2PK)
+- Kode: SRV-FREON-152-R32-150PSI
+- Kategori: perbaikan
+- Biaya: Rp 650.000
+- Estimasi Durasi: 60 menit
+- Garansi: 30 hari
+- Deskripsi: Pengisian ulang freon R32 penuh hingga 150 PSI untuk AC kapasitas 1.5PK - 2PK.
+
+### Tambah Freon R410A / 10 PSI (1.5PK - 2PK)
+- Kode: SRV-FREON-152-R410-10PSI
+- Kategori: perbaikan
+- Biaya: Rp 65.000
+- Estimasi Durasi: 30 menit
+- Garansi: 30 hari
+- Deskripsi: Penambahan gas freon R410A per 10 PSI untuk unit AC 1.5PK - 2PK.
+
+### Isi Ulang Freon R410A / 150 PSI (1.5PK - 2PK)
+- Kode: SRV-FREON-152-R410-150PSI
+- Kategori: perbaikan
+- Biaya: Rp 650.000
+- Estimasi Durasi: 60 menit
+- Garansi: 30 hari
+- Deskripsi: Pengisian ulang freon R410A penuh 150 PSI untuk unit AC 1.5PK - 2PK.
+
+### Tambah Freon R22 / 10 PSI (1.5PK - 2PK)
+- Kode: SRV-FREON-152-R22-10PSI
+- Kategori: perbaikan
+- Biaya: Rp 60.000
+- Estimasi Durasi: 30 menit
+- Garansi: 30 hari
+- Deskripsi: Penambahan gas freon R22 per 10 PSI untuk AC lama 1.5PK - 2PK.
+
+### Isi Ulang Freon R22 / 150 PSI (1.5PK - 2PK)
+- Kode: SRV-FREON-152-R22-150PSI
+- Kategori: perbaikan
+- Biaya: Rp 630.000
+- Estimasi Durasi: 60 menit
+- Garansi: 30 hari
+- Deskripsi: Pengisian ulang freon R22 penuh 150 PSI untuk AC ukuran 1.5PK - 2PK.
+
+### Pasang AC (1.5PK - 2PK) - Rumah
+- Kode: SRV-INST-152-RMH-PASANG
+- Kategori: instalasi
+- Biaya: Rp 350.000
+- Estimasi Durasi: 120 menit
+- Garansi: 30 hari
+- Deskripsi: Pemasangan unit indoor & outdoor AC 1.5PK - 2PK di rumah tinggal beserta proses vakum.
+
+### Bongkar AC (1.5PK - 2PK) - Rumah
+- Kode: SRV-INST-152-RMH-BONGKAR
+- Kategori: instalasi
+- Biaya: Rp 150.000
+- Estimasi Durasi: 60 menit
+- Garansi: 14 hari
+- Deskripsi: Pembongkaran unit AC 1.5PK - 2PK di rumah dengan penguncian freon pump down.
+
+### Pasang AC (1.5PK - 2PK) - Kantor / Tempat Usaha
+- Kode: SRV-INST-152-KTR-PASANG
+- Kategori: instalasi
+- Biaya: Rp 400.000
+- Estimasi Durasi: 120 menit
+- Garansi: 30 hari
+- Deskripsi: Instalasi pasang AC unit 1.5PK - 2PK pada gedung kantor / ruko tempat usaha.
+
+### Bongkar AC (1.5PK - 2PK) - Kantor / Tempat Usaha
+- Kode: SRV-INST-152-KTR-BONGKAR
+- Kategori: instalasi
+- Biaya: Rp 150.000
+- Estimasi Durasi: 60 menit
+- Garansi: 14 hari
+- Deskripsi: Bongkar unit AC 1.5PK - 2PK pada gedung kantor / ruko tempat usaha.
+
+### Pasang AC (1.5PK - 2PK) - Apartemen
+- Kode: SRV-INST-152-APT-PASANG
+- Kategori: instalasi
+- Biaya: Rp 400.000
+- Estimasi Durasi: 120 menit
+- Garansi: 30 hari
+- Deskripsi: Instalasi unit AC 1.5PK - 2PK di apartemen lengkap dengan SOP proteksi interior.
+
+### Bongkar AC (1.5PK - 2PK) - Apartemen
+- Kode: SRV-INST-152-APT-BONGKAR
+- Kategori: instalasi
+- Biaya: Rp 150.000
+- Estimasi Durasi: 60 menit
+- Garansi: 14 hari
+- Deskripsi: Bongkar unit AC 1.5PK - 2PK di gedung apartemen.
+
+### Pasang AC (1.5PK - 2PK) - Gedung / Korporasi
+- Kode: SRV-INST-152-PRS-PASANG
+- Kategori: instalasi
+- Biaya: Rp 400.000
+- Estimasi Durasi: 120 menit
+- Garansi: 30 hari
+- Deskripsi: Pemasangan AC unit besar 1.5PK - 2PK di fasilitas gedung korporasi / pabrik.
+
+### Bongkar AC (1.5PK - 2PK) - Gedung / Korporasi
+- Kode: SRV-INST-152-PRS-BONGKAR
+- Kategori: instalasi
+- Biaya: Rp 150.000
+- Estimasi Durasi: 60 menit
+- Garansi: 14 hari
+- Deskripsi: Pembongkaran unit AC 1.5PK - 2PK di gedung korporasi / perusahaan.
+
+### Pergantian Kapasitor
+- Kode: SRV-PERB-KAPASITOR
+- Kategori: perbaikan
+- Biaya: Rp 150.000
+- Estimasi Durasi: 45 menit
+- Garansi: 30 hari
+- Deskripsi: Jasa dan penggantian kapasitor baru untuk motor fan atau kompresor AC yang lemah / macet.
+
+### Pengecekan Kebocoran Freon Ringan
+- Kode: SRV-PERB-CEK-BOCOR-RINGAN
+- Kategori: perbaikan
+- Biaya: Rp 100.000
+- Estimasi Durasi: 45 menit
+- Garansi: 14 hari
+- Deskripsi: Pemeriksaan titik kebocoran halus pada nepel sambungan pipa & pentil pipa freon.
+
+### Pengecekan Kebocoran Freon Berat
+- Kode: SRV-PERB-CEK-BOCOR-BERAT
+- Kategori: perbaikan
+- Biaya: Rp 150.000
+- Estimasi Durasi: 60 menit
+- Garansi: 14 hari
+- Deskripsi: Pengecekan kebocoran tingkat lanjut pada pipa instalasi tertanam atau kisi evaporator.
+
+### Pengecekan Kebocoran Freon Ultimate
+- Kode: SRV-PERB-CEK-BOCOR-ULTIMATE
+- Kategori: perbaikan
+- Biaya: Rp 200.000
+- Estimasi Durasi: 90 menit
+- Garansi: 14 hari
+- Deskripsi: Deteksi komprehensif tekanan tinggi nitrogen untuk menemukan kebocoran mikro di seluruh jalur instalasi.
+
+### Flushing Indoor
+- Kode: SRV-CUCI-FLUSHING-INDOOR
+- Kategori: cuci
+- Biaya: Rp 350.000
+- Estimasi Durasi: 90 menit
+- Garansi: 30 hari
+- Deskripsi: Pembersihan pipa evaporator indoor dari sisa oli berkerak & kontaminan dengan cairan khusus flushing.
+
+### Flushing Total
+- Kode: SRV-CUCI-FLUSHING-TOTAL
+- Kategori: cuci
+- Biaya: Rp 600.000
+- Estimasi Durasi: 150 menit
+- Garansi: 30 hari
+- Deskripsi: Flushing total sirkulasi refrigeran indoor, outdoor & pipa kapiler dari asam dan oli gosong kompresor.
+
+### Las per Titik
+- Kode: SRV-PERB-LAS-TITIK
+- Kategori: perbaikan
+- Biaya: Rp 50.000
+- Estimasi Durasi: 30 menit
+- Garansi: 30 hari
+- Deskripsi: Pengelasan per titik pipa tembaga menggunakan kawat perak las standar refrigrasi.
+
+### Instalasi Bobok Tembok 1M
+- Kode: SRV-INST-BOBOK-1M
+- Kategori: instalasi
+- Biaya: Rp 100.000
+- Estimasi Durasi: 60 menit
+- Garansi: 14 hari
+- Deskripsi: Jasa pembobokan dinding tembok per meter lari untuk penanaman jalur pipa AC.
+
+### Instalasi Plafon 1M
+- Kode: SRV-INST-PLAFON-1M
+- Kategori: instalasi
+- Biaya: Rp 50.000
+- Estimasi Durasi: 45 menit
+- Garansi: 14 hari
+- Deskripsi: Pemasangan jalur pipa AC melalui rangka plafon per meter lari.
+
+### Ganti Uben Evaporator
+- Kode: SRV-PERB-GANTI-UBEN
+- Kategori: perbaikan
+- Biaya: Rp 150.000
+- Estimasi Durasi: 60 menit
+- Garansi: 30 hari
+- Deskripsi: Penggantian lekukan u-bend pipa tembaga evaporator yang keropos atau bocor.
+
+### Pengecekan Ringan
+- Kode: SRV-LAIN-CEK-RINGAN
+- Kategori: lainnya
+- Biaya: Rp 50.000
+- Estimasi Durasi: 30 menit
+- Garansi: 14 hari
+- Deskripsi: Pengecekan diagnosa umum fungsi remote, arus listrik, suhu hembusan, dan kondisi umum unit AC.
+
+### Pengecekan Berat
+- Kode: SRV-LAIN-CEK-BERAT
+- Kategori: lainnya
+- Biaya: Rp 100.000
+- Estimasi Durasi: 60 menit
+- Garansi: 14 hari
+- Deskripsi: Diagnosa mendalam kompresor macet, korsleting modul PCB, motor inverter, atau kerusakan mekanis kompleks.
+
+### Jasa Bawa Unit (Radius 5KM)
+- Kode: SRV-LAIN-ANGKUT-5KM
+- Kategori: lainnya
+- Biaya: Rp 50.000
+- Estimasi Durasi: 45 menit
+- Garansi: 14 hari
+- Deskripsi: Jasa transportasi pengangkutan unit AC indoor/outdoor ke workshop teknisi radius 5KM.
+
+### Jasa Bawa Unit (Radius 10KM)
+- Kode: SRV-LAIN-ANGKUT-10KM
+- Kategori: lainnya
+- Biaya: Rp 100.000
+- Estimasi Durasi: 60 menit
+- Garansi: 14 hari
+- Deskripsi: Jasa transportasi pengangkutan unit AC indoor/outdoor ke workshop teknisi radius 10KM.
+
+### Pergantian Sparepart
+- Kode: SRV-PERB-GANTI-SPAREPART
+- Kategori: perbaikan
+- Biaya: Rp 1.000.000
+- Estimasi Durasi: 120 menit
+- Garansi: 30 hari
+- Deskripsi: Jasa pergantian modul PCB / kompresor / motor blower sparepart utama dengan garansi resmi 30 hari.
+

@@ -1,3 +1,0 @@
-model_type=LinearSVC
-test_f1=1.0000
-classes=positif negatif
