@@ -1,101 +1,168 @@
+# -*- coding: utf-8 -*-
+"""
+NARA AC AI-Service (FastAPI v3.0 — Triple-Engine + Layer 2 GenAI RAG).
+- Engine A Primary : Fine-Tuned IndoBERT-Lite Joint Intent + NER (ONNX Runtime CPU)
+- Engine A Fallback: SVM LinearSVC v4 (nlp_intent_model.pkl)
+- Engine B         : Random Forest Multi-Output Cost & Duration Estimator (tabular_estimator_model.pkl)
+- Engine C         : K-Means RFM Customer Segmentation k=6 (customer_segmentation_model.pkl)
+- Layer 2 RAG      : Gemini API + Pricelist CSV + Multi-Turn Slot-Filling Session Manager
+"""
+from __future__ import annotations
+
 import json
 import os
-import sys
+import time
 from contextlib import asynccontextmanager
 from pathlib import Path
-from typing import Any, Dict, Optional
+from typing import Any, Literal
 
 import joblib
+import numpy as np
 import pandas as pd
+import sklearn
+from dotenv import load_dotenv
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
-# ----------------------------------------------------------------------------
-# 1. Environment & Path Setup
-# ----------------------------------------------------------------------------
-BASE_DIR = Path(__file__).resolve().parent
-sys.path.insert(0, str(BASE_DIR))
-
-# Compatibility shim untuk deserialisasi model scikit-learn 1.6.x di lingkungan modern
-try:
-    import sklearn._loss._loss as _cyloss
-    sys.modules["_loss"] = _cyloss
-except Exception:
-    pass
-
-try:
-    import sklearn.compose._column_transformer as _ct
-    if not hasattr(_ct, "_RemainderColsList"):
-        class _RemainderColsList(list):
-            pass
-        _ct._RemainderColsList = _RemainderColsList
-except Exception:
-    pass
-
-import engine_a_utils
-import engine_b_utils
+# Wajib diimpor agar joblib dapat deserialisasi custom transformer Engine B & C
+import engine_b_utils  # noqa: F401
+import engine_c_utils  # noqa: F401
+from indobert_service import IndoBERTService
 from rag_service import NaraPricelistRAG
+from slot_mapper import (
+    build_engine_b_payload,
+    get_missing_slots,
+    merge_entities_into_slots,
+)
 
-MODEL_A_PATH = BASE_DIR / "models" / "nlp_intent_model.pkl"
-META_A_PATH = BASE_DIR / "models" / "engine_a_metadata.json"
-MODEL_B_PATH = BASE_DIR / "models" / "tabular_estimator_model.pkl"
-META_B_PATH = BASE_DIR / "models" / "engine_b_metadata.json"
+load_dotenv()
 
-# Global Model Registry
-model_a = None
-meta_a = {}
-model_b = None
-meta_b = {}
-rag_service = None
+BASE_DIR = Path(__file__).resolve().parent
+MODELS_DIR = BASE_DIR / "models"
+DATA_DIR = BASE_DIR / "data"
+TRAINING_DIR = BASE_DIR / "training"
+
+SESSION_TTL_SECONDS = 30 * 60  # 30 menit
+DOMAIN_INTENTS = {"booking", "tanya_layanan", "tanya_status", "keluhan"}
+
+SEGMENT_RECOMMENDATIONS: dict[str, str] = {
+    "Champions": "Prioritaskan jadwal teknisi & tawarkan program loyalti VIP.",
+    "Pelanggan Loyal": "Tawarkan paket cuci rutin berkala atau upsell cuci foam.",
+    "Potensial Tinggi": "Kirim pengingat servis berkala 3 bulanan untuk memperpendek jeda order.",
+    "Pelanggan Potensial": "Berikan promo repeat order pertama (diskon cuci kedua).",
+    "Terdaftar Belum Transaksi": "Kirim pesan onboarding & voucher diskon servis perdana.",
+    "Berisiko Hilang": "Jalankan kampanye win-back & pengingat perawatan AC berkala.",
+}
 
 
-def load_engines():
-    """Memuat model Engine A, Engine B, dan RAG Service ke memori."""
-    global model_a, meta_a, model_b, meta_b, rag_service
+class SessionStore:
+    def __init__(self, ttl_seconds: int = SESSION_TTL_SECONDS):
+        self.ttl = ttl_seconds
+        self._store: dict[str, dict[str, Any]] = {}
 
-    # 1. Load Engine A (NLP Intent Classifier)
-    if MODEL_A_PATH.exists():
+    def _cleanup(self) -> None:
+        now = time.time()
+        expired = [sid for sid, s in self._store.items() if now - s["updated_at"] > self.ttl]
+        for sid in expired:
+            del self._store[sid]
+
+    def get_or_create(self, session_id: str) -> dict[str, Any]:
+        self._cleanup()
+        if session_id not in self._store:
+            self._store[session_id] = {
+                "active_intent": None,
+                "collected_slots": {},
+                "history": [],
+                "updated_at": time.time(),
+            }
+        sess = self._store[session_id]
+        sess["updated_at"] = time.time()
+        return sess
+
+    def reset(self, session_id: str) -> bool:
+        return self._store.pop(session_id, None) is not None
+
+
+state: dict[str, Any] = {
+    "engine_a_indobert": None,
+    "engine_a_svm": None,
+    "engine_a_svm_meta": None,
+    "engine_a_active": "none",
+    "engine_b": None,
+    "engine_b_meta": None,
+    "engine_c": None,
+    "engine_c_meta": None,
+    "rag": None,
+    "orders_df": None,
+    "sessions": SessionStore(),
+}
+
+
+def _load_models() -> None:
+    mode = os.getenv("ENGINE_A_MODE", "indobert").strip().lower()
+
+    # 1. Engine A Primary: IndoBERT ONNX
+    if mode != "svm_fallback":
         try:
-            model_a = joblib.load(MODEL_A_PATH)
-            if META_A_PATH.exists():
-                with open(META_A_PATH, "r", encoding="utf-8") as f:
-                    meta_a = json.load(f)
-            print("[ai-service] Engine A (NLP Intent Classifier) loaded successfully.")
+            state["engine_a_indobert"] = IndoBERTService(MODELS_DIR / "indobert_joint_nara")
+            state["engine_a_active"] = "indobert_joint_onnx"
         except Exception as e:
-            print(f"[ai-service] Error loading Engine A: {e}")
+            print(f"[WARN] Gagal memuat IndoBERT ONNX ({e}), beralih ke SVM fallback...")
 
-    # 2. Load Engine B (Tabular Cost & Duration Estimator)
-    if MODEL_B_PATH.exists():
-        try:
-            model_b = joblib.load(MODEL_B_PATH)
-            if META_B_PATH.exists():
-                with open(META_B_PATH, "r", encoding="utf-8") as f:
-                    meta_b = json.load(f)
-            print("[ai-service] Engine B (Tabular Estimator) loaded successfully.")
-        except Exception as e:
-            print(f"[ai-service] Error loading Engine B: {e}")
+    # 2. Engine A Baseline/Fallback: SVM v4
+    svm_path = MODELS_DIR / "nlp_intent_model.pkl"
+    svm_meta_path = MODELS_DIR / "engine_a_metadata.json"
+    if svm_path.exists() and svm_meta_path.exists():
+        state["engine_a_svm"] = joblib.load(svm_path)
+        state["engine_a_svm_meta"] = json.loads(svm_meta_path.read_text(encoding="utf-8"))
+        if state["engine_a_active"] == "none":
+            state["engine_a_active"] = "svm_fallback"
 
-    # 3. Load Layer 2 RAG Service
-    try:
-        csv_file = BASE_DIR / "data" / "PRICELIST_INTERNAL_NARA_AC_SPLITWALL_CLEAN.csv"
-        if csv_file.exists():
-            rag_service = NaraPricelistRAG(csv_path=str(csv_file))
-            print("[ai-service] Layer 2 RAG Service initialized successfully.")
-    except Exception as e:
-        print(f"[ai-service] Warning initializing RAG Service: {e}")
+    # 3. Engine B: Random Forest Multi-Output Estimator
+    eb_path = MODELS_DIR / "tabular_estimator_model.pkl"
+    eb_meta_path = MODELS_DIR / "engine_b_metadata.json"
+    if eb_path.exists() and eb_meta_path.exists():
+        state["engine_b"] = joblib.load(eb_path)
+        state["engine_b_meta"] = json.loads(eb_meta_path.read_text(encoding="utf-8"))
+
+    # 4. Engine C: K-Means RFM Customer Segmentation
+    ec_path = MODELS_DIR / "customer_segmentation_model.pkl"
+    ec_meta_path = MODELS_DIR / "engine_c_metadata.json"
+    if ec_path.exists() and ec_meta_path.exists():
+        state["engine_c"] = joblib.load(ec_path)
+        state["engine_c_meta"] = json.loads(ec_meta_path.read_text(encoding="utf-8"))
+
+    # 5. Layer 2 GenAI RAG
+    pricelist_path = DATA_DIR / "PRICELIST_INTERNAL_NARA_AC_SPLITWALL_CLEAN.csv"
+    state["rag"] = NaraPricelistRAG(pricelist_path)
+
+    # 6. Optional local order lookup CSV (untuk demo tanya_status jika backend tidak kirim order_context)
+    orders_csv = TRAINING_DIR / "data_servis_ac_clean.csv"
+    if orders_csv.exists():
+        df_ord = pd.read_csv(orders_csv)
+        if "order_id" in df_ord.columns:
+            df_ord["_order_norm"] = df_ord["order_id"].astype(str).str.upper().str.strip()
+            state["orders_df"] = df_ord
+
+    print(
+        f"[STARTUP] Engine A={state['engine_a_active']} | "
+        f"Engine B={'OK' if state['engine_b'] else 'MISSING'} | "
+        f"Engine C={'OK' if state['engine_c'] else 'MISSING'} | "
+        f"RAG={len(state['rag'].df)} baris"
+    )
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    load_engines()
+    _load_models()
     yield
 
 
 app = FastAPI(
-    title="NARA AC - AI Service Engine",
-    description="Engine A (Intent Routing) + Engine B (Biaya & Durasi Estimator) + Layer 2 (Pricelist RAG)",
-    version="2.0.0",
+    title="NARA AC AI-Service",
+    version="3.0.0",
+    description="Triple-Engine ML (IndoBERT Joint Intent+NER, Random Forest Estimator, K-Means RFM) + Layer 2 Gemini RAG",
     lifespan=lifespan,
 )
 
@@ -108,243 +175,352 @@ app.add_middleware(
 )
 
 
-# ----------------------------------------------------------------------------
-# 2. Pydantic Schemas
-# ----------------------------------------------------------------------------
 class ChatRequest(BaseModel):
-    message: Optional[str] = None
-    text: Optional[str] = None  # Alias agar kompatibel dengan Express backend
-
-
-class ChatResponse(BaseModel):
-    status: str = "success"
-    intent: str
-    confidence: float
-    reply: str
-    next_action: Optional[str] = None
-    routing_target: Optional[str] = None
-    retrieved_items_count: Optional[int] = None
-    source: Optional[str] = None
-
-
-class EstimateRequest(BaseModel):
-    tipe_customer: str = "Rumah Tangga"
-    tipe_ac: str = "Split Standard"
-    kapasitas_pk: float = 1.0
-    usia_ac_tahun: int = 3
-    keluhan_utama: str = "Cuci Rutin / Berdebu"
-    penggantian_sparepart: int = 0
-    freon_ditambahkan: int = 0
-
-
-class EstimateResponse(BaseModel):
-    status: str = "success"
-    estimasi_biaya: int
-    estimasi_biaya_formatted: str
-    estimasi_durasi_menit: int
-    inputs: Dict[str, Any]
+    session_id: str = Field(default="default-session", description="ID sesi percakapan pelanggan")
+    message: str | None = Field(default=None, description="Pesan teks bebas pelanggan")
+    text: str | None = Field(default=None, description="Alias teks pelanggan dari Express backend")
+    reset_session: bool = Field(default=False, description="Reset memori slot sesi sebelum memproses pesan")
+    order_context: dict[str, Any] | None = Field(
+        default=None,
+        description="Opsional: data status order real-time dari backend Express untuk intent tanya_status",
+    )
 
 
 class PredictIntentRequest(BaseModel):
-    text: str
+    text: str = Field(..., min_length=1, description="Teks pesan untuk inferensi intent")
 
 
-class PredictIntentResponse(BaseModel):
-    intent: str
-    confidence: float
-    fallback: bool
+class EstimateRequest(BaseModel):
+    tipe_customer: Literal["Bisnis/Kantor", "Rumah Tangga"]
+    tipe_ac: Literal["Cassette", "Split Inverter", "Split Standard", "Standing Floor"]
+    kapasitas_pk: float = Field(..., gt=0.0, le=10.0)
+    usia_ac_tahun: int = Field(..., ge=0, le=50)
+    keluhan_utama: Literal[
+        "AC Kurang Dingin",
+        "AC Mati Total / Error",
+        "Bocor Air / Menetes",
+        "Cuci Rutin / Berdebu",
+        "Suara Berisik / Bau",
+    ]
+    penggantian_sparepart: Literal[0, 1] = 0
+    freon_ditambahkan: Literal[0, 1] = 0
 
 
-# ----------------------------------------------------------------------------
-# 3. Core API Endpoints
-# ----------------------------------------------------------------------------
-@app.get("/")
-def root():
+class SegmentRequest(BaseModel):
+    recency_hari: float
+    frequency_total_order: float = Field(..., ge=0)
+    monetary_total_kotor: float = Field(..., ge=0)
+    rata_rata_jeda_order_hari: float | None = Field(default=None, ge=0)
+
+
+def run_engine_a(message: str) -> dict[str, Any]:
+    if state["engine_a_indobert"] is not None:
+        res = state["engine_a_indobert"].predict(message)
+
+        # Hybrid Ensemble Tie-Breaker: jika IndoBERT fallback/ragu, validasi ulang dengan SVM v4
+        if res["fallback"] and state["engine_a_svm"] is not None:
+            svm_model = state["engine_a_svm"]
+            svm_probs = svm_model.predict_proba([message])[0]
+            best_idx = int(np.argmax(svm_probs))
+            svm_intent = str(svm_model.classes_[best_idx])
+            svm_conf = float(svm_probs[best_idx])
+
+            if svm_intent in DOMAIN_INTENTS and svm_conf >= 0.65:
+                res["intent"] = svm_intent
+                res["confidence"] = round(svm_conf, 4)
+                res["fallback"] = False
+                res["engine"] = "indobert_joint_onnx+svm_rescue"
+        return res
+
+    if state["engine_a_svm"] is not None and state["engine_a_svm_meta"] is not None:
+        model = state["engine_a_svm"]
+        meta = state["engine_a_svm_meta"]
+        probs = model.predict_proba([message])[0]
+        best_idx = int(np.argmax(probs))
+        intent = str(model.classes_[best_idx])
+        conf = float(probs[best_idx])
+        threshold = float(meta.get("confidence_threshold", 0.55))
+        return {
+            "intent": intent,
+            "confidence": round(conf, 4),
+            "entities": {},
+            "fallback": (conf < threshold) or (intent == "lainnya"),
+            "latency_ms": 0.0,
+            "engine": "svm_fallback",
+        }
+
+    raise HTTPException(status_code=503, detail="Engine A tidak tersedia.")
+
+
+def run_engine_b(features: dict[str, Any]) -> dict[str, Any]:
+    model = state["engine_b"]
+    meta = state["engine_b_meta"]
+    if model is None or meta is None:
+        raise HTTPException(status_code=503, detail="Engine B (Tabular Estimator) belum dimuat.")
+
+    mae_biaya = float(meta["metrics_test"]["total_biaya"]["MAE (Test)"])
+    mae_durasi = float(meta["metrics_test"]["durasi_menit"]["MAE (Test)"])
+
+    df_in = pd.DataFrame([features])[meta["features"]]
+    pred = model.predict(df_in)[0]
+
+    est_biaya = max(0, int(round(pred[0] / 1000.0) * 1000))
+    est_durasi = max(15, int(round(pred[1])))
+    biaya_min = max(0, int(round((pred[0] - mae_biaya) / 1000.0) * 1000))
+    biaya_max = int(round((pred[0] + mae_biaya) / 1000.0) * 1000)
+    durasi_min = max(15, int(round(pred[1] - mae_durasi)))
+    durasi_max = int(round(pred[1] + mae_durasi))
+
     return {
-        "service": "NARA AC AI Engine",
-        "version": "2.0.0",
-        "status": "online",
-        "endpoints": ["/health", "/chat", "/estimate", "/predict-intent"],
+        "estimasi_biaya": est_biaya,
+        "estimasi_biaya_formatted": f"Rp {est_biaya:,}".replace(",", "."),
+        "estimasi_rentang_biaya": f"Rp {biaya_min:,} - Rp {biaya_max:,}".replace(",", "."),
+        "estimasi_durasi_menit": est_durasi,
+        "rentang_durasi_menit": f"{durasi_min} - {durasi_max} menit",
+    }
+
+
+def lookup_order_local(order_id: str | None) -> dict[str, Any]:
+    if not order_id:
+        return {"found": False}
+    df_ord = state["orders_df"]
+    if df_ord is None:
+        return {"found": False, "order_id": order_id}
+
+    norm = order_id.upper().strip()
+    match = df_ord[df_ord["_order_norm"] == norm]
+    if match.empty:
+        return {"found": False, "order_id": norm}
+
+    row = match.iloc[0]
+    return {
+        "found": True,
+        "order_id": str(row["order_id"]),
+        "tanggal": str(row["tanggal"]),
+        "status_pekerjaan": str(row["status_pekerjaan"]),
+        "jenis_layanan": str(row["jenis_layanan"]),
+        "tipe_ac": str(row["tipe_ac"]),
+        "kapasitas_pk": float(row["kapasitas_pk"]),
+        "keluhan_utama": str(row["keluhan_utama"]),
     }
 
 
 @app.get("/health")
-def health_check():
+def health_check() -> dict[str, Any]:
     return {
         "status": "ok",
-        "engine_a_loaded": model_a is not None,
-        "engine_b_loaded": model_b is not None,
-        "rag_service_ready": rag_service is not None,
+        "version": "3.0.0",
+        "engine_a_active": state["engine_a_active"],
+        "engine_a_indobert_ready": state["engine_a_indobert"] is not None,
+        "engine_a_svm_fallback_ready": state["engine_a_svm"] is not None,
+        "engine_b_ready": state["engine_b"] is not None,
+        "engine_c_ready": state["engine_c"] is not None,
+        "rag_pricelist_rows": len(state["rag"].df) if state["rag"] else 0,
+        "sklearn_version": sklearn.__version__,
     }
 
 
-@app.post("/chat", response_model=ChatResponse)
-def chat_endpoint(req: ChatRequest):
-    """
-    Endpoint Chat Utama:
-    1. Menggunakan Engine A (SVM Intent Classifier) untuk klasifikasi niat.
-    2. Menghubungkan secara dinamis ke RAG jika intent 'tanya_layanan', atau memberikan aksi booking/status/keluhan.
-    """
+@app.delete("/chat/{session_id}")
+def reset_chat_session(session_id: str) -> dict[str, Any]:
+    existed = state["sessions"].reset(session_id)
+    return {"session_id": session_id, "reset": True, "had_previous_session": existed}
+
+
+@app.post("/predict-intent")
+def predict_intent_endpoint(req: PredictIntentRequest) -> dict[str, Any]:
+    """Endpoint inferensi intent langsung (kompatibel penuh dengan backend Express)."""
+    nlp = run_engine_a(req.text)
+    return {
+        "status": "success",
+        "intent": nlp["intent"],
+        "confidence": nlp["confidence"],
+        "entities": nlp["entities"],
+        "fallback": nlp["fallback"],
+        "model_version": "3.0.0",
+        "engine": nlp.get("engine", state["engine_a_active"]),
+    }
+
+
+@app.post("/chat")
+def chat_endpoint(req: ChatRequest) -> dict[str, Any]:
     user_text = (req.message or req.text or "").strip()
     if not user_text:
         raise HTTPException(status_code=400, detail="Pesan (message atau text) tidak boleh kosong.")
 
-    # 1. Inferensi Engine A
-    intent = "tanya_layanan"
-    confidence = 1.0
-    conf_threshold = meta_a.get("confidence_threshold", 0.55)
+    if req.reset_session:
+        state["sessions"].reset(req.session_id)
 
-    if model_a is not None:
-        try:
-            probs = model_a.predict_proba([user_text])[0]
-            classes = model_a.classes_
-            max_idx = probs.argmax()
-            intent = classes[max_idx]
-            confidence = float(probs[max_idx])
-        except Exception as e:
-            print(f"[ai-service] Warning Engine A inference: {e}")
+    sess = state["sessions"].get_or_create(req.session_id)
+    prev_intent: str | None = sess["active_intent"]
+    prev_slots: dict[str, Any] = sess["collected_slots"]
 
-    # Fallback jika kepercayaan model rendah
-    if confidence < conf_threshold:
-        intent = "tanya_layanan"
+    # 1. Jalankan Engine A (IndoBERT Joint Intent + NER atau SVM Fallback)
+    nlp = run_engine_a(user_text)
+    pred_intent = nlp["intent"]
+    conf = nlp["confidence"]
+    entities = nlp["entities"]
+    is_fallback = nlp["fallback"]
 
-    routing_map = meta_a.get("routing_map", {
-        "tanya_layanan": "LAYER_2_GEMINI_RAG",
-        "booking": "UI_FORM_BOOKING_&_ENGINE_B",
-        "tanya_status": "UI_CEK_STATUS_ORDER",
-        "keluhan": "UI_FORM_KOMPLAIN_GARANSI",
-    })
-    routing_target = routing_map.get(intent, "LAYER_2_GEMINI_RAG")
-
-    reply_text = ""
-    next_action = None
-    retrieved_count = 0
-    source_doc = None
-
-    # 2. Dynamic Routing Berdasarkan Intent
-    if intent == "tanya_layanan":
-        if rag_service is not None:
-            rag_res = rag_service.answer_query(user_text)
-            reply_text = rag_res.get("reply", "")
-            retrieved_count = rag_res.get("retrieved_items_count", 0)
-            source_doc = rag_res.get("source_document", "")
-        else:
-            reply_text = (
-                "Untuk informasi rincian tarif resmi servis NARA AC, "
-                "Anda dapat melihat katalog harga kami atau langsung mengisi form pemesanan."
-            )
-            next_action = "open_booking"
-
-    elif intent == "booking":
-        reply_text = (
-            "Baik! Untuk memesan layanan servis NARA AC, silakan buka formulir booking kami. "
-            "Anda dapat memilih tipe AC, waktu kunjungan teknisi, dan melihat estimasi biayanya."
-        )
-        next_action = "open_booking"
-
-    elif intent == "tanya_status":
-        reply_text = (
-            "Untuk mengecek progres atau status pengerjaan servis AC Anda, "
-            "silakan masukkan kode booking / nomor invoice pada halaman Cek Status."
-        )
-        next_action = "open_status"
-
-    elif intent == "keluhan":
-        reply_text = (
-            "Mohon maaf atas kendala yang dialami pada AC Anda. Setiap pengerjaan servis NARA AC "
-            "dilindungi garansi resmi. Silakan ajukan komplain garansi atau hubungi tim teknis kami."
-        )
-        next_action = "open_complaint"
-
-    return ChatResponse(
-        status="success",
-        intent=intent,
-        confidence=round(confidence, 4),
-        reply=reply_text,
-        next_action=next_action,
-        routing_target=routing_target,
-        retrieved_items_count=retrieved_count,
-        source=source_doc,
+    # 2. Multi-Turn Guard & Active Intent Resolution
+    prev_missing = get_missing_slots(prev_intent, prev_slots) if prev_intent else []
+    merged_candidate = merge_entities_into_slots(prev_slots, entities)
+    filled_new_slot = (
+        len(get_missing_slots(prev_intent, merged_candidate)) < len(prev_missing)
+        if prev_intent
+        else False
     )
 
+    is_short_followup = len(user_text.split()) <= 6
+    if (
+        prev_intent in DOMAIN_INTENTS
+        and prev_missing
+        and filled_new_slot
+        and (is_fallback or pred_intent == "lainnya" or is_short_followup)
+    ):
+        # Balasan singkat pelanggan (mis. "1.5 pk di apartemen" atau "SRV-2025-00588") melanjutkan sesi aktif
+        active_intent = prev_intent
+        collected_slots = merged_candidate
+    elif not is_fallback and pred_intent in DOMAIN_INTENTS:
+        if prev_intent == pred_intent:
+            active_intent = pred_intent
+            collected_slots = merged_candidate
+        else:
+            # Pindah intent (mis. tanya_layanan -> booking): bawa slot spesifikasi unit agar user tidak mengulang
+            carried = {
+                k: v
+                for k, v in prev_slots.items()
+                if k in ("LAYANAN", "TIPE_AC", "PK", "PK_RAW", "LOKASI", "KELUHAN")
+            }
+            active_intent = pred_intent
+            collected_slots = merge_entities_into_slots(carried, entities)
+    else:
+        active_intent = "lainnya"
+        collected_slots = prev_slots
 
-@app.post("/estimate", response_model=EstimateResponse)
-def estimate_endpoint(req: EstimateRequest):
-    """
-    Endpoint Engine B:
-    Menghitung estimasi total biaya (Rp) dan estimasi durasi servis (menit)
-    berdasarkan spesifikasi unit AC dan keluhan pelanggan.
-    """
-    input_data = {
-        "tipe_customer": req.tipe_customer,
-        "tipe_ac": req.tipe_ac,
-        "kapasitas_pk": float(req.kapasitas_pk),
-        "usia_ac_tahun": int(req.usia_ac_tahun),
-        "keluhan_utama": req.keluhan_utama,
-        "penggantian_sparepart": int(req.penggantian_sparepart),
-        "freon_ditambahkan": int(req.freon_ditambahkan),
+    missing_slots = get_missing_slots(active_intent, collected_slots)
+
+    # 3. Downstream Fulfillment (Engine B Auto-Estimate / Order Lookup / UI Action)
+    estimation_result: dict[str, Any] | None = None
+    order_info: dict[str, Any] | None = None
+    ui_action: str | None = None
+    prefill_data: dict[str, Any] | None = None
+
+    if active_intent == "booking" and not missing_slots:
+        mapped = build_engine_b_payload(collected_slots)
+        est = run_engine_b(mapped["features"])
+        estimation_result = {
+            **est,
+            "engine_b_features": mapped["features"],
+            "assumed_defaults": mapped["assumed_defaults"],
+        }
+        ui_action = "OPEN_BOOKING_FORM"
+        prefill_data = {
+            **mapped["features"],
+            "lokasi_raw": collected_slots.get("LOKASI"),
+            "waktu_raw": collected_slots.get("WAKTU"),
+            "layanan_raw": collected_slots.get("LAYANAN", []),
+        }
+    elif active_intent == "tanya_status" and not missing_slots:
+        order_info = (
+            req.order_context
+            if req.order_context is not None
+            else lookup_order_local(collected_slots.get("ORDER_ID"))
+        )
+        ui_action = "SHOW_ORDER_STATUS"
+        prefill_data = {"order_id": collected_slots.get("ORDER_ID")}
+    elif active_intent == "keluhan" and not missing_slots:
+        ui_action = "OPEN_WARRANTY_FORM"
+        prefill_data = {
+            "order_id": collected_slots.get("ORDER_ID"),
+            "keluhan": collected_slots.get("KELUHAN", []),
+            "lokasi": collected_slots.get("LOKASI"),
+        }
+
+    # 4. Layer 2 GenAI RAG — Rangkai balasan percakapan natural
+    rag_res = state["rag"].generate_dialogue_reply(
+        intent=active_intent,
+        user_message=user_text,
+        collected_slots=collected_slots,
+        missing_slots=missing_slots,
+        history=sess["history"],
+        estimation=estimation_result,
+        order_info=order_info,
+    )
+
+    # 5. Update Memori Sesi
+    sess["active_intent"] = None if active_intent == "lainnya" else active_intent
+    sess["collected_slots"] = collected_slots
+    sess["history"].append({"role": "user", "content": user_text})
+    sess["history"].append({"role": "assistant", "content": rag_res["reply"]})
+    sess["history"] = sess["history"][-6:]
+
+    next_action_map = {
+        "OPEN_BOOKING_FORM": "open_booking",
+        "SHOW_ORDER_STATUS": "open_status",
+        "OPEN_WARRANTY_FORM": "open_complaint",
+    }
+    next_action = next_action_map.get(ui_action)
+
+    return {
+        "status": "success",
+        "session_id": req.session_id,
+        "engine_a_used": nlp["engine"],
+        "intent": active_intent,
+        "raw_intent": pred_intent,
+        "confidence": conf,
+        "latency_ms": nlp["latency_ms"],
+        "entities_extracted": entities,
+        "collected_slots": collected_slots,
+        "missing_slots": missing_slots,
+        "estimation": estimation_result,
+        "order_info": order_info,
+        "reply": rag_res["reply"],
+        "ui_action": ui_action,
+        "next_action": next_action,
+        "prefill_data": prefill_data,
+        "rag_generator": rag_res["generator"],
+        "fallback": is_fallback,
     }
 
-    if model_b is None:
-        raise HTTPException(
-            status_code=503,
-            detail="Model Engine B belum siap atau gagal dimuat.",
-        )
 
-    try:
-        df_input = pd.DataFrame([input_data])
-        prediction = model_b.predict(df_input)[0]
-
-        estimasi_biaya = max(0, int(round(float(prediction[0]))))
-        estimasi_durasi = max(15, int(round(float(prediction[1]))))
-        biaya_formatted = f"Rp {estimasi_biaya:,}".replace(",", ".")
-
-        return EstimateResponse(
-            status="success",
-            estimasi_biaya=estimasi_biaya,
-            estimasi_biaya_formatted=biaya_formatted,
-            estimasi_durasi_menit=estimasi_durasi,
-            inputs=input_data,
-        )
-    except Exception as e:
-        print(f"[ai-service] Error calculating estimate: {e}")
-        raise HTTPException(
-            status_code=500,
-            detail=f"Terjadi kesalahan saat memproses estimasi: {str(e)}",
-        )
+@app.post("/estimate")
+@app.post("/estimate-service")
+def estimate_endpoint(req: EstimateRequest) -> dict[str, Any]:
+    """Direct Engine B: Prediksi estimasi biaya (Rp) dan durasi kerja (Menit)."""
+    return run_engine_b(req.model_dump())
 
 
-@app.post("/predict-intent", response_model=PredictIntentResponse)
-def predict_intent_endpoint(req: PredictIntentRequest):
-    """Endpoint kompatibilitas untuk Express Backend eksisting."""
-    text = req.text.strip()
-    if not text:
-        return PredictIntentResponse(intent="lainnya", confidence=0.0, fallback=True)
+@app.post("/segment")
+def segment_endpoint(req: SegmentRequest) -> dict[str, Any]:
+    """Direct Engine C: Segmentasi pelanggan berbasis RFM + K-Means (k=6)."""
+    model = state["engine_c"]
+    meta = state["engine_c_meta"]
+    if model is None or meta is None:
+        raise HTTPException(status_code=503, detail="Engine C (Customer Segmentation) belum dimuat.")
 
-    if model_a is None:
-        return PredictIntentResponse(intent="tanya_layanan", confidence=0.5, fallback=True)
+    # Guard deterministik untuk pendaftar baru tanpa transaksi (konsisten dengan Cluster 3)
+    if req.frequency_total_order == 0 or req.recency_hari < 0:
+        cluster = 3
+    else:
+        payload = req.model_dump()
+        if payload["rata_rata_jeda_order_hari"] is None:
+            payload["rata_rata_jeda_order_hari"] = np.nan
+        df_in = pd.DataFrame([payload])[meta["features"]]
+        cluster = int(model.predict(df_in)[0])
 
-    try:
-        probs = model_a.predict_proba([text])[0]
-        classes = model_a.classes_
-        max_idx = probs.argmax()
-        intent = classes[max_idx]
-        confidence = float(probs[max_idx])
-        conf_threshold = meta_a.get("confidence_threshold", 0.55)
-        fallback = confidence < conf_threshold
-        return PredictIntentResponse(
-            intent=intent,
-            confidence=round(confidence, 4),
-            fallback=fallback,
-        )
-    except Exception as e:
-        print(f"[ai-service] Error in predict_intent: {e}")
-        return PredictIntentResponse(intent="tanya_layanan", confidence=0.5, fallback=True)
+    info = meta["cluster_map"][str(cluster)]
+    label = info["label"]
+    return {
+        "cluster": cluster,
+        "segmen": label,
+        "rekomendasi_aksi": SEGMENT_RECOMMENDATIONS.get(label, "Pantau aktivitas pelanggan secara berkala."),
+    }
 
 
 if __name__ == "__main__":
     import uvicorn
-    host = os.getenv("AI_HOST", "127.0.0.1")
-    port = int(os.getenv("AI_PORT", "8000"))
-    reload = os.getenv("AI_RELOAD", "false").lower() == "true"
-    uvicorn.run("main:app", host=host, port=port, reload=reload)
+
+    port = int(os.getenv("AI_SERVICE_PORT", "8000"))
+    host = os.getenv("AI_SERVICE_HOST", "0.0.0.0")
+    print(f"Memulai NARA AC AI-Service di http://{host}:{port} ...")
+    uvicorn.run("main:app", host=host, port=port, reload=True)

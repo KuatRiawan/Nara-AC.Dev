@@ -1,0 +1,1201 @@
+order_id,tanggal,status_pekerjaan,tipe_customer,tipe_ac,kapasitas_pk,usia_ac_tahun,keluhan_utama,penggantian_sparepart,freon_ditambahkan,jenis_layanan,durasi_menit,total_biaya,rating_feedback
+SRV-2025-00588,2025-01-01,Done,Bisnis/Kantor,Split Standard,2.0,10,Bocor Air / Menetes,1,1,PENGECEKAN KEBOCORAN FREON BERAT,178,697000,3
+SRV-2025-00482,2025-01-01,Done,Rumah Tangga,Split Standard,0.5,12,Suara Berisik / Bau,1,0,CUCI SEMI OVER HOUL,159,701000,5
+SRV-2025-01071,2025-01-02,Batal,Rumah Tangga,Split Standard,1.0,2,Bocor Air / Menetes,0,0,PENGECEKAN KEBOCORAN FREON RINGAN,62,98000,4
+SRV-2025-00163,2025-01-03,Done,Rumah Tangga,Split Standard,1.0,7,AC Mati Total / Error,1,0,PERGANTIAN KAPASITOR,90,302000,5
+SRV-2025-00580,2025-01-03,Done,Rumah Tangga,Split Standard,0.75,3,Cuci Rutin / Berdebu,0,0,CUCI FOAM/SABUN,70,113000,4
+SRV-2025-00850,2025-01-04,Done,Rumah Tangga,Split Inverter,1.5,0,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,72,111000,5
+SRV-2025-00987,2025-01-04,Done,Rumah Tangga,Split Inverter,1.0,7,Bocor Air / Menetes,0,1,PENGECEKAN KEBOCORAN FREON BERAT,121,194000,5
+SRV-2025-00032,2025-01-05,Done,Rumah Tangga,Split Standard,1.0,8,AC Mati Total / Error,1,0,PERGANTIAN KAPASITOR,93,301000,5
+SRV-2025-00379,2025-01-05,Done,Rumah Tangga,Split Inverter,0.75,12,AC Mati Total / Error,1,0,PERGANTIAN KAPASITOR,162,1152000,5
+SRV-2025-01015,2025-01-05,Done,Bisnis/Kantor,Split Inverter,1.5,3,Cuci Rutin / Berdebu,0,0,CUCI FOAM/SABUN,78,148000,5
+SRV-2025-01121,2025-01-05,Diproses,Rumah Tangga,Split Standard,2.0,7,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,69,109000,4
+SRV-2025-01026,2025-01-05,Done,Rumah Tangga,Split Standard,0.75,12,Cuci Rutin / Berdebu,1,0,CUCI SEMI OVER HOUL,161,704000,5
+SRV-2025-00979,2025-01-06,Done,Rumah Tangga,Split Standard,2.0,1,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,68,111000,4
+SRV-2025-00907,2025-01-06,Done,Rumah Tangga,Split Standard,0.5,9,Cuci Rutin / Berdebu,0,0,CUCI SEMI OVER HOUL,101,198000,4
+SRV-2025-00275,2025-01-06,Done,Rumah Tangga,Standing Floor,5.0,10,Suara Berisik / Bau,1,0,CUCI SEMI OVER HOUL,194,744000,4
+SRV-2025-01110,2025-01-07,Batal,Rumah Tangga,Split Standard,1.0,8,Cuci Rutin / Berdebu,0,0,CUCI SEMI OVER HOUL,97,202000,4
+SRV-2025-00673,2025-01-07,Done,Rumah Tangga,Split Inverter,2.0,7,AC Mati Total / Error,1,0,PERGANTIAN KAPASITOR,108,300000,5
+SRV-2025-00887,2025-01-07,Done,Rumah Tangga,Split Standard,1.0,4,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,63,91000,5
+SRV-2025-00333,2025-01-07,Done,Rumah Tangga,Split Standard,0.5,6,Bocor Air / Menetes,0,0,PENGECEKAN KEBOCORAN FREON RINGAN,57,98000,4
+SRV-2025-00241,2025-01-08,Done,Rumah Tangga,Split Standard,0.75,12,AC Mati Total / Error,1,0,PERGANTIAN KAPASITOR,149,1148000,5
+SRV-2025-00792,2025-01-08,Done,Bisnis/Kantor,Split Inverter,1.5,11,Suara Berisik / Bau,1,0,CUCI SEMI OVER HOUL,197,1243000,5
+SRV-2025-01056,2025-01-08,Done,Rumah Tangga,Split Standard,1.5,9,Cuci Rutin / Berdebu,0,0,CUCI SEMI OVER HOUL,100,231000,5
+SRV-2025-01181,2025-01-09,Diproses,Rumah Tangga,Split Standard,1.0,9,Suara Berisik / Bau,0,0,CUCI SEMI OVER HOUL,103,203000,4
+SRV-2025-00165,2025-01-09,Done,Rumah Tangga,Split Standard,1.0,10,AC Mati Total / Error,1,0,PERGANTIAN KAPASITOR,120,648000,5
+SRV-2025-00442,2025-01-09,Done,Rumah Tangga,Standing Floor,2.0,4,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,95,110000,5
+SRV-2025-01185,2025-01-09,Batal,Bisnis/Kantor,Standing Floor,3.0,0,Bocor Air / Menetes,0,0,PENGECEKAN KEBOCORAN FREON RINGAN,97,99000,3
+SRV-2025-00202,2025-01-09,Done,Rumah Tangga,Standing Floor,3.0,8,Bocor Air / Menetes,0,1,PENGECEKAN KEBOCORAN FREON BERAT,144,196000,5
+SRV-2025-00652,2025-01-10,Done,Bisnis/Kantor,Split Standard,0.75,11,Suara Berisik / Bau,1,0,CUCI SEMI OVER HOUL,158,745000,5
+SRV-2025-00056,2025-01-11,Done,Rumah Tangga,Split Inverter,2.0,6,Cuci Rutin / Berdebu,0,0,CUCI SEMI OVER HOUL,120,233000,4
+SRV-2025-00781,2025-01-11,Done,Bisnis/Kantor,Cassette,2.0,4,Cuci Rutin / Berdebu,0,0,CUCI FOAM/SABUN,103,153000,5
+SRV-2025-00344,2025-01-11,Done,Bisnis/Kantor,Split Standard,1.0,2,Bocor Air / Menetes,0,0,PENGECEKAN KEBOCORAN FREON RINGAN,58,98000,5
+SRV-2025-00816,2025-01-12,Done,Rumah Tangga,Split Standard,0.5,8,Bocor Air / Menetes,0,1,PENGECEKAN KEBOCORAN FREON BERAT,113,195000,5
+SRV-2025-00559,2025-01-12,Done,Bisnis/Kantor,Standing Floor,5.0,1,Cuci Rutin / Berdebu,0,0,CUCI BIASA,85,120000,5
+SRV-2025-01088,2025-01-12,Batal,Rumah Tangga,Split Standard,0.5,1,Bocor Air / Menetes,0,0,PENGECEKAN KEBOCORAN FREON RINGAN,58,102000,4
+SRV-2025-00059,2025-01-14,Done,Rumah Tangga,Split Inverter,1.0,9,Bocor Air / Menetes,0,1,PENGECEKAN KEBOCORAN FREON BERAT,121,197000,5
+SRV-2025-00263,2025-01-14,Done,Rumah Tangga,Split Standard,0.5,2,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,61,90000,5
+SRV-2025-00506,2025-01-14,Done,Rumah Tangga,Split Standard,1.0,1,Cuci Rutin / Berdebu,0,0,CUCI BIASA,50,76000,5
+SRV-2025-00894,2025-01-14,Done,Bisnis/Kantor,Split Inverter,0.75,2,Cuci Rutin / Berdebu,0,0,CUCI BIASA,57,110000,4
+SRV-2025-00664,2025-01-15,Done,Rumah Tangga,Standing Floor,3.0,0,Cuci Rutin / Berdebu,0,0,CUCI BIASA,83,102000,5
+SRV-2025-00102,2025-01-15,Done,Rumah Tangga,Split Standard,1.0,1,AC Mati Total / Error,0,0,PENGECEKAN BERAT,62,100000,5
+SRV-2025-00931,2025-01-15,Done,Bisnis/Kantor,Split Inverter,0.75,10,AC Kurang Dingin,1,0,CUCI SEMI OVER HOUL,167,747000,4
+SRV-2025-00561,2025-01-16,Done,Rumah Tangga,Split Standard,0.75,8,AC Kurang Dingin,0,0,CUCI SEMI OVER HOUL,100,201000,3
+SRV-2025-00176,2025-01-16,Done,Rumah Tangga,Split Standard,0.5,10,Suara Berisik / Bau,1,0,CUCI SEMI OVER HOUL,192,1220000,5
+SRV-2025-00134,2025-01-16,Done,Rumah Tangga,Split Standard,0.75,9,Suara Berisik / Bau,0,0,CUCI SEMI OVER HOUL,102,216000,5
+SRV-2025-00340,2025-01-16,Done,Rumah Tangga,Standing Floor,5.0,5,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,94,109000,5
+SRV-2025-00947,2025-01-17,Done,Rumah Tangga,Split Inverter,1.5,9,Cuci Rutin / Berdebu,0,0,CUCI SEMI OVER HOUL,111,233000,4
+SRV-2025-00630,2025-01-17,Done,Rumah Tangga,Split Inverter,1.5,12,Cuci Rutin / Berdebu,1,0,CUCI SEMI OVER HOUL,173,730000,5
+SRV-2025-00253,2025-01-17,Done,Bisnis/Kantor,Standing Floor,2.0,11,Cuci Rutin / Berdebu,1,0,CUCI SEMI OVER HOUL,198,752000,5
+SRV-2025-00532,2025-01-17,Done,Rumah Tangga,Split Inverter,1.5,1,Cuci Rutin / Berdebu,0,0,CUCI BIASA,58,98000,5
+SRV-2025-01065,2025-01-17,Diproses,Rumah Tangga,Split Standard,1.0,0,Bocor Air / Menetes,0,0,PENGECEKAN KEBOCORAN FREON RINGAN,58,102000,4
+SRV-2025-01077,2025-01-17,Batal,Bisnis/Kantor,Cassette,2.0,11,AC Mati Total / Error,1,0,PERGANTIAN KAPASITOR,147,653000,4
+SRV-2025-00233,2025-01-18,Done,Rumah Tangga,Split Standard,2.0,6,Suara Berisik / Bau,0,0,CUCI SEMI OVER HOUL,107,228000,5
+SRV-2025-00384,2025-01-19,Done,Rumah Tangga,Split Standard,2.0,0,Suara Berisik / Bau,0,0,CUCI FOAM/SABUN,79,153000,4
+SRV-2025-00320,2025-01-19,Done,Rumah Tangga,Split Standard,0.5,3,Cuci Rutin / Berdebu,0,0,CUCI FOAM/SABUN,68,129000,5
+SRV-2025-01117,2025-01-19,Diproses,Bisnis/Kantor,Split Standard,1.0,1,Suara Berisik / Bau,0,0,CUCI FOAM/SABUN,67,151000,4
+SRV-2025-00729,2025-01-19,Done,Rumah Tangga,Split Standard,1.0,1,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,60,90000,5
+SRV-2025-00215,2025-01-20,Done,Bisnis/Kantor,Cassette,1.5,6,AC Mati Total / Error,1,0,PERGANTIAN KAPASITOR,127,498000,3
+SRV-2025-00596,2025-01-20,Done,Bisnis/Kantor,Cassette,2.0,7,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,88,110000,5
+SRV-2025-00115,2025-01-20,Done,Rumah Tangga,Split Standard,2.0,7,AC Mati Total / Error,1,0,PERGANTIAN KAPASITOR,97,301000,5
+SRV-2025-00918,2025-01-20,Done,Rumah Tangga,Split Standard,0.75,5,Bocor Air / Menetes,0,0,PENGECEKAN KEBOCORAN FREON RINGAN,60,99000,5
+SRV-2025-00396,2025-01-20,Done,Rumah Tangga,Split Standard,0.75,11,Cuci Rutin / Berdebu,1,0,CUCI SEMI OVER HOUL,158,701000,5
+SRV-2025-00437,2025-01-21,Done,Rumah Tangga,Split Standard,2.0,5,Bocor Air / Menetes,0,0,PENGECEKAN KEBOCORAN FREON RINGAN,71,102000,4
+SRV-2025-00331,2025-01-21,Done,Bisnis/Kantor,Split Inverter,0.75,1,Cuci Rutin / Berdebu,0,0,CUCI BIASA,62,109000,5
+SRV-2025-00527,2025-01-21,Done,Rumah Tangga,Split Inverter,1.0,0,AC Mati Total / Error,0,0,PENGECEKAN BERAT,68,99000,5
+SRV-2025-00784,2025-01-21,Done,Bisnis/Kantor,Cassette,2.0,12,AC Kurang Dingin,1,0,CUCI SEMI OVER HOUL,192,737000,5
+SRV-2025-00634,2025-01-22,Done,Bisnis/Kantor,Cassette,2.0,12,Bocor Air / Menetes,1,1,PENGECEKAN KEBOCORAN FREON BERAT,201,696000,5
+SRV-2025-00446,2025-01-22,Done,Rumah Tangga,Split Standard,2.0,12,AC Mati Total / Error,1,0,PERGANTIAN KAPASITOR,131,650000,5
+SRV-2025-01028,2025-01-23,Done,Rumah Tangga,Split Inverter,1.0,3,Cuci Rutin / Berdebu,0,0,CUCI FOAM/SABUN,77,116000,5
+SRV-2025-00876,2025-01-24,Done,Rumah Tangga,Split Standard,1.5,6,AC Mati Total / Error,1,0,PERGANTIAN KAPASITOR,90,299000,4
+SRV-2025-00248,2025-01-25,Done,Bisnis/Kantor,Cassette,3.0,10,Cuci Rutin / Berdebu,1,0,CUCI SEMI OVER HOUL,193,736000,5
+SRV-2025-00352,2025-01-25,Done,Bisnis/Kantor,Cassette,2.0,3,Cuci Rutin / Berdebu,0,0,CUCI FOAM/SABUN,99,147000,4
+SRV-2025-00370,2025-01-26,Done,Rumah Tangga,Split Standard,1.0,6,Cuci Rutin / Berdebu,0,0,CUCI SEMI OVER HOUL,99,216000,5
+SRV-2025-00603,2025-01-26,Done,Rumah Tangga,Split Standard,1.5,5,Bocor Air / Menetes,0,0,PENGECEKAN KEBOCORAN FREON RINGAN,57,98000,5
+SRV-2025-00853,2025-01-27,Done,Rumah Tangga,Split Standard,2.0,10,Bocor Air / Menetes,1,1,PENGECEKAN KEBOCORAN FREON BERAT,210,1192000,5
+SRV-2025-01106,2025-01-27,Diproses,Bisnis/Kantor,Cassette,1.5,1,Cuci Rutin / Berdebu,0,0,CUCI BIASA,69,137000,3
+SRV-2025-01086,2025-01-27,Batal,Rumah Tangga,Split Standard,0.75,10,Cuci Rutin / Berdebu,1,0,CUCI SEMI OVER HOUL,158,700000,3
+SRV-2025-00860,2025-01-27,Done,Rumah Tangga,Split Standard,1.0,0,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,62,89000,5
+SRV-2025-00677,2025-01-27,Done,Rumah Tangga,Split Standard,1.5,5,AC Mati Total / Error,1,0,PERGANTIAN KAPASITOR,92,300000,5
+SRV-2025-00122,2025-01-27,Done,Rumah Tangga,Split Standard,0.75,0,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,57,90000,5
+SRV-2025-00091,2025-01-27,Done,Bisnis/Kantor,Split Inverter,0.75,3,Bocor Air / Menetes,0,0,PENGECEKAN KEBOCORAN FREON RINGAN,70,100000,5
+SRV-2025-00077,2025-01-27,Done,Bisnis/Kantor,Cassette,1.5,9,AC Kurang Dingin,0,0,CUCI SEMI OVER HOUL,119,250000,5
+SRV-2025-00522,2025-01-27,Done,Rumah Tangga,Split Standard,2.0,11,Cuci Rutin / Berdebu,1,0,CUCI SEMI OVER HOUL,199,1230000,5
+SRV-2025-01017,2025-01-27,Done,Rumah Tangga,Split Standard,1.5,3,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,59,110000,4
+SRV-2025-00989,2025-01-27,Done,Rumah Tangga,Standing Floor,3.0,2,Suara Berisik / Bau,0,0,CUCI FOAM/SABUN,104,148000,4
+SRV-2025-00287,2025-01-28,Done,Rumah Tangga,Split Inverter,1.0,7,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,73,89000,5
+SRV-2025-00358,2025-01-28,Done,Rumah Tangga,Split Standard,0.75,1,Cuci Rutin / Berdebu,0,0,CUCI BIASA,53,110000,5
+SRV-2025-00426,2025-01-28,Done,Bisnis/Kantor,Split Standard,1.0,6,AC Mati Total / Error,1,0,PERGANTIAN KAPASITOR,87,300000,5
+SRV-2025-00726,2025-01-28,Done,Rumah Tangga,Split Standard,1.0,7,Bocor Air / Menetes,0,1,PENGECEKAN KEBOCORAN FREON BERAT,108,196000,5
+SRV-2025-01046,2025-01-29,Done,Rumah Tangga,Split Standard,1.0,2,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,58,90000,4
+SRV-2025-00027,2025-01-30,Done,Rumah Tangga,Split Standard,0.5,0,Suara Berisik / Bau,0,0,CUCI FOAM/SABUN,73,130000,5
+SRV-2025-01177,2025-01-30,Batal,Rumah Tangga,Split Standard,1.5,3,AC Mati Total / Error,0,0,PENGECEKAN BERAT,63,99000,3
+SRV-2025-00525,2025-01-31,Done,Rumah Tangga,Split Standard,1.0,1,Suara Berisik / Bau,0,0,CUCI FOAM/SABUN,73,117000,5
+SRV-2025-00084,2025-01-31,Done,Bisnis/Kantor,Cassette,3.0,3,Suara Berisik / Bau,0,0,CUCI FOAM/SABUN,103,152000,5
+SRV-2025-00249,2025-01-31,Done,Rumah Tangga,Split Inverter,1.0,10,Cuci Rutin / Berdebu,1,0,CUCI SEMI OVER HOUL,171,696000,5
+SRV-2025-00817,2025-01-31,Done,Rumah Tangga,Split Inverter,1.5,3,AC Mati Total / Error,0,0,PENGECEKAN BERAT,71,101000,5
+SRV-2025-00613,2025-02-01,Done,Bisnis/Kantor,Cassette,3.0,1,Suara Berisik / Bau,0,0,CUCI FOAM/SABUN,100,152000,5
+SRV-2025-00939,2025-02-02,Done,Bisnis/Kantor,Standing Floor,2.0,10,Cuci Rutin / Berdebu,1,0,CUCI SEMI OVER HOUL,195,748000,5
+SRV-2025-00803,2025-02-02,Done,Rumah Tangga,Split Standard,1.0,4,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,63,89000,4
+SRV-2025-00859,2025-02-03,Done,Bisnis/Kantor,Cassette,3.0,7,Suara Berisik / Bau,0,0,CUCI SEMI OVER HOUL,127,246000,4
+SRV-2025-00314,2025-02-03,Done,Rumah Tangga,Split Inverter,1.0,12,Cuci Rutin / Berdebu,1,0,CUCI SEMI OVER HOUL,203,1201000,4
+SRV-2025-00913,2025-02-03,Done,Rumah Tangga,Split Standard,0.75,0,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,58,89000,5
+SRV-2025-00678,2025-02-04,Done,Rumah Tangga,Split Inverter,1.5,7,Suara Berisik / Bau,0,0,CUCI SEMI OVER HOUL,108,229000,5
+SRV-2025-00703,2025-02-04,Done,Rumah Tangga,Split Standard,1.0,2,Bocor Air / Menetes,0,0,PENGECEKAN KEBOCORAN FREON RINGAN,63,98000,5
+SRV-2025-00721,2025-02-05,Done,Rumah Tangga,Split Inverter,1.0,8,AC Kurang Dingin,0,0,CUCI SEMI OVER HOUL,110,204000,5
+SRV-2025-00483,2025-02-05,Done,Rumah Tangga,Split Standard,1.0,12,AC Kurang Dingin,1,0,CUCI SEMI OVER HOUL,188,1199000,5
+SRV-2025-00811,2025-02-05,Done,Bisnis/Kantor,Split Standard,2.0,5,Cuci Rutin / Berdebu,0,0,CUCI FOAM/SABUN,77,148000,4
+SRV-2025-00976,2025-02-06,Done,Bisnis/Kantor,Split Standard,0.5,4,Suara Berisik / Bau,0,0,CUCI FOAM/SABUN,68,153000,5
+SRV-2025-00927,2025-02-06,Done,Rumah Tangga,Split Standard,1.0,7,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,61,90000,5
+SRV-2025-00443,2025-02-07,Done,Bisnis/Kantor,Cassette,3.0,0,Suara Berisik / Bau,0,0,CUCI FOAM/SABUN,103,151000,4
+SRV-2025-01153,2025-02-07,Diproses,Rumah Tangga,Split Standard,0.75,11,AC Kurang Dingin,1,0,CUCI SEMI OVER HOUL,159,716000,4
+SRV-2025-01041,2025-02-07,Done,Rumah Tangga,Split Standard,1.0,11,Cuci Rutin / Berdebu,1,0,CUCI SEMI OVER HOUL,187,1216000,5
+SRV-2025-00311,2025-02-07,Done,Rumah Tangga,Split Standard,1.0,9,AC Kurang Dingin,0,0,CUCI SEMI OVER HOUL,98,200000,3
+SRV-2025-00454,2025-02-08,Done,Rumah Tangga,Split Standard,0.75,8,Cuci Rutin / Berdebu,0,0,CUCI SEMI OVER HOUL,102,202000,5
+SRV-2025-01160,2025-02-08,Diproses,Rumah Tangga,Split Standard,0.75,4,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,57,90000,3
+SRV-2025-01186,2025-02-09,Batal,Rumah Tangga,Split Inverter,0.75,9,Cuci Rutin / Berdebu,0,0,CUCI SEMI OVER HOUL,111,197000,4
+SRV-2025-00611,2025-02-09,Done,Rumah Tangga,Standing Floor,3.0,12,AC Kurang Dingin,1,0,CUCI SEMI OVER HOUL,193,730000,5
+SRV-2025-00350,2025-02-09,Done,Rumah Tangga,Standing Floor,2.0,10,Suara Berisik / Bau,1,0,CUCI SEMI OVER HOUL,193,734000,5
+SRV-2025-00821,2025-02-09,Done,Bisnis/Kantor,Split Inverter,0.75,1,Cuci Rutin / Berdebu,0,0,CUCI BIASA,60,96000,5
+SRV-2025-00266,2025-02-09,Done,Rumah Tangga,Split Inverter,1.0,1,Cuci Rutin / Berdebu,0,0,CUCI BIASA,59,109000,5
+SRV-2025-00776,2025-02-09,Done,Rumah Tangga,Standing Floor,5.0,9,Cuci Rutin / Berdebu,0,0,CUCI SEMI OVER HOUL,136,230000,5
+SRV-2025-00706,2025-02-09,Done,Rumah Tangga,Split Standard,1.0,6,Suara Berisik / Bau,0,0,CUCI SEMI OVER HOUL,99,196000,5
+SRV-2025-00461,2025-02-09,Done,Rumah Tangga,Standing Floor,5.0,9,Cuci Rutin / Berdebu,0,0,CUCI SEMI OVER HOUL,134,241000,5
+SRV-2025-00727,2025-02-09,Done,Rumah Tangga,Split Inverter,0.75,2,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,71,89000,5
+SRV-2025-00623,2025-02-10,Done,Rumah Tangga,Split Inverter,1.5,0,Cuci Rutin / Berdebu,0,0,CUCI BIASA,57,136000,5
+SRV-2025-00006,2025-02-10,Done,Rumah Tangga,Standing Floor,2.0,11,Cuci Rutin / Berdebu,1,0,CUCI SEMI OVER HOUL,198,731000,5
+SRV-2025-01053,2025-02-10,Done,Rumah Tangga,Split Standard,1.5,12,AC Kurang Dingin,1,0,CUCI SEMI OVER HOUL,158,738000,5
+SRV-2025-00505,2025-02-10,Done,Bisnis/Kantor,Split Inverter,1.0,2,Cuci Rutin / Berdebu,0,0,CUCI BIASA,62,96000,5
+SRV-2025-00365,2025-02-10,Done,Rumah Tangga,Split Standard,1.0,2,Cuci Rutin / Berdebu,0,0,CUCI BIASA,48,76000,5
+SRV-2025-00534,2025-02-10,Done,Rumah Tangga,Split Standard,1.0,3,Suara Berisik / Bau,0,0,CUCI FOAM/SABUN,68,113000,5
+SRV-2025-01132,2025-02-11,Diproses,Rumah Tangga,Split Standard,1.5,10,AC Mati Total / Error,1,0,PERGANTIAN KAPASITOR,118,651000,4
+SRV-2025-01000,2025-02-12,Done,Rumah Tangga,Split Standard,1.0,9,AC Mati Total / Error,1,0,PERGANTIAN KAPASITOR,89,300000,5
+SRV-2025-01037,2025-02-12,Done,Bisnis/Kantor,Split Inverter,2.0,8,Bocor Air / Menetes,0,1,PENGECEKAN KEBOCORAN FREON BERAT,133,195000,5
+SRV-2025-00553,2025-02-13,Done,Bisnis/Kantor,Standing Floor,2.0,7,Cuci Rutin / Berdebu,0,0,CUCI SEMI OVER HOUL,134,247000,5
+SRV-2025-00166,2025-02-13,Done,Rumah Tangga,Split Standard,1.0,6,Cuci Rutin / Berdebu,0,0,CUCI SEMI OVER HOUL,100,198000,5
+SRV-2025-01174,2025-02-13,Batal,Bisnis/Kantor,Split Standard,0.5,0,Bocor Air / Menetes,0,0,PENGECEKAN KEBOCORAN FREON RINGAN,61,99000,4
+SRV-2025-00149,2025-02-13,Done,Rumah Tangga,Standing Floor,3.0,8,Cuci Rutin / Berdebu,0,0,CUCI SEMI OVER HOUL,138,230000,4
+SRV-2025-00722,2025-02-13,Done,Bisnis/Kantor,Split Inverter,1.0,0,Suara Berisik / Bau,0,0,CUCI FOAM/SABUN,80,151000,5
+SRV-2025-00595,2025-02-14,Done,Bisnis/Kantor,Cassette,3.0,1,AC Mati Total / Error,0,0,PENGECEKAN BERAT,89,101000,4
+SRV-2025-00183,2025-02-14,Done,Bisnis/Kantor,Cassette,2.0,8,Suara Berisik / Bau,0,0,CUCI SEMI OVER HOUL,131,250000,5
+SRV-2025-00830,2025-02-15,Done,Bisnis/Kantor,Split Inverter,1.0,6,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,72,89000,4
+SRV-2025-00524,2025-02-15,Done,Rumah Tangga,Split Standard,0.5,9,AC Mati Total / Error,1,0,PERGANTIAN KAPASITOR,88,301000,5
+SRV-2025-00835,2025-02-15,Done,Rumah Tangga,Split Standard,0.5,1,Bocor Air / Menetes,0,0,PENGECEKAN KEBOCORAN FREON RINGAN,58,99000,5
+SRV-2025-00517,2025-02-16,Done,Rumah Tangga,Split Standard,0.5,4,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,62,90000,5
+SRV-2025-00011,2025-02-16,Done,Rumah Tangga,Standing Floor,3.0,9,AC Kurang Dingin,0,0,CUCI SEMI OVER HOUL,133,227000,5
+SRV-2025-00147,2025-02-16,Done,Rumah Tangga,Split Standard,1.0,7,Cuci Rutin / Berdebu,0,0,CUCI SEMI OVER HOUL,99,199000,5
+SRV-2025-00488,2025-02-17,Done,Rumah Tangga,Split Standard,1.0,5,Bocor Air / Menetes,0,0,PENGECEKAN KEBOCORAN FREON RINGAN,59,101000,5
+SRV-2025-00405,2025-02-17,Done,Rumah Tangga,Split Standard,0.5,2,Suara Berisik / Bau,0,0,CUCI FOAM/SABUN,70,114000,4
+SRV-2025-00605,2025-02-17,Done,Rumah Tangga,Split Standard,1.0,3,AC Mati Total / Error,0,0,PENGECEKAN BERAT,63,102000,4
+SRV-2025-00355,2025-02-17,Done,Rumah Tangga,Split Standard,0.5,5,Cuci Rutin / Berdebu,0,0,CUCI FOAM/SABUN,67,128000,5
+SRV-2025-01119,2025-02-18,Batal,Rumah Tangga,Split Standard,1.0,3,Cuci Rutin / Berdebu,0,0,CUCI FOAM/SABUN,69,114000,4
+SRV-2025-00544,2025-02-18,Done,Rumah Tangga,Split Standard,2.0,5,AC Mati Total / Error,1,0,PERGANTIAN KAPASITOR,103,298000,4
+SRV-2025-00901,2025-02-18,Done,Rumah Tangga,Standing Floor,5.0,6,Bocor Air / Menetes,0,0,PENGECEKAN KEBOCORAN FREON RINGAN,93,102000,5
+SRV-2025-00787,2025-02-18,Done,Bisnis/Kantor,Split Inverter,0.75,8,Cuci Rutin / Berdebu,0,0,CUCI SEMI OVER HOUL,111,250000,5
+SRV-2025-00967,2025-02-18,Done,Bisnis/Kantor,Split Standard,0.75,0,Suara Berisik / Bau,0,0,CUCI FOAM/SABUN,70,133000,5
+SRV-2025-00960,2025-02-19,Done,Bisnis/Kantor,Split Inverter,0.75,8,AC Mati Total / Error,1,0,PERGANTIAN KAPASITOR,98,299000,4
+SRV-2025-00717,2025-02-20,Done,Rumah Tangga,Split Inverter,1.0,11,Cuci Rutin / Berdebu,1,0,CUCI SEMI OVER HOUL,171,703000,5
+SRV-2025-01133,2025-02-20,Batal,Rumah Tangga,Split Standard,0.5,7,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,62,91000,4
+SRV-2025-00371,2025-02-20,Done,Bisnis/Kantor,Split Inverter,1.5,0,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,73,110000,5
+SRV-2025-00494,2025-02-21,Done,Rumah Tangga,Split Inverter,2.0,5,AC Mati Total / Error,1,0,PERGANTIAN KAPASITOR,108,297000,5
+SRV-2025-01118,2025-02-21,Batal,Rumah Tangga,Split Standard,0.5,8,Cuci Rutin / Berdebu,0,0,CUCI SEMI OVER HOUL,101,198000,4
+SRV-2025-00914,2025-02-22,Done,Rumah Tangga,Standing Floor,3.0,0,Cuci Rutin / Berdebu,0,0,CUCI BIASA,88,100000,5
+SRV-2025-00601,2025-02-22,Done,Bisnis/Kantor,Cassette,2.0,2,Cuci Rutin / Berdebu,0,0,CUCI BIASA,81,118000,5
+SRV-2025-00393,2025-02-22,Done,Rumah Tangga,Split Standard,2.0,0,Suara Berisik / Bau,0,0,CUCI FOAM/SABUN,79,148000,5
+SRV-2025-01142,2025-02-23,Diproses,Rumah Tangga,Split Inverter,1.0,1,Cuci Rutin / Berdebu,0,0,CUCI BIASA,57,74000,4
+SRV-2025-01061,2025-02-23,Diproses,Rumah Tangga,Standing Floor,5.0,0,AC Mati Total / Error,0,0,PENGECEKAN BERAT,96,101000,4
+SRV-2025-00168,2025-02-23,Done,Rumah Tangga,Split Standard,2.0,0,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,72,110000,5
+SRV-2025-01113,2025-02-24,Diproses,Rumah Tangga,Split Inverter,1.0,1,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,69,89000,4
+SRV-2025-00050,2025-02-24,Done,Rumah Tangga,Split Inverter,2.0,6,Cuci Rutin / Berdebu,0,0,CUCI SEMI OVER HOUL,117,231000,3
+SRV-2025-00192,2025-02-24,Done,Rumah Tangga,Split Standard,2.0,5,AC Mati Total / Error,1,0,PERGANTIAN KAPASITOR,98,303000,4
+SRV-2025-00368,2025-02-24,Done,Bisnis/Kantor,Cassette,2.0,2,Cuci Rutin / Berdebu,0,0,CUCI BIASA,83,135000,4
+SRV-2025-00790,2025-02-24,Done,Bisnis/Kantor,Standing Floor,3.0,5,AC Mati Total / Error,1,0,PERGANTIAN KAPASITOR,137,498000,4
+SRV-2025-01139,2025-02-24,Diproses,Rumah Tangga,Split Inverter,0.75,7,AC Mati Total / Error,1,0,PERGANTIAN KAPASITOR,97,302000,4
+SRV-2025-00537,2025-02-24,Done,Rumah Tangga,Split Inverter,1.0,9,Suara Berisik / Bau,0,0,CUCI SEMI OVER HOUL,111,200000,5
+SRV-2025-00912,2025-02-24,Done,Rumah Tangga,Split Inverter,1.0,9,Cuci Rutin / Berdebu,0,0,CUCI SEMI OVER HOUL,107,224000,5
+SRV-2025-00211,2025-02-25,Done,Rumah Tangga,Split Inverter,1.0,3,Bocor Air / Menetes,0,0,PENGECEKAN KEBOCORAN FREON RINGAN,72,102000,5
+SRV-2025-00279,2025-02-25,Done,Bisnis/Kantor,Split Inverter,0.75,4,Cuci Rutin / Berdebu,0,0,CUCI FOAM/SABUN,83,128000,5
+SRV-2025-00557,2025-02-25,Done,Rumah Tangga,Split Standard,1.0,10,Cuci Rutin / Berdebu,1,0,CUCI SEMI OVER HOUL,192,1201000,4
+SRV-2025-00719,2025-02-26,Done,Bisnis/Kantor,Split Inverter,1.0,8,Cuci Rutin / Berdebu,0,0,CUCI SEMI OVER HOUL,109,246000,5
+SRV-2025-00805,2025-02-26,Done,Rumah Tangga,Split Standard,1.5,4,Cuci Rutin / Berdebu,0,0,CUCI FOAM/SABUN,70,151000,3
+SRV-2025-00896,2025-02-26,Done,Rumah Tangga,Split Standard,1.5,0,Cuci Rutin / Berdebu,0,0,CUCI BIASA,50,101000,5
+SRV-2025-00137,2025-02-26,Done,Bisnis/Kantor,Standing Floor,3.0,6,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,92,111000,5
+SRV-2025-01030,2025-02-27,Done,Bisnis/Kantor,Cassette,2.0,10,AC Kurang Dingin,1,0,CUCI SEMI OVER HOUL,192,754000,5
+SRV-2025-01007,2025-02-27,Done,Rumah Tangga,Standing Floor,2.0,6,Cuci Rutin / Berdebu,0,0,CUCI SEMI OVER HOUL,134,234000,5
+SRV-2025-00290,2025-02-27,Done,Rumah Tangga,Split Inverter,1.5,2,AC Mati Total / Error,0,0,PENGECEKAN BERAT,73,100000,4
+SRV-2025-00712,2025-02-27,Done,Rumah Tangga,Split Standard,1.0,2,Cuci Rutin / Berdebu,0,0,CUCI BIASA,50,76000,5
+SRV-2025-01166,2025-03-01,Batal,Rumah Tangga,Split Inverter,2.0,0,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,80,111000,4
+SRV-2025-00397,2025-03-01,Done,Bisnis/Kantor,Split Inverter,0.75,9,Cuci Rutin / Berdebu,0,0,CUCI SEMI OVER HOUL,113,217000,5
+SRV-2025-00404,2025-03-01,Done,Rumah Tangga,Split Inverter,0.75,1,Cuci Rutin / Berdebu,0,0,CUCI BIASA,59,76000,4
+SRV-2025-00470,2025-03-02,Done,Rumah Tangga,Standing Floor,2.0,2,Bocor Air / Menetes,0,0,PENGECEKAN KEBOCORAN FREON RINGAN,96,102000,5
+SRV-2025-01114,2025-03-02,Batal,Rumah Tangga,Split Standard,0.5,7,Cuci Rutin / Berdebu,0,0,CUCI SEMI OVER HOUL,102,196000,4
+SRV-2025-00093,2025-03-02,Done,Rumah Tangga,Split Standard,1.0,8,Cuci Rutin / Berdebu,0,0,CUCI SEMI OVER HOUL,103,216000,4
+SRV-2025-00292,2025-03-02,Done,Rumah Tangga,Split Standard,1.0,0,Bocor Air / Menetes,0,0,PENGECEKAN KEBOCORAN FREON RINGAN,63,99000,5
+SRV-2025-01190,2025-03-04,Batal,Rumah Tangga,Split Standard,1.0,12,Suara Berisik / Bau,1,0,CUCI SEMI OVER HOUL,158,704000,4
+SRV-2025-01108,2025-03-04,Batal,Rumah Tangga,Standing Floor,3.0,1,Cuci Rutin / Berdebu,0,0,CUCI BIASA,88,101000,4
+SRV-2025-00164,2025-03-04,Done,Rumah Tangga,Split Standard,1.0,3,Cuci Rutin / Berdebu,0,0,CUCI FOAM/SABUN,69,128000,5
+SRV-2025-00966,2025-03-04,Done,Rumah Tangga,Split Inverter,2.0,4,Suara Berisik / Bau,0,0,CUCI FOAM/SABUN,87,149000,5
+SRV-2025-00051,2025-03-04,Done,Bisnis/Kantor,Cassette,1.5,12,AC Mati Total / Error,1,0,PERGANTIAN KAPASITOR,141,650000,5
+SRV-2025-01078,2025-03-05,Diproses,Rumah Tangga,Split Inverter,1.0,3,AC Mati Total / Error,0,0,PENGECEKAN BERAT,67,100000,3
+SRV-2025-00300,2025-03-05,Done,Rumah Tangga,Standing Floor,3.0,12,AC Kurang Dingin,1,0,CUCI SEMI OVER HOUL,197,726000,4
+SRV-2025-00969,2025-03-05,Done,Rumah Tangga,Split Inverter,0.75,6,Bocor Air / Menetes,0,0,PENGECEKAN KEBOCORAN FREON RINGAN,73,98000,5
+SRV-2025-01193,2025-03-06,Diproses,Rumah Tangga,Split Standard,2.0,7,Suara Berisik / Bau,0,0,CUCI SEMI OVER HOUL,110,230000,4
+SRV-2025-01168,2025-03-06,Diproses,Rumah Tangga,Split Standard,1.0,11,AC Mati Total / Error,1,0,PERGANTIAN KAPASITOR,118,652000,4
+SRV-2025-00839,2025-03-06,Done,Rumah Tangga,Split Inverter,1.0,0,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,71,90000,5
+SRV-2025-00076,2025-03-06,Done,Rumah Tangga,Split Standard,2.0,8,Cuci Rutin / Berdebu,0,0,CUCI SEMI OVER HOUL,107,226000,5
+SRV-2025-00877,2025-03-06,Done,Rumah Tangga,Split Inverter,1.5,12,Cuci Rutin / Berdebu,1,0,CUCI SEMI OVER HOUL,173,726000,5
+SRV-2025-00184,2025-03-06,Done,Rumah Tangga,Split Standard,1.0,11,AC Mati Total / Error,1,0,PERGANTIAN KAPASITOR,153,1152000,5
+SRV-2025-00815,2025-03-06,Done,Bisnis/Kantor,Split Inverter,2.0,12,Cuci Rutin / Berdebu,1,0,CUCI SEMI OVER HOUL,179,745000,5
+SRV-2025-00711,2025-03-07,Done,Rumah Tangga,Split Inverter,1.5,2,AC Mati Total / Error,0,0,PENGECEKAN BERAT,73,98000,5
+SRV-2025-00465,2025-03-07,Done,Bisnis/Kantor,Split Standard,0.75,9,Cuci Rutin / Berdebu,0,0,CUCI SEMI OVER HOUL,97,223000,5
+SRV-2025-00970,2025-03-07,Done,Rumah Tangga,Split Standard,0.75,9,AC Mati Total / Error,1,0,PERGANTIAN KAPASITOR,90,297000,4
+SRV-2025-00801,2025-03-08,Done,Rumah Tangga,Split Inverter,1.0,9,Cuci Rutin / Berdebu,0,0,CUCI SEMI OVER HOUL,107,202000,5
+SRV-2025-00875,2025-03-08,Done,Rumah Tangga,Split Standard,2.0,2,Bocor Air / Menetes,0,0,PENGECEKAN KEBOCORAN FREON RINGAN,67,102000,5
+SRV-2025-00759,2025-03-08,Done,Rumah Tangga,Split Standard,1.5,1,Cuci Rutin / Berdebu,0,0,CUCI BIASA,52,99000,3
+SRV-2025-00587,2025-03-08,Done,Rumah Tangga,Split Inverter,1.5,6,Suara Berisik / Bau,0,0,CUCI SEMI OVER HOUL,111,228000,4
+SRV-2025-00432,2025-03-08,Done,Rumah Tangga,Split Standard,0.75,11,Bocor Air / Menetes,1,1,PENGECEKAN KEBOCORAN FREON BERAT,199,1192000,5
+SRV-2025-00408,2025-03-08,Done,Bisnis/Kantor,Standing Floor,5.0,7,Cuci Rutin / Berdebu,0,0,CUCI SEMI OVER HOUL,134,239000,5
+SRV-2025-00769,2025-03-09,Done,Bisnis/Kantor,Split Inverter,0.75,0,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,69,90000,4
+SRV-2025-01196,2025-03-09,Diproses,Rumah Tangga,Split Inverter,2.0,11,Cuci Rutin / Berdebu,1,0,CUCI SEMI OVER HOUL,177,733000,3
+SRV-2025-00548,2025-03-09,Done,Bisnis/Kantor,Standing Floor,5.0,8,Cuci Rutin / Berdebu,0,0,CUCI SEMI OVER HOUL,138,249000,5
+SRV-2025-00684,2025-03-09,Done,Bisnis/Kantor,Cassette,1.5,8,Suara Berisik / Bau,0,0,CUCI SEMI OVER HOUL,122,248000,5
+SRV-2025-00305,2025-03-10,Done,Rumah Tangga,Split Standard,1.0,1,AC Mati Total / Error,0,0,PENGECEKAN BERAT,59,98000,4
+SRV-2025-00619,2025-03-10,Done,Rumah Tangga,Split Inverter,2.0,5,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,83,109000,5
+SRV-2025-00974,2025-03-10,Done,Rumah Tangga,Split Standard,2.0,0,Cuci Rutin / Berdebu,0,0,CUCI BIASA,59,99000,4
+SRV-2025-00585,2025-03-10,Done,Rumah Tangga,Split Standard,1.0,1,AC Mati Total / Error,0,0,PENGECEKAN BERAT,57,101000,5
+SRV-2025-00845,2025-03-10,Done,Rumah Tangga,Split Standard,2.0,5,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,71,110000,5
+SRV-2025-00950,2025-03-11,Done,Bisnis/Kantor,Split Inverter,1.0,11,AC Kurang Dingin,1,0,CUCI SEMI OVER HOUL,202,1224000,5
+SRV-2025-00511,2025-03-11,Done,Rumah Tangga,Split Inverter,1.5,5,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,67,109000,5
+SRV-2025-00180,2025-03-11,Done,Rumah Tangga,Split Standard,1.0,11,Bocor Air / Menetes,1,1,PENGECEKAN KEBOCORAN FREON BERAT,200,1196000,5
+SRV-2025-00864,2025-03-12,Done,Rumah Tangga,Split Inverter,1.5,5,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,70,111000,5
+SRV-2025-00542,2025-03-12,Done,Rumah Tangga,Split Standard,0.5,12,AC Mati Total / Error,1,0,PERGANTIAN KAPASITOR,120,648000,5
+SRV-2025-00206,2025-03-12,Done,Bisnis/Kantor,Cassette,2.0,8,AC Mati Total / Error,1,0,PERGANTIAN KAPASITOR,138,503000,4
+SRV-2025-00828,2025-03-12,Done,Rumah Tangga,Standing Floor,3.0,5,AC Mati Total / Error,1,0,PERGANTIAN KAPASITOR,142,500000,4
+SRV-2025-01040,2025-03-12,Done,Rumah Tangga,Split Inverter,1.0,8,AC Kurang Dingin,0,0,CUCI SEMI OVER HOUL,108,198000,5
+SRV-2025-00178,2025-03-12,Done,Rumah Tangga,Standing Floor,2.0,10,Bocor Air / Menetes,1,1,PENGECEKAN KEBOCORAN FREON BERAT,208,694000,5
+SRV-2025-01131,2025-03-12,Diproses,Rumah Tangga,Split Standard,1.0,4,Cuci Rutin / Berdebu,0,0,CUCI FOAM/SABUN,73,129000,4
+SRV-2025-00109,2025-03-12,Done,Rumah Tangga,Standing Floor,3.0,3,Suara Berisik / Bau,0,0,CUCI FOAM/SABUN,107,151000,3
+SRV-2025-00843,2025-03-13,Done,Rumah Tangga,Split Standard,0.75,11,Bocor Air / Menetes,1,1,PENGECEKAN KEBOCORAN FREON BERAT,202,1193000,5
+SRV-2025-01039,2025-03-13,Done,Rumah Tangga,Split Standard,1.5,7,Cuci Rutin / Berdebu,0,0,CUCI SEMI OVER HOUL,99,226000,5
+SRV-2025-00943,2025-03-13,Done,Bisnis/Kantor,Standing Floor,2.0,5,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,98,109000,5
+SRV-2025-00247,2025-03-13,Done,Rumah Tangga,Split Standard,1.0,11,Suara Berisik / Bau,1,0,CUCI SEMI OVER HOUL,193,1217000,5
+SRV-2025-00618,2025-03-13,Done,Bisnis/Kantor,Split Inverter,2.0,6,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,82,110000,5
+SRV-2025-01137,2025-03-13,Batal,Bisnis/Kantor,Split Inverter,2.0,7,Cuci Rutin / Berdebu,0,0,CUCI SEMI OVER HOUL,123,235000,4
+SRV-2025-00296,2025-03-14,Done,Rumah Tangga,Split Standard,0.75,2,AC Mati Total / Error,0,0,PENGECEKAN BERAT,63,101000,4
+SRV-2025-00277,2025-03-14,Done,Rumah Tangga,Split Standard,0.5,7,Cuci Rutin / Berdebu,0,0,CUCI SEMI OVER HOUL,97,199000,5
+SRV-2025-01125,2025-03-14,Batal,Bisnis/Kantor,Cassette,2.0,10,Bocor Air / Menetes,1,1,PENGECEKAN KEBOCORAN FREON BERAT,198,696000,3
+SRV-2025-00871,2025-03-14,Done,Rumah Tangga,Split Inverter,1.0,0,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,67,89000,5
+SRV-2025-00238,2025-03-15,Done,Rumah Tangga,Split Standard,1.0,2,AC Mati Total / Error,0,0,PENGECEKAN BERAT,58,99000,5
+SRV-2025-00389,2025-03-15,Done,Rumah Tangga,Split Inverter,0.75,2,Cuci Rutin / Berdebu,0,0,CUCI BIASA,61,75000,3
+SRV-2025-00752,2025-03-16,Done,Rumah Tangga,Split Inverter,1.5,11,Cuci Rutin / Berdebu,1,0,CUCI SEMI OVER HOUL,198,1230000,3
+SRV-2025-00162,2025-03-16,Done,Rumah Tangga,Split Standard,1.0,1,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,57,89000,4
+SRV-2025-00633,2025-03-16,Done,Bisnis/Kantor,Split Standard,1.0,7,AC Mati Total / Error,1,0,PERGANTIAN KAPASITOR,92,298000,4
+SRV-2025-00866,2025-03-16,Done,Rumah Tangga,Split Standard,1.0,4,Suara Berisik / Bau,0,0,CUCI FOAM/SABUN,67,114000,5
+SRV-2025-00820,2025-03-17,Done,Rumah Tangga,Split Inverter,1.0,1,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,69,91000,5
+SRV-2025-00683,2025-03-17,Done,Rumah Tangga,Split Standard,1.0,2,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,59,89000,5
+SRV-2025-00125,2025-03-17,Done,Bisnis/Kantor,Split Inverter,0.75,7,AC Mati Total / Error,1,0,PERGANTIAN KAPASITOR,97,297000,5
+SRV-2025-01188,2025-03-18,Batal,Rumah Tangga,Split Standard,1.0,10,AC Kurang Dingin,1,0,CUCI SEMI OVER HOUL,188,1221000,4
+SRV-2025-00463,2025-03-18,Done,Rumah Tangga,Split Inverter,1.0,7,Cuci Rutin / Berdebu,0,0,CUCI SEMI OVER HOUL,112,197000,5
+SRV-2025-00205,2025-03-19,Done,Rumah Tangga,Split Standard,0.5,9,AC Mati Total / Error,1,0,PERGANTIAN KAPASITOR,90,298000,5
+SRV-2025-00306,2025-03-19,Done,Rumah Tangga,Split Standard,1.5,9,Cuci Rutin / Berdebu,0,0,CUCI SEMI OVER HOUL,102,229000,5
+SRV-2025-00078,2025-03-19,Done,Rumah Tangga,Split Inverter,0.75,1,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,72,89000,5
+SRV-2025-00926,2025-03-20,Done,Rumah Tangga,Split Inverter,0.75,12,AC Kurang Dingin,1,0,CUCI SEMI OVER HOUL,169,722000,5
+SRV-2025-00067,2025-03-20,Done,Rumah Tangga,Split Inverter,2.0,1,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,83,110000,5
+SRV-2025-00794,2025-03-20,Done,Rumah Tangga,Split Standard,1.0,12,Bocor Air / Menetes,1,1,PENGECEKAN KEBOCORAN FREON BERAT,197,1195000,5
+SRV-2025-01091,2025-03-20,Diproses,Rumah Tangga,Split Standard,1.5,11,AC Kurang Dingin,1,0,CUCI SEMI OVER HOUL,161,731000,4
+SRV-2025-00329,2025-03-21,Done,Rumah Tangga,Split Inverter,1.5,3,Cuci Rutin / Berdebu,0,0,CUCI FOAM/SABUN,83,148000,5
+SRV-2025-00099,2025-03-21,Done,Rumah Tangga,Split Standard,1.0,1,Bocor Air / Menetes,0,0,PENGECEKAN KEBOCORAN FREON RINGAN,58,98000,5
+SRV-2025-00538,2025-03-22,Done,Rumah Tangga,Split Inverter,2.0,1,Cuci Rutin / Berdebu,0,0,CUCI BIASA,71,100000,5
+SRV-2025-00081,2025-03-22,Done,Rumah Tangga,Standing Floor,5.0,1,AC Mati Total / Error,0,0,PENGECEKAN BERAT,94,101000,5
+SRV-2025-00373,2025-03-23,Done,Bisnis/Kantor,Cassette,2.0,11,Bocor Air / Menetes,1,1,PENGECEKAN KEBOCORAN FREON BERAT,203,697000,5
+SRV-2025-00221,2025-03-23,Done,Rumah Tangga,Split Standard,2.0,5,AC Mati Total / Error,1,0,PERGANTIAN KAPASITOR,97,297000,5
+SRV-2025-00932,2025-03-24,Done,Rumah Tangga,Split Standard,1.5,7,Suara Berisik / Bau,0,0,CUCI SEMI OVER HOUL,101,228000,5
+SRV-2025-00160,2025-03-24,Done,Rumah Tangga,Split Standard,0.5,10,Bocor Air / Menetes,1,1,PENGECEKAN KEBOCORAN FREON BERAT,171,696000,4
+SRV-2025-00755,2025-03-24,Done,Bisnis/Kantor,Split Inverter,0.75,6,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,73,89000,4
+SRV-2025-01057,2025-03-24,Diproses,Rumah Tangga,Split Standard,1.5,12,AC Mati Total / Error,1,0,PERGANTIAN KAPASITOR,149,1148000,3
+SRV-2025-01129,2025-03-25,Batal,Rumah Tangga,Split Standard,0.5,0,Bocor Air / Menetes,0,0,PENGECEKAN KEBOCORAN FREON RINGAN,58,100000,4
+SRV-2025-00975,2025-03-25,Done,Rumah Tangga,Standing Floor,3.0,4,Cuci Rutin / Berdebu,0,0,CUCI FOAM/SABUN,104,147000,5
+SRV-2025-00705,2025-03-25,Done,Rumah Tangga,Split Standard,0.75,9,Cuci Rutin / Berdebu,0,0,CUCI SEMI OVER HOUL,102,199000,5
+SRV-2025-00293,2025-03-26,Done,Rumah Tangga,Split Standard,2.0,9,AC Mati Total / Error,1,0,PERGANTIAN KAPASITOR,101,302000,5
+SRV-2025-00594,2025-03-26,Done,Rumah Tangga,Split Standard,0.75,4,Cuci Rutin / Berdebu,0,0,CUCI FOAM/SABUN,72,117000,5
+SRV-2025-00156,2025-03-26,Done,Rumah Tangga,Split Standard,1.5,2,Suara Berisik / Bau,0,0,CUCI FOAM/SABUN,68,148000,3
+SRV-2025-00274,2025-03-27,Done,Rumah Tangga,Split Standard,2.0,12,Bocor Air / Menetes,1,1,PENGECEKAN KEBOCORAN FREON BERAT,182,697000,5
+SRV-2025-00841,2025-03-27,Done,Rumah Tangga,Split Inverter,2.0,8,Bocor Air / Menetes,0,1,PENGECEKAN KEBOCORAN FREON BERAT,130,192000,4
+SRV-2025-00626,2025-03-27,Done,Bisnis/Kantor,Standing Floor,5.0,5,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,98,111000,5
+SRV-2025-00775,2025-03-28,Done,Bisnis/Kantor,Cassette,3.0,2,Cuci Rutin / Berdebu,0,0,CUCI BIASA,83,118000,5
+SRV-2025-00047,2025-03-28,Done,Rumah Tangga,Split Inverter,1.5,7,Bocor Air / Menetes,0,1,PENGECEKAN KEBOCORAN FREON BERAT,121,196000,5
+SRV-2025-00840,2025-03-28,Done,Rumah Tangga,Standing Floor,3.0,7,Cuci Rutin / Berdebu,0,0,CUCI SEMI OVER HOUL,133,233000,5
+SRV-2025-00735,2025-03-28,Done,Rumah Tangga,Split Standard,2.0,4,Suara Berisik / Bau,0,0,CUCI FOAM/SABUN,77,152000,4
+SRV-2025-00762,2025-03-28,Done,Rumah Tangga,Split Standard,1.5,10,Suara Berisik / Bau,1,0,CUCI SEMI OVER HOUL,158,734000,5
+SRV-2025-00602,2025-03-29,Done,Rumah Tangga,Split Inverter,1.5,8,AC Kurang Dingin,0,0,CUCI SEMI OVER HOUL,112,227000,4
+SRV-2025-01107,2025-03-29,Batal,Rumah Tangga,Split Standard,0.5,0,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,62,90000,4
+SRV-2025-01016,2025-03-29,Done,Bisnis/Kantor,Split Standard,2.0,11,Bocor Air / Menetes,1,1,PENGECEKAN KEBOCORAN FREON BERAT,209,1197000,4
+SRV-2025-00284,2025-03-30,Done,Rumah Tangga,Standing Floor,3.0,9,AC Kurang Dingin,0,0,CUCI SEMI OVER HOUL,138,229000,5
+SRV-2025-01044,2025-03-30,Done,Bisnis/Kantor,Cassette,2.0,1,Cuci Rutin / Berdebu,0,0,CUCI BIASA,77,122000,5
+SRV-2025-00144,2025-03-30,Done,Rumah Tangga,Split Inverter,1.0,12,AC Kurang Dingin,1,0,CUCI SEMI OVER HOUL,168,698000,5
+SRV-2025-00872,2025-03-31,Done,Rumah Tangga,Split Inverter,1.0,10,Suara Berisik / Bau,1,0,CUCI SEMI OVER HOUL,168,704000,5
+SRV-2025-00121,2025-03-31,Done,Rumah Tangga,Split Standard,1.0,12,Cuci Rutin / Berdebu,1,0,CUCI SEMI OVER HOUL,188,1203000,4
+SRV-2025-00453,2025-03-31,Done,Rumah Tangga,Split Standard,1.0,7,Bocor Air / Menetes,0,1,PENGECEKAN KEBOCORAN FREON BERAT,110,197000,5
+SRV-2025-00501,2025-03-31,Done,Rumah Tangga,Split Standard,1.0,1,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,62,90000,5
+SRV-2025-00214,2025-03-31,Done,Rumah Tangga,Split Standard,1.0,10,Cuci Rutin / Berdebu,1,0,CUCI SEMI OVER HOUL,162,700000,4
+SRV-2025-00376,2025-04-01,Done,Bisnis/Kantor,Split Standard,1.0,10,Cuci Rutin / Berdebu,1,0,CUCI SEMI OVER HOUL,160,718000,5
+SRV-2025-01022,2025-04-01,Done,Rumah Tangga,Split Inverter,1.5,2,Bocor Air / Menetes,0,0,PENGECEKAN KEBOCORAN FREON RINGAN,70,100000,5
+SRV-2025-00431,2025-04-01,Done,Rumah Tangga,Split Standard,1.5,8,AC Mati Total / Error,1,0,PERGANTIAN KAPASITOR,88,302000,5
+SRV-2025-00583,2025-04-02,Done,Rumah Tangga,Split Standard,0.5,10,Suara Berisik / Bau,1,0,CUCI SEMI OVER HOUL,187,1203000,5
+SRV-2025-00075,2025-04-02,Done,Rumah Tangga,Split Inverter,1.5,11,Suara Berisik / Bau,1,0,CUCI SEMI OVER HOUL,169,733000,5
+SRV-2025-00642,2025-04-02,Done,Rumah Tangga,Split Standard,1.0,2,Bocor Air / Menetes,0,0,PENGECEKAN KEBOCORAN FREON RINGAN,58,100000,5
+SRV-2025-00256,2025-04-02,Done,Bisnis/Kantor,Split Inverter,0.75,1,Suara Berisik / Bau,0,0,CUCI FOAM/SABUN,81,152000,5
+SRV-2025-00496,2025-04-03,Done,Bisnis/Kantor,Split Inverter,1.0,6,AC Mati Total / Error,1,0,PERGANTIAN KAPASITOR,100,299000,5
+SRV-2025-00448,2025-04-03,Done,Bisnis/Kantor,Split Standard,0.75,2,Cuci Rutin / Berdebu,0,0,CUCI BIASA,49,95000,5
+SRV-2025-00636,2025-04-03,Done,Bisnis/Kantor,Split Standard,2.0,11,Cuci Rutin / Berdebu,1,0,CUCI SEMI OVER HOUL,172,740000,5
+SRV-2025-00285,2025-04-04,Done,Rumah Tangga,Standing Floor,5.0,1,Suara Berisik / Bau,0,0,CUCI FOAM/SABUN,103,149000,5
+SRV-2025-00185,2025-04-04,Done,Rumah Tangga,Split Standard,1.0,7,Suara Berisik / Bau,0,0,CUCI SEMI OVER HOUL,103,197000,4
+SRV-2025-00995,2025-04-04,Done,Rumah Tangga,Split Standard,2.0,4,Cuci Rutin / Berdebu,0,0,CUCI FOAM/SABUN,79,149000,5
+SRV-2025-01143,2025-04-05,Batal,Bisnis/Kantor,Cassette,3.0,7,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,89,111000,4
+SRV-2025-00495,2025-04-05,Done,Rumah Tangga,Split Standard,1.5,4,Cuci Rutin / Berdebu,0,0,CUCI FOAM/SABUN,70,148000,4
+SRV-2025-00232,2025-04-07,Done,Bisnis/Kantor,Split Standard,1.0,8,AC Kurang Dingin,0,0,CUCI SEMI OVER HOUL,99,247000,5
+SRV-2025-00148,2025-04-07,Done,Bisnis/Kantor,Split Standard,1.5,8,AC Mati Total / Error,1,0,PERGANTIAN KAPASITOR,90,302000,4
+SRV-2025-00372,2025-04-07,Done,Rumah Tangga,Split Standard,1.0,11,Bocor Air / Menetes,1,1,PENGECEKAN KEBOCORAN FREON BERAT,201,1196000,5
+SRV-2025-01002,2025-04-07,Done,Bisnis/Kantor,Cassette,2.0,11,AC Mati Total / Error,1,0,PERGANTIAN KAPASITOR,151,651000,5
+SRV-2025-00709,2025-04-07,Done,Rumah Tangga,Split Inverter,2.0,5,Cuci Rutin / Berdebu,0,0,CUCI FOAM/SABUN,91,148000,5
+SRV-2025-00933,2025-04-07,Done,Rumah Tangga,Split Standard,0.5,10,AC Mati Total / Error,1,0,PERGANTIAN KAPASITOR,147,1151000,5
+SRV-2025-00343,2025-04-07,Done,Rumah Tangga,Split Standard,1.5,0,AC Mati Total / Error,0,0,PENGECEKAN BERAT,61,102000,5
+SRV-2025-00536,2025-04-08,Done,Rumah Tangga,Split Standard,1.0,1,Cuci Rutin / Berdebu,0,0,CUCI BIASA,48,74000,5
+SRV-2025-01013,2025-04-08,Done,Rumah Tangga,Split Standard,1.5,4,AC Mati Total / Error,1,0,PERGANTIAN KAPASITOR,91,299000,5
+SRV-2025-00649,2025-04-08,Done,Bisnis/Kantor,Cassette,3.0,11,AC Kurang Dingin,1,0,CUCI SEMI OVER HOUL,192,746000,5
+SRV-2025-00489,2025-04-08,Done,Bisnis/Kantor,Split Inverter,0.75,8,Cuci Rutin / Berdebu,0,0,CUCI SEMI OVER HOUL,108,248000,4
+SRV-2025-00074,2025-04-09,Done,Rumah Tangga,Split Standard,2.0,3,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,73,111000,5
+SRV-2025-00374,2025-04-09,Done,Rumah Tangga,Split Standard,2.0,8,AC Kurang Dingin,0,0,CUCI SEMI OVER HOUL,111,233000,4
+SRV-2025-00910,2025-04-09,Done,Rumah Tangga,Split Standard,1.0,3,Cuci Rutin / Berdebu,0,0,CUCI FOAM/SABUN,67,113000,4
+SRV-2025-00450,2025-04-10,Done,Bisnis/Kantor,Split Inverter,1.5,2,Suara Berisik / Bau,0,0,CUCI FOAM/SABUN,79,148000,5
+SRV-2025-00591,2025-04-10,Done,Rumah Tangga,Split Standard,0.5,10,AC Kurang Dingin,1,0,CUCI SEMI OVER HOUL,191,1202000,3
+SRV-2025-00484,2025-04-10,Done,Rumah Tangga,Split Inverter,1.5,11,Bocor Air / Menetes,1,1,PENGECEKAN KEBOCORAN FREON BERAT,209,1198000,5
+SRV-2025-00885,2025-04-11,Done,Rumah Tangga,Split Standard,0.75,1,Cuci Rutin / Berdebu,0,0,CUCI BIASA,51,75000,5
+SRV-2025-00996,2025-04-12,Done,Rumah Tangga,Split Standard,1.0,10,Bocor Air / Menetes,1,1,PENGECEKAN KEBOCORAN FREON BERAT,170,694000,5
+SRV-2025-00083,2025-04-12,Done,Rumah Tangga,Split Standard,1.0,11,AC Kurang Dingin,1,0,CUCI SEMI OVER HOUL,159,722000,4
+SRV-2025-00665,2025-04-12,Done,Bisnis/Kantor,Split Standard,0.5,1,Cuci Rutin / Berdebu,0,0,CUCI BIASA,51,110000,5
+SRV-2025-00997,2025-04-12,Done,Rumah Tangga,Split Standard,1.0,0,Cuci Rutin / Berdebu,0,0,CUCI BIASA,49,110000,4
+SRV-2025-00723,2025-04-12,Done,Rumah Tangga,Split Standard,1.0,6,AC Mati Total / Error,1,0,PERGANTIAN KAPASITOR,88,301000,5
+SRV-2025-00213,2025-04-13,Done,Rumah Tangga,Split Standard,0.5,8,Cuci Rutin / Berdebu,0,0,CUCI SEMI OVER HOUL,100,221000,5
+SRV-2025-00758,2025-04-13,Done,Rumah Tangga,Split Inverter,0.75,12,Cuci Rutin / Berdebu,1,0,CUCI SEMI OVER HOUL,198,1202000,5
+SRV-2025-01134,2025-04-13,Diproses,Rumah Tangga,Split Standard,1.5,4,Cuci Rutin / Berdebu,0,0,CUCI FOAM/SABUN,69,151000,4
+SRV-2025-00867,2025-04-14,Done,Rumah Tangga,Split Standard,1.5,8,Cuci Rutin / Berdebu,0,0,CUCI SEMI OVER HOUL,98,239000,5
+SRV-2025-00898,2025-04-14,Done,Rumah Tangga,Split Inverter,2.0,2,Suara Berisik / Bau,0,0,CUCI FOAM/SABUN,91,151000,4
+SRV-2025-00654,2025-04-14,Done,Rumah Tangga,Split Inverter,1.0,9,Cuci Rutin / Berdebu,0,0,CUCI SEMI OVER HOUL,111,197000,4
+SRV-2025-00476,2025-04-15,Done,Rumah Tangga,Split Standard,1.5,6,Suara Berisik / Bau,0,0,CUCI SEMI OVER HOUL,102,231000,5
+SRV-2025-01038,2025-04-15,Done,Bisnis/Kantor,Split Standard,1.5,12,AC Mati Total / Error,1,0,PERGANTIAN KAPASITOR,118,651000,5
+SRV-2025-00764,2025-04-15,Done,Rumah Tangga,Split Standard,2.0,8,AC Kurang Dingin,0,0,CUCI SEMI OVER HOUL,110,243000,5
+SRV-2025-00922,2025-04-15,Done,Rumah Tangga,Split Standard,0.5,10,Cuci Rutin / Berdebu,1,0,CUCI SEMI OVER HOUL,161,697000,5
+SRV-2025-00138,2025-04-15,Done,Rumah Tangga,Standing Floor,3.0,8,Suara Berisik / Bau,0,0,CUCI SEMI OVER HOUL,135,226000,4
+SRV-2025-00239,2025-04-15,Done,Bisnis/Kantor,Cassette,3.0,6,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,90,110000,5
+SRV-2025-00242,2025-04-15,Done,Rumah Tangga,Split Standard,2.0,1,AC Mati Total / Error,0,0,PENGECEKAN BERAT,72,102000,5
+SRV-2025-00378,2025-04-16,Done,Rumah Tangga,Split Inverter,0.75,2,Suara Berisik / Bau,0,0,CUCI FOAM/SABUN,82,117000,5
+SRV-2025-00737,2025-04-16,Done,Rumah Tangga,Split Standard,1.0,9,AC Kurang Dingin,0,0,CUCI SEMI OVER HOUL,103,201000,5
+SRV-2025-00806,2025-04-16,Done,Rumah Tangga,Standing Floor,5.0,12,Cuci Rutin / Berdebu,1,0,CUCI SEMI OVER HOUL,193,730000,5
+SRV-2025-01175,2025-04-16,Batal,Rumah Tangga,Split Standard,1.5,6,Bocor Air / Menetes,0,0,PENGECEKAN KEBOCORAN FREON RINGAN,60,101000,4
+SRV-2025-01094,2025-04-16,Batal,Rumah Tangga,Split Standard,0.75,3,Suara Berisik / Bau,0,0,CUCI FOAM/SABUN,67,117000,4
+SRV-2025-00225,2025-04-16,Done,Rumah Tangga,Standing Floor,5.0,2,Cuci Rutin / Berdebu,0,0,CUCI BIASA,85,101000,5
+SRV-2025-00897,2025-04-16,Done,Rumah Tangga,Split Inverter,2.0,7,AC Mati Total / Error,1,0,PERGANTIAN KAPASITOR,113,299000,5
+SRV-2025-00325,2025-04-16,Done,Rumah Tangga,Split Standard,1.0,0,AC Mati Total / Error,0,0,PENGECEKAN BERAT,62,101000,5
+SRV-2025-00880,2025-04-17,Done,Bisnis/Kantor,Split Standard,1.0,9,AC Kurang Dingin,0,0,CUCI SEMI OVER HOUL,101,224000,5
+SRV-2025-01157,2025-04-17,Batal,Bisnis/Kantor,Standing Floor,5.0,1,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,97,110000,4
+SRV-2025-00802,2025-04-18,Done,Rumah Tangga,Split Standard,0.75,9,Bocor Air / Menetes,0,1,PENGECEKAN KEBOCORAN FREON BERAT,110,197000,5
+SRV-2025-00679,2025-04-18,Done,Rumah Tangga,Split Standard,1.0,3,Bocor Air / Menetes,0,0,PENGECEKAN KEBOCORAN FREON RINGAN,62,101000,4
+SRV-2025-00189,2025-04-18,Done,Rumah Tangga,Standing Floor,2.0,0,Cuci Rutin / Berdebu,0,0,CUCI BIASA,88,102000,5
+SRV-2025-00842,2025-04-19,Done,Rumah Tangga,Split Standard,1.0,4,Suara Berisik / Bau,0,0,CUCI FOAM/SABUN,70,117000,3
+SRV-2025-00651,2025-04-19,Done,Bisnis/Kantor,Cassette,1.5,5,Cuci Rutin / Berdebu,0,0,CUCI FOAM/SABUN,87,152000,5
+SRV-2025-00447,2025-04-19,Done,Rumah Tangga,Standing Floor,5.0,6,Bocor Air / Menetes,0,0,PENGECEKAN KEBOCORAN FREON RINGAN,97,99000,4
+SRV-2025-00017,2025-04-19,Done,Rumah Tangga,Split Standard,2.0,7,Bocor Air / Menetes,0,1,PENGECEKAN KEBOCORAN FREON BERAT,123,194000,5
+SRV-2025-00119,2025-04-19,Done,Rumah Tangga,Split Standard,1.0,4,Cuci Rutin / Berdebu,0,0,CUCI FOAM/SABUN,73,117000,5
+SRV-2025-00655,2025-04-20,Done,Bisnis/Kantor,Split Inverter,2.0,5,Cuci Rutin / Berdebu,0,0,CUCI FOAM/SABUN,88,150000,5
+SRV-2025-00020,2025-04-20,Done,Rumah Tangga,Split Standard,0.5,0,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,59,90000,5
+SRV-2025-01097,2025-04-21,Batal,Rumah Tangga,Split Inverter,0.75,1,Cuci Rutin / Berdebu,0,0,CUCI BIASA,58,75000,4
+SRV-2025-00499,2025-04-21,Done,Rumah Tangga,Split Inverter,1.5,4,Bocor Air / Menetes,0,0,PENGECEKAN KEBOCORAN FREON RINGAN,72,100000,5
+SRV-2025-00670,2025-04-21,Done,Rumah Tangga,Standing Floor,2.0,9,Bocor Air / Menetes,0,1,PENGECEKAN KEBOCORAN FREON BERAT,148,193000,5
+SRV-2025-00223,2025-04-22,Done,Rumah Tangga,Split Standard,1.0,2,Bocor Air / Menetes,0,0,PENGECEKAN KEBOCORAN FREON RINGAN,61,100000,3
+SRV-2025-00227,2025-04-22,Done,Rumah Tangga,Split Inverter,2.0,10,AC Mati Total / Error,1,0,PERGANTIAN KAPASITOR,143,649000,5
+SRV-2025-00902,2025-04-22,Done,Bisnis/Kantor,Cassette,1.5,2,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,82,110000,4
+SRV-2025-00434,2025-04-23,Done,Rumah Tangga,Standing Floor,5.0,4,Bocor Air / Menetes,0,0,PENGECEKAN KEBOCORAN FREON RINGAN,97,98000,5
+SRV-2025-00666,2025-04-23,Done,Rumah Tangga,Split Standard,0.5,5,Cuci Rutin / Berdebu,0,0,CUCI FOAM/SABUN,70,114000,4
+SRV-2025-00487,2025-04-23,Done,Rumah Tangga,Split Inverter,2.0,9,Cuci Rutin / Berdebu,0,0,CUCI SEMI OVER HOUL,117,236000,5
+SRV-2025-01019,2025-04-23,Done,Rumah Tangga,Split Standard,1.0,9,AC Kurang Dingin,0,0,CUCI SEMI OVER HOUL,102,204000,3
+SRV-2025-00848,2025-04-24,Done,Rumah Tangga,Split Inverter,1.0,12,AC Mati Total / Error,1,0,PERGANTIAN KAPASITOR,128,650000,5
+SRV-2025-00492,2025-04-24,Done,Rumah Tangga,Standing Floor,3.0,7,Suara Berisik / Bau,0,0,CUCI SEMI OVER HOUL,138,230000,4
+SRV-2025-00849,2025-04-24,Done,Rumah Tangga,Split Standard,2.0,11,AC Kurang Dingin,1,0,CUCI SEMI OVER HOUL,172,733000,5
+SRV-2025-00435,2025-04-24,Done,Rumah Tangga,Split Inverter,0.75,12,Bocor Air / Menetes,1,1,PENGECEKAN KEBOCORAN FREON BERAT,210,1195000,5
+SRV-2025-00541,2025-04-24,Done,Rumah Tangga,Split Standard,1.0,9,Cuci Rutin / Berdebu,0,0,CUCI SEMI OVER HOUL,99,204000,5
+SRV-2025-00222,2025-04-24,Done,Bisnis/Kantor,Split Standard,2.0,12,AC Kurang Dingin,1,0,CUCI SEMI OVER HOUL,169,741000,5
+SRV-2025-00854,2025-04-25,Done,Rumah Tangga,Split Inverter,2.0,4,Cuci Rutin / Berdebu,0,0,CUCI FOAM/SABUN,91,150000,3
+SRV-2025-00412,2025-04-25,Done,Bisnis/Kantor,Cassette,1.5,12,Bocor Air / Menetes,1,1,PENGECEKAN KEBOCORAN FREON BERAT,189,693000,5
+SRV-2025-00761,2025-04-25,Done,Rumah Tangga,Split Standard,0.5,6,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,60,90000,3
+SRV-2025-00606,2025-04-25,Done,Bisnis/Kantor,Cassette,2.0,4,Suara Berisik / Bau,0,0,CUCI FOAM/SABUN,100,151000,5
+SRV-2025-00186,2025-04-26,Done,Rumah Tangga,Split Inverter,0.75,1,Bocor Air / Menetes,0,0,PENGECEKAN KEBOCORAN FREON RINGAN,68,99000,5
+SRV-2025-00739,2025-04-26,Done,Rumah Tangga,Split Inverter,1.0,4,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,71,90000,5
+SRV-2025-00018,2025-04-26,Done,Rumah Tangga,Split Standard,1.0,10,Suara Berisik / Bau,1,0,CUCI SEMI OVER HOUL,190,1203000,5
+SRV-2025-00510,2025-04-27,Done,Bisnis/Kantor,Standing Floor,3.0,8,Suara Berisik / Bau,0,0,CUCI SEMI OVER HOUL,134,240000,5
+SRV-2025-00507,2025-04-28,Done,Bisnis/Kantor,Split Standard,0.5,1,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,62,89000,4
+SRV-2025-00869,2025-04-28,Done,Rumah Tangga,Split Standard,0.5,7,AC Mati Total / Error,1,0,PERGANTIAN KAPASITOR,87,300000,5
+SRV-2025-01152,2025-04-29,Batal,Rumah Tangga,Split Standard,0.5,11,Cuci Rutin / Berdebu,1,0,CUCI SEMI OVER HOUL,160,701000,4
+SRV-2025-00685,2025-04-29,Done,Bisnis/Kantor,Split Inverter,2.0,7,AC Mati Total / Error,1,0,PERGANTIAN KAPASITOR,108,297000,5
+SRV-2025-00302,2025-04-30,Done,Rumah Tangga,Split Standard,1.0,1,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,62,89000,5
+SRV-2025-00768,2025-05-01,Done,Rumah Tangga,Split Inverter,2.0,11,Suara Berisik / Bau,1,0,CUCI SEMI OVER HOUL,177,726000,5
+SRV-2025-01173,2025-05-01,Diproses,Rumah Tangga,Split Standard,2.0,8,Cuci Rutin / Berdebu,0,0,CUCI SEMI OVER HOUL,113,229000,4
+SRV-2025-00363,2025-05-01,Done,Rumah Tangga,Split Inverter,0.75,6,Bocor Air / Menetes,0,0,PENGECEKAN KEBOCORAN FREON RINGAN,72,102000,4
+SRV-2025-00999,2025-05-02,Done,Bisnis/Kantor,Cassette,1.5,1,AC Mati Total / Error,0,0,PENGECEKAN BERAT,79,99000,5
+SRV-2025-00754,2025-05-02,Done,Rumah Tangga,Split Inverter,2.0,4,Suara Berisik / Bau,0,0,CUCI FOAM/SABUN,92,152000,5
+SRV-2025-00038,2025-05-02,Done,Rumah Tangga,Split Standard,2.0,1,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,72,111000,5
+SRV-2025-00342,2025-05-02,Done,Rumah Tangga,Split Inverter,0.75,12,Cuci Rutin / Berdebu,1,0,CUCI SEMI OVER HOUL,203,1224000,5
+SRV-2025-00182,2025-05-02,Done,Rumah Tangga,Split Standard,0.75,11,AC Mati Total / Error,1,0,PERGANTIAN KAPASITOR,147,1150000,3
+SRV-2025-01101,2025-05-02,Batal,Bisnis/Kantor,Cassette,2.0,6,Cuci Rutin / Berdebu,0,0,CUCI SEMI OVER HOUL,131,250000,4
+SRV-2025-00753,2025-05-03,Done,Rumah Tangga,Split Inverter,1.5,4,Cuci Rutin / Berdebu,0,0,CUCI FOAM/SABUN,82,152000,4
+SRV-2025-00309,2025-05-03,Done,Rumah Tangga,Split Standard,2.0,4,Cuci Rutin / Berdebu,0,0,CUCI FOAM/SABUN,79,151000,5
+SRV-2025-00062,2025-05-03,Done,Rumah Tangga,Split Standard,2.0,0,AC Mati Total / Error,0,0,PENGECEKAN BERAT,68,102000,4
+SRV-2025-00837,2025-05-03,Done,Rumah Tangga,Split Standard,0.75,6,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,63,90000,4
+SRV-2025-00530,2025-05-03,Done,Rumah Tangga,Split Inverter,0.75,12,Suara Berisik / Bau,1,0,CUCI SEMI OVER HOUL,171,723000,3
+SRV-2025-00874,2025-05-03,Done,Rumah Tangga,Split Standard,2.0,2,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,68,110000,5
+SRV-2025-00659,2025-05-03,Done,Bisnis/Kantor,Split Standard,2.0,2,Cuci Rutin / Berdebu,0,0,CUCI BIASA,61,121000,5
+SRV-2025-00071,2025-05-04,Done,Rumah Tangga,Split Inverter,0.75,8,Cuci Rutin / Berdebu,0,0,CUCI SEMI OVER HOUL,110,198000,5
+SRV-2025-00195,2025-05-04,Done,Bisnis/Kantor,Split Standard,1.0,7,Cuci Rutin / Berdebu,0,0,CUCI SEMI OVER HOUL,101,254000,5
+SRV-2025-00341,2025-05-04,Done,Rumah Tangga,Split Standard,1.0,8,AC Kurang Dingin,0,0,CUCI SEMI OVER HOUL,97,204000,5
+SRV-2025-00257,2025-05-04,Done,Rumah Tangga,Split Standard,0.75,9,Cuci Rutin / Berdebu,0,0,CUCI SEMI OVER HOUL,99,224000,5
+SRV-2025-00251,2025-05-04,Done,Rumah Tangga,Split Standard,1.5,11,Suara Berisik / Bau,1,0,CUCI SEMI OVER HOUL,157,736000,5
+SRV-2025-00486,2025-05-05,Done,Rumah Tangga,Split Standard,1.5,4,Bocor Air / Menetes,0,0,PENGECEKAN KEBOCORAN FREON RINGAN,60,101000,5
+SRV-2025-00917,2025-05-05,Done,Rumah Tangga,Split Inverter,0.75,3,Cuci Rutin / Berdebu,0,0,CUCI FOAM/SABUN,82,114000,5
+SRV-2025-00323,2025-05-05,Done,Rumah Tangga,Split Standard,1.5,7,Cuci Rutin / Berdebu,0,0,CUCI SEMI OVER HOUL,101,227000,4
+SRV-2025-00734,2025-05-06,Done,Rumah Tangga,Split Standard,1.0,1,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,60,91000,5
+SRV-2025-01036,2025-05-06,Done,Rumah Tangga,Split Standard,1.0,6,Bocor Air / Menetes,0,0,PENGECEKAN KEBOCORAN FREON RINGAN,62,100000,5
+SRV-2025-01001,2025-05-07,Done,Bisnis/Kantor,Cassette,3.0,2,AC Mati Total / Error,0,0,PENGECEKAN BERAT,89,99000,3
+SRV-2025-00857,2025-05-07,Done,Rumah Tangga,Split Standard,1.0,6,AC Mati Total / Error,1,0,PERGANTIAN KAPASITOR,92,301000,3
+SRV-2025-00219,2025-05-08,Done,Bisnis/Kantor,Split Inverter,1.5,1,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,68,109000,5
+SRV-2025-00023,2025-05-08,Done,Rumah Tangga,Split Standard,0.75,3,Cuci Rutin / Berdebu,0,0,CUCI FOAM/SABUN,68,128000,5
+SRV-2025-00900,2025-05-08,Done,Rumah Tangga,Split Standard,1.0,10,Bocor Air / Menetes,1,1,PENGECEKAN KEBOCORAN FREON BERAT,203,1194000,4
+SRV-2025-00039,2025-05-08,Done,Rumah Tangga,Split Standard,1.0,0,Cuci Rutin / Berdebu,0,0,CUCI BIASA,50,76000,3
+SRV-2025-00513,2025-05-08,Done,Rumah Tangga,Standing Floor,2.0,12,Cuci Rutin / Berdebu,1,0,CUCI SEMI OVER HOUL,196,727000,5
+SRV-2025-00920,2025-05-08,Done,Rumah Tangga,Split Standard,0.75,11,AC Kurang Dingin,1,0,CUCI SEMI OVER HOUL,157,698000,4
+SRV-2025-00086,2025-05-09,Done,Rumah Tangga,Split Inverter,2.0,7,Cuci Rutin / Berdebu,0,0,CUCI SEMI OVER HOUL,122,234000,5
+SRV-2025-00441,2025-05-09,Done,Rumah Tangga,Split Standard,0.5,7,AC Mati Total / Error,1,0,PERGANTIAN KAPASITOR,87,297000,5
+SRV-2025-00073,2025-05-09,Done,Rumah Tangga,Split Inverter,1.5,6,AC Mati Total / Error,1,0,PERGANTIAN KAPASITOR,100,299000,5
+SRV-2025-00663,2025-05-09,Done,Bisnis/Kantor,Cassette,1.5,10,Cuci Rutin / Berdebu,1,0,CUCI SEMI OVER HOUL,179,751000,5
+SRV-2025-00380,2025-05-10,Done,Rumah Tangga,Split Standard,1.5,12,AC Kurang Dingin,1,0,CUCI SEMI OVER HOUL,193,1234000,5
+SRV-2025-01011,2025-05-10,Done,Bisnis/Kantor,Cassette,3.0,11,Cuci Rutin / Berdebu,1,0,CUCI SEMI OVER HOUL,190,746000,5
+SRV-2025-00751,2025-05-11,Done,Bisnis/Kantor,Cassette,2.0,3,Cuci Rutin / Berdebu,0,0,CUCI FOAM/SABUN,99,148000,5
+SRV-2025-00128,2025-05-11,Done,Rumah Tangga,Split Inverter,1.5,7,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,69,111000,5
+SRV-2025-00500,2025-05-12,Done,Rumah Tangga,Split Inverter,0.75,7,AC Mati Total / Error,1,0,PERGANTIAN KAPASITOR,99,299000,5
+SRV-2025-00217,2025-05-12,Done,Rumah Tangga,Split Inverter,2.0,4,Cuci Rutin / Berdebu,0,0,CUCI FOAM/SABUN,92,149000,5
+SRV-2025-01020,2025-05-12,Done,Rumah Tangga,Split Standard,1.0,0,Bocor Air / Menetes,0,0,PENGECEKAN KEBOCORAN FREON RINGAN,62,101000,5
+SRV-2025-00745,2025-05-12,Done,Bisnis/Kantor,Split Inverter,1.5,1,Suara Berisik / Bau,0,0,CUCI FOAM/SABUN,79,152000,4
+SRV-2025-00773,2025-05-14,Done,Rumah Tangga,Split Inverter,2.0,0,Cuci Rutin / Berdebu,0,0,CUCI BIASA,68,98000,5
+SRV-2025-01161,2025-05-15,Batal,Rumah Tangga,Split Inverter,1.5,6,Suara Berisik / Bau,0,0,CUCI SEMI OVER HOUL,107,230000,3
+SRV-2025-01060,2025-05-15,Batal,Rumah Tangga,Split Inverter,1.5,8,Suara Berisik / Bau,0,0,CUCI SEMI OVER HOUL,112,229000,4
+SRV-2025-00361,2025-05-15,Done,Bisnis/Kantor,Cassette,2.0,6,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,89,110000,5
+SRV-2025-00529,2025-05-15,Done,Rumah Tangga,Split Inverter,1.5,9,Bocor Air / Menetes,0,1,PENGECEKAN KEBOCORAN FREON BERAT,118,192000,5
+SRV-2025-00873,2025-05-15,Done,Rumah Tangga,Split Standard,2.0,2,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,67,109000,5
+SRV-2025-01033,2025-05-16,Done,Rumah Tangga,Split Standard,1.5,4,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,60,109000,5
+SRV-2025-00357,2025-05-16,Done,Rumah Tangga,Split Standard,0.5,5,Cuci Rutin / Berdebu,0,0,CUCI FOAM/SABUN,71,115000,4
+SRV-2025-01109,2025-05-16,Batal,Rumah Tangga,Standing Floor,3.0,10,Bocor Air / Menetes,1,1,PENGECEKAN KEBOCORAN FREON BERAT,207,694000,4
+SRV-2025-00042,2025-05-16,Done,Rumah Tangga,Split Inverter,2.0,10,Bocor Air / Menetes,1,1,PENGECEKAN KEBOCORAN FREON BERAT,189,693000,5
+SRV-2025-00007,2025-05-17,Done,Rumah Tangga,Split Standard,1.0,4,Bocor Air / Menetes,0,0,PENGECEKAN KEBOCORAN FREON RINGAN,59,99000,5
+SRV-2025-00535,2025-05-17,Done,Bisnis/Kantor,Cassette,2.0,8,AC Mati Total / Error,1,0,PERGANTIAN KAPASITOR,138,502000,3
+SRV-2025-00940,2025-05-17,Done,Rumah Tangga,Split Standard,1.5,3,Bocor Air / Menetes,0,0,PENGECEKAN KEBOCORAN FREON RINGAN,57,101000,5
+SRV-2025-01079,2025-05-18,Diproses,Rumah Tangga,Split Inverter,2.0,10,AC Mati Total / Error,1,0,PERGANTIAN KAPASITOR,143,653000,4
+SRV-2025-00262,2025-05-19,Done,Rumah Tangga,Split Inverter,1.5,5,Cuci Rutin / Berdebu,0,0,CUCI FOAM/SABUN,79,147000,5
+SRV-2025-00676,2025-05-19,Done,Bisnis/Kantor,Cassette,3.0,1,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,87,110000,5
+SRV-2025-01115,2025-05-20,Batal,Rumah Tangga,Split Standard,1.0,3,Cuci Rutin / Berdebu,0,0,CUCI FOAM/SABUN,71,130000,4
+SRV-2025-00460,2025-05-21,Done,Bisnis/Kantor,Cassette,1.5,10,AC Kurang Dingin,1,0,CUCI SEMI OVER HOUL,181,752000,5
+SRV-2025-00390,2025-05-21,Done,Rumah Tangga,Split Standard,0.5,7,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,57,90000,5
+SRV-2025-00289,2025-05-21,Done,Bisnis/Kantor,Split Inverter,2.0,7,Cuci Rutin / Berdebu,0,0,CUCI SEMI OVER HOUL,123,251000,4
+SRV-2025-00250,2025-05-21,Done,Bisnis/Kantor,Split Standard,0.5,0,Bocor Air / Menetes,0,0,PENGECEKAN KEBOCORAN FREON RINGAN,57,100000,5
+SRV-2025-01103,2025-05-21,Batal,Rumah Tangga,Split Standard,2.0,0,Cuci Rutin / Berdebu,0,0,CUCI BIASA,63,133000,4
+SRV-2025-00301,2025-05-21,Done,Rumah Tangga,Split Inverter,2.0,0,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,78,111000,4
+SRV-2025-00852,2025-05-21,Done,Rumah Tangga,Split Standard,1.5,2,AC Mati Total / Error,0,0,PENGECEKAN BERAT,61,99000,3
+SRV-2025-00566,2025-05-21,Done,Rumah Tangga,Split Standard,1.0,6,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,63,90000,3
+SRV-2025-00640,2025-05-22,Done,Rumah Tangga,Split Standard,2.0,2,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,67,110000,5
+SRV-2025-00984,2025-05-22,Done,Rumah Tangga,Standing Floor,3.0,11,Bocor Air / Menetes,1,1,PENGECEKAN KEBOCORAN FREON BERAT,204,695000,4
+SRV-2025-00382,2025-05-22,Done,Rumah Tangga,Split Standard,2.0,1,Bocor Air / Menetes,0,0,PENGECEKAN KEBOCORAN FREON RINGAN,69,99000,5
+SRV-2025-00295,2025-05-22,Done,Rumah Tangga,Standing Floor,3.0,8,Suara Berisik / Bau,0,0,CUCI SEMI OVER HOUL,138,227000,3
+SRV-2025-00041,2025-05-23,Done,Rumah Tangga,Split Standard,0.75,3,Cuci Rutin / Berdebu,0,0,CUCI FOAM/SABUN,69,115000,3
+SRV-2025-01099,2025-05-23,Diproses,Rumah Tangga,Split Standard,1.5,1,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,61,110000,4
+SRV-2025-00906,2025-05-23,Done,Bisnis/Kantor,Split Standard,0.5,1,Bocor Air / Menetes,0,0,PENGECEKAN KEBOCORAN FREON RINGAN,60,99000,5
+SRV-2025-00628,2025-05-23,Done,Rumah Tangga,Split Standard,2.0,9,Cuci Rutin / Berdebu,0,0,CUCI SEMI OVER HOUL,108,230000,5
+SRV-2025-00070,2025-05-24,Done,Rumah Tangga,Split Standard,1.0,5,Cuci Rutin / Berdebu,0,0,CUCI FOAM/SABUN,73,129000,5
+SRV-2025-00531,2025-05-25,Done,Rumah Tangga,Split Standard,2.0,8,AC Kurang Dingin,0,0,CUCI SEMI OVER HOUL,110,230000,4
+SRV-2025-01087,2025-05-25,Diproses,Rumah Tangga,Split Standard,0.75,10,Cuci Rutin / Berdebu,1,0,CUCI SEMI OVER HOUL,161,700000,4
+SRV-2025-00708,2025-05-25,Done,Rumah Tangga,Split Standard,0.5,8,Suara Berisik / Bau,0,0,CUCI SEMI OVER HOUL,97,203000,5
+SRV-2025-00765,2025-05-25,Done,Rumah Tangga,Split Standard,1.0,11,Bocor Air / Menetes,1,1,PENGECEKAN KEBOCORAN FREON BERAT,168,695000,5
+SRV-2025-00658,2025-05-26,Done,Rumah Tangga,Split Standard,1.0,1,Cuci Rutin / Berdebu,0,0,CUCI BIASA,47,74000,4
+SRV-2025-00377,2025-05-26,Done,Bisnis/Kantor,Standing Floor,5.0,5,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,94,111000,4
+SRV-2025-00046,2025-05-27,Done,Rumah Tangga,Split Standard,1.0,10,AC Kurang Dingin,1,0,CUCI SEMI OVER HOUL,193,1199000,5
+SRV-2025-00688,2025-05-27,Done,Rumah Tangga,Split Standard,0.75,5,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,61,91000,4
+SRV-2025-00108,2025-05-27,Done,Rumah Tangga,Split Inverter,1.5,0,Suara Berisik / Bau,0,0,CUCI FOAM/SABUN,82,152000,5
+SRV-2025-00312,2025-05-27,Done,Rumah Tangga,Standing Floor,2.0,0,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,92,109000,4
+SRV-2025-00101,2025-05-28,Done,Bisnis/Kantor,Split Inverter,2.0,8,Cuci Rutin / Berdebu,0,0,CUCI SEMI OVER HOUL,122,236000,5
+SRV-2025-00105,2025-05-28,Done,Rumah Tangga,Split Standard,1.0,10,AC Kurang Dingin,1,0,CUCI SEMI OVER HOUL,193,1221000,5
+SRV-2025-00579,2025-05-28,Done,Rumah Tangga,Split Standard,0.75,2,AC Mati Total / Error,0,0,PENGECEKAN BERAT,59,100000,3
+SRV-2025-00208,2025-05-28,Done,Rumah Tangga,Standing Floor,3.0,3,Cuci Rutin / Berdebu,0,0,CUCI FOAM/SABUN,103,150000,3
+SRV-2025-00515,2025-05-29,Done,Rumah Tangga,Split Standard,2.0,11,Bocor Air / Menetes,1,1,PENGECEKAN KEBOCORAN FREON BERAT,207,1193000,5
+SRV-2025-01122,2025-05-29,Diproses,Rumah Tangga,Split Inverter,0.75,7,Cuci Rutin / Berdebu,0,0,CUCI SEMI OVER HOUL,113,217000,4
+SRV-2025-01145,2025-05-29,Diproses,Rumah Tangga,Split Standard,0.75,11,Suara Berisik / Bau,1,0,CUCI SEMI OVER HOUL,162,700000,4
+SRV-2025-00785,2025-05-29,Done,Rumah Tangga,Split Inverter,1.0,10,Suara Berisik / Bau,1,0,CUCI SEMI OVER HOUL,202,1200000,5
+SRV-2025-00294,2025-05-30,Done,Rumah Tangga,Split Standard,0.75,12,Cuci Rutin / Berdebu,1,0,CUCI SEMI OVER HOUL,188,1201000,5
+SRV-2025-00269,2025-05-30,Done,Rumah Tangga,Split Standard,1.0,9,AC Mati Total / Error,1,0,PERGANTIAN KAPASITOR,88,300000,3
+SRV-2025-00681,2025-05-30,Done,Bisnis/Kantor,Split Standard,1.5,1,Bocor Air / Menetes,0,0,PENGECEKAN KEBOCORAN FREON RINGAN,63,100000,5
+SRV-2025-00417,2025-05-30,Done,Bisnis/Kantor,Cassette,1.5,12,Suara Berisik / Bau,1,0,CUCI SEMI OVER HOUL,179,745000,3
+SRV-2025-00082,2025-05-30,Done,Rumah Tangga,Split Standard,1.5,1,Cuci Rutin / Berdebu,0,0,CUCI BIASA,52,100000,5
+SRV-2025-00271,2025-05-30,Done,Rumah Tangga,Standing Floor,5.0,2,Suara Berisik / Bau,0,0,CUCI FOAM/SABUN,105,153000,4
+SRV-2025-00005,2025-05-31,Done,Rumah Tangga,Split Standard,2.0,7,Bocor Air / Menetes,0,1,PENGECEKAN KEBOCORAN FREON BERAT,120,198000,5
+SRV-2025-00348,2025-05-31,Done,Bisnis/Kantor,Split Inverter,1.0,11,Bocor Air / Menetes,1,1,PENGECEKAN KEBOCORAN FREON BERAT,211,1193000,4
+SRV-2025-01096,2025-05-31,Batal,Rumah Tangga,Standing Floor,3.0,5,Suara Berisik / Bau,0,0,CUCI SEMI OVER HOUL,132,230000,4
+SRV-2025-00485,2025-05-31,Done,Bisnis/Kantor,Split Inverter,0.75,4,Cuci Rutin / Berdebu,0,0,CUCI FOAM/SABUN,81,150000,5
+SRV-2025-00403,2025-06-01,Done,Rumah Tangga,Split Standard,1.5,1,AC Mati Total / Error,0,0,PENGECEKAN BERAT,62,102000,5
+SRV-2025-00045,2025-06-01,Done,Rumah Tangga,Split Standard,2.0,4,Bocor Air / Menetes,0,0,PENGECEKAN KEBOCORAN FREON RINGAN,69,101000,5
+SRV-2025-01179,2025-06-01,Diproses,Bisnis/Kantor,Cassette,1.5,0,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,77,111000,3
+SRV-2025-00107,2025-06-01,Done,Rumah Tangga,Split Standard,1.0,7,Cuci Rutin / Berdebu,0,0,CUCI SEMI OVER HOUL,99,199000,5
+SRV-2025-00427,2025-06-01,Done,Rumah Tangga,Split Standard,1.0,12,AC Mati Total / Error,1,0,PERGANTIAN KAPASITOR,148,1151000,4
+SRV-2025-00669,2025-06-01,Done,Rumah Tangga,Split Standard,0.75,1,Bocor Air / Menetes,0,0,PENGECEKAN KEBOCORAN FREON RINGAN,63,100000,5
+SRV-2025-00111,2025-06-01,Done,Rumah Tangga,Split Standard,0.75,12,Bocor Air / Menetes,1,1,PENGECEKAN KEBOCORAN FREON BERAT,199,1197000,3
+SRV-2025-00748,2025-06-02,Done,Rumah Tangga,Split Standard,2.0,7,AC Mati Total / Error,1,0,PERGANTIAN KAPASITOR,97,297000,5
+SRV-2025-00231,2025-06-02,Done,Rumah Tangga,Split Standard,1.5,6,Bocor Air / Menetes,0,0,PENGECEKAN KEBOCORAN FREON RINGAN,58,101000,3
+SRV-2025-01068,2025-06-02,Batal,Bisnis/Kantor,Split Standard,0.75,10,AC Kurang Dingin,1,0,CUCI SEMI OVER HOUL,160,746000,3
+SRV-2025-00744,2025-06-03,Done,Rumah Tangga,Split Inverter,1.0,5,Bocor Air / Menetes,0,0,PENGECEKAN KEBOCORAN FREON RINGAN,72,99000,5
+SRV-2025-00584,2025-06-03,Done,Rumah Tangga,Split Standard,1.5,10,AC Mati Total / Error,1,0,PERGANTIAN KAPASITOR,149,1151000,4
+SRV-2025-00648,2025-06-03,Done,Rumah Tangga,Split Standard,1.0,12,AC Mati Total / Error,1,0,PERGANTIAN KAPASITOR,117,648000,4
+SRV-2025-00332,2025-06-03,Done,Rumah Tangga,Split Standard,0.75,1,AC Mati Total / Error,0,0,PENGECEKAN BERAT,60,102000,5
+SRV-2025-00707,2025-06-04,Done,Rumah Tangga,Split Standard,0.5,9,AC Mati Total / Error,1,0,PERGANTIAN KAPASITOR,93,300000,5
+SRV-2025-00701,2025-06-04,Done,Bisnis/Kantor,Standing Floor,2.0,3,Cuci Rutin / Berdebu,0,0,CUCI FOAM/SABUN,105,149000,5
+SRV-2025-00609,2025-06-04,Done,Rumah Tangga,Split Inverter,0.75,6,AC Mati Total / Error,1,0,PERGANTIAN KAPASITOR,102,299000,5
+SRV-2025-01010,2025-06-04,Done,Rumah Tangga,Split Standard,1.5,10,Cuci Rutin / Berdebu,1,0,CUCI SEMI OVER HOUL,187,1234000,4
+SRV-2025-00265,2025-06-04,Done,Rumah Tangga,Split Inverter,1.0,9,Bocor Air / Menetes,0,1,PENGECEKAN KEBOCORAN FREON BERAT,118,196000,5
+SRV-2025-00660,2025-06-04,Done,Rumah Tangga,Standing Floor,5.0,0,Suara Berisik / Bau,0,0,CUCI FOAM/SABUN,106,151000,4
+SRV-2025-00546,2025-06-06,Done,Bisnis/Kantor,Cassette,1.5,11,Suara Berisik / Bau,1,0,CUCI SEMI OVER HOUL,182,744000,4
+SRV-2025-00674,2025-06-06,Done,Bisnis/Kantor,Cassette,1.5,5,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,77,110000,5
+SRV-2025-00826,2025-06-06,Done,Rumah Tangga,Split Standard,1.0,0,AC Mati Total / Error,0,0,PENGECEKAN BERAT,61,99000,5
+SRV-2025-00612,2025-06-07,Done,Bisnis/Kantor,Cassette,3.0,9,Bocor Air / Menetes,0,1,PENGECEKAN KEBOCORAN FREON BERAT,143,195000,5
+SRV-2025-00015,2025-06-07,Done,Rumah Tangga,Split Standard,1.0,12,Cuci Rutin / Berdebu,1,0,CUCI SEMI OVER HOUL,187,1200000,3
+SRV-2025-00330,2025-06-07,Done,Rumah Tangga,Split Standard,1.0,7,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,59,89000,4
+SRV-2025-00697,2025-06-07,Done,Bisnis/Kantor,Cassette,3.0,6,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,89,110000,5
+SRV-2025-00477,2025-06-07,Done,Bisnis/Kantor,Split Standard,1.5,7,Cuci Rutin / Berdebu,0,0,CUCI SEMI OVER HOUL,100,251000,5
+SRV-2025-00653,2025-06-07,Done,Bisnis/Kantor,Standing Floor,2.0,3,AC Mati Total / Error,0,0,PENGECEKAN BERAT,93,99000,5
+SRV-2025-01027,2025-06-07,Done,Rumah Tangga,Split Inverter,1.5,11,Cuci Rutin / Berdebu,1,0,CUCI SEMI OVER HOUL,171,730000,3
+SRV-2025-00243,2025-06-07,Done,Bisnis/Kantor,Cassette,3.0,5,AC Mati Total / Error,1,0,PERGANTIAN KAPASITOR,136,499000,5
+SRV-2025-00313,2025-06-08,Done,Bisnis/Kantor,Split Inverter,2.0,1,Suara Berisik / Bau,0,0,CUCI FOAM/SABUN,88,150000,5
+SRV-2025-00782,2025-06-08,Done,Rumah Tangga,Split Standard,1.0,12,AC Kurang Dingin,1,0,CUCI SEMI OVER HOUL,160,697000,4
+SRV-2025-00048,2025-06-08,Done,Rumah Tangga,Split Standard,1.5,10,Suara Berisik / Bau,1,0,CUCI SEMI OVER HOUL,163,733000,5
+SRV-2025-01049,2025-06-08,Done,Rumah Tangga,Split Standard,1.0,2,Bocor Air / Menetes,0,0,PENGECEKAN KEBOCORAN FREON RINGAN,61,98000,5
+SRV-2025-00599,2025-06-09,Done,Rumah Tangga,Split Standard,1.0,0,Suara Berisik / Bau,0,0,CUCI FOAM/SABUN,67,114000,5
+SRV-2025-01111,2025-06-09,Batal,Rumah Tangga,Split Inverter,2.0,3,Bocor Air / Menetes,0,0,PENGECEKAN KEBOCORAN FREON RINGAN,83,99000,3
+SRV-2025-01141,2025-06-09,Diproses,Rumah Tangga,Split Standard,1.5,2,Bocor Air / Menetes,0,0,PENGECEKAN KEBOCORAN FREON RINGAN,62,99000,4
+SRV-2025-00322,2025-06-09,Done,Rumah Tangga,Split Inverter,0.75,2,Cuci Rutin / Berdebu,0,0,CUCI BIASA,57,76000,3
+SRV-2025-00521,2025-06-09,Done,Rumah Tangga,Split Standard,0.75,7,AC Mati Total / Error,1,0,PERGANTIAN KAPASITOR,88,300000,5
+SRV-2025-00813,2025-06-10,Done,Rumah Tangga,Standing Floor,2.0,10,AC Mati Total / Error,1,0,PERGANTIAN KAPASITOR,157,650000,3
+SRV-2025-00571,2025-06-10,Done,Bisnis/Kantor,Split Inverter,2.0,3,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,81,111000,4
+SRV-2025-00029,2025-06-10,Done,Rumah Tangga,Standing Floor,2.0,6,Suara Berisik / Bau,0,0,CUCI SEMI OVER HOUL,133,234000,5
+SRV-2025-00985,2025-06-10,Done,Bisnis/Kantor,Split Standard,2.0,3,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,69,111000,5
+SRV-2025-00558,2025-06-11,Done,Rumah Tangga,Split Standard,2.0,6,Cuci Rutin / Berdebu,0,0,CUCI SEMI OVER HOUL,112,240000,5
+SRV-2025-00170,2025-06-11,Done,Rumah Tangga,Split Standard,0.5,11,AC Mati Total / Error,1,0,PERGANTIAN KAPASITOR,117,649000,3
+SRV-2025-00565,2025-06-12,Done,Rumah Tangga,Split Inverter,1.0,10,Suara Berisik / Bau,1,0,CUCI SEMI OVER HOUL,201,1197000,4
+SRV-2025-00770,2025-06-12,Done,Rumah Tangga,Standing Floor,2.0,4,Cuci Rutin / Berdebu,0,0,CUCI FOAM/SABUN,105,153000,5
+SRV-2025-01070,2025-06-12,Diproses,Rumah Tangga,Standing Floor,3.0,0,Bocor Air / Menetes,0,0,PENGECEKAN KEBOCORAN FREON RINGAN,97,98000,4
+SRV-2025-00097,2025-06-12,Done,Bisnis/Kantor,Split Standard,1.0,3,AC Mati Total / Error,0,0,PENGECEKAN BERAT,58,100000,4
+SRV-2025-00600,2025-06-13,Done,Rumah Tangga,Standing Floor,3.0,10,Cuci Rutin / Berdebu,1,0,CUCI SEMI OVER HOUL,194,727000,5
+SRV-2025-00956,2025-06-13,Done,Bisnis/Kantor,Cassette,3.0,4,Cuci Rutin / Berdebu,0,0,CUCI FOAM/SABUN,103,151000,4
+SRV-2025-00354,2025-06-13,Done,Rumah Tangga,Split Inverter,1.0,2,Bocor Air / Menetes,0,0,PENGECEKAN KEBOCORAN FREON RINGAN,67,101000,5
+SRV-2025-00244,2025-06-13,Done,Rumah Tangga,Split Standard,1.5,7,Bocor Air / Menetes,0,1,PENGECEKAN KEBOCORAN FREON BERAT,112,197000,5
+SRV-2025-00345,2025-06-15,Done,Bisnis/Kantor,Cassette,2.0,9,Cuci Rutin / Berdebu,0,0,CUCI SEMI OVER HOUL,128,248000,3
+SRV-2025-01105,2025-06-15,Diproses,Bisnis/Kantor,Cassette,2.0,9,Cuci Rutin / Berdebu,0,0,CUCI SEMI OVER HOUL,133,247000,4
+SRV-2025-00433,2025-06-15,Done,Rumah Tangga,Standing Floor,3.0,0,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,93,111000,5
+SRV-2025-00539,2025-06-15,Done,Bisnis/Kantor,Split Inverter,1.5,8,AC Kurang Dingin,0,0,CUCI SEMI OVER HOUL,112,249000,5
+SRV-2025-00891,2025-06-16,Done,Rumah Tangga,Split Standard,1.0,6,Suara Berisik / Bau,0,0,CUCI SEMI OVER HOUL,102,222000,5
+SRV-2025-00508,2025-06-16,Done,Rumah Tangga,Split Standard,1.0,10,Cuci Rutin / Berdebu,1,0,CUCI SEMI OVER HOUL,162,696000,5
+SRV-2025-00141,2025-06-16,Done,Bisnis/Kantor,Standing Floor,3.0,11,Suara Berisik / Bau,1,0,CUCI SEMI OVER HOUL,195,748000,5
+SRV-2025-00135,2025-06-16,Done,Rumah Tangga,Split Inverter,1.0,6,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,69,90000,5
+SRV-2025-00607,2025-06-16,Done,Rumah Tangga,Standing Floor,3.0,5,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,97,111000,5
+SRV-2025-00945,2025-06-16,Done,Bisnis/Kantor,Cassette,1.5,10,AC Kurang Dingin,1,0,CUCI SEMI OVER HOUL,183,751000,5
+SRV-2025-00760,2025-06-17,Done,Bisnis/Kantor,Split Inverter,2.0,7,AC Mati Total / Error,1,0,PERGANTIAN KAPASITOR,112,299000,5
+SRV-2025-00328,2025-06-17,Done,Rumah Tangga,Split Inverter,1.0,3,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,73,91000,5
+SRV-2025-01187,2025-06-17,Batal,Rumah Tangga,Split Standard,1.0,9,AC Kurang Dingin,0,0,CUCI SEMI OVER HOUL,100,216000,4
+SRV-2025-00060,2025-06-17,Done,Rumah Tangga,Split Inverter,1.0,7,Cuci Rutin / Berdebu,0,0,CUCI SEMI OVER HOUL,109,198000,5
+SRV-2025-00949,2025-06-17,Done,Rumah Tangga,Split Standard,0.75,2,AC Mati Total / Error,0,0,PENGECEKAN BERAT,62,98000,5
+SRV-2025-00911,2025-06-17,Done,Rumah Tangga,Split Standard,0.5,12,Suara Berisik / Bau,1,0,CUCI SEMI OVER HOUL,161,696000,5
+SRV-2025-00259,2025-06-17,Done,Rumah Tangga,Split Standard,1.0,3,Cuci Rutin / Berdebu,0,0,CUCI FOAM/SABUN,71,115000,4
+SRV-2025-00862,2025-06-18,Done,Bisnis/Kantor,Split Standard,1.0,9,Suara Berisik / Bau,0,0,CUCI SEMI OVER HOUL,102,248000,4
+SRV-2025-01191,2025-06-18,Batal,Rumah Tangga,Standing Floor,3.0,10,Bocor Air / Menetes,1,1,PENGECEKAN KEBOCORAN FREON BERAT,203,694000,3
+SRV-2025-00335,2025-06-19,Done,Rumah Tangga,Split Standard,0.5,1,Cuci Rutin / Berdebu,0,0,CUCI BIASA,47,111000,3
+SRV-2025-00593,2025-06-19,Done,Rumah Tangga,Split Inverter,2.0,11,Cuci Rutin / Berdebu,1,0,CUCI SEMI OVER HOUL,207,1231000,5
+SRV-2025-00088,2025-06-20,Done,Rumah Tangga,Split Standard,1.5,6,Suara Berisik / Bau,0,0,CUCI SEMI OVER HOUL,100,245000,5
+SRV-2025-00200,2025-06-20,Done,Rumah Tangga,Split Standard,0.75,9,Bocor Air / Menetes,0,1,PENGECEKAN KEBOCORAN FREON BERAT,107,195000,5
+SRV-2025-00641,2025-06-20,Done,Bisnis/Kantor,Split Inverter,1.5,2,AC Mati Total / Error,0,0,PENGECEKAN BERAT,67,99000,5
+SRV-2025-00915,2025-06-20,Done,Rumah Tangga,Split Standard,0.5,9,AC Kurang Dingin,0,0,CUCI SEMI OVER HOUL,103,222000,5
+SRV-2025-00589,2025-06-20,Done,Rumah Tangga,Split Standard,1.0,10,AC Mati Total / Error,1,0,PERGANTIAN KAPASITOR,120,652000,5
+SRV-2025-01048,2025-06-21,Done,Rumah Tangga,Split Standard,1.0,10,AC Kurang Dingin,1,0,CUCI SEMI OVER HOUL,187,1197000,5
+SRV-2025-00351,2025-06-21,Done,Rumah Tangga,Split Standard,1.0,2,Suara Berisik / Bau,0,0,CUCI FOAM/SABUN,72,116000,5
+SRV-2025-00054,2025-06-21,Done,Rumah Tangga,Split Inverter,2.0,10,Cuci Rutin / Berdebu,1,0,CUCI SEMI OVER HOUL,209,1226000,5
+SRV-2025-00699,2025-06-21,Done,Bisnis/Kantor,Cassette,3.0,9,Cuci Rutin / Berdebu,0,0,CUCI SEMI OVER HOUL,130,247000,4
+SRV-2025-00386,2025-06-21,Done,Rumah Tangga,Split Standard,0.5,7,Cuci Rutin / Berdebu,0,0,CUCI SEMI OVER HOUL,101,202000,4
+SRV-2025-01043,2025-06-22,Done,Bisnis/Kantor,Cassette,1.5,7,AC Mati Total / Error,1,0,PERGANTIAN KAPASITOR,127,501000,4
+SRV-2025-01197,2025-06-22,Batal,Bisnis/Kantor,Split Inverter,1.5,2,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,72,110000,4
+SRV-2025-00199,2025-06-23,Done,Bisnis/Kantor,Split Standard,1.0,9,Suara Berisik / Bau,0,0,CUCI SEMI OVER HOUL,97,217000,5
+SRV-2025-00150,2025-06-23,Done,Rumah Tangga,Split Standard,0.75,11,Bocor Air / Menetes,1,1,PENGECEKAN KEBOCORAN FREON BERAT,169,694000,5
+SRV-2025-00952,2025-06-24,Done,Bisnis/Kantor,Split Inverter,2.0,12,Cuci Rutin / Berdebu,1,0,CUCI SEMI OVER HOUL,207,1246000,5
+SRV-2025-00095,2025-06-24,Done,Rumah Tangga,Split Inverter,1.0,9,Bocor Air / Menetes,0,1,PENGECEKAN KEBOCORAN FREON BERAT,119,197000,3
+SRV-2025-00804,2025-06-24,Done,Rumah Tangga,Split Inverter,0.75,9,Cuci Rutin / Berdebu,0,0,CUCI SEMI OVER HOUL,110,200000,5
+SRV-2025-00610,2025-06-24,Done,Bisnis/Kantor,Split Inverter,2.0,3,Suara Berisik / Bau,0,0,CUCI FOAM/SABUN,90,150000,5
+SRV-2025-00066,2025-06-24,Done,Rumah Tangga,Standing Floor,2.0,5,Bocor Air / Menetes,0,0,PENGECEKAN KEBOCORAN FREON RINGAN,92,101000,5
+SRV-2025-00951,2025-06-25,Done,Bisnis/Kantor,Cassette,3.0,5,Cuci Rutin / Berdebu,0,0,CUCI FOAM/SABUN,101,152000,5
+SRV-2025-00503,2025-06-25,Done,Rumah Tangga,Split Standard,2.0,12,AC Kurang Dingin,1,0,CUCI SEMI OVER HOUL,197,1243000,5
+SRV-2025-00004,2025-06-26,Done,Rumah Tangga,Split Standard,0.75,3,AC Mati Total / Error,0,0,PENGECEKAN BERAT,60,98000,5
+SRV-2025-00424,2025-06-26,Done,Rumah Tangga,Split Inverter,1.5,11,AC Mati Total / Error,1,0,PERGANTIAN KAPASITOR,132,648000,5
+SRV-2025-00316,2025-06-27,Done,Rumah Tangga,Split Standard,2.0,11,Suara Berisik / Bau,1,0,CUCI SEMI OVER HOUL,168,726000,4
+SRV-2025-00798,2025-06-27,Done,Rumah Tangga,Split Inverter,0.75,4,Suara Berisik / Bau,0,0,CUCI FOAM/SABUN,77,132000,5
+SRV-2025-00258,2025-06-27,Done,Bisnis/Kantor,Split Standard,1.0,6,AC Mati Total / Error,1,0,PERGANTIAN KAPASITOR,92,298000,4
+SRV-2025-00410,2025-06-27,Done,Rumah Tangga,Split Standard,1.5,8,AC Mati Total / Error,1,0,PERGANTIAN KAPASITOR,92,300000,5
+SRV-2025-00230,2025-06-28,Done,Rumah Tangga,Split Inverter,2.0,6,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,82,110000,4
+SRV-2025-00930,2025-06-28,Done,Rumah Tangga,Split Inverter,0.75,1,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,70,89000,3
+SRV-2025-00582,2025-06-28,Done,Rumah Tangga,Split Standard,1.5,4,Suara Berisik / Bau,0,0,CUCI FOAM/SABUN,68,147000,5
+SRV-2025-00959,2025-06-28,Done,Bisnis/Kantor,Split Inverter,1.0,0,Bocor Air / Menetes,0,0,PENGECEKAN KEBOCORAN FREON RINGAN,72,99000,5
+SRV-2025-00528,2025-06-28,Done,Bisnis/Kantor,Split Standard,1.5,4,Bocor Air / Menetes,0,0,PENGECEKAN KEBOCORAN FREON RINGAN,61,100000,5
+SRV-2025-00608,2025-06-28,Done,Bisnis/Kantor,Split Standard,0.5,1,Bocor Air / Menetes,0,0,PENGECEKAN KEBOCORAN FREON RINGAN,60,99000,4
+SRV-2025-01062,2025-06-28,Batal,Rumah Tangga,Split Inverter,1.0,9,AC Kurang Dingin,0,0,CUCI SEMI OVER HOUL,113,198000,4
+SRV-2025-01123,2025-06-29,Batal,Rumah Tangga,Split Inverter,1.0,12,Cuci Rutin / Berdebu,1,0,CUCI SEMI OVER HOUL,172,698000,4
+SRV-2025-00133,2025-06-29,Done,Rumah Tangga,Standing Floor,5.0,11,AC Kurang Dingin,1,0,CUCI SEMI OVER HOUL,197,727000,3
+SRV-2025-00061,2025-06-29,Done,Rumah Tangga,Split Inverter,1.5,12,AC Kurang Dingin,1,0,CUCI SEMI OVER HOUL,172,730000,5
+SRV-2025-00552,2025-06-29,Done,Bisnis/Kantor,Split Inverter,1.5,3,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,67,110000,4
+SRV-2025-01005,2025-06-29,Done,Bisnis/Kantor,Cassette,3.0,6,Suara Berisik / Bau,0,0,CUCI SEMI OVER HOUL,129,248000,5
+SRV-2025-00146,2025-06-30,Done,Rumah Tangga,Split Standard,0.75,7,Cuci Rutin / Berdebu,0,0,CUCI SEMI OVER HOUL,99,219000,4
+SRV-2025-01074,2025-06-30,Batal,Rumah Tangga,Split Standard,1.0,8,Cuci Rutin / Berdebu,0,0,CUCI SEMI OVER HOUL,100,221000,4
+SRV-2025-00560,2025-06-30,Done,Rumah Tangga,Split Standard,1.5,4,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,58,110000,5
+SRV-2025-00732,2025-06-30,Done,Rumah Tangga,Split Inverter,0.75,6,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,70,90000,5
+SRV-2025-01192,2025-06-30,Batal,Rumah Tangga,Split Standard,0.75,7,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,60,90000,4
+SRV-2025-00993,2025-07-01,Done,Rumah Tangga,Standing Floor,3.0,5,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,94,109000,4
+SRV-2025-00718,2025-07-01,Done,Rumah Tangga,Split Inverter,2.0,5,AC Mati Total / Error,1,0,PERGANTIAN KAPASITOR,107,300000,5
+SRV-2025-00207,2025-07-01,Done,Rumah Tangga,Split Inverter,1.5,10,Bocor Air / Menetes,1,1,PENGECEKAN KEBOCORAN FREON BERAT,210,1198000,4
+SRV-2025-00890,2025-07-01,Done,Bisnis/Kantor,Split Standard,0.5,5,Cuci Rutin / Berdebu,0,0,CUCI FOAM/SABUN,69,132000,4
+SRV-2025-00171,2025-07-02,Done,Rumah Tangga,Split Inverter,2.0,8,Bocor Air / Menetes,0,1,PENGECEKAN KEBOCORAN FREON BERAT,132,192000,5
+SRV-2025-00490,2025-07-02,Done,Bisnis/Kantor,Cassette,1.5,11,Cuci Rutin / Berdebu,1,0,CUCI SEMI OVER HOUL,178,747000,3
+SRV-2025-00992,2025-07-02,Done,Rumah Tangga,Split Standard,2.0,8,Cuci Rutin / Berdebu,0,0,CUCI SEMI OVER HOUL,113,244000,5
+SRV-2025-01170,2025-07-02,Batal,Bisnis/Kantor,Cassette,3.0,1,Cuci Rutin / Berdebu,0,0,CUCI BIASA,78,122000,4
+SRV-2025-00298,2025-07-03,Done,Bisnis/Kantor,Split Standard,1.0,9,Cuci Rutin / Berdebu,0,0,CUCI SEMI OVER HOUL,100,216000,5
+SRV-2025-00037,2025-07-03,Done,Rumah Tangga,Split Inverter,1.0,0,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,73,91000,4
+SRV-2025-01156,2025-07-04,Diproses,Rumah Tangga,Split Standard,1.5,0,Suara Berisik / Bau,0,0,CUCI FOAM/SABUN,73,148000,3
+SRV-2025-00310,2025-07-04,Done,Bisnis/Kantor,Split Inverter,0.75,3,Bocor Air / Menetes,0,0,PENGECEKAN KEBOCORAN FREON RINGAN,71,100000,4
+SRV-2025-00452,2025-07-04,Done,Rumah Tangga,Split Inverter,1.0,0,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,72,91000,4
+SRV-2025-00771,2025-07-04,Done,Bisnis/Kantor,Cassette,2.0,1,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,90,111000,3
+SRV-2025-00696,2025-07-04,Done,Rumah Tangga,Split Inverter,2.0,3,Bocor Air / Menetes,0,0,PENGECEKAN KEBOCORAN FREON RINGAN,81,100000,3
+SRV-2025-01031,2025-07-04,Done,Bisnis/Kantor,Cassette,1.5,3,Cuci Rutin / Berdebu,0,0,CUCI FOAM/SABUN,91,149000,5
+SRV-2025-00710,2025-07-05,Done,Rumah Tangga,Split Inverter,2.0,1,Cuci Rutin / Berdebu,0,0,CUCI BIASA,70,102000,5
+SRV-2025-00807,2025-07-06,Done,Rumah Tangga,Split Standard,2.0,4,AC Mati Total / Error,1,0,PERGANTIAN KAPASITOR,100,302000,4
+SRV-2025-00451,2025-07-06,Done,Rumah Tangga,Split Inverter,2.0,5,Suara Berisik / Bau,0,0,CUCI SEMI OVER HOUL,118,232000,5
+SRV-2025-01073,2025-07-06,Diproses,Rumah Tangga,Standing Floor,3.0,3,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,97,111000,4
+SRV-2025-00346,2025-07-06,Done,Rumah Tangga,Split Standard,0.75,9,AC Mati Total / Error,1,0,PERGANTIAN KAPASITOR,93,302000,5
+SRV-2025-00416,2025-07-06,Done,Rumah Tangga,Split Standard,0.5,3,Bocor Air / Menetes,0,0,PENGECEKAN KEBOCORAN FREON RINGAN,61,100000,5
+SRV-2025-00971,2025-07-06,Done,Rumah Tangga,Split Standard,0.5,8,AC Kurang Dingin,0,0,CUCI SEMI OVER HOUL,97,197000,5
+SRV-2025-00647,2025-07-07,Done,Rumah Tangga,Standing Floor,5.0,5,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,97,110000,4
+SRV-2025-00297,2025-07-08,Done,Rumah Tangga,Split Inverter,2.0,7,Cuci Rutin / Berdebu,0,0,CUCI SEMI OVER HOUL,122,229000,5
+SRV-2025-00375,2025-07-08,Done,Rumah Tangga,Split Standard,0.75,0,Bocor Air / Menetes,0,0,PENGECEKAN KEBOCORAN FREON RINGAN,62,102000,5
+SRV-2025-00118,2025-07-08,Done,Rumah Tangga,Split Standard,2.0,5,Cuci Rutin / Berdebu,0,0,CUCI FOAM/SABUN,78,150000,4
+SRV-2025-00983,2025-07-09,Done,Rumah Tangga,Split Standard,0.75,6,Suara Berisik / Bau,0,0,CUCI SEMI OVER HOUL,102,196000,5
+SRV-2025-00675,2025-07-09,Done,Rumah Tangga,Split Inverter,0.75,7,Bocor Air / Menetes,0,1,PENGECEKAN KEBOCORAN FREON BERAT,120,197000,5
+SRV-2025-00616,2025-07-09,Done,Rumah Tangga,Split Standard,1.5,0,Suara Berisik / Bau,0,0,CUCI FOAM/SABUN,73,152000,5
+SRV-2025-00656,2025-07-09,Done,Rumah Tangga,Standing Floor,2.0,5,Cuci Rutin / Berdebu,0,0,CUCI FOAM/SABUN,108,149000,5
+SRV-2025-00031,2025-07-09,Done,Rumah Tangga,Split Standard,1.5,3,Bocor Air / Menetes,0,0,PENGECEKAN KEBOCORAN FREON RINGAN,59,99000,3
+SRV-2025-00036,2025-07-09,Done,Bisnis/Kantor,Split Standard,0.5,1,Cuci Rutin / Berdebu,0,0,CUCI BIASA,51,112000,5
+SRV-2025-00321,2025-07-10,Done,Bisnis/Kantor,Cassette,2.0,3,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,93,110000,5
+SRV-2025-00518,2025-07-10,Done,Rumah Tangga,Split Standard,1.0,3,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,63,90000,5
+SRV-2025-00129,2025-07-10,Done,Rumah Tangga,Split Standard,2.0,7,Cuci Rutin / Berdebu,0,0,CUCI SEMI OVER HOUL,107,233000,5
+SRV-2025-00687,2025-07-10,Done,Bisnis/Kantor,Split Standard,1.0,9,Cuci Rutin / Berdebu,0,0,CUCI SEMI OVER HOUL,99,247000,5
+SRV-2025-00326,2025-07-10,Done,Rumah Tangga,Split Inverter,2.0,0,Cuci Rutin / Berdebu,0,0,CUCI BIASA,68,98000,4
+SRV-2025-00825,2025-07-11,Done,Rumah Tangga,Split Standard,1.0,9,AC Kurang Dingin,0,0,CUCI SEMI OVER HOUL,97,200000,5
+SRV-2025-00704,2025-07-11,Done,Rumah Tangga,Standing Floor,3.0,9,AC Kurang Dingin,0,0,CUCI SEMI OVER HOUL,135,231000,3
+SRV-2025-00777,2025-07-11,Done,Rumah Tangga,Split Inverter,0.75,5,Cuci Rutin / Berdebu,0,0,CUCI FOAM/SABUN,82,116000,5
+SRV-2025-00881,2025-07-11,Done,Rumah Tangga,Split Standard,1.0,3,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,60,90000,5
+SRV-2025-00957,2025-07-12,Done,Rumah Tangga,Split Inverter,0.75,4,AC Mati Total / Error,1,0,PERGANTIAN KAPASITOR,98,301000,5
+SRV-2025-00965,2025-07-12,Done,Rumah Tangga,Split Standard,0.5,3,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,61,90000,4
+SRV-2025-00870,2025-07-12,Done,Bisnis/Kantor,Standing Floor,2.0,3,Bocor Air / Menetes,0,0,PENGECEKAN KEBOCORAN FREON RINGAN,98,101000,5
+SRV-2025-01135,2025-07-12,Batal,Rumah Tangga,Split Standard,1.0,8,Cuci Rutin / Berdebu,0,0,CUCI SEMI OVER HOUL,99,198000,4
+SRV-2025-00353,2025-07-12,Done,Bisnis/Kantor,Split Standard,2.0,6,Cuci Rutin / Berdebu,0,0,CUCI SEMI OVER HOUL,110,250000,5
+SRV-2025-00064,2025-07-12,Done,Rumah Tangga,Split Standard,1.0,1,Suara Berisik / Bau,0,0,CUCI FOAM/SABUN,71,117000,5
+SRV-2025-00657,2025-07-12,Done,Rumah Tangga,Split Inverter,1.0,9,Cuci Rutin / Berdebu,0,0,CUCI SEMI OVER HOUL,113,197000,5
+SRV-2025-01189,2025-07-13,Batal,Rumah Tangga,Split Standard,1.5,3,AC Mati Total / Error,0,0,PENGECEKAN BERAT,63,100000,3
+SRV-2025-01126,2025-07-13,Diproses,Rumah Tangga,Split Inverter,0.75,3,Suara Berisik / Bau,0,0,CUCI FOAM/SABUN,82,129000,4
+SRV-2025-00909,2025-07-13,Done,Rumah Tangga,Split Inverter,0.75,6,AC Mati Total / Error,1,0,PERGANTIAN KAPASITOR,101,300000,5
+SRV-2025-01047,2025-07-14,Done,Rumah Tangga,Split Inverter,1.0,11,Bocor Air / Menetes,1,1,PENGECEKAN KEBOCORAN FREON BERAT,212,1195000,5
+SRV-2025-00261,2025-07-14,Done,Bisnis/Kantor,Cassette,3.0,4,AC Mati Total / Error,1,0,PERGANTIAN KAPASITOR,132,501000,5
+SRV-2025-00069,2025-07-14,Done,Rumah Tangga,Split Standard,0.75,1,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,60,90000,5
+SRV-2025-01165,2025-07-14,Diproses,Bisnis/Kantor,Split Inverter,1.0,0,Cuci Rutin / Berdebu,0,0,CUCI BIASA,63,96000,4
+SRV-2025-00209,2025-07-14,Done,Rumah Tangga,Split Inverter,1.5,7,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,71,109000,5
+SRV-2025-00139,2025-07-14,Done,Rumah Tangga,Split Standard,0.75,12,AC Kurang Dingin,1,0,CUCI SEMI OVER HOUL,190,1197000,4
+SRV-2025-00204,2025-07-14,Done,Bisnis/Kantor,Split Inverter,1.0,11,Cuci Rutin / Berdebu,1,0,CUCI SEMI OVER HOUL,202,1217000,3
+SRV-2025-00336,2025-07-15,Done,Rumah Tangga,Split Standard,1.0,0,Cuci Rutin / Berdebu,0,0,CUCI BIASA,50,111000,5
+SRV-2025-00883,2025-07-15,Done,Rumah Tangga,Split Inverter,1.5,6,Bocor Air / Menetes,0,0,PENGECEKAN KEBOCORAN FREON RINGAN,69,100000,4
+SRV-2025-00497,2025-07-15,Done,Rumah Tangga,Standing Floor,5.0,3,Cuci Rutin / Berdebu,0,0,CUCI FOAM/SABUN,106,152000,5
+SRV-2025-00113,2025-07-15,Done,Rumah Tangga,Split Standard,1.0,0,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,62,90000,4
+SRV-2025-00429,2025-07-15,Done,Bisnis/Kantor,Cassette,3.0,12,AC Mati Total / Error,1,0,PERGANTIAN KAPASITOR,152,649000,5
+SRV-2025-00934,2025-07-15,Done,Bisnis/Kantor,Cassette,2.0,4,AC Mati Total / Error,1,0,PERGANTIAN KAPASITOR,136,500000,5
+SRV-2025-00388,2025-07-15,Done,Rumah Tangga,Split Inverter,0.75,7,Cuci Rutin / Berdebu,0,0,CUCI SEMI OVER HOUL,108,200000,5
+SRV-2025-01075,2025-07-15,Diproses,Bisnis/Kantor,Split Standard,1.0,1,Cuci Rutin / Berdebu,0,0,CUCI BIASA,48,95000,4
+SRV-2025-01178,2025-07-15,Batal,Rumah Tangga,Split Inverter,2.0,11,Suara Berisik / Bau,1,0,CUCI SEMI OVER HOUL,212,1229000,4
+SRV-2025-00834,2025-07-15,Done,Rumah Tangga,Split Inverter,0.75,5,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,73,90000,5
+SRV-2025-00177,2025-07-16,Done,Rumah Tangga,Standing Floor,5.0,12,Bocor Air / Menetes,1,1,PENGECEKAN KEBOCORAN FREON BERAT,203,693000,4
+SRV-2025-00307,2025-07-16,Done,Bisnis/Kantor,Standing Floor,5.0,7,Cuci Rutin / Berdebu,0,0,CUCI SEMI OVER HOUL,133,254000,4
+SRV-2025-00193,2025-07-16,Done,Rumah Tangga,Split Standard,1.0,1,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,57,90000,5
+SRV-2025-01035,2025-07-17,Done,Rumah Tangga,Split Standard,1.5,6,AC Mati Total / Error,1,0,PERGANTIAN KAPASITOR,89,298000,4
+SRV-2025-00172,2025-07-17,Done,Rumah Tangga,Split Standard,1.0,1,AC Mati Total / Error,0,0,PENGECEKAN BERAT,60,100000,3
+SRV-2025-00667,2025-07-18,Done,Rumah Tangga,Split Inverter,2.0,0,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,81,109000,5
+SRV-2025-00179,2025-07-18,Done,Rumah Tangga,Split Inverter,1.5,10,AC Kurang Dingin,1,0,CUCI SEMI OVER HOUL,168,726000,5
+SRV-2025-00167,2025-07-18,Done,Rumah Tangga,Split Standard,1.5,8,Bocor Air / Menetes,0,1,PENGECEKAN KEBOCORAN FREON BERAT,110,194000,5
+SRV-2025-00264,2025-07-18,Done,Rumah Tangga,Split Standard,1.5,1,Suara Berisik / Bau,0,0,CUCI FOAM/SABUN,67,152000,5
+SRV-2025-00366,2025-07-18,Done,Bisnis/Kantor,Cassette,3.0,2,Suara Berisik / Bau,0,0,CUCI FOAM/SABUN,102,149000,4
+SRV-2025-01055,2025-07-18,Done,Rumah Tangga,Split Inverter,1.0,5,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,70,90000,5
+SRV-2025-00730,2025-07-19,Done,Rumah Tangga,Split Standard,1.5,10,AC Mati Total / Error,1,0,PERGANTIAN KAPASITOR,118,650000,5
+SRV-2025-00836,2025-07-19,Done,Rumah Tangga,Split Standard,1.0,10,Cuci Rutin / Berdebu,1,0,CUCI SEMI OVER HOUL,192,1197000,5
+SRV-2025-00981,2025-07-19,Done,Rumah Tangga,Split Inverter,1.5,11,Suara Berisik / Bau,1,0,CUCI SEMI OVER HOUL,197,1231000,5
+SRV-2025-01127,2025-07-20,Batal,Rumah Tangga,Split Standard,2.0,10,Bocor Air / Menetes,1,1,PENGECEKAN KEBOCORAN FREON BERAT,182,694000,3
+SRV-2025-00152,2025-07-20,Done,Rumah Tangga,Split Standard,0.5,9,Suara Berisik / Bau,0,0,CUCI SEMI OVER HOUL,99,203000,4
+SRV-2025-00795,2025-07-20,Done,Bisnis/Kantor,Split Standard,1.0,0,Bocor Air / Menetes,0,0,PENGECEKAN KEBOCORAN FREON RINGAN,59,99000,5
+SRV-2025-01081,2025-07-21,Diproses,Rumah Tangga,Split Standard,0.75,9,AC Kurang Dingin,0,0,CUCI SEMI OVER HOUL,100,200000,4
+SRV-2025-00201,2025-07-21,Done,Bisnis/Kantor,Split Standard,1.0,2,Suara Berisik / Bau,0,0,CUCI FOAM/SABUN,71,128000,5
+SRV-2025-01138,2025-07-21,Batal,Rumah Tangga,Split Standard,1.5,8,AC Kurang Dingin,0,0,CUCI SEMI OVER HOUL,101,231000,4
+SRV-2025-00547,2025-07-21,Done,Rumah Tangga,Split Standard,1.5,9,Cuci Rutin / Berdebu,0,0,CUCI SEMI OVER HOUL,98,230000,5
+SRV-2025-00991,2025-07-21,Done,Rumah Tangga,Split Standard,1.0,7,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,62,89000,5
+SRV-2025-00523,2025-07-22,Done,Rumah Tangga,Split Standard,0.75,10,AC Kurang Dingin,1,0,CUCI SEMI OVER HOUL,159,697000,5
+SRV-2025-00267,2025-07-22,Done,Rumah Tangga,Split Standard,0.75,11,Suara Berisik / Bau,1,0,CUCI SEMI OVER HOUL,158,720000,5
+SRV-2025-00161,2025-07-22,Done,Rumah Tangga,Split Inverter,1.0,6,Cuci Rutin / Berdebu,0,0,CUCI SEMI OVER HOUL,109,203000,4
+SRV-2025-00444,2025-07-22,Done,Rumah Tangga,Split Inverter,0.75,4,AC Mati Total / Error,1,0,PERGANTIAN KAPASITOR,99,301000,4
+SRV-2025-00767,2025-07-23,Done,Rumah Tangga,Split Standard,1.5,10,Suara Berisik / Bau,1,0,CUCI SEMI OVER HOUL,158,735000,3
+SRV-2025-00935,2025-07-23,Done,Rumah Tangga,Split Inverter,0.75,1,Suara Berisik / Bau,0,0,CUCI FOAM/SABUN,79,116000,3
+SRV-2025-01063,2025-07-23,Diproses,Bisnis/Kantor,Split Standard,2.0,8,Bocor Air / Menetes,0,1,PENGECEKAN KEBOCORAN FREON BERAT,122,193000,3
+SRV-2025-00112,2025-07-23,Done,Rumah Tangga,Split Standard,1.0,1,Cuci Rutin / Berdebu,0,0,CUCI BIASA,52,76000,5
+SRV-2025-00540,2025-07-23,Done,Rumah Tangga,Standing Floor,5.0,3,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,95,110000,5
+SRV-2025-01169,2025-07-23,Batal,Bisnis/Kantor,Cassette,2.0,0,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,88,110000,4
+SRV-2025-01093,2025-07-24,Batal,Rumah Tangga,Split Standard,1.0,11,Bocor Air / Menetes,1,1,PENGECEKAN KEBOCORAN FREON BERAT,200,1196000,4
+SRV-2025-00998,2025-07-24,Done,Bisnis/Kantor,Split Inverter,0.75,6,Bocor Air / Menetes,0,0,PENGECEKAN KEBOCORAN FREON RINGAN,72,100000,4
+SRV-2025-00942,2025-07-24,Done,Bisnis/Kantor,Split Inverter,2.0,5,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,79,111000,3
+SRV-2025-00480,2025-07-25,Done,Bisnis/Kantor,Cassette,1.5,4,Cuci Rutin / Berdebu,0,0,CUCI FOAM/SABUN,87,147000,3
+SRV-2025-00741,2025-07-25,Done,Rumah Tangga,Split Standard,0.5,10,AC Kurang Dingin,1,0,CUCI SEMI OVER HOUL,189,1201000,5
+SRV-2025-00833,2025-07-25,Done,Rumah Tangga,Split Standard,1.0,12,Cuci Rutin / Berdebu,1,0,CUCI SEMI OVER HOUL,191,1197000,5
+SRV-2025-00391,2025-07-26,Done,Rumah Tangga,Split Standard,1.5,12,Cuci Rutin / Berdebu,1,0,CUCI SEMI OVER HOUL,160,736000,5
+SRV-2025-00197,2025-07-26,Done,Rumah Tangga,Split Inverter,0.75,1,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,72,91000,5
+SRV-2025-00964,2025-07-26,Done,Rumah Tangga,Split Standard,0.5,8,Suara Berisik / Bau,0,0,CUCI SEMI OVER HOUL,98,201000,5
+SRV-2025-01151,2025-07-26,Batal,Rumah Tangga,Standing Floor,5.0,8,AC Mati Total / Error,1,0,PERGANTIAN KAPASITOR,139,498000,4
+SRV-2025-00085,2025-07-26,Done,Rumah Tangga,Split Standard,1.5,11,Suara Berisik / Bau,1,0,CUCI SEMI OVER HOUL,192,1227000,5
+SRV-2025-00383,2025-07-26,Done,Rumah Tangga,Split Standard,0.75,2,Bocor Air / Menetes,0,0,PENGECEKAN KEBOCORAN FREON RINGAN,63,102000,3
+SRV-2025-00395,2025-07-26,Done,Rumah Tangga,Split Inverter,1.0,5,Bocor Air / Menetes,0,0,PENGECEKAN KEBOCORAN FREON RINGAN,68,101000,3
+SRV-2025-00022,2025-07-26,Done,Rumah Tangga,Split Inverter,2.0,7,AC Mati Total / Error,1,0,PERGANTIAN KAPASITOR,112,301000,5
+SRV-2025-00791,2025-07-27,Done,Bisnis/Kantor,Split Standard,0.5,0,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,62,89000,5
+SRV-2025-00466,2025-07-27,Done,Rumah Tangga,Split Standard,2.0,8,Cuci Rutin / Berdebu,0,0,CUCI SEMI OVER HOUL,109,226000,4
+SRV-2025-00252,2025-07-27,Done,Rumah Tangga,Standing Floor,5.0,4,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,92,111000,5
+SRV-2025-00058,2025-07-27,Done,Rumah Tangga,Split Inverter,1.0,4,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,69,89000,5
+SRV-2025-00280,2025-07-27,Done,Rumah Tangga,Split Standard,1.5,2,Bocor Air / Menetes,0,0,PENGECEKAN KEBOCORAN FREON RINGAN,60,99000,4
+SRV-2025-00190,2025-07-27,Done,Bisnis/Kantor,Standing Floor,5.0,0,Bocor Air / Menetes,0,0,PENGECEKAN KEBOCORAN FREON RINGAN,97,100000,4
+SRV-2025-00117,2025-07-28,Done,Bisnis/Kantor,Standing Floor,5.0,11,Cuci Rutin / Berdebu,1,0,CUCI SEMI OVER HOUL,198,752000,5
+SRV-2025-00055,2025-07-28,Done,Rumah Tangga,Split Inverter,0.75,2,Cuci Rutin / Berdebu,0,0,CUCI BIASA,58,75000,4
+SRV-2025-00978,2025-07-28,Done,Bisnis/Kantor,Cassette,3.0,3,Cuci Rutin / Berdebu,0,0,CUCI FOAM/SABUN,97,148000,5
+SRV-2025-00237,2025-07-29,Done,Rumah Tangga,Split Inverter,2.0,0,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,79,111000,5
+SRV-2025-00810,2025-07-29,Done,Rumah Tangga,Split Standard,1.5,6,AC Mati Total / Error,1,0,PERGANTIAN KAPASITOR,90,298000,5
+SRV-2025-00824,2025-07-29,Done,Rumah Tangga,Split Standard,1.0,7,Cuci Rutin / Berdebu,0,0,CUCI SEMI OVER HOUL,99,204000,4
+SRV-2025-00938,2025-07-29,Done,Rumah Tangga,Split Inverter,1.0,2,Cuci Rutin / Berdebu,0,0,CUCI BIASA,63,76000,4
+SRV-2025-00288,2025-07-29,Done,Rumah Tangga,Split Standard,1.0,2,Cuci Rutin / Berdebu,0,0,CUCI BIASA,51,112000,5
+SRV-2025-00569,2025-07-29,Done,Bisnis/Kantor,Split Inverter,1.0,6,Bocor Air / Menetes,0,0,PENGECEKAN KEBOCORAN FREON RINGAN,68,99000,5
+SRV-2025-00467,2025-07-30,Done,Rumah Tangga,Split Standard,0.5,3,Bocor Air / Menetes,0,0,PENGECEKAN KEBOCORAN FREON RINGAN,58,101000,5
+SRV-2025-00551,2025-07-31,Done,Rumah Tangga,Split Standard,0.5,4,AC Mati Total / Error,1,0,PERGANTIAN KAPASITOR,91,299000,5
+SRV-2025-00756,2025-07-31,Done,Bisnis/Kantor,Split Inverter,2.0,12,Cuci Rutin / Berdebu,1,0,CUCI SEMI OVER HOUL,180,753000,5
+SRV-2025-00110,2025-08-01,Done,Rumah Tangga,Split Standard,1.0,12,Bocor Air / Menetes,1,1,PENGECEKAN KEBOCORAN FREON BERAT,197,1196000,4
+SRV-2025-00049,2025-08-01,Done,Rumah Tangga,Split Standard,0.75,0,Cuci Rutin / Berdebu,0,0,CUCI BIASA,51,76000,4
+SRV-2025-00919,2025-08-01,Done,Rumah Tangga,Standing Floor,3.0,11,AC Kurang Dingin,1,0,CUCI SEMI OVER HOUL,197,728000,4
+SRV-2025-00419,2025-08-01,Done,Rumah Tangga,Split Standard,0.5,6,Cuci Rutin / Berdebu,0,0,CUCI SEMI OVER HOUL,98,223000,4
+SRV-2025-00800,2025-08-02,Done,Rumah Tangga,Standing Floor,5.0,5,Suara Berisik / Bau,0,0,CUCI SEMI OVER HOUL,134,236000,4
+SRV-2025-00936,2025-08-02,Done,Rumah Tangga,Split Standard,0.75,7,Cuci Rutin / Berdebu,0,0,CUCI SEMI OVER HOUL,102,197000,5
+SRV-2025-00407,2025-08-02,Done,Bisnis/Kantor,Cassette,1.5,2,AC Mati Total / Error,0,0,PENGECEKAN BERAT,83,98000,5
+SRV-2025-00338,2025-08-03,Done,Rumah Tangga,Split Standard,1.0,6,Bocor Air / Menetes,0,0,PENGECEKAN KEBOCORAN FREON RINGAN,59,98000,5
+SRV-2025-01195,2025-08-03,Diproses,Rumah Tangga,Standing Floor,3.0,10,AC Mati Total / Error,1,0,PERGANTIAN KAPASITOR,155,652000,4
+SRV-2025-00868,2025-08-03,Done,Rumah Tangga,Split Standard,0.75,10,Bocor Air / Menetes,1,1,PENGECEKAN KEBOCORAN FREON BERAT,201,1197000,4
+SRV-2025-00469,2025-08-03,Done,Rumah Tangga,Split Standard,1.0,6,Cuci Rutin / Berdebu,0,0,CUCI SEMI OVER HOUL,101,196000,4
+SRV-2025-00273,2025-08-03,Done,Bisnis/Kantor,Cassette,2.0,9,Bocor Air / Menetes,0,1,PENGECEKAN KEBOCORAN FREON BERAT,141,194000,3
+SRV-2025-00229,2025-08-04,Done,Rumah Tangga,Split Standard,1.0,2,AC Mati Total / Error,0,0,PENGECEKAN BERAT,62,101000,5
+SRV-2025-01066,2025-08-05,Diproses,Bisnis/Kantor,Cassette,2.0,12,AC Kurang Dingin,1,0,CUCI SEMI OVER HOUL,188,747000,3
+SRV-2025-00822,2025-08-05,Done,Rumah Tangga,Split Inverter,2.0,9,Bocor Air / Menetes,0,1,PENGECEKAN KEBOCORAN FREON BERAT,131,197000,5
+SRV-2025-00574,2025-08-05,Done,Rumah Tangga,Split Standard,1.0,7,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,59,90000,5
+SRV-2025-00003,2025-08-05,Done,Rumah Tangga,Split Inverter,2.0,3,Bocor Air / Menetes,0,0,PENGECEKAN KEBOCORAN FREON RINGAN,77,101000,4
+SRV-2025-00797,2025-08-05,Done,Rumah Tangga,Split Standard,1.0,6,Bocor Air / Menetes,0,0,PENGECEKAN KEBOCORAN FREON RINGAN,57,99000,5
+SRV-2025-00130,2025-08-05,Done,Rumah Tangga,Split Inverter,0.75,9,Bocor Air / Menetes,0,1,PENGECEKAN KEBOCORAN FREON BERAT,120,196000,5
+SRV-2025-00272,2025-08-05,Done,Rumah Tangga,Split Inverter,2.0,2,Suara Berisik / Bau,0,0,CUCI FOAM/SABUN,92,148000,5
+SRV-2025-00923,2025-08-06,Done,Rumah Tangga,Split Inverter,0.75,6,AC Mati Total / Error,1,0,PERGANTIAN KAPASITOR,102,299000,5
+SRV-2025-00698,2025-08-06,Done,Bisnis/Kantor,Split Standard,0.5,3,AC Mati Total / Error,0,0,PENGECEKAN BERAT,60,101000,4
+SRV-2025-00136,2025-08-06,Done,Rumah Tangga,Split Standard,0.75,2,AC Mati Total / Error,0,0,PENGECEKAN BERAT,59,101000,5
+SRV-2025-01146,2025-08-06,Diproses,Rumah Tangga,Split Standard,1.5,7,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,62,110000,4
+SRV-2025-01032,2025-08-06,Done,Rumah Tangga,Split Standard,1.5,2,Cuci Rutin / Berdebu,0,0,CUCI BIASA,51,135000,5
+SRV-2025-00291,2025-08-06,Done,Rumah Tangga,Split Standard,1.5,5,Bocor Air / Menetes,0,0,PENGECEKAN KEBOCORAN FREON RINGAN,60,101000,5
+SRV-2025-01029,2025-08-07,Done,Rumah Tangga,Split Inverter,1.5,1,Bocor Air / Menetes,0,0,PENGECEKAN KEBOCORAN FREON RINGAN,68,99000,5
+SRV-2025-01004,2025-08-07,Done,Rumah Tangga,Split Standard,0.5,6,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,58,90000,5
+SRV-2025-00740,2025-08-07,Done,Rumah Tangga,Standing Floor,2.0,9,AC Kurang Dingin,0,0,CUCI SEMI OVER HOUL,138,226000,5
+SRV-2025-01136,2025-08-07,Batal,Bisnis/Kantor,Cassette,1.5,8,Bocor Air / Menetes,0,1,PENGECEKAN KEBOCORAN FREON BERAT,132,194000,4
+SRV-2025-00317,2025-08-08,Done,Rumah Tangga,Split Standard,1.0,2,AC Mati Total / Error,0,0,PENGECEKAN BERAT,57,101000,4
+SRV-2025-00281,2025-08-08,Done,Rumah Tangga,Split Standard,2.0,10,AC Kurang Dingin,1,0,CUCI SEMI OVER HOUL,168,742000,5
+SRV-2025-01095,2025-08-08,Diproses,Bisnis/Kantor,Split Inverter,2.0,6,Suara Berisik / Bau,0,0,CUCI SEMI OVER HOUL,119,238000,4
+SRV-2025-00132,2025-08-08,Done,Rumah Tangga,Split Standard,1.0,8,AC Kurang Dingin,0,0,CUCI SEMI OVER HOUL,101,202000,5
+SRV-2025-00512,2025-08-09,Done,Rumah Tangga,Split Standard,1.0,8,Cuci Rutin / Berdebu,0,0,CUCI SEMI OVER HOUL,100,224000,5
+SRV-2025-00021,2025-08-09,Done,Rumah Tangga,Standing Floor,5.0,7,Cuci Rutin / Berdebu,0,0,CUCI SEMI OVER HOUL,133,243000,5
+SRV-2025-00173,2025-08-09,Done,Rumah Tangga,Split Standard,1.0,11,Bocor Air / Menetes,1,1,PENGECEKAN KEBOCORAN FREON BERAT,202,1197000,5
+SRV-2025-01164,2025-08-09,Diproses,Rumah Tangga,Split Inverter,2.0,2,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,80,109000,4
+SRV-2025-00471,2025-08-09,Done,Rumah Tangga,Split Inverter,1.0,9,Bocor Air / Menetes,0,1,PENGECEKAN KEBOCORAN FREON BERAT,123,197000,5
+SRV-2025-00925,2025-08-10,Done,Rumah Tangga,Split Standard,1.0,6,Cuci Rutin / Berdebu,0,0,CUCI SEMI OVER HOUL,101,219000,5
+SRV-2025-00617,2025-08-10,Done,Rumah Tangga,Split Standard,2.0,8,AC Kurang Dingin,0,0,CUCI SEMI OVER HOUL,113,233000,5
+SRV-2025-00254,2025-08-11,Done,Rumah Tangga,Split Inverter,2.0,6,Bocor Air / Menetes,0,0,PENGECEKAN KEBOCORAN FREON RINGAN,77,98000,4
+SRV-2025-00440,2025-08-11,Done,Rumah Tangga,Split Standard,0.75,10,Suara Berisik / Bau,1,0,CUCI SEMI OVER HOUL,188,1203000,5
+SRV-2025-00743,2025-08-11,Done,Bisnis/Kantor,Cassette,3.0,11,Bocor Air / Menetes,1,1,PENGECEKAN KEBOCORAN FREON BERAT,201,698000,3
+SRV-2025-00013,2025-08-11,Done,Rumah Tangga,Split Standard,2.0,8,AC Mati Total / Error,1,0,PERGANTIAN KAPASITOR,99,302000,5
+SRV-2025-00977,2025-08-11,Done,Rumah Tangga,Split Standard,2.0,5,Suara Berisik / Bau,0,0,CUCI SEMI OVER HOUL,108,229000,5
+SRV-2025-00671,2025-08-11,Done,Bisnis/Kantor,Split Standard,1.0,0,AC Mati Total / Error,0,0,PENGECEKAN BERAT,58,101000,5
+SRV-2025-00545,2025-08-11,Done,Rumah Tangga,Split Standard,2.0,12,Suara Berisik / Bau,1,0,CUCI SEMI OVER HOUL,173,743000,5
+SRV-2025-00175,2025-08-11,Done,Bisnis/Kantor,Cassette,3.0,7,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,93,109000,4
+SRV-2025-00615,2025-08-11,Done,Rumah Tangga,Split Inverter,2.0,3,Cuci Rutin / Berdebu,0,0,CUCI FOAM/SABUN,93,149000,4
+SRV-2025-00356,2025-08-11,Done,Rumah Tangga,Standing Floor,5.0,7,AC Mati Total / Error,1,0,PERGANTIAN KAPASITOR,142,500000,5
+SRV-2025-00793,2025-08-12,Done,Rumah Tangga,Split Standard,0.5,11,Cuci Rutin / Berdebu,1,0,CUCI SEMI OVER HOUL,158,700000,5
+SRV-2025-01069,2025-08-12,Diproses,Rumah Tangga,Split Standard,1.0,6,Bocor Air / Menetes,0,0,PENGECEKAN KEBOCORAN FREON RINGAN,63,100000,3
+SRV-2025-00347,2025-08-12,Done,Rumah Tangga,Split Standard,2.0,10,AC Kurang Dingin,1,0,CUCI SEMI OVER HOUL,198,1228000,4
+SRV-2025-00570,2025-08-13,Done,Rumah Tangga,Split Standard,1.0,3,AC Mati Total / Error,0,0,PENGECEKAN BERAT,57,101000,5
+SRV-2025-00889,2025-08-13,Done,Bisnis/Kantor,Split Standard,1.0,12,Cuci Rutin / Berdebu,1,0,CUCI SEMI OVER HOUL,162,749000,5
+SRV-2025-00278,2025-08-13,Done,Rumah Tangga,Split Standard,1.0,7,AC Mati Total / Error,1,0,PERGANTIAN KAPASITOR,89,300000,5
+SRV-2025-00631,2025-08-14,Done,Rumah Tangga,Split Standard,0.75,9,Cuci Rutin / Berdebu,0,0,CUCI SEMI OVER HOUL,100,222000,4
+SRV-2025-00689,2025-08-14,Done,Rumah Tangga,Split Standard,2.0,11,Suara Berisik / Bau,1,0,CUCI SEMI OVER HOUL,167,728000,4
+SRV-2025-00908,2025-08-15,Done,Rumah Tangga,Split Standard,1.0,5,Cuci Rutin / Berdebu,0,0,CUCI FOAM/SABUN,72,116000,5
+SRV-2025-00520,2025-08-15,Done,Bisnis/Kantor,Cassette,1.5,4,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,83,109000,4
+SRV-2025-00087,2025-08-15,Done,Rumah Tangga,Split Standard,0.75,10,Suara Berisik / Bau,1,0,CUCI SEMI OVER HOUL,193,1201000,4
+SRV-2025-00643,2025-08-15,Done,Bisnis/Kantor,Cassette,1.5,8,AC Mati Total / Error,1,0,PERGANTIAN KAPASITOR,127,498000,5
+SRV-2025-00035,2025-08-15,Done,Bisnis/Kantor,Split Inverter,0.75,0,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,69,90000,5
+SRV-2025-00430,2025-08-15,Done,Bisnis/Kantor,Split Inverter,1.5,8,Cuci Rutin / Berdebu,0,0,CUCI SEMI OVER HOUL,108,252000,5
+SRV-2025-00210,2025-08-15,Done,Bisnis/Kantor,Split Inverter,1.0,4,Cuci Rutin / Berdebu,0,0,CUCI FOAM/SABUN,77,153000,5
+SRV-2025-00637,2025-08-17,Done,Rumah Tangga,Split Inverter,0.75,10,Cuci Rutin / Berdebu,1,0,CUCI SEMI OVER HOUL,171,699000,5
+SRV-2025-00604,2025-08-17,Done,Rumah Tangga,Split Inverter,0.75,1,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,71,89000,4
+SRV-2025-00695,2025-08-17,Done,Rumah Tangga,Standing Floor,5.0,3,AC Mati Total / Error,0,0,PENGECEKAN BERAT,92,99000,5
+SRV-2025-01021,2025-08-17,Done,Rumah Tangga,Split Inverter,1.0,5,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,73,90000,4
+SRV-2025-00690,2025-08-18,Done,Rumah Tangga,Split Standard,0.75,3,Bocor Air / Menetes,0,0,PENGECEKAN KEBOCORAN FREON RINGAN,59,101000,5
+SRV-2025-00157,2025-08-18,Done,Bisnis/Kantor,Cassette,2.0,5,Suara Berisik / Bau,0,0,CUCI SEMI OVER HOUL,130,237000,5
+SRV-2025-00577,2025-08-19,Done,Rumah Tangga,Split Inverter,0.75,4,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,67,90000,5
+SRV-2025-00621,2025-08-19,Done,Bisnis/Kantor,Split Standard,2.0,9,AC Kurang Dingin,0,0,CUCI SEMI OVER HOUL,111,237000,5
+SRV-2025-00766,2025-08-19,Done,Rumah Tangga,Split Inverter,1.0,6,AC Mati Total / Error,1,0,PERGANTIAN KAPASITOR,99,297000,5
+SRV-2025-00903,2025-08-19,Done,Bisnis/Kantor,Split Inverter,0.75,5,Cuci Rutin / Berdebu,0,0,CUCI FOAM/SABUN,83,150000,5
+SRV-2025-01089,2025-08-19,Batal,Bisnis/Kantor,Cassette,2.0,10,Cuci Rutin / Berdebu,1,0,CUCI SEMI OVER HOUL,190,752000,4
+SRV-2025-00572,2025-08-20,Done,Bisnis/Kantor,Standing Floor,5.0,9,Suara Berisik / Bau,0,0,CUCI SEMI OVER HOUL,137,240000,4
+SRV-2025-01067,2025-08-20,Diproses,Rumah Tangga,Split Standard,2.0,2,Cuci Rutin / Berdebu,0,0,CUCI BIASA,60,98000,4
+SRV-2025-00680,2025-08-20,Done,Rumah Tangga,Split Standard,1.0,4,Bocor Air / Menetes,0,0,PENGECEKAN KEBOCORAN FREON RINGAN,57,99000,5
+SRV-2025-00123,2025-08-20,Done,Rumah Tangga,Split Inverter,0.75,11,Cuci Rutin / Berdebu,1,0,CUCI SEMI OVER HOUL,201,1222000,5
+SRV-2025-00127,2025-08-20,Done,Bisnis/Kantor,Cassette,3.0,1,Suara Berisik / Bau,0,0,CUCI FOAM/SABUN,101,152000,4
+SRV-2025-00844,2025-08-20,Done,Rumah Tangga,Split Inverter,1.0,9,Bocor Air / Menetes,0,1,PENGECEKAN KEBOCORAN FREON BERAT,119,197000,5
+SRV-2025-01128,2025-08-21,Diproses,Bisnis/Kantor,Split Inverter,1.5,3,Cuci Rutin / Berdebu,0,0,CUCI FOAM/SABUN,79,150000,4
+SRV-2025-00025,2025-08-21,Done,Bisnis/Kantor,Cassette,2.0,0,Cuci Rutin / Berdebu,0,0,CUCI BIASA,80,118000,5
+SRV-2025-01104,2025-08-21,Batal,Rumah Tangga,Split Standard,1.0,1,Bocor Air / Menetes,0,0,PENGECEKAN KEBOCORAN FREON RINGAN,57,100000,4
+SRV-2025-00789,2025-08-21,Done,Rumah Tangga,Split Standard,1.0,0,Cuci Rutin / Berdebu,0,0,CUCI BIASA,49,112000,5
+SRV-2025-00861,2025-08-21,Done,Rumah Tangga,Split Inverter,2.0,1,Suara Berisik / Bau,0,0,CUCI FOAM/SABUN,91,148000,4
+SRV-2025-00576,2025-08-21,Done,Rumah Tangga,Split Standard,1.5,11,Bocor Air / Menetes,1,1,PENGECEKAN KEBOCORAN FREON BERAT,200,1194000,5
+SRV-2025-00895,2025-08-21,Done,Rumah Tangga,Split Standard,0.5,6,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,62,90000,5
+SRV-2025-00468,2025-08-21,Done,Rumah Tangga,Standing Floor,2.0,9,Suara Berisik / Bau,0,0,CUCI SEMI OVER HOUL,137,227000,5
+SRV-2025-00725,2025-08-21,Done,Rumah Tangga,Split Inverter,1.5,7,Suara Berisik / Bau,0,0,CUCI SEMI OVER HOUL,111,245000,5
+SRV-2025-01199,2025-08-21,Batal,Rumah Tangga,Split Standard,2.0,12,Suara Berisik / Bau,1,0,CUCI SEMI OVER HOUL,171,734000,4
+SRV-2025-00126,2025-08-21,Done,Rumah Tangga,Split Standard,1.0,9,Suara Berisik / Bau,0,0,CUCI SEMI OVER HOUL,101,199000,5
+SRV-2025-00089,2025-08-21,Done,Rumah Tangga,Split Standard,0.75,5,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,60,90000,4
+SRV-2025-00106,2025-08-22,Done,Rumah Tangga,Split Standard,1.0,5,Suara Berisik / Bau,0,0,CUCI SEMI OVER HOUL,100,201000,5
+SRV-2025-00720,2025-08-22,Done,Rumah Tangga,Split Inverter,1.5,11,AC Kurang Dingin,1,0,CUCI SEMI OVER HOUL,167,728000,5
+SRV-2025-00415,2025-08-22,Done,Rumah Tangga,Split Standard,1.5,9,Suara Berisik / Bau,0,0,CUCI SEMI OVER HOUL,101,234000,5
+SRV-2025-01120,2025-08-22,Diproses,Rumah Tangga,Split Inverter,2.0,11,AC Kurang Dingin,1,0,CUCI SEMI OVER HOUL,177,728000,4
+SRV-2025-00682,2025-08-23,Done,Bisnis/Kantor,Standing Floor,3.0,12,Suara Berisik / Bau,1,0,CUCI SEMI OVER HOUL,192,743000,5
+SRV-2025-00691,2025-08-23,Done,Rumah Tangga,Split Inverter,1.5,1,Cuci Rutin / Berdebu,0,0,CUCI BIASA,63,137000,5
+SRV-2025-00774,2025-08-23,Done,Rumah Tangga,Split Inverter,2.0,1,Bocor Air / Menetes,0,0,PENGECEKAN KEBOCORAN FREON RINGAN,82,100000,5
+SRV-2025-00493,2025-08-23,Done,Rumah Tangga,Split Standard,1.5,12,AC Kurang Dingin,1,0,CUCI SEMI OVER HOUL,160,740000,3
+SRV-2025-00592,2025-08-24,Done,Rumah Tangga,Split Standard,2.0,7,Bocor Air / Menetes,0,1,PENGECEKAN KEBOCORAN FREON BERAT,120,196000,5
+SRV-2025-00040,2025-08-24,Done,Rumah Tangga,Split Standard,2.0,1,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,68,111000,5
+SRV-2025-00788,2025-08-25,Done,Bisnis/Kantor,Standing Floor,3.0,5,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,96,109000,5
+SRV-2025-00904,2025-08-25,Done,Rumah Tangga,Split Standard,0.75,8,Cuci Rutin / Berdebu,0,0,CUCI SEMI OVER HOUL,102,216000,5
+SRV-2025-00632,2025-08-26,Done,Rumah Tangga,Split Standard,1.5,11,AC Kurang Dingin,1,0,CUCI SEMI OVER HOUL,187,1232000,5
+SRV-2025-00502,2025-08-26,Done,Rumah Tangga,Split Standard,1.0,10,Bocor Air / Menetes,1,1,PENGECEKAN KEBOCORAN FREON BERAT,200,1197000,5
+SRV-2025-00905,2025-08-26,Done,Bisnis/Kantor,Split Inverter,2.0,3,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,77,109000,4
+SRV-2025-00196,2025-08-29,Done,Rumah Tangga,Standing Floor,3.0,0,Cuci Rutin / Berdebu,0,0,CUCI BIASA,88,100000,5
+SRV-2025-00459,2025-08-29,Done,Rumah Tangga,Split Standard,1.0,5,Cuci Rutin / Berdebu,0,0,CUCI FOAM/SABUN,71,116000,4
+SRV-2025-00736,2025-08-29,Done,Rumah Tangga,Split Inverter,1.5,0,Bocor Air / Menetes,0,0,PENGECEKAN KEBOCORAN FREON RINGAN,70,100000,5
+SRV-2025-00411,2025-08-29,Done,Bisnis/Kantor,Cassette,3.0,9,Cuci Rutin / Berdebu,0,0,CUCI SEMI OVER HOUL,128,251000,5
+SRV-2025-00554,2025-08-30,Done,Rumah Tangga,Split Standard,0.75,9,Cuci Rutin / Berdebu,0,0,CUCI SEMI OVER HOUL,102,196000,4
+SRV-2025-00228,2025-08-30,Done,Rumah Tangga,Split Standard,1.0,5,AC Mati Total / Error,1,0,PERGANTIAN KAPASITOR,87,300000,4
+SRV-2025-01150,2025-08-30,Batal,Rumah Tangga,Split Inverter,1.0,4,AC Mati Total / Error,1,0,PERGANTIAN KAPASITOR,97,303000,4
+SRV-2025-00212,2025-08-30,Done,Rumah Tangga,Split Standard,0.5,10,Bocor Air / Menetes,1,1,PENGECEKAN KEBOCORAN FREON BERAT,170,692000,5
+SRV-2025-00702,2025-08-30,Done,Rumah Tangga,Split Inverter,2.0,3,Cuci Rutin / Berdebu,0,0,CUCI FOAM/SABUN,89,148000,3
+SRV-2025-00624,2025-08-30,Done,Rumah Tangga,Split Inverter,1.5,7,Bocor Air / Menetes,0,1,PENGECEKAN KEBOCORAN FREON BERAT,121,195000,5
+SRV-2025-01006,2025-08-30,Done,Bisnis/Kantor,Cassette,2.0,0,Cuci Rutin / Berdebu,0,0,CUCI BIASA,82,118000,4
+SRV-2025-00808,2025-08-31,Done,Rumah Tangga,Split Standard,0.5,3,Bocor Air / Menetes,0,0,PENGECEKAN KEBOCORAN FREON RINGAN,57,101000,5
+SRV-2025-00369,2025-08-31,Done,Rumah Tangga,Split Standard,1.5,5,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,60,110000,5
+SRV-2025-00662,2025-08-31,Done,Rumah Tangga,Split Inverter,1.0,4,Cuci Rutin / Berdebu,0,0,CUCI FOAM/SABUN,78,113000,5
+SRV-2025-00963,2025-08-31,Done,Rumah Tangga,Split Standard,1.0,6,Suara Berisik / Bau,0,0,CUCI SEMI OVER HOUL,97,203000,5
+SRV-2025-01058,2025-08-31,Batal,Rumah Tangga,Split Standard,1.5,5,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,62,109000,4
+SRV-2025-00731,2025-09-01,Done,Bisnis/Kantor,Cassette,3.0,10,Bocor Air / Menetes,1,1,PENGECEKAN KEBOCORAN FREON BERAT,201,695000,5
+SRV-2025-00944,2025-09-01,Done,Rumah Tangga,Standing Floor,2.0,8,AC Kurang Dingin,0,0,CUCI SEMI OVER HOUL,136,229000,5
+SRV-2025-01064,2025-09-01,Batal,Bisnis/Kantor,Cassette,2.0,5,Cuci Rutin / Berdebu,0,0,CUCI FOAM/SABUN,101,149000,4
+SRV-2025-00946,2025-09-01,Done,Bisnis/Kantor,Cassette,3.0,7,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,87,110000,5
+SRV-2025-01198,2025-09-02,Batal,Rumah Tangga,Split Standard,0.5,11,AC Kurang Dingin,1,0,CUCI SEMI OVER HOUL,192,1221000,4
+SRV-2025-01034,2025-09-02,Done,Rumah Tangga,Split Standard,0.75,12,Suara Berisik / Bau,1,0,CUCI SEMI OVER HOUL,190,1197000,3
+SRV-2025-00406,2025-09-02,Done,Rumah Tangga,Split Standard,0.75,1,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,59,91000,4
+SRV-2025-00304,2025-09-02,Done,Bisnis/Kantor,Cassette,1.5,11,AC Kurang Dingin,1,0,CUCI SEMI OVER HOUL,180,755000,5
+SRV-2025-00425,2025-09-03,Done,Rumah Tangga,Split Standard,1.5,8,AC Mati Total / Error,1,0,PERGANTIAN KAPASITOR,93,301000,5
+SRV-2025-00169,2025-09-03,Done,Rumah Tangga,Split Standard,0.5,5,Bocor Air / Menetes,0,0,PENGECEKAN KEBOCORAN FREON RINGAN,58,101000,4
+SRV-2025-00124,2025-09-03,Done,Rumah Tangga,Standing Floor,2.0,11,AC Mati Total / Error,1,0,PERGANTIAN KAPASITOR,152,650000,5
+SRV-2025-00131,2025-09-04,Done,Rumah Tangga,Split Standard,1.5,4,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,58,110000,5
+SRV-2025-00462,2025-09-04,Done,Rumah Tangga,Split Inverter,1.0,8,AC Kurang Dingin,0,0,CUCI SEMI OVER HOUL,109,203000,5
+SRV-2025-00491,2025-09-04,Done,Rumah Tangga,Split Standard,0.5,1,Suara Berisik / Bau,0,0,CUCI FOAM/SABUN,73,131000,3
+SRV-2025-00401,2025-09-04,Done,Rumah Tangga,Split Standard,2.0,6,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,70,109000,4
+SRV-2025-01092,2025-09-04,Diproses,Rumah Tangga,Split Standard,0.5,3,Cuci Rutin / Berdebu,0,0,CUCI FOAM/SABUN,67,113000,4
+SRV-2025-00646,2025-09-04,Done,Bisnis/Kantor,Split Standard,1.0,6,AC Mati Total / Error,1,0,PERGANTIAN KAPASITOR,87,300000,5
+SRV-2025-00464,2025-09-04,Done,Rumah Tangga,Split Standard,1.0,9,AC Mati Total / Error,1,0,PERGANTIAN KAPASITOR,90,301000,4
+SRV-2025-00924,2025-09-04,Done,Rumah Tangga,Standing Floor,2.0,4,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,93,111000,5
+SRV-2025-00879,2025-09-05,Done,Bisnis/Kantor,Split Standard,1.0,7,Bocor Air / Menetes,0,1,PENGECEKAN KEBOCORAN FREON BERAT,112,193000,5
+SRV-2025-00961,2025-09-05,Done,Rumah Tangga,Split Standard,1.5,12,Cuci Rutin / Berdebu,1,0,CUCI SEMI OVER HOUL,191,1231000,5
+SRV-2025-00838,2025-09-05,Done,Rumah Tangga,Split Inverter,2.0,1,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,81,110000,5
+SRV-2025-00597,2025-09-05,Done,Rumah Tangga,Split Standard,1.0,8,Cuci Rutin / Berdebu,0,0,CUCI SEMI OVER HOUL,98,224000,5
+SRV-2025-00555,2025-09-05,Done,Rumah Tangga,Split Standard,0.75,11,Bocor Air / Menetes,1,1,PENGECEKAN KEBOCORAN FREON BERAT,173,695000,5
+SRV-2025-00024,2025-09-06,Done,Rumah Tangga,Split Inverter,0.75,0,Suara Berisik / Bau,0,0,CUCI FOAM/SABUN,83,117000,4
+SRV-2025-00154,2025-09-06,Done,Rumah Tangga,Split Inverter,1.5,0,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,68,109000,5
+SRV-2025-00339,2025-09-06,Done,Rumah Tangga,Split Inverter,1.0,10,AC Mati Total / Error,1,0,PERGANTIAN KAPASITOR,159,1152000,5
+SRV-2025-00941,2025-09-06,Done,Rumah Tangga,Standing Floor,2.0,1,Cuci Rutin / Berdebu,0,0,CUCI BIASA,86,100000,3
+SRV-2025-00458,2025-09-07,Done,Rumah Tangga,Split Inverter,1.0,2,Suara Berisik / Bau,0,0,CUCI FOAM/SABUN,80,116000,4
+SRV-2025-00994,2025-09-07,Done,Rumah Tangga,Split Standard,1.0,7,Cuci Rutin / Berdebu,0,0,CUCI SEMI OVER HOUL,98,200000,5
+SRV-2025-00958,2025-09-07,Done,Rumah Tangga,Split Standard,0.75,11,Cuci Rutin / Berdebu,1,0,CUCI SEMI OVER HOUL,163,703000,5
+SRV-2025-00533,2025-09-08,Done,Rumah Tangga,Split Standard,1.0,3,Cuci Rutin / Berdebu,0,0,CUCI FOAM/SABUN,73,115000,5
+SRV-2025-00980,2025-09-08,Done,Rumah Tangga,Split Inverter,1.0,6,Cuci Rutin / Berdebu,0,0,CUCI SEMI OVER HOUL,112,197000,4
+SRV-2025-00921,2025-09-09,Done,Rumah Tangga,Standing Floor,3.0,8,AC Kurang Dingin,0,0,CUCI SEMI OVER HOUL,132,229000,5
+SRV-2025-00772,2025-09-09,Done,Bisnis/Kantor,Split Inverter,1.5,9,AC Mati Total / Error,1,0,PERGANTIAN KAPASITOR,100,300000,4
+SRV-2025-01100,2025-09-10,Diproses,Rumah Tangga,Standing Floor,5.0,6,Suara Berisik / Bau,0,0,CUCI SEMI OVER HOUL,134,238000,4
+SRV-2025-00986,2025-09-10,Done,Rumah Tangga,Split Standard,0.5,11,Cuci Rutin / Berdebu,1,0,CUCI SEMI OVER HOUL,157,701000,4
+SRV-2025-01200,2025-09-10,Diproses,Bisnis/Kantor,Split Inverter,2.0,2,Bocor Air / Menetes,0,0,PENGECEKAN KEBOCORAN FREON RINGAN,83,100000,4
+SRV-2025-00402,2025-09-10,Done,Rumah Tangga,Split Standard,0.5,0,Suara Berisik / Bau,0,0,CUCI FOAM/SABUN,73,117000,5
+SRV-2025-00216,2025-09-10,Done,Rumah Tangga,Split Standard,1.5,9,Cuci Rutin / Berdebu,0,0,CUCI SEMI OVER HOUL,102,228000,5
+SRV-2025-01183,2025-09-11,Batal,Rumah Tangga,Split Standard,1.5,8,AC Kurang Dingin,0,0,CUCI SEMI OVER HOUL,99,229000,4
+SRV-2025-00318,2025-09-13,Done,Rumah Tangga,Split Inverter,0.75,4,AC Mati Total / Error,1,0,PERGANTIAN KAPASITOR,101,300000,5
+SRV-2025-00420,2025-09-13,Done,Rumah Tangga,Standing Floor,2.0,12,Bocor Air / Menetes,1,1,PENGECEKAN KEBOCORAN FREON BERAT,206,696000,5
+SRV-2025-00955,2025-09-13,Done,Rumah Tangga,Split Standard,1.0,0,Bocor Air / Menetes,0,0,PENGECEKAN KEBOCORAN FREON RINGAN,63,99000,3
+SRV-2025-00413,2025-09-13,Done,Bisnis/Kantor,Split Inverter,1.0,1,Bocor Air / Menetes,0,0,PENGECEKAN KEBOCORAN FREON RINGAN,70,101000,5
+SRV-2025-00650,2025-09-13,Done,Rumah Tangga,Split Standard,0.75,0,AC Mati Total / Error,0,0,PENGECEKAN BERAT,57,100000,4
+SRV-2025-00549,2025-09-14,Done,Rumah Tangga,Split Standard,1.0,9,AC Mati Total / Error,1,0,PERGANTIAN KAPASITOR,89,300000,5
+SRV-2025-00575,2025-09-14,Done,Rumah Tangga,Standing Floor,2.0,11,Bocor Air / Menetes,1,1,PENGECEKAN KEBOCORAN FREON BERAT,207,695000,5
+SRV-2025-00884,2025-09-14,Done,Rumah Tangga,Split Standard,1.0,3,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,57,90000,5
+SRV-2025-00928,2025-09-14,Done,Rumah Tangga,Split Standard,2.0,7,Cuci Rutin / Berdebu,0,0,CUCI SEMI OVER HOUL,107,234000,5
+SRV-2025-00456,2025-09-14,Done,Bisnis/Kantor,Cassette,2.0,6,Cuci Rutin / Berdebu,0,0,CUCI SEMI OVER HOUL,129,242000,5
+SRV-2025-01051,2025-09-14,Done,Bisnis/Kantor,Cassette,1.5,5,Cuci Rutin / Berdebu,0,0,CUCI FOAM/SABUN,89,147000,3
+SRV-2025-00622,2025-09-14,Done,Bisnis/Kantor,Split Inverter,1.0,2,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,70,89000,4
+SRV-2025-01148,2025-09-15,Diproses,Bisnis/Kantor,Cassette,2.0,2,Bocor Air / Menetes,0,0,PENGECEKAN KEBOCORAN FREON RINGAN,87,100000,4
+SRV-2025-01012,2025-09-15,Done,Rumah Tangga,Split Standard,1.0,10,AC Mati Total / Error,1,0,PERGANTIAN KAPASITOR,150,1147000,5
+SRV-2025-00937,2025-09-15,Done,Rumah Tangga,Split Inverter,1.0,2,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,68,90000,5
+SRV-2025-01052,2025-09-15,Done,Rumah Tangga,Split Standard,1.0,11,AC Kurang Dingin,1,0,CUCI SEMI OVER HOUL,162,699000,5
+SRV-2025-01194,2025-09-16,Diproses,Rumah Tangga,Split Inverter,1.0,9,AC Kurang Dingin,0,0,CUCI SEMI OVER HOUL,107,199000,4
+SRV-2025-00198,2025-09-16,Done,Rumah Tangga,Split Standard,1.0,0,Suara Berisik / Bau,0,0,CUCI FOAM/SABUN,69,114000,5
+SRV-2025-00052,2025-09-16,Done,Bisnis/Kantor,Cassette,2.0,10,Bocor Air / Menetes,1,1,PENGECEKAN KEBOCORAN FREON BERAT,203,696000,4
+SRV-2025-00672,2025-09-16,Done,Rumah Tangga,Standing Floor,2.0,9,Cuci Rutin / Berdebu,0,0,CUCI SEMI OVER HOUL,132,245000,4
+SRV-2025-00799,2025-09-17,Done,Bisnis/Kantor,Split Inverter,0.75,2,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,69,89000,5
+SRV-2025-01184,2025-09-17,Diproses,Rumah Tangga,Split Standard,2.0,2,Cuci Rutin / Berdebu,0,0,CUCI BIASA,62,99000,4
+SRV-2025-00590,2025-09-17,Done,Rumah Tangga,Split Inverter,1.0,0,Suara Berisik / Bau,0,0,CUCI FOAM/SABUN,79,116000,4
+SRV-2025-00478,2025-09-18,Done,Rumah Tangga,Split Inverter,1.0,10,Cuci Rutin / Berdebu,1,0,CUCI SEMI OVER HOUL,198,1202000,5
+SRV-2025-00319,2025-09-18,Done,Rumah Tangga,Split Standard,0.75,4,AC Mati Total / Error,1,0,PERGANTIAN KAPASITOR,92,302000,4
+SRV-2025-00438,2025-09-18,Done,Rumah Tangga,Split Inverter,0.75,6,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,71,89000,4
+SRV-2025-00878,2025-09-18,Done,Bisnis/Kantor,Cassette,3.0,1,AC Mati Total / Error,0,0,PENGECEKAN BERAT,91,101000,5
+SRV-2025-00973,2025-09-19,Done,Bisnis/Kantor,Cassette,3.0,7,AC Mati Total / Error,1,0,PERGANTIAN KAPASITOR,134,500000,5
+SRV-2025-00916,2025-09-19,Done,Rumah Tangga,Split Standard,2.0,7,Cuci Rutin / Berdebu,0,0,CUCI SEMI OVER HOUL,111,226000,5
+SRV-2025-01112,2025-09-20,Batal,Bisnis/Kantor,Cassette,3.0,1,Cuci Rutin / Berdebu,0,0,CUCI BIASA,80,122000,3
+SRV-2025-00823,2025-09-20,Done,Bisnis/Kantor,Split Standard,2.0,6,Cuci Rutin / Berdebu,0,0,CUCI SEMI OVER HOUL,110,250000,4
+SRV-2025-00982,2025-09-20,Done,Rumah Tangga,Split Standard,2.0,10,AC Mati Total / Error,1,0,PERGANTIAN KAPASITOR,159,1151000,5
+SRV-2025-00625,2025-09-20,Done,Rumah Tangga,Split Inverter,1.5,9,Cuci Rutin / Berdebu,0,0,CUCI SEMI OVER HOUL,107,230000,5
+SRV-2025-00423,2025-09-20,Done,Rumah Tangga,Split Standard,1.0,5,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,58,91000,5
+SRV-2025-00645,2025-09-21,Done,Rumah Tangga,Split Standard,2.0,6,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,70,111000,5
+SRV-2025-00194,2025-09-21,Done,Bisnis/Kantor,Cassette,1.5,5,Suara Berisik / Bau,0,0,CUCI SEMI OVER HOUL,123,238000,5
+SRV-2025-00457,2025-09-21,Done,Rumah Tangga,Split Inverter,1.5,8,Cuci Rutin / Berdebu,0,0,CUCI SEMI OVER HOUL,113,233000,4
+SRV-2025-00573,2025-09-22,Done,Bisnis/Kantor,Cassette,1.5,8,Bocor Air / Menetes,0,1,PENGECEKAN KEBOCORAN FREON BERAT,127,198000,5
+SRV-2025-01082,2025-09-22,Batal,Rumah Tangga,Standing Floor,3.0,2,Suara Berisik / Bau,0,0,CUCI FOAM/SABUN,103,153000,3
+SRV-2025-00888,2025-09-22,Done,Bisnis/Kantor,Split Standard,0.75,6,Cuci Rutin / Berdebu,0,0,CUCI SEMI OVER HOUL,98,252000,5
+SRV-2025-00481,2025-09-23,Done,Rumah Tangga,Standing Floor,2.0,12,Cuci Rutin / Berdebu,1,0,CUCI SEMI OVER HOUL,193,739000,3
+SRV-2025-00303,2025-09-23,Done,Bisnis/Kantor,Cassette,3.0,1,Cuci Rutin / Berdebu,0,0,CUCI BIASA,78,120000,5
+SRV-2025-01080,2025-09-23,Diproses,Rumah Tangga,Split Standard,1.0,10,Cuci Rutin / Berdebu,1,0,CUCI SEMI OVER HOUL,187,1196000,3
+SRV-2025-00394,2025-09-24,Done,Bisnis/Kantor,Split Standard,1.5,4,Cuci Rutin / Berdebu,0,0,CUCI FOAM/SABUN,69,152000,4
+SRV-2025-00474,2025-09-24,Done,Bisnis/Kantor,Split Inverter,1.0,0,AC Mati Total / Error,0,0,PENGECEKAN BERAT,71,101000,5
+SRV-2025-01172,2025-09-24,Diproses,Rumah Tangga,Split Standard,1.0,6,AC Mati Total / Error,1,0,PERGANTIAN KAPASITOR,88,299000,3
+SRV-2025-00367,2025-09-25,Done,Bisnis/Kantor,Split Standard,1.0,4,Bocor Air / Menetes,0,0,PENGECEKAN KEBOCORAN FREON RINGAN,57,102000,4
+SRV-2025-00400,2025-09-25,Done,Rumah Tangga,Split Standard,0.5,12,Cuci Rutin / Berdebu,1,0,CUCI SEMI OVER HOUL,163,721000,5
+SRV-2025-00598,2025-09-25,Done,Rumah Tangga,Split Standard,0.75,12,Cuci Rutin / Berdebu,1,0,CUCI SEMI OVER HOUL,160,702000,5
+SRV-2025-00786,2025-09-25,Done,Bisnis/Kantor,Split Inverter,0.75,12,Bocor Air / Menetes,1,1,PENGECEKAN KEBOCORAN FREON BERAT,182,698000,3
+SRV-2025-00564,2025-09-26,Done,Rumah Tangga,Split Standard,2.0,2,Suara Berisik / Bau,0,0,CUCI FOAM/SABUN,79,152000,5
+SRV-2025-00409,2025-09-26,Done,Bisnis/Kantor,Split Standard,0.5,6,Bocor Air / Menetes,0,0,PENGECEKAN KEBOCORAN FREON RINGAN,62,98000,5
+SRV-2025-00153,2025-09-27,Done,Rumah Tangga,Standing Floor,5.0,1,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,94,110000,4
+SRV-2025-01024,2025-09-27,Done,Rumah Tangga,Split Standard,0.75,1,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,62,90000,4
+SRV-2025-01155,2025-09-28,Diproses,Rumah Tangga,Split Standard,1.0,7,Bocor Air / Menetes,0,1,PENGECEKAN KEBOCORAN FREON BERAT,112,193000,4
+SRV-2025-00392,2025-09-29,Done,Bisnis/Kantor,Split Standard,1.0,0,Cuci Rutin / Berdebu,0,0,CUCI BIASA,49,109000,3
+SRV-2025-01116,2025-09-29,Diproses,Rumah Tangga,Split Standard,0.5,10,AC Kurang Dingin,1,0,CUCI SEMI OVER HOUL,160,718000,4
+SRV-2025-00016,2025-09-30,Done,Rumah Tangga,Split Standard,0.75,9,Cuci Rutin / Berdebu,0,0,CUCI SEMI OVER HOUL,103,202000,5
+SRV-2025-00832,2025-09-30,Done,Rumah Tangga,Standing Floor,5.0,3,AC Mati Total / Error,0,0,PENGECEKAN BERAT,92,100000,5
+SRV-2025-00614,2025-09-30,Done,Rumah Tangga,Split Standard,0.75,9,AC Mati Total / Error,1,0,PERGANTIAN KAPASITOR,92,302000,5
+SRV-2025-00516,2025-10-01,Done,Rumah Tangga,Split Inverter,2.0,4,AC Mati Total / Error,1,0,PERGANTIAN KAPASITOR,107,298000,5
+SRV-2025-01102,2025-10-01,Batal,Rumah Tangga,Split Standard,0.5,10,AC Mati Total / Error,1,0,PERGANTIAN KAPASITOR,153,1149000,4
+SRV-2025-00100,2025-10-01,Done,Rumah Tangga,Split Inverter,1.5,5,Suara Berisik / Bau,0,0,CUCI SEMI OVER HOUL,113,241000,5
+SRV-2025-00972,2025-10-01,Done,Rumah Tangga,Split Inverter,0.75,3,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,71,91000,4
+SRV-2025-00282,2025-10-02,Done,Bisnis/Kantor,Cassette,3.0,3,Cuci Rutin / Berdebu,0,0,CUCI FOAM/SABUN,103,152000,4
+SRV-2025-00439,2025-10-03,Done,Bisnis/Kantor,Split Standard,0.5,4,Suara Berisik / Bau,0,0,CUCI FOAM/SABUN,67,149000,4
+SRV-2025-00846,2025-10-03,Done,Rumah Tangga,Standing Floor,3.0,0,Cuci Rutin / Berdebu,0,0,CUCI BIASA,87,100000,3
+SRV-2025-00968,2025-10-03,Done,Rumah Tangga,Split Inverter,2.0,10,AC Mati Total / Error,1,0,PERGANTIAN KAPASITOR,167,1150000,5
+SRV-2025-00234,2025-10-04,Done,Bisnis/Kantor,Standing Floor,5.0,11,Cuci Rutin / Berdebu,1,0,CUCI SEMI OVER HOUL,195,752000,5
+SRV-2025-00948,2025-10-04,Done,Rumah Tangga,Split Inverter,0.75,4,Suara Berisik / Bau,0,0,CUCI FOAM/SABUN,80,128000,4
+SRV-2025-00661,2025-10-04,Done,Rumah Tangga,Split Inverter,0.75,8,Cuci Rutin / Berdebu,0,0,CUCI SEMI OVER HOUL,111,197000,4
+SRV-2025-00990,2025-10-04,Done,Bisnis/Kantor,Split Standard,1.0,2,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,62,90000,5
+SRV-2025-00155,2025-10-04,Done,Rumah Tangga,Split Standard,0.75,2,Cuci Rutin / Berdebu,0,0,CUCI BIASA,47,76000,5
+SRV-2025-00116,2025-10-04,Done,Rumah Tangga,Split Inverter,0.75,1,Cuci Rutin / Berdebu,0,0,CUCI BIASA,59,75000,5
+SRV-2025-00728,2025-10-04,Done,Bisnis/Kantor,Split Standard,0.75,4,Suara Berisik / Bau,0,0,CUCI FOAM/SABUN,69,150000,5
+SRV-2025-00026,2025-10-05,Done,Rumah Tangga,Split Inverter,2.0,2,Cuci Rutin / Berdebu,0,0,CUCI BIASA,67,99000,5
+SRV-2025-00563,2025-10-05,Done,Rumah Tangga,Split Inverter,1.0,9,Cuci Rutin / Berdebu,0,0,CUCI SEMI OVER HOUL,111,224000,5
+SRV-2025-00181,2025-10-05,Done,Rumah Tangga,Split Inverter,1.0,11,Bocor Air / Menetes,1,1,PENGECEKAN KEBOCORAN FREON BERAT,212,1196000,5
+SRV-2025-00324,2025-10-05,Done,Bisnis/Kantor,Split Inverter,2.0,12,AC Mati Total / Error,1,0,PERGANTIAN KAPASITOR,140,648000,5
+SRV-2025-00865,2025-10-05,Done,Rumah Tangga,Split Standard,0.75,4,Suara Berisik / Bau,0,0,CUCI FOAM/SABUN,72,130000,4
+SRV-2025-01171,2025-10-05,Batal,Rumah Tangga,Split Inverter,1.5,5,AC Mati Total / Error,1,0,PERGANTIAN KAPASITOR,98,302000,4
+SRV-2025-00090,2025-10-05,Done,Rumah Tangga,Split Standard,1.0,5,Cuci Rutin / Berdebu,0,0,CUCI FOAM/SABUN,73,132000,4
+SRV-2025-00455,2025-10-06,Done,Rumah Tangga,Split Inverter,0.75,9,Suara Berisik / Bau,0,0,CUCI SEMI OVER HOUL,108,222000,4
+SRV-2025-00886,2025-10-06,Done,Rumah Tangga,Split Standard,1.0,11,AC Mati Total / Error,1,0,PERGANTIAN KAPASITOR,118,651000,3
+SRV-2025-00814,2025-10-06,Done,Rumah Tangga,Split Standard,1.0,8,Suara Berisik / Bau,0,0,CUCI SEMI OVER HOUL,100,202000,5
+SRV-2025-00519,2025-10-06,Done,Bisnis/Kantor,Cassette,2.0,1,AC Mati Total / Error,0,0,PENGECEKAN BERAT,93,98000,5
+SRV-2025-00473,2025-10-06,Done,Rumah Tangga,Split Inverter,1.0,4,Bocor Air / Menetes,0,0,PENGECEKAN KEBOCORAN FREON RINGAN,67,102000,5
+SRV-2025-00001,2025-10-07,Done,Rumah Tangga,Split Standard,2.0,4,Cuci Rutin / Berdebu,0,0,CUCI FOAM/SABUN,77,148000,5
+SRV-2025-00057,2025-10-07,Done,Bisnis/Kantor,Split Standard,0.5,5,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,63,91000,5
+SRV-2025-01072,2025-10-07,Diproses,Bisnis/Kantor,Cassette,3.0,7,Suara Berisik / Bau,0,0,CUCI SEMI OVER HOUL,128,236000,4
+SRV-2025-00686,2025-10-08,Done,Rumah Tangga,Split Inverter,1.5,10,Suara Berisik / Bau,1,0,CUCI SEMI OVER HOUL,202,1231000,5
+SRV-2025-01162,2025-10-08,Diproses,Rumah Tangga,Split Standard,1.0,6,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,63,90000,4
+SRV-2025-00757,2025-10-08,Done,Rumah Tangga,Split Inverter,0.75,2,AC Mati Total / Error,0,0,PENGECEKAN BERAT,69,100000,5
+SRV-2025-00224,2025-10-08,Done,Rumah Tangga,Standing Floor,2.0,8,Bocor Air / Menetes,0,1,PENGECEKAN KEBOCORAN FREON BERAT,146,192000,5
+SRV-2025-00747,2025-10-09,Done,Bisnis/Kantor,Split Inverter,0.75,3,Cuci Rutin / Berdebu,0,0,CUCI FOAM/SABUN,79,148000,4
+SRV-2025-00246,2025-10-09,Done,Bisnis/Kantor,Split Inverter,1.0,3,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,73,90000,5
+SRV-2025-01018,2025-10-09,Done,Rumah Tangga,Split Standard,1.5,1,Cuci Rutin / Berdebu,0,0,CUCI BIASA,49,101000,5
+SRV-2025-00094,2025-10-10,Done,Rumah Tangga,Split Inverter,1.5,8,AC Mati Total / Error,1,0,PERGANTIAN KAPASITOR,100,299000,4
+SRV-2025-00096,2025-10-10,Done,Rumah Tangga,Split Standard,1.0,11,AC Kurang Dingin,1,0,CUCI SEMI OVER HOUL,160,720000,5
+SRV-2025-00693,2025-10-10,Done,Rumah Tangga,Standing Floor,5.0,7,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,92,111000,5
+SRV-2025-00012,2025-10-11,Done,Rumah Tangga,Split Standard,0.75,10,Cuci Rutin / Berdebu,1,0,CUCI SEMI OVER HOUL,161,719000,4
+SRV-2025-00700,2025-10-12,Done,Rumah Tangga,Standing Floor,3.0,1,Cuci Rutin / Berdebu,0,0,CUCI BIASA,84,136000,5
+SRV-2025-00526,2025-10-13,Done,Rumah Tangga,Split Standard,2.0,8,AC Mati Total / Error,1,0,PERGANTIAN KAPASITOR,98,298000,5
+SRV-2025-00385,2025-10-13,Done,Rumah Tangga,Split Standard,2.0,11,Cuci Rutin / Berdebu,1,0,CUCI SEMI OVER HOUL,203,1240000,5
+SRV-2025-00414,2025-10-13,Done,Bisnis/Kantor,Split Inverter,0.75,7,AC Mati Total / Error,1,0,PERGANTIAN KAPASITOR,100,297000,5
+SRV-2025-00746,2025-10-14,Done,Rumah Tangga,Split Inverter,1.0,1,Cuci Rutin / Berdebu,0,0,CUCI BIASA,63,74000,4
+SRV-2025-00428,2025-10-15,Done,Rumah Tangga,Split Inverter,0.75,5,Bocor Air / Menetes,0,0,PENGECEKAN KEBOCORAN FREON RINGAN,72,100000,3
+SRV-2025-00550,2025-10-15,Done,Bisnis/Kantor,Cassette,1.5,7,Bocor Air / Menetes,0,1,PENGECEKAN KEBOCORAN FREON BERAT,132,195000,5
+SRV-2025-00381,2025-10-15,Done,Rumah Tangga,Split Inverter,1.5,10,Bocor Air / Menetes,1,1,PENGECEKAN KEBOCORAN FREON BERAT,182,692000,3
+SRV-2025-00002,2025-10-15,Done,Rumah Tangga,Standing Floor,3.0,0,Cuci Rutin / Berdebu,0,0,CUCI BIASA,86,99000,5
+SRV-2025-00436,2025-10-15,Done,Rumah Tangga,Split Standard,1.0,5,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,61,91000,5
+SRV-2025-00010,2025-10-15,Done,Rumah Tangga,Split Standard,2.0,7,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,68,109000,5
+SRV-2025-01014,2025-10-15,Done,Bisnis/Kantor,Split Standard,2.0,8,Bocor Air / Menetes,0,1,PENGECEKAN KEBOCORAN FREON BERAT,123,193000,5
+SRV-2025-01050,2025-10-16,Done,Rumah Tangga,Split Inverter,1.0,10,Cuci Rutin / Berdebu,1,0,CUCI SEMI OVER HOUL,201,1197000,5
+SRV-2025-00270,2025-10-16,Done,Bisnis/Kantor,Standing Floor,2.0,5,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,95,111000,5
+SRV-2025-00783,2025-10-16,Done,Rumah Tangga,Split Standard,2.0,1,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,70,110000,5
+SRV-2025-01149,2025-10-16,Batal,Rumah Tangga,Split Standard,2.0,8,AC Kurang Dingin,0,0,CUCI SEMI OVER HOUL,108,227000,4
+SRV-2025-00226,2025-10-16,Done,Bisnis/Kantor,Cassette,3.0,7,AC Mati Total / Error,1,0,PERGANTIAN KAPASITOR,136,500000,5
+SRV-2025-00578,2025-10-17,Done,Rumah Tangga,Split Standard,1.5,11,AC Kurang Dingin,1,0,CUCI SEMI OVER HOUL,187,1230000,3
+SRV-2025-00103,2025-10-17,Done,Rumah Tangga,Split Standard,0.5,4,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,58,90000,5
+SRV-2025-00851,2025-10-17,Done,Rumah Tangga,Split Inverter,0.75,4,Suara Berisik / Bau,0,0,CUCI FOAM/SABUN,78,128000,5
+SRV-2025-00145,2025-10-17,Done,Rumah Tangga,Split Standard,0.75,12,Suara Berisik / Bau,1,0,CUCI SEMI OVER HOUL,193,1222000,5
+SRV-2025-00639,2025-10-17,Done,Rumah Tangga,Standing Floor,5.0,1,AC Mati Total / Error,0,0,PENGECEKAN BERAT,96,98000,5
+SRV-2025-00763,2025-10-18,Done,Rumah Tangga,Split Inverter,2.0,9,AC Kurang Dingin,0,0,CUCI SEMI OVER HOUL,119,226000,5
+SRV-2025-00255,2025-10-18,Done,Rumah Tangga,Standing Floor,2.0,8,Cuci Rutin / Berdebu,0,0,CUCI SEMI OVER HOUL,138,227000,5
+SRV-2025-00327,2025-10-18,Done,Bisnis/Kantor,Cassette,3.0,1,Bocor Air / Menetes,0,0,PENGECEKAN KEBOCORAN FREON RINGAN,90,101000,5
+SRV-2025-00009,2025-10-18,Done,Rumah Tangga,Split Standard,0.5,3,Cuci Rutin / Berdebu,0,0,CUCI FOAM/SABUN,67,115000,5
+SRV-2025-01098,2025-10-18,Batal,Rumah Tangga,Split Standard,0.75,12,AC Kurang Dingin,1,0,CUCI SEMI OVER HOUL,157,699000,4
+SRV-2025-00543,2025-10-19,Done,Rumah Tangga,Split Standard,1.5,3,Cuci Rutin / Berdebu,0,0,CUCI FOAM/SABUN,67,152000,5
+SRV-2025-00779,2025-10-19,Done,Rumah Tangga,Standing Floor,5.0,0,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,95,110000,5
+SRV-2025-00668,2025-10-19,Done,Rumah Tangga,Split Standard,1.0,11,Cuci Rutin / Berdebu,1,0,CUCI SEMI OVER HOUL,188,1198000,5
+SRV-2025-00893,2025-10-19,Done,Bisnis/Kantor,Split Inverter,1.0,6,Cuci Rutin / Berdebu,0,0,CUCI SEMI OVER HOUL,110,219000,5
+SRV-2025-01042,2025-10-19,Done,Bisnis/Kantor,Standing Floor,2.0,0,Cuci Rutin / Berdebu,0,0,CUCI BIASA,83,118000,5
+SRV-2025-00855,2025-10-20,Done,Rumah Tangga,Split Standard,1.0,8,Bocor Air / Menetes,0,1,PENGECEKAN KEBOCORAN FREON BERAT,108,192000,5
+SRV-2025-00749,2025-10-20,Done,Rumah Tangga,Split Inverter,1.5,10,Suara Berisik / Bau,1,0,CUCI SEMI OVER HOUL,202,1234000,4
+SRV-2025-01045,2025-10-20,Done,Rumah Tangga,Split Standard,1.0,6,Suara Berisik / Bau,0,0,CUCI SEMI OVER HOUL,103,220000,5
+SRV-2025-00586,2025-10-20,Done,Rumah Tangga,Split Standard,1.0,8,AC Kurang Dingin,0,0,CUCI SEMI OVER HOUL,101,202000,5
+SRV-2025-00158,2025-10-20,Done,Rumah Tangga,Split Inverter,1.0,4,AC Mati Total / Error,1,0,PERGANTIAN KAPASITOR,98,302000,5
+SRV-2025-00819,2025-10-21,Done,Rumah Tangga,Split Inverter,1.5,3,AC Mati Total / Error,0,0,PENGECEKAN BERAT,69,99000,5
+SRV-2025-00818,2025-10-21,Done,Rumah Tangga,Split Standard,2.0,8,AC Kurang Dingin,0,0,CUCI SEMI OVER HOUL,112,226000,4
+SRV-2025-01154,2025-10-21,Diproses,Bisnis/Kantor,Split Inverter,0.75,2,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,70,90000,3
+SRV-2025-00863,2025-10-21,Done,Rumah Tangga,Split Standard,0.5,0,Suara Berisik / Bau,0,0,CUCI FOAM/SABUN,73,115000,5
+SRV-2025-00692,2025-10-21,Done,Rumah Tangga,Split Standard,0.5,11,Bocor Air / Menetes,1,1,PENGECEKAN KEBOCORAN FREON BERAT,199,1195000,3
+SRV-2025-00627,2025-10-21,Done,Rumah Tangga,Standing Floor,5.0,4,AC Mati Total / Error,1,0,PERGANTIAN KAPASITOR,140,497000,5
+SRV-2025-00220,2025-10-21,Done,Rumah Tangga,Split Standard,1.0,3,Bocor Air / Menetes,0,0,PENGECEKAN KEBOCORAN FREON RINGAN,59,102000,5
+SRV-2025-00827,2025-10-21,Done,Rumah Tangga,Split Standard,0.75,11,Bocor Air / Menetes,1,1,PENGECEKAN KEBOCORAN FREON BERAT,167,695000,4
+SRV-2025-00140,2025-10-22,Done,Rumah Tangga,Split Inverter,1.5,1,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,70,110000,3
+SRV-2025-00899,2025-10-22,Done,Rumah Tangga,Split Standard,1.0,1,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,61,90000,4
+SRV-2025-00962,2025-10-22,Done,Rumah Tangga,Split Standard,0.75,3,AC Mati Total / Error,0,0,PENGECEKAN BERAT,57,101000,5
+SRV-2025-00742,2025-10-23,Done,Rumah Tangga,Standing Floor,5.0,7,Suara Berisik / Bau,0,0,CUCI SEMI OVER HOUL,137,234000,3
+SRV-2025-00299,2025-10-23,Done,Rumah Tangga,Split Inverter,2.0,3,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,79,110000,4
+SRV-2025-00043,2025-10-23,Done,Rumah Tangga,Split Standard,1.5,6,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,61,110000,5
+SRV-2025-00235,2025-10-23,Done,Rumah Tangga,Split Standard,0.75,8,AC Kurang Dingin,0,0,CUCI SEMI OVER HOUL,102,203000,5
+SRV-2025-00796,2025-10-24,Done,Rumah Tangga,Split Standard,0.5,1,Suara Berisik / Bau,0,0,CUCI FOAM/SABUN,73,132000,5
+SRV-2025-00421,2025-10-24,Done,Rumah Tangga,Split Inverter,0.75,8,AC Kurang Dingin,0,0,CUCI SEMI OVER HOUL,113,224000,4
+SRV-2025-00715,2025-10-24,Done,Rumah Tangga,Standing Floor,2.0,2,Suara Berisik / Bau,0,0,CUCI FOAM/SABUN,103,147000,3
+SRV-2025-00716,2025-10-24,Done,Rumah Tangga,Split Standard,0.75,8,AC Mati Total / Error,1,0,PERGANTIAN KAPASITOR,87,300000,5
+SRV-2025-01182,2025-10-24,Diproses,Bisnis/Kantor,Cassette,2.0,0,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,91,110000,4
+SRV-2025-00072,2025-10-25,Done,Bisnis/Kantor,Split Standard,1.0,12,Cuci Rutin / Berdebu,1,0,CUCI SEMI OVER HOUL,192,1247000,5
+SRV-2025-00724,2025-10-25,Done,Rumah Tangga,Split Standard,1.5,6,Cuci Rutin / Berdebu,0,0,CUCI SEMI OVER HOUL,102,233000,5
+SRV-2025-00449,2025-10-25,Done,Rumah Tangga,Split Inverter,2.0,10,Bocor Air / Menetes,1,1,PENGECEKAN KEBOCORAN FREON BERAT,219,1196000,5
+SRV-2025-00882,2025-10-26,Done,Rumah Tangga,Split Inverter,0.75,2,AC Mati Total / Error,0,0,PENGECEKAN BERAT,71,99000,5
+SRV-2025-00104,2025-10-26,Done,Rumah Tangga,Split Standard,0.75,1,Suara Berisik / Bau,0,0,CUCI FOAM/SABUN,68,131000,5
+SRV-2025-00733,2025-10-26,Done,Rumah Tangga,Split Standard,0.5,0,Suara Berisik / Bau,0,0,CUCI FOAM/SABUN,69,113000,5
+SRV-2025-00635,2025-10-27,Done,Rumah Tangga,Split Inverter,1.5,6,Suara Berisik / Bau,0,0,CUCI SEMI OVER HOUL,109,228000,4
+SRV-2025-00750,2025-10-27,Done,Rumah Tangga,Split Inverter,1.5,7,Cuci Rutin / Berdebu,0,0,CUCI SEMI OVER HOUL,113,231000,4
+SRV-2025-00245,2025-10-27,Done,Rumah Tangga,Split Standard,1.0,6,Cuci Rutin / Berdebu,0,0,CUCI SEMI OVER HOUL,97,202000,5
+SRV-2025-01140,2025-10-27,Diproses,Rumah Tangga,Standing Floor,2.0,4,Suara Berisik / Bau,0,0,CUCI FOAM/SABUN,108,151000,4
+SRV-2025-00387,2025-10-27,Done,Rumah Tangga,Split Standard,1.0,3,AC Mati Total / Error,0,0,PENGECEKAN BERAT,59,100000,5
+SRV-2025-00260,2025-10-27,Done,Rumah Tangga,Split Standard,1.0,7,Cuci Rutin / Berdebu,0,0,CUCI SEMI OVER HOUL,100,200000,5
+SRV-2025-00475,2025-10-27,Done,Rumah Tangga,Split Inverter,1.0,11,AC Mati Total / Error,1,0,PERGANTIAN KAPASITOR,158,1149000,5
+SRV-2025-00334,2025-10-28,Done,Rumah Tangga,Split Standard,0.75,3,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,62,90000,5
+SRV-2025-00504,2025-10-28,Done,Rumah Tangga,Split Standard,1.0,10,AC Kurang Dingin,1,0,CUCI SEMI OVER HOUL,190,1198000,3
+SRV-2025-00120,2025-10-28,Done,Rumah Tangga,Split Standard,1.0,3,Cuci Rutin / Berdebu,0,0,CUCI FOAM/SABUN,73,113000,5
+SRV-2025-00362,2025-10-29,Done,Rumah Tangga,Split Standard,1.5,0,Cuci Rutin / Berdebu,0,0,CUCI BIASA,49,98000,4
+SRV-2025-00472,2025-10-29,Done,Bisnis/Kantor,Split Inverter,0.75,11,Bocor Air / Menetes,1,1,PENGECEKAN KEBOCORAN FREON BERAT,180,698000,4
+SRV-2025-00142,2025-10-29,Done,Rumah Tangga,Standing Floor,3.0,11,AC Kurang Dingin,1,0,CUCI SEMI OVER HOUL,192,729000,5
+SRV-2025-01008,2025-10-29,Done,Rumah Tangga,Split Standard,2.0,8,AC Mati Total / Error,1,0,PERGANTIAN KAPASITOR,102,299000,4
+SRV-2025-01167,2025-10-29,Diproses,Bisnis/Kantor,Cassette,3.0,5,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,87,110000,4
+SRV-2025-00929,2025-10-29,Done,Rumah Tangga,Split Inverter,2.0,6,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,79,110000,5
+SRV-2025-00276,2025-10-29,Done,Rumah Tangga,Split Standard,0.75,8,AC Mati Total / Error,1,0,PERGANTIAN KAPASITOR,90,300000,5
+SRV-2025-00629,2025-10-30,Done,Rumah Tangga,Split Standard,1.5,4,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,57,109000,5
+SRV-2025-00953,2025-10-30,Done,Rumah Tangga,Split Standard,1.5,5,Cuci Rutin / Berdebu,0,0,CUCI FOAM/SABUN,71,153000,4
+SRV-2025-00509,2025-10-30,Done,Bisnis/Kantor,Split Standard,1.5,4,Bocor Air / Menetes,0,0,PENGECEKAN KEBOCORAN FREON RINGAN,62,99000,5
+SRV-2025-00236,2025-10-30,Done,Rumah Tangga,Split Standard,1.0,2,Suara Berisik / Bau,0,0,CUCI FOAM/SABUN,69,115000,5
+SRV-2025-00098,2025-10-30,Done,Bisnis/Kantor,Split Inverter,2.0,10,AC Mati Total / Error,1,0,PERGANTIAN KAPASITOR,137,650000,5
+SRV-2025-00713,2025-10-31,Done,Rumah Tangga,Split Standard,1.0,12,AC Kurang Dingin,1,0,CUCI SEMI OVER HOUL,163,697000,5
+SRV-2025-01130,2025-10-31,Diproses,Rumah Tangga,Split Inverter,1.5,1,AC Mati Total / Error,0,0,PENGECEKAN BERAT,67,98000,4
+SRV-2025-01084,2025-10-31,Diproses,Rumah Tangga,Split Inverter,1.0,5,Cuci Rutin / Berdebu,0,0,CUCI FOAM/SABUN,80,113000,4
+SRV-2025-00068,2025-10-31,Done,Bisnis/Kantor,Cassette,3.0,8,Suara Berisik / Bau,0,0,CUCI SEMI OVER HOUL,131,251000,4
+SRV-2025-00268,2025-11-01,Done,Rumah Tangga,Standing Floor,3.0,12,AC Kurang Dingin,1,0,CUCI SEMI OVER HOUL,198,738000,4
+SRV-2025-00638,2025-11-01,Done,Rumah Tangga,Split Standard,2.0,4,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,71,109000,5
+SRV-2025-00028,2025-11-01,Done,Rumah Tangga,Split Standard,0.5,9,Cuci Rutin / Berdebu,0,0,CUCI SEMI OVER HOUL,101,199000,5
+SRV-2025-00203,2025-11-02,Done,Rumah Tangga,Split Standard,2.0,1,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,72,111000,4
+SRV-2025-01124,2025-11-02,Batal,Rumah Tangga,Split Inverter,1.5,5,Bocor Air / Menetes,0,0,PENGECEKAN KEBOCORAN FREON RINGAN,69,101000,3
+SRV-2025-01159,2025-11-04,Batal,Bisnis/Kantor,Cassette,3.0,1,Cuci Rutin / Berdebu,0,0,CUCI BIASA,77,134000,4
+SRV-2025-00065,2025-11-04,Done,Bisnis/Kantor,Cassette,1.5,9,AC Mati Total / Error,1,0,PERGANTIAN KAPASITOR,127,498000,3
+SRV-2025-00479,2025-11-04,Done,Bisnis/Kantor,Split Inverter,0.75,2,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,67,89000,4
+SRV-2025-00581,2025-11-04,Done,Bisnis/Kantor,Cassette,1.5,9,Suara Berisik / Bau,0,0,CUCI SEMI OVER HOUL,120,250000,5
+SRV-2025-00847,2025-11-04,Done,Rumah Tangga,Split Standard,1.5,0,Suara Berisik / Bau,0,0,CUCI FOAM/SABUN,69,151000,4
+SRV-2025-00308,2025-11-04,Done,Rumah Tangga,Split Inverter,1.5,12,Cuci Rutin / Berdebu,1,0,CUCI SEMI OVER HOUL,198,1231000,5
+SRV-2025-01009,2025-11-05,Done,Rumah Tangga,Split Standard,2.0,4,Cuci Rutin / Berdebu,0,0,CUCI FOAM/SABUN,77,148000,5
+SRV-2025-00240,2025-11-05,Done,Rumah Tangga,Split Standard,1.0,5,Cuci Rutin / Berdebu,0,0,CUCI FOAM/SABUN,70,113000,5
+SRV-2025-00954,2025-11-05,Done,Rumah Tangga,Split Inverter,2.0,5,AC Mati Total / Error,1,0,PERGANTIAN KAPASITOR,113,302000,5
+SRV-2025-00714,2025-11-05,Done,Rumah Tangga,Split Inverter,0.75,4,Cuci Rutin / Berdebu,0,0,CUCI FOAM/SABUN,77,114000,3
+SRV-2025-00174,2025-11-05,Done,Rumah Tangga,Split Inverter,1.5,5,Cuci Rutin / Berdebu,0,0,CUCI FOAM/SABUN,79,149000,5
+SRV-2025-00780,2025-11-05,Done,Rumah Tangga,Split Standard,0.5,12,Suara Berisik / Bau,1,0,CUCI SEMI OVER HOUL,192,1202000,5
+SRV-2025-00349,2025-11-05,Done,Rumah Tangga,Split Standard,2.0,0,AC Mati Total / Error,0,0,PENGECEKAN BERAT,73,101000,4
+SRV-2025-00151,2025-11-05,Done,Rumah Tangga,Split Standard,0.5,5,Cuci Rutin / Berdebu,0,0,CUCI FOAM/SABUN,72,129000,3
+SRV-2025-00033,2025-11-06,Done,Rumah Tangga,Split Standard,0.75,4,Cuci Rutin / Berdebu,0,0,CUCI FOAM/SABUN,68,116000,5
+SRV-2025-00159,2025-11-06,Done,Bisnis/Kantor,Split Standard,1.0,12,AC Kurang Dingin,1,0,CUCI SEMI OVER HOUL,193,1224000,5
+SRV-2025-00568,2025-11-06,Done,Rumah Tangga,Standing Floor,2.0,3,Suara Berisik / Bau,0,0,CUCI FOAM/SABUN,107,149000,4
+SRV-2025-00567,2025-11-07,Done,Rumah Tangga,Split Standard,0.5,2,Cuci Rutin / Berdebu,0,0,CUCI BIASA,51,76000,5
+SRV-2025-00191,2025-11-07,Done,Rumah Tangga,Split Inverter,0.75,11,Cuci Rutin / Berdebu,1,0,CUCI SEMI OVER HOUL,200,1199000,5
+SRV-2025-00063,2025-11-07,Done,Rumah Tangga,Split Inverter,0.75,9,Cuci Rutin / Berdebu,0,0,CUCI SEMI OVER HOUL,113,222000,5
+SRV-2025-00892,2025-11-08,Done,Rumah Tangga,Standing Floor,2.0,2,Cuci Rutin / Berdebu,0,0,CUCI BIASA,88,100000,5
+SRV-2025-00988,2025-11-08,Done,Bisnis/Kantor,Split Standard,2.0,5,Cuci Rutin / Berdebu,0,0,CUCI FOAM/SABUN,83,151000,3
+SRV-2025-01054,2025-11-08,Done,Rumah Tangga,Split Standard,0.75,12,Suara Berisik / Bau,1,0,CUCI SEMI OVER HOUL,161,704000,5
+SRV-2025-00315,2025-11-08,Done,Rumah Tangga,Split Inverter,1.0,0,Cuci Rutin / Berdebu,0,0,CUCI BIASA,57,76000,5
+SRV-2025-00694,2025-11-08,Done,Rumah Tangga,Split Standard,0.5,6,Suara Berisik / Bau,0,0,CUCI SEMI OVER HOUL,97,200000,5
+SRV-2025-01176,2025-11-08,Batal,Bisnis/Kantor,Cassette,3.0,6,Bocor Air / Menetes,0,0,PENGECEKAN KEBOCORAN FREON RINGAN,87,101000,3
+SRV-2025-01180,2025-11-08,Batal,Rumah Tangga,Standing Floor,3.0,0,Suara Berisik / Bau,0,0,CUCI FOAM/SABUN,107,149000,3
+SRV-2025-01023,2025-11-08,Done,Rumah Tangga,Standing Floor,3.0,11,Cuci Rutin / Berdebu,1,0,CUCI SEMI OVER HOUL,193,726000,3
+SRV-2025-00422,2025-11-08,Done,Rumah Tangga,Split Standard,0.5,6,Suara Berisik / Bau,0,0,CUCI SEMI OVER HOUL,100,200000,5
+SRV-2025-00114,2025-11-09,Done,Rumah Tangga,Split Standard,2.0,3,Bocor Air / Menetes,0,0,PENGECEKAN KEBOCORAN FREON RINGAN,71,100000,5
+SRV-2025-00218,2025-11-09,Done,Rumah Tangga,Split Standard,2.0,5,AC Mati Total / Error,1,0,PERGANTIAN KAPASITOR,103,300000,5
+SRV-2025-00418,2025-11-09,Done,Rumah Tangga,Split Standard,0.5,2,Bocor Air / Menetes,0,0,PENGECEKAN KEBOCORAN FREON RINGAN,62,101000,4
+SRV-2025-00514,2025-11-10,Done,Rumah Tangga,Split Inverter,2.0,3,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,78,110000,5
+SRV-2025-01163,2025-11-10,Batal,Rumah Tangga,Split Standard,0.75,7,Cuci Rutin / Berdebu,0,0,CUCI SEMI OVER HOUL,97,199000,4
+SRV-2025-00562,2025-11-10,Done,Rumah Tangga,Split Standard,0.75,5,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,60,89000,5
+SRV-2025-01090,2025-11-11,Batal,Rumah Tangga,Split Standard,1.0,0,Cuci Rutin / Berdebu,0,0,CUCI BIASA,49,74000,4
+SRV-2025-01003,2025-11-12,Done,Rumah Tangga,Split Standard,0.5,2,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,58,90000,4
+SRV-2025-01076,2025-11-12,Diproses,Rumah Tangga,Split Inverter,1.5,11,Suara Berisik / Bau,1,0,CUCI SEMI OVER HOUL,167,733000,4
+SRV-2025-00831,2025-11-13,Done,Rumah Tangga,Split Standard,1.5,10,AC Mati Total / Error,1,0,PERGANTIAN KAPASITOR,117,651000,5
+SRV-2025-00079,2025-11-13,Done,Rumah Tangga,Standing Floor,3.0,1,Cuci Rutin / Berdebu,0,0,CUCI BIASA,85,100000,5
+SRV-2025-00399,2025-11-13,Done,Rumah Tangga,Split Standard,1.0,10,Cuci Rutin / Berdebu,1,0,CUCI SEMI OVER HOUL,157,699000,5
+SRV-2025-00556,2025-11-13,Done,Rumah Tangga,Split Standard,1.0,9,Suara Berisik / Bau,0,0,CUCI SEMI OVER HOUL,97,198000,5
+SRV-2025-01059,2025-11-14,Batal,Rumah Tangga,Split Inverter,1.0,1,Suara Berisik / Bau,0,0,CUCI FOAM/SABUN,83,128000,4
+SRV-2025-00080,2025-11-14,Done,Rumah Tangga,Split Inverter,2.0,7,Bocor Air / Menetes,0,1,PENGECEKAN KEBOCORAN FREON BERAT,130,197000,5
+SRV-2025-01147,2025-11-14,Diproses,Rumah Tangga,Split Standard,1.0,7,Cuci Rutin / Berdebu,0,0,CUCI SEMI OVER HOUL,99,216000,4
+SRV-2025-00858,2025-11-14,Done,Rumah Tangga,Split Inverter,1.0,5,Cuci Rutin / Berdebu,0,0,CUCI FOAM/SABUN,78,115000,3
+SRV-2025-00364,2025-11-14,Done,Bisnis/Kantor,Split Inverter,0.75,6,AC Mati Total / Error,1,0,PERGANTIAN KAPASITOR,101,300000,4
+SRV-2025-00337,2025-11-14,Done,Bisnis/Kantor,Cassette,2.0,3,Cuci Rutin / Berdebu,0,0,CUCI FOAM/SABUN,98,149000,5
+SRV-2025-00030,2025-11-15,Done,Rumah Tangga,Split Standard,1.0,2,Suara Berisik / Bau,0,0,CUCI FOAM/SABUN,73,115000,4
+SRV-2025-00188,2025-11-16,Done,Rumah Tangga,Standing Floor,5.0,1,Bocor Air / Menetes,0,0,PENGECEKAN KEBOCORAN FREON RINGAN,96,100000,5
+SRV-2025-00829,2025-11-16,Done,Bisnis/Kantor,Split Standard,2.0,7,Cuci Rutin / Berdebu,0,0,CUCI SEMI OVER HOUL,113,238000,5
+SRV-2025-00044,2025-11-16,Done,Rumah Tangga,Split Standard,0.5,11,AC Kurang Dingin,1,0,CUCI SEMI OVER HOUL,157,699000,3
+SRV-2025-01158,2025-11-17,Diproses,Bisnis/Kantor,Split Standard,1.0,5,Suara Berisik / Bau,0,0,CUCI SEMI OVER HOUL,103,223000,4
+SRV-2025-00856,2025-11-17,Done,Rumah Tangga,Split Standard,2.0,6,Cuci Rutin / Berdebu,0,0,CUCI SEMI OVER HOUL,109,227000,5
+SRV-2025-00187,2025-11-17,Done,Rumah Tangga,Split Inverter,1.5,1,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,71,110000,5
+SRV-2025-01083,2025-11-18,Batal,Rumah Tangga,Split Inverter,1.0,1,AC Mati Total / Error,0,0,PENGECEKAN BERAT,72,100000,3
+SRV-2025-00778,2025-11-18,Done,Rumah Tangga,Split Standard,0.75,0,Cuci Rutin / Berdebu,0,0,CUCI BIASA,52,111000,5
+SRV-2025-00498,2025-11-19,Done,Rumah Tangga,Split Standard,2.0,2,Bocor Air / Menetes,0,0,PENGECEKAN KEBOCORAN FREON RINGAN,70,99000,5
+SRV-2025-00092,2025-11-19,Done,Rumah Tangga,Split Standard,1.5,2,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,60,111000,5
+SRV-2025-00809,2025-11-19,Done,Rumah Tangga,Split Standard,1.5,2,Cuci Rutin / Berdebu,0,0,CUCI BIASA,53,99000,5
+SRV-2025-00398,2025-11-19,Done,Bisnis/Kantor,Split Standard,1.0,1,Bocor Air / Menetes,0,0,PENGECEKAN KEBOCORAN FREON RINGAN,58,100000,5
+SRV-2025-00019,2025-11-20,Done,Rumah Tangga,Split Standard,0.5,9,Bocor Air / Menetes,0,1,PENGECEKAN KEBOCORAN FREON BERAT,107,196000,5
+SRV-2025-00445,2025-11-21,Done,Rumah Tangga,Split Inverter,1.0,8,Cuci Rutin / Berdebu,0,0,CUCI SEMI OVER HOUL,113,202000,4
+SRV-2025-00034,2025-11-21,Done,Rumah Tangga,Split Standard,0.75,10,Suara Berisik / Bau,1,0,CUCI SEMI OVER HOUL,193,1198000,5
+SRV-2025-00143,2025-11-21,Done,Bisnis/Kantor,Split Standard,0.5,6,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,59,90000,4
+SRV-2025-01085,2025-11-21,Diproses,Rumah Tangga,Split Standard,1.5,11,Bocor Air / Menetes,1,1,PENGECEKAN KEBOCORAN FREON BERAT,202,1192000,3
+SRV-2025-00738,2025-11-22,Done,Rumah Tangga,Split Inverter,1.5,2,Suara Berisik / Bau,0,0,CUCI FOAM/SABUN,80,149000,5
+SRV-2025-01144,2025-11-22,Diproses,Rumah Tangga,Split Inverter,1.5,9,Suara Berisik / Bau,0,0,CUCI SEMI OVER HOUL,111,243000,4
+SRV-2025-00286,2025-11-22,Done,Rumah Tangga,Split Standard,1.5,6,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,60,110000,5
+SRV-2025-00359,2025-11-23,Done,Rumah Tangga,Split Standard,1.0,1,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,57,89000,5
+SRV-2025-00053,2025-11-23,Done,Bisnis/Kantor,Split Standard,1.0,2,AC Mati Total / Error,0,0,PENGECEKAN BERAT,63,100000,5
+SRV-2025-00014,2025-11-24,Done,Rumah Tangga,Split Inverter,0.75,11,AC Mati Total / Error,1,0,PERGANTIAN KAPASITOR,127,650000,4
+SRV-2025-00008,2025-11-24,Done,Rumah Tangga,Standing Floor,5.0,2,Bocor Air / Menetes,0,0,PENGECEKAN KEBOCORAN FREON RINGAN,95,99000,5
+SRV-2025-00283,2025-11-24,Done,Rumah Tangga,Split Standard,1.0,3,Bocor Air / Menetes,0,0,PENGECEKAN KEBOCORAN FREON RINGAN,63,99000,5
+SRV-2025-00644,2025-11-24,Done,Rumah Tangga,Split Standard,0.5,1,Cuci Rutin / Berdebu,0,0,CUCI BIASA,47,76000,4
+SRV-2025-00360,2025-11-25,Done,Rumah Tangga,Split Standard,1.0,1,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,62,90000,5
+SRV-2025-00620,2025-11-25,Done,Rumah Tangga,Split Standard,2.0,0,Cuci Rutin / Berdebu,0,0,CUCI BIASA,58,136000,5
+SRV-2025-00812,2025-11-25,Done,Rumah Tangga,Split Standard,1.0,6,AC Mati Total / Error,1,0,PERGANTIAN KAPASITOR,90,300000,4
+SRV-2025-01025,2025-11-26,Done,Rumah Tangga,Split Standard,1.5,1,AC Kurang Dingin,0,1,TAMBAH FREON R32/10PSI,63,109000,5

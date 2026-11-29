@@ -1,0 +1,99 @@
+{
+  "model_name": "K-Means (RFM Customer Segmentation)",
+  "notebook_version": "engine_C_final v1",
+  "k": 6,
+  "features": [
+    "recency_hari",
+    "frequency_total_order",
+    "monetary_total_kotor",
+    "rata_rata_jeda_order_hari"
+  ],
+  "preprocessing": {
+    "log1p_columns": [
+      "monetary_total_kotor"
+    ],
+    "impute_median": [
+      "rata_rata_jeda_order_hari (NaN = pelanggan belum repeat order)"
+    ]
+  },
+  "cluster_map": {
+    "5": {
+      "label": "Champions",
+      "centroid": {
+        "recency_hari": 31.090909090909093,
+        "frequency_total_order": 9.272727272727272,
+        "monetary_total_kotor": 1532098.3768933455,
+        "rata_rata_jeda_order_hari": 55.21818181818181
+      },
+      "skor_komposit": 2.374
+    },
+    "1": {
+      "label": "Pelanggan Loyal",
+      "centroid": {
+        "recency_hari": 100.96226415094341,
+        "frequency_total_order": 3.566037735849057,
+        "monetary_total_kotor": 602246.8160845747,
+        "rata_rata_jeda_order_hari": 69.5264150943396
+      },
+      "skor_komposit": 0.682
+    },
+    "4": {
+      "label": "Potensial Tinggi",
+      "centroid": {
+        "recency_hari": 58.666666666666686,
+        "frequency_total_order": 2.619047619047619,
+        "monetary_total_kotor": 319828.64338692353,
+        "rata_rata_jeda_order_hari": 263.2380952380952
+      },
+      "skor_komposit": 0.421
+    },
+    "2": {
+      "label": "Pelanggan Potensial",
+      "centroid": {
+        "recency_hari": 88.60377358490567,
+        "frequency_total_order": 1.1981132075471717,
+        "monetary_total_kotor": 146070.5035031596,
+        "rata_rata_jeda_order_hari": 98.22641509433961
+      },
+      "skor_komposit": 0.023
+    },
+    "3": {
+      "label": "Terdaftar Belum Transaksi",
+      "centroid": {
+        "recency_hari": -1.0,
+        "frequency_total_order": 0.0,
+        "monetary_total_kotor": 0.0,
+        "rata_rata_jeda_order_hari": 96.5
+      },
+      "skor_komposit": 0.003
+    },
+    "0": {
+      "label": "Berisiko Hilang",
+      "centroid": {
+        "recency_hari": 412.7627118644068,
+        "frequency_total_order": 1.2203389830508473,
+        "monetary_total_kotor": 136087.8320507122,
+        "rata_rata_jeda_order_hari": 91.66101694915253
+      },
+      "skor_komposit": -0.873
+    }
+  },
+  "validation": {
+    "silhouette_scores": {
+      "3": 0.3482,
+      "4": 0.4077,
+      "5": 0.4119,
+      "6": 0.413
+    },
+    "silhouette_best": 0.413,
+    "ari_vs_rule_based_rfm": 0.3092,
+    "note": "unsupervised - tidak ada klaim akurasi; validasi via konsistensi struktur"
+  },
+  "dataset_info": {
+    "source": "data-science/data/governed/dataset_pelanggan_rfm_governed.csv",
+    "n_rows": 251
+  },
+  "sklearn_version": "1.9.1",
+  "model_md5": "83725fa9144b111ecfbe38079f1810b3",
+  "exported_at": "2026-11-23 10:45:16"
+}

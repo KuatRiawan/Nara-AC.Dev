@@ -130,3 +130,16 @@ Dashboard Streamlit (`data-science/dashboard.py`) terdiri dari 4 tab analitik ut
    - Analisis perputaran stok suku cadang gudang (freon R32, R410A, kapasitor 25uF/35uF), peringatan stok di bawah batas minimum (_safety stock_), dan sebaran ulasan kepuasan pelanggan (CSAT / NPS).
 4. **🏢 Proyek B2B & RFM Pelanggan:**
    - Visualisasi matriks segmentasi pelanggan berdasarkan _Recency_, _Frequency_, dan _Monetary_ (Segmen: _Champions_, _Loyal_, _At Risk_, _Lost_) serta pemantauan siklus pemeliharaan kontrak gedung B2B.
+
+---
+
+## 7. Rancang Bangun AI-Service Final (Triple-Engine + GenAI RAG)
+
+Sebagai rancangan final arsitektur cerdas NARA AC, sistem menggabungkan **Triple-Engine** (Engine A NLP IndoBERT/SVM, Engine B Estimator Random Forest, Engine C Segmentasi RFM K-Means) dan **Layer 2 GenAI RAG** (Gemini API + Pricelist CSV):
+- **Dokumen Rancangan Final:** Lihat [rancangan_ai_service_nara_ac.md](../ai-service/rancangan_ai_service_nara_ac.md).
+- **Arsitektur Utama (Engine A):** `indobenchmark/indobert-lite-base-p1` (~47 MB) Multi-Task (5 Intent + 15 BIO Tags) via **ONNX Runtime CPU** dengan *fallback* `LinearSVC v4`.
+- **Engine B (Kalkulator Estimasi):** Multi-Output Random Forest (Biaya & Durasi Pengerjaan) dengan 7 fitur input.
+- **Engine C (Segmentasi CRM):** K-Means $k=6$ pada data RFM pelanggan dengan rekomendasi tindakan bisnis per segmen.
+- **Layer 2 GenAI RAG:** Gemini API dengan *context injection* 75 baris pricelist resmi dan *session slot-filling manager*.
+
+

@@ -303,7 +303,7 @@ async function handleChat(message, userId = null, userRole = null) {
 
   // Prioritaskan respons cerdas dari AI Service (Engine A + RAG Gemini + CSV Pricelist)
   try {
-    const aiRes = await ai.chat(message);
+    const aiRes = await ai.chat(message, userId || 'default-session');
     if (aiRes && aiRes.status === 'success' && aiRes.reply) {
       const actions = [];
       if (aiRes.next_action === 'open_booking') {
@@ -336,7 +336,12 @@ async function handleChat(message, userId = null, userRole = null) {
         aksi: actions.length ? actions : undefined,
         intent: aiRes.intent,
         confidence: aiRes.confidence,
-        fallback: false,
+        estimation: aiRes.estimation || null,
+        order_info: aiRes.order_info || null,
+        prefill_data: aiRes.prefill_data || null,
+        collected_slots: aiRes.collected_slots || null,
+        missing_slots: aiRes.missing_slots || [],
+        fallback: aiRes.fallback || false,
         quick_replies: ['Tanya harga lain', 'Pesan servis', 'Cek status pesanan'],
       }, aiRes.intent || 'ai_service_rag');
     }

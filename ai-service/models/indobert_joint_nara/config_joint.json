@@ -1,0 +1,76 @@
+{
+  "model_name": "IndoBERT-Lite Joint Intent + NER",
+  "base_backbone": "indobenchmark/indobert-lite-base-p1",
+  "max_length": 64,
+  "confidence_threshold": 0.6,
+  "id2intent": {
+    "0": "booking",
+    "1": "keluhan",
+    "2": "lainnya",
+    "3": "tanya_layanan",
+    "4": "tanya_status"
+  },
+  "intent2id": {
+    "booking": 0,
+    "keluhan": 1,
+    "lainnya": 2,
+    "tanya_layanan": 3,
+    "tanya_status": 4
+  },
+  "id2ner": {
+    "0": "O",
+    "1": "B-LAYANAN",
+    "2": "I-LAYANAN",
+    "3": "B-TIPE_AC",
+    "4": "I-TIPE_AC",
+    "5": "B-PK",
+    "6": "I-PK",
+    "7": "B-LOKASI",
+    "8": "I-LOKASI",
+    "9": "B-KELUHAN",
+    "10": "I-KELUHAN",
+    "11": "B-WAKTU",
+    "12": "I-WAKTU",
+    "13": "B-ORDER_ID",
+    "14": "I-ORDER_ID"
+  },
+  "ner2id": {
+    "O": 0,
+    "B-LAYANAN": 1,
+    "I-LAYANAN": 2,
+    "B-TIPE_AC": 3,
+    "I-TIPE_AC": 4,
+    "B-PK": 5,
+    "I-PK": 6,
+    "B-LOKASI": 7,
+    "I-LOKASI": 8,
+    "B-KELUHAN": 9,
+    "I-KELUHAN": 10,
+    "B-WAKTU": 11,
+    "I-WAKTU": 12,
+    "B-ORDER_ID": 13,
+    "I-ORDER_ID": 14
+  },
+  "metrics_holdout": {
+    "intent_accuracy": 0.9609,
+    "intent_f1_weighted": 0.9609,
+    "ner_f1_seqeval": 0.9263
+  },
+  "metrics_wild_test": {
+    "n": 28,
+    "accuracy_pct": 89.3,
+    "f1_weighted": 0.8872
+  },
+  "dataset_info": {
+    "file": "dataset_chat_nara_ac_bio.jsonl",
+    "n_rows": 1872,
+    "n_templates": 156,
+    "n_intents": 5,
+    "n_bio_tags": 15,
+    "split": "StratifiedGroupKFold(5) anti-leakage"
+  },
+  "onnx_file": "indobert_joint.onnx",
+  "onnx_size_mb": 42.73,
+  "onnx_md5": "285fd61e08fad09fa393a97686adc26e",
+  "exported_at": "2026-11-29 09:10:14"
+}

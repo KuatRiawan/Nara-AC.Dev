@@ -1,0 +1,1251 @@
+text,intent,group_id
+Pagi mau protes dan komplain tagihan nota orderan saya beda jauh dan kemahalan ya?,keluhan,keluhan_t18
+Tes 1 2 3 coba coba sore??,lainnya,lainnya_t10
+admin status pesanan pagi ini saya kok masih menunggu konfirmasi ya ya??,tanya_status,tanya_status_t14
+Siang mas wilayah jangkauan operasional nara ac mencakup daerah mana saja ya please ya?,tanya_layanan,tanya_layanan_t18
+siang mas halo cek kedatangan tukang bookingan saya sdh berangkat dari bengkel belum??,tanya_status,tanya_status_t24
+permisi kak mau pantau status boking pesanan pagi ini yang barusan saya ajukan mohon infonya,tanya_status,tanya_status_t21
+Pagi syarat dan ketentuan masa grnsi pengerjaan di nara ac berapa minggu ya!,tanya_layanan,tanya_layanan_t20
+Malam butuh teknisi ac segera ac saya mendadak menetes air bisa datang bsk ya?,booking,booking_t8
+min mau order servis ac dong ac cassette aq tdk dingin bisanya jam 2 siang!,booking,booking_t4
+hai boleh minta tolong serviskan ac cassette sy bsk pagi kondisinya bau apek!,booking,booking_t12
+Kak tanya dong dong ya?,lainnya,lainnya_t17
+siang mas saya ajukan complain resmi bt orderan saya hasil pengerjaan gagal dan ac ruang tamu msh error lampu kedip,keluhan,keluhan_t24
+halo aq kecewa nih setelah bongkar pasang kemarin ac 0.5 pk malah jadi berdebu??,keluhan,keluhan_t1
+permisi kak mau pantau status bkg ord-202500123 yang barusan saya ajukan nih??,tanya_status,tanya_status_t21
+siang oke banget nih?,lainnya,lainnya_t16
+permisi kak kamu bisa apa saja sih tolong dibantu ya?,lainnya,lainnya_t23
+halo min ramalan zodiak hari ini apa ya terima kasih.,lainnya,lainnya_t5
+Mas rincian tarif servis ac inverter dan ac standard apkh berbeda biayanya!,tanya_layanan,tanya_layanan_t19
+permisi kak mau tanya jdwl sholat hari ini dong?,lainnya,lainnya_t4
+permisi ok!,lainnya,lainnya_t13
+Hai mau pesan tukang ac bsk siang unitnya ac standing floor keluhan bau apek?,booking,booking_t20
+permisi kak rincian tarif servis ac inverter dan ac standard apakah berbeda biayanya?,tanya_layanan,tanya_layanan_t19
+Permisi halo!,lainnya,lainnya_t11
+permisi kalo ac kantor berdebu biasanya kena biaya perbaikan berapa ya makasih!,tanya_layanan,tanya_layanan_t2
+halo min posisi teknisi sekarang di mana ya sya tunggu dari tadi untuk ord-202500456 ya?,tanya_status,tanya_status_t2
+kak mau klaim garansi servis karena ac inverter error lagi padahal baru kemarin diperbaiki!,keluhan,keluhan_t11
+siang langsung order jadwal servis ac 0.5 pk besok pagi ya alamat menyusul tolong dibantu ya?,booking,booking_t24
+malam tlg kirim ulang teknisi buat perbaikan ulang ac 0.5 pk masih krg dgn pasca servis,keluhan,keluhan_t12
+Halo halo ada orang ga ya!,lainnya,lainnya_t21
+malam mau beli tiket konser di mana ya makasih.,lainnya,lainnya_t6
+Sore komplen dong tukang meninggalkan kotoran berantakan setelah cuci standar kmrn?,keluhan,keluhan_t20
+mas apa area bekasi dan jakarta masuk jangkauan layanan nara ac nih!,tanya_layanan,tanya_layanan_t12
+min parah sih baru kmarin diservis sekarang ac 2 pk malah kurang dgn lagi!,keluhan,keluhan_t15
+permisi aq ingin order jasa perbaikan ac hari ini krna ac cassette mati total??,booking,booking_t17
+admin kalo cuma pengecekan ac cassette yang bocor air ada biaya cek berapa ya terima kasih!,tanya_layanan,tanya_layanan_t14
+kak ok siap makasih,lainnya,lainnya_t14
+Halo apakah teknisi pesanan pagi ini dah di jalan menuju rumah sya dong ya?,tanya_status,tanya_status_t17
+Halo minta daftar harga atau pricelist perbaikan bocor nara ac dong terima kasih,tanya_layanan,tanya_layanan_t1
+mas aq ingin order jasa perbaikan ac minggu krna ac ruang tamu error lampu kedip ya?,booking,booking_t17
+hai layanan apa saja yang tersedia di nara ac dan jam operasional buka smp jam brpa??,tanya_layanan,tanya_layanan_t6
+siang mas teknisinya kok belum sampai juga ya padahal ord-202500123 jadwalnya hari ini.,tanya_status,tanya_status_t15
+kalau mau bongkar pasang ac bekas biayanya kena brp per unit dong?,tanya_layanan,tanya_layanan_t21
+sore ya??,lainnya,lainnya_t15
+Malam mau complain hasil pengerjaan teknisi kemarin krg bersih dan ac kamar ttp menetes air,keluhan,keluhan_t2
+hai apkh teknisi service sy udh di jalan menuju rumah saya mohon infonya.,tanya_status,tanya_status_t17
+permisi minta info update status pengerjaan untuk servis sya dong mohon infonya?,tanya_status,tanya_status_t18
+sore tlg kirim ulang tknsi buat perbaikan ulang ac kamar masih bocor air pasca serpis?,keluhan,keluhan_t12
+siang mas mau tanya tarif jasa isi freon buat rumah tangga dan kantor beda tidak ya,tanya_layanan,tanya_layanan_t5
+halo min halo ada orang tidak ya??,lainnya,lainnya_t21
+malam tanya dong nih,lainnya,lainnya_t17
+admin minta daftar harga atau pricelist cuci ac nara ac dong mohon infonya?,tanya_layanan,tanya_layanan_t1
+halo saya ajukan komplain resmi bt ORD-202500123 hasil pengerjaan gagal dan ac ruang tamu msih berdebu,keluhan,keluhan_t24
+Admin ok siap makasih ya?,lainnya,lainnya_t14
+sore mau order servis ac dong ac 0.5 pk saya bocor air bisanya bsk pagi,booking,booking_t4
+Admin mau lapor komplain habis perbaikan bocor lantai rumah jadi basah dan ac kamar kotor banget??,keluhan,keluhan_t7
+siang mas apakah ord-202500123 aq sudah dikonfirmasi statusnya makasih?,tanya_status,tanya_status_t4
+siang mas mau lapor komplain habis overhaul lantai rumah jadi basah dan ac saya kotor banget!,keluhan,keluhan_t7
+pagi mau melacak progres orderan saya sekarang sedang dikerjakan atau msh antri ya?,tanya_status,tanya_status_t16
+siang mas minta info katalog layanan dan daftar tarif terbaru nara ac kira kira ya?,tanya_layanan,tanya_layanan_t24
+halo min tadi saya udh daftar pesanan kemarin apa udah dapat tknsi atau belum ya.,tanya_status,tanya_status_t11
+admin kl mau bongkar pasang ac bekas biayanya kena brpa per unit ya ya?,tanya_layanan,tanya_layanan_t21
+siang apakah slot teknisi kosong hari ini sya mau booking tambah freon??,booking,booking_t7
+malam mau daftar servis rutin ac aq di rumah saya untuk weekend ini!,booking,booking_t6
+permisi minta info update status pengerjaan untuk servis saya dong tolong dibantu,tanya_status,tanya_status_t18
+Siang mau komplain tknsi yang datang tadi terlambat banget dan kerjaannya buru buru,keluhan,keluhan_t6
+siang mas tanya dong kira kira ya?,lainnya,lainnya_t17
+Siang mas wilayah jangkauan operasional nara ac mencakup daerah mana saja ya dong?,tanya_layanan,tanya_layanan_t18
+malam apakah servis saya saya sudah dikonfirmasi statusnya ya!,tanya_status,tanya_status_t4
+permisi kak ya?,lainnya,lainnya_t15
+Siang apakah slot teknisi kosong hari ini saya mau booking perbaikan bocor??,booking,booking_t7
+Siang tolong ditindaklanjuti ac 0.5 pk saya msh bermasalah kurang dingin padahal baru selesai service?,keluhan,keluhan_t4
+halo saya kecewa nih setelah isi freon kemarin ac standing floor malah jadi error lampu kedip!,keluhan,keluhan_t1
+halo min kamu bisa apa saja sih.,lainnya,lainnya_t23
+halo min estimasi durasi pengerjaan bongkar pasang biasanya memakan waktu brp lama ya makasih??,tanya_layanan,tanya_layanan_t11
+Permisi apakah bisa bkg cuci besar ke rumah utk weekend ini mohon infonya.,booking,booking_t21
+halo halo,lainnya,lainnya_t12
+Malam kira kira jam berapa tknsi smpe ke lokasi untuk ord-202500456.,tanya_status,tanya_status_t3
+sore syarat dan ketentuan masa garansi pengerjaan di nara ac berapa minggu ya.,tanya_layanan,tanya_layanan_t20
+hai tolong bantu klaim garansi dong ac saya baru seminggu diservis udah berdebu kembali,keluhan,keluhan_t21
+min mau pantau status booking srvs saya yang barusan sya ajukan please!,tanya_status,tanya_status_t21
+kak apakah nara ac melayani jasa cuci besar utk jenis ac saya dong!,tanya_layanan,tanya_layanan_t3
+malam jadwalkan servis ac untuk ac kmar aku ya besok sore makasih ya?,booking,booking_t16
+min mau order servis ac dong ac 0.5 pk saya berisik bisanya weekend ini,booking,booking_t4
+hai mau tanya tarif jasa isi freon buat rumah tangga dan kantor beda tidak ya.,tanya_layanan,tanya_layanan_t5
+Tolong update progres pengerjaan pesanan kemarin dong terima kasih,tanya_status,tanya_status_t5
+Halo waduh gitu ya.,lainnya,lainnya_t19
+siang mas bs panggil tukang ac besok sore soalnya ac cassette berisik dong?,booking,booking_t3
+hai kalo cuma pengecekan ac split yang krg dingin ada biaya cek brp ya terima kasih!,tanya_layanan,tanya_layanan_t14
+bisa tlng panggilkan ojek online tidak ya ya?,lainnya,lainnya_t8
+halo min sy mau ajukan klaim garansi perbaikan ulang utk ord-202500123 krna ac ruang tamu kembali bocor air ya?,keluhan,keluhan_t5
+sore boleh minta tlng serviskan ac 1 pk saya secepatnya kondisinya berisik!,booking,booking_t12
+Permisi kak butuh teknisi ac segera ac standing floor mendadak menetes air bisa datang besok siang??,booking,booking_t8
+permisi status orderan saya saya kok masih menunggu konfirmasi ya!,tanya_status,tanya_status_t14
+kak mau lapor complain habis tambah freon lantai rumah jadi basah dan ac 2 pk krg dgn!,keluhan,keluhan_t7
+permisi mau komplain teknisi yg datang tadi terlambat banget dan kerjaannya buru buru?,keluhan,keluhan_t6
+Sore tolong kirim tukang ke kantor kami jam 2 siang utk cuci standar ac 2 pk!,booking,booking_t10
+siang apkh tknsi ord-202500123 udah di jalan menuju rumah saya nih,tanya_status,tanya_status_t17
+halo min mau tanya status orderan saya sya msh on process atau sdh selesai ya??,tanya_status,tanya_status_t9
+siang mas teknisi yng bertugas untuk ORD-202500456 estimasi tibanya jam berapa ya,tanya_status,tanya_status_t20
+sore nomor antrian teknisi buat pesanan pagi ini dah jalan atau msh scheduled?,tanya_status,tanya_status_t7
+Sore kok setelah perbaikan kemarin ac 2 pk malah tambah parah dan bau apek mau komplain,keluhan,keluhan_t23
+Pagi mau nanya sesuatu please.,lainnya,lainnya_t18
+Malam apakah ord-202500123 saya sudah dikonfirmasi statusnya mohon infonya.,tanya_status,tanya_status_t4
+hai tlng kirim ulang tukang buat perbaikan ulang ac split msih menetes air pasca servis!,keluhan,keluhan_t12
+sore wilayah jangkauan operasional nara ac mencakup daerah mana saja ya mohon infonya ya?,tanya_layanan,tanya_layanan_t18
+pagi saya jadi ambil jadwal isi freon besok siang tolong dicatat bookingnya kira kira.,booking,booking_t11
+permisi kak tlng ditindaklanjuti ac kantor saya masih bermasalah mati total padahal baru selesai servis ya?,keluhan,keluhan_t4
+mas aq mau ajukan klaim garansi perbaikan ulang bt ord-202500123 karena ac standing floor kembali bau apek,keluhan,keluhan_t5
+hai sangat kecewa teknisi tidak konfirmasi malah batal sepihak sya mau komplain ya?,keluhan,keluhan_t13
+hai boots apa yg bagus buat hiking nih.,lainnya,lainnya_t9
+kak ok siap makasih?,lainnya,lainnya_t14
+pagi mau tanya info paket overhaul itu udah termasuk cek freon atau belum ya,tanya_layanan,tanya_layanan_t16
+halo min tlng datengin teknisi dong ac inverter saya bocor air bisanya secepatnya?,booking,booking_t15
+Permisi kak mau konsultasi dulu kalau ac kantor menetes air harus isi freon atau cukup cuci biasa,tanya_layanan,tanya_layanan_t23
+min mau atur janji temu teknisi jam 2 siang buat bongkar pasang ac 2 pk terima kasih?,booking,booking_t23
+halo halo test dulu ya.,lainnya,lainnya_t24
+permisi bedanya cuci standar sama cuci besar overhaul apa ya dan selisih harganya berapa ya?,tanya_layanan,tanya_layanan_t13
+Kak tlng aturin jdwl kedatangan teknisi buat isi freon jam 10 makasih ya?,booking,booking_t5
+halo apakah slot teknisi kosong jam 10 sya mau boking cuci standar,booking,booking_t7
+PERMISI KAK LANGSUNG ORDER JADWAL SERVICE AC KAMAR BSK YA ALAMAT MENYUSUL NIH,booking,booking_t24
+siang mas saya mau pesan jasa cuci ac untuk ac 2 pk jadwal jam 10 makasih?,booking,booking_t2
+kak mau klaim grnsi service karena ac inverter error lagi padahal baru kemarin diperbaiki!,keluhan,keluhan_t11
+mas kecewa banget setelah isi freon kemarin ac saya tetap gak dingin sama sekali??,keluhan,keluhan_t8
+kak teknisinya kok belum smp juga ya padahal pesanan pagi ini jadwalnya hari ini.,tanya_status,tanya_status_t15
+admin tlg kirim teknisi ke kantor kami hari ini bt ganti kapasitor ac split ya?,booking,booking_t10
+Siang tlng aturin jadwal kedatangan tknsi buat bongkar pasang besok pagi dong ya?,booking,booking_t5
+pagi halo ada orang tidak ya!,lainnya,lainnya_t21
+syarat dan ketentuan masa grnsi pengerjaan di nara ac berapa minggu ya!,tanya_layanan,tanya_layanan_t20
+halo min mau konsultasi dulu klo ac 2 pk menetes air harus isi freon atau cukup cuci biasa?,tanya_layanan,tanya_layanan_t23
+Siang mas halo.,lainnya,lainnya_t11
+pagi saya butuh panggilan servis ac cassette jam 2 siang kondisinya sekarang menetes air?,booking,booking_t22
+Permisi kok setelah perbaikan kemarin ac 1 pk malah tambah parah dan berdebu mau komplain.,keluhan,keluhan_t23
+Hai kalo ac saya kurang dingin lebih cocok ambil paket overhaul atau cuci besar ya,tanya_layanan,tanya_layanan_t7
+permisi kak mau tanya info paket overhaul itu udah termasuk cek freon atau belum ya.,tanya_layanan,tanya_layanan_t16
+pagi sangat tidak puas dg layanan teknisi kemarin sikapnya krg sopan dan terburu buru.,keluhan,keluhan_t22
+hai hasil servisnya mengecewakan banget ac cassette tetap berisik padahal dah bayar mahal ya?,keluhan,keluhan_t19
+Siang kalo mau bongkar pasang ac bekas biayanya kena berapa per unit mohon infonya??,tanya_layanan,tanya_layanan_t21
+kak tolong kirim ulang teknisi buat perbaikan ulang ac inverter msih tidak dingin pasca srvs!,keluhan,keluhan_t12
+Permisi kak tadi saya sudah daftar servis aku apakah udh dapat tknsi atau blm ya?,tanya_status,tanya_status_t11
+kira kira lama pengerjaan cuci besar utk 2 unit butuh waktu berapa menit?,tanya_layanan,tanya_layanan_t22
+siang ini gimana sih baru 2 hari dicuci ac 2 pk sudah menetes air lagi!,keluhan,keluhan_t3
+sore tolong buatkan jadwal kunjungan teknisi besok siang bt ac 2 pk saya!,booking,booking_t19
+siang tolong aturin jadwal kedatangan tknsi buat overhaul besok siang dong ya?,booking,booking_t5
+siang mas ini gimana sih baru 2 hari dicuci ac split sudah mati total lagi,keluhan,keluhan_t3
+mas kerjaan teknisinya gak beres nih ac standing floor masih saja menetes air setelah dikerjakan?,keluhan,keluhan_t16
+Kak tolong aturin jadwal kedatangan teknisi buat perbaikan bocor besok pagi ya?,booking,booking_t5
+Kak tolong kirim tukang ke kantor kami weekend ini bt tambah freon ac inverter?,booking,booking_t10
+Min apakah servis saya saya sudah dikonfirmasi statusnya ya?,tanya_status,tanya_status_t4
+ADMIN KIRA KIRA JAM BERAPA TEKNISI SAMPAI KE LOKASI UNTUK PESANAN PAGI INI!,tanya_status,tanya_status_t3
+hai mau komplain teknisi yang datang tadi terlambat banget dan kerjaannya buru buru,keluhan,keluhan_t6
+halo min ok siap makasih ya?,lainnya,lainnya_t14
+Siang bagaimana kelanjutan proses ord-202500456 saya apakah sudah ditugaskan ke tknsi ya?,tanya_status,tanya_status_t22
+kak bisa cek lokasi tknsi yng menangani bookingan sya sudah dekat belum kira kira??,tanya_status,tanya_status_t10
+siang bedanya cuci standar sama cuci besar overhaul apa ya dan selisih harganya brp??,tanya_layanan,tanya_layanan_t13
+siang mas teknisi utk serpis sya sudah otw atau belum ya soalnya belum ada kabar!,tanya_status,tanya_status_t8
+halo min kerjaan teknisinya gak beres nih ac 2 pk masih saja berdebu setelah dikerjakan??,keluhan,keluhan_t16
+siang mas saya mau ajukan klaim garansi perbaikan ulang untuk orderan sya krn ac ruang tamu kembali mati total ya?,keluhan,keluhan_t5
+permisi kalau ac split kotor banget biasanya kena biaya perbaikan brp ya.,tanya_layanan,tanya_layanan_t2
+Hai tlg kirim ulang tukang buat perbaikan ulang ac inverter msih error lampu kedip pasca servis??,keluhan,keluhan_t12
+mas estimasi biaya ganti kapasitor dan cek kelistrikan ac 1 pk kisaran berapa!,tanya_layanan,tanya_layanan_t8
+halo min teknisi yang bertugas untuk pesanan pagi ini estimasi tibanya jam berapa ya.,tanya_status,tanya_status_t20
+admin ac 2 pk saya habis diservis kmarin kok msh kotor banget ya mau klaim garansi?,keluhan,keluhan_t0
+kak mau melacak progres orderan saya sekarang sedang dikerjakan atau masih antri ya?,tanya_status,tanya_status_t16
+mas ini gimana sih baru 2 hari dicuci ac 1 pk sudah menetes air lagi ya?,keluhan,keluhan_t3
+mas bisa tlng panggilkan ojek online tidak ya,lainnya,lainnya_t8
+permisi kak mau tanya dulu nih harga bongkar pasang 1 pk sampai 2 pk ada promo gak!,tanya_layanan,tanya_layanan_t10
+mas pelayanan kurang memuaskan casing ac ruang tamu ga dipasang rapat jadi bunyi berisik!,keluhan,keluhan_t9
+admin tolong buatkan jadwal kunjungan teknisi secepatnya untuk ac kantor saya?,booking,booking_t19
+pagi mau nanya sesuatu please??,lainnya,lainnya_t18
+min posisi tknsi sekarang di mana ya aku tunggu dari tadi buat ORD-202500123?,tanya_status,tanya_status_t2
+halo tolong buatkan jadwal kunjungan teknisi bsok sore untuk ac split aku,booking,booking_t19
+sore status tiket orderan aku msih on process ya kira kira selesai jam berapa,tanya_status,tanya_status_t23
+kak mau tanya status serpis saya aq masih on process atau sudah selesai ya!,tanya_status,tanya_status_t9
+kak apakah bisa bkg bongkar pasang ke rumah untuk jam 10 terima kasih,booking,booking_t21
+HAI TOLONG UPDATE PROGRES PENGERJAAN ORDERAN SAYA DONG TLNG DIBANTU YA?,tanya_status,tanya_status_t5
+Sore kl ac saya menetes air biasanya kena biaya perbaikan berapa ya nih!,tanya_layanan,tanya_layanan_t2
+Permisi kak pesanan saya bookingan aq sudah diproses belum ya dari tadi belum update??,tanya_status,tanya_status_t19
+mas oke banget nih.,lainnya,lainnya_t16
+ok siap makasih?,lainnya,lainnya_t14
+Siang mau cek status ord-202500456 dah sampai mana ya prosesnya!,tanya_status,tanya_status_t0
+permisi gmn kelanjutan proses srvs aq sy apa sdh ditugaskan ke teknisi.,tanya_status,tanya_status_t22
+permisi kak saya sudah booking tadi pagi status pesanan aku bagaimana ya dong?,tanya_status,tanya_status_t6
+halo min langsung order jdwl servis ac kamar jam 2 siang ya alamat menyusul terima kasih!,booking,booking_t24
+Malam bagaimana cara membuat rendang padang yang enak tolong dibantu,lainnya,lainnya_t3
+siang ac split saya bocor air tolong jadwalkan teknisi ke rumah jam 2 siang kira kira!,booking,booking_t1
+halo min saya mau panggil teknisi nara ac ke rumah bsk pagi buat cek ac cassette yang menetes air??,booking,booking_t14
+kak minta info katalog layanan dan daftar tarif terbaru nara ac kira kira!,tanya_layanan,tanya_layanan_t24
+Hai minta info katalog layanan dan daftar tarif terbaru nara ac ya??,tanya_layanan,tanya_layanan_t24
+permisi kak status tiket service saya msih on process ya kira kira selesai jam berapa.,tanya_status,tanya_status_t23
+permisi kak apakah teknisi ord-202500123 udah di jalan menuju rumah aq kira kira!,tanya_status,tanya_status_t17
+halo min tknsi buat ord-202500456 sudah otw atau belum ya soalnya belum ada kabar.,tanya_status,tanya_status_t8
+kak posisi teknisi sekarang di mana ya saya tunggu dari tadi untuk bookingan sy!,tanya_status,tanya_status_t2
+berapa hrg isi freon buat ac saya ya ya,tanya_layanan,tanya_layanan_t0
+permisi kak ok?,lainnya,lainnya_t13
+Hai sangat gak puas dengan layanan teknisi kemarin sikapnya krg sopan dan terburu buru.,keluhan,keluhan_t22
+Mas apakah tknsi bookingan saya dah di jalan menuju rumah saya makasih ya?,tanya_status,tanya_status_t17
+Malam resep bolu pandan butuh telur brpa tlng dibantu,lainnya,lainnya_t7
+malam mau pantau status booking pesanan kemarin yang barusan saya ajukan nih?,tanya_status,tanya_status_t21
+Malam cek progres tiket servis bookingan saya apa sudah selesai dikerjakan??,tanya_status,tanya_status_t12
+pagi mau pesan teknisi ac besok unitnya ac saya keluhan menetes air,booking,booking_t20
+permisi layanan apa saja yang tersedia di nara ac dan jam operasional buka sampe jam berapa?,tanya_layanan,tanya_layanan_t6
+malam komplain dong teknisi meninggalkan kotoran berantakan setelah tambah freon kemarin!,keluhan,keluhan_t20
+permisi mau reservasi jadwal tukang utk 2 unit ac kantor jam 2 siang,booking,booking_t13
+pagi tadi aq sdh daftar bookingan sy apkh sudah dapat teknisi atau blm ya.,tanya_status,tanya_status_t11
+permisi minta info katalog layanan dan daftar tarif terbaru nara ac please??,tanya_layanan,tanya_layanan_t24
+Permisi klo mau bongkar pasang ac bekas biayanya kena berapa per unit makasih??,tanya_layanan,tanya_layanan_t21
+hai bisa cek lokasi teknisi yang menangani pesanan pagi ini udah dekat blm mohon infonya ya?,tanya_status,tanya_status_t10
+halo min tolong kirim ulang teknisi buat perbaikan ulang ac 2 pk masih error lampu kedip pasca serpis??,keluhan,keluhan_t12
+siang apkh nara ac melayani jasa tambah freon utk jenis ac ruang tamu tolong dibantu.,tanya_layanan,tanya_layanan_t3
+Malam tlg datengin teknisi dong ac ruang tamu saya berisik bisanya besok sore!,booking,booking_t15
+pagi aq mau panggil tknsi nara ac ke rumah jam 2 siang buat cek ac 1 pk yang gk dingin!,booking,booking_t14
+hai mau lapor complain habis servis ac lantai rumah jadi basah dan ac cassette mati total.,keluhan,keluhan_t7
+kak mau pantau status bkg ord-202500456 yg barusan sya ajukan mohon infonya ya?,tanya_status,tanya_status_t21
+hai mau cek status ord-202500456 sudah sampai mana ya prosesnya ya??,tanya_status,tanya_status_t0
+Siang mas aq ga puas sama hasil cuci ac kemarin tolong segera diperbaiki ulang ya?,keluhan,keluhan_t17
+kak bisa tlng panggilkan ojek online tidak ya ya?,lainnya,lainnya_t8
+halo estimasi biaya ganti kapasitor dan cek kelistrikan ac 2 pk kisaran berapa??,tanya_layanan,tanya_layanan_t8
+apakah ord-202500123 saya udah dikonfirmasi statusnya tolong dibantu.,tanya_status,tanya_status_t4
+permisi kak mau daftar servis rutin ac inverter di rumah saya untuk besok siang??,booking,booking_t6
+min kalau ac ruang tamu error lampu kedip biasanya kena biaya perbaikan brpa ya ya ya?,tanya_layanan,tanya_layanan_t2
+halo info dong apakah tersedia garansi layanan setelah srvs ac dan berlaku berapa hari!,tanya_layanan,tanya_layanan_t9
+hai estimasi durasi pengerjaan ganti kapasitor biasanya memakan waktu berapa lama ya ya ya?,tanya_layanan,tanya_layanan_t11
+malam bagaimana kelanjutan proses pesanan pagi ini saya apkh sudah ditugaskan ke teknisi??,tanya_status,tanya_status_t22
+Saya tidak puas dengan hasil cuci besar kemarin tlng segera diperbaiki ulang!,keluhan,keluhan_t17
+Halo min sya mau langsung book teknisi besok buat cuci besar ac cassette,booking,booking_t9
+Bisa kirim orang buat isi freon ac kantor di alamat saya bsok sore dong?,booking,booking_t18
+Permisi kira kira jam brpa tknsi sampe ke lokasi untuk bookingan saya??,tanya_status,tanya_status_t3
+pagi mau atur janji temu teknisi bsk siang buat cuci ac ac 0.5 pk kira kira.,booking,booking_t23
+siang jadwalkan overhaul untuk ac kantor saya ya besok pagi tolong dibantu!,booking,booking_t16
+Hai ok siap makasih?,lainnya,lainnya_t14
+halo min mau memastikan status kedatangan tukang untuk servis aku hari ini kira kira?,tanya_status,tanya_status_t13
+hai saya butuh panggilan serpis ac saya minggu kondisinya sekarang berdebu!,booking,booking_t22
+malam punya rekomendasi film baru buat ditonton weekend?,lainnya,lainnya_t1
+admin tolong datengin tknsi dong ac cassette sya bau apek bisanya sabtu,booking,booking_t15
+halo min kok setelah perbaikan kemarin ac 1 pk malah tambah parah dan enggak dingin mau complain?,keluhan,keluhan_t23
+mas punya rekomendasi film baru buat ditonton weekend??,lainnya,lainnya_t1
+tes 1 2 3 coba coba halo min ya?,lainnya,lainnya_t10
+Hai teknisi untuk pesanan kmrn sdh berangkat belum ya makasih ya?,tanya_status,tanya_status_t1
+malam tlg buatkan jadwal kunjungan tukang hari ini untuk ac standing floor sy.,booking,booking_t19
+Mas langsung order jdwl srvs ac standing floor weekend ini ya alamat menyusul mohon infonya,booking,booking_t24
+permisi punya rekomendasi film baru buat ditonton weekend,lainnya,lainnya_t1
+Halo min mau komplain hasil pengerjaan tknsi kemarin krg bersih dan ac sya tetap bocor air?,keluhan,keluhan_t2
+permisi kak mau tanya info paket isi freon itu sudah termasuk cek freon atau blm ya??,tanya_layanan,tanya_layanan_t16
+siang mas mau tanya status orderan saya saya masih on process atau sdh selesai ya.,tanya_status,tanya_status_t9
+Halo mau melacak progres pesanan kemarin sekarang sedang dikerjakan atau masih antri!,tanya_status,tanya_status_t16
+siang mas mau memastikan status kedatangan teknisi untuk ord-202500456 hari ini dong,tanya_status,tanya_status_t13
+Halo min aq gak puas dg hasil servis ac kemarin tolong segera diperbaiki ulang,keluhan,keluhan_t17
+min menurut kamu cuaca besok cerah atau hujan ya??,lainnya,lainnya_t0
+hai tadi sy dah daftar ord-202500456 apkh sudah dapat tknsi atau blm ya,tanya_status,tanya_status_t11
+halo halo cek kedatangan teknisi ord-202500123 sudah berangkat dari bengkel blum ya?,tanya_status,tanya_status_t24
+permisi waduh gitu ya??,lainnya,lainnya_t19
+halo min mau tanya info paket cuci besar itu sudah termasuk cek freon atau belum ya,tanya_layanan,tanya_layanan_t16
+pagi apa tknsi bookingan saya sudah di jalan menuju rumah saya makasih??,tanya_status,tanya_status_t17
+pagi saya gk puas dengan hasil cuci standar kemarin tlng segera diperbaiki ulang ya?,keluhan,keluhan_t17
+sore wilayah jangkauan operasional nara ac mencakup daerah mana saja ya nih!,tanya_layanan,tanya_layanan_t18
+permisi kira kira lama pengerjaan tambah freon untuk 2 unit butuh waktu berapa menit,tanya_layanan,tanya_layanan_t22
+Permisi kak gmna cara membuat rendang padang yg enak tlg dibantu?,lainnya,lainnya_t3
+halo mau beli tiket konser di mana ya terima kasih.,lainnya,lainnya_t6
+Pagi waduh gitu ya ya?,lainnya,lainnya_t19
+Admin sya mau ajukan klaim garansi perbaikan ulang untuk pesanan kemarin karena ac cassette kembali tidak dingin ya?,keluhan,keluhan_t5
+min klo cuma pengecekan ac kantor yang error lampu kedip ada biaya cek berapa ya nih ya?,tanya_layanan,tanya_layanan_t14
+siang mas sy ingin order jasa perbaikan ac besok karena ac kantor tidak dinginn,booking,booking_t17
+sore tlng bantu klaim garansi dong ac 2 pk baru seminggu diservis dah berisik kembali,keluhan,keluhan_t21
+siang mas wilayah jangkauan operasional nara ac mencakup daerah mana saja ya ya??,tanya_layanan,tanya_layanan_t18
+halo ini gimana sih baru 2 hari dicuci ac standing floor sdh menetes air lagi,keluhan,keluhan_t3
+Sore bsa cek lokasi teknisi yang menangani ord-202500123 sudah dekat belum tlg dibantu!,tanya_status,tanya_status_t10
+pagi pricelist resmi untuk cuci ac jenis ac kmar kisaran berapa rupiah kira kira,tanya_layanan,tanya_layanan_t15
+halo butuh tknsi ac segera ac kmar mendadak bocor air bsa datang bsk sore.,booking,booking_t8
+permisi saya tdk puas dengan hasil perbaikan bocor kmarin tolong segera diperbaiki ulang?,keluhan,keluhan_t17
+halo min nomor antrian tukang buat bookingan saya sudah jalan atau msh scheduled,tanya_status,tanya_status_t7
+hai ok siap makasih.,lainnya,lainnya_t14
+Tes 1 2 3 coba coba halo min.,lainnya,lainnya_t10
+sore kerjaan teknisinya ga beres nih ac standing floor masih saja gak dngn setelah dikerjakan.,keluhan,keluhan_t16
+mau klaim garansi servis karena ac ruang tamu error lagi padahal baru kemarin diperbaiki?,keluhan,keluhan_t11
+siang mas mau nanya sesuatu nih!,lainnya,lainnya_t18
+min teknisi untuk servis sy sudah otw atau belum ya soalnya belum ada kabar.,tanya_status,tanya_status_t8
+halo teknisi bt orderan aq sudah berangkat belum ya tolong dibantu?,tanya_status,tanya_status_t1
+hai tlg aturin jadwal kedatangan teknisi buat isi freon besok sore please,booking,booking_t5
+halo tlng update progres pengerjaan ORD-202500123 dong tlng dibantu?,tanya_status,tanya_status_t5
+pagi apa nara ac melayani jasa cuci standar untuk jenis ac kantor terima kasih?,tanya_layanan,tanya_layanan_t3
+SIANG TOLONG BANTU KLAIM GARANSI DONG AC 0.5 PK BARU SEMINGGU DISERVIS SUDAH MENETES AIR KEMBALI??,keluhan,keluhan_t21
+pagi gmn cara membuat rendang padang yg enak please,lainnya,lainnya_t3
+sangat kecewa teknisi ga konfirmasi malah batal sepihak aku mau komplen??,keluhan,keluhan_t13
+admin halo cek kedatangan teknisi bookingan sya sudah berangkat dari bengkel belum?,tanya_status,tanya_status_t24
+permisi mau tanya tarif jasa servis ac untuk rumah tangga dan kantor beda gak ya!,tanya_layanan,tanya_layanan_t5
+MALAM RINCIAN TARIF SERPIS AC INVERTER DAN AC STANDARD APAKAH BERBEDA BIAYANYA YA?,tanya_layanan,tanya_layanan_t19
+kak tlg update progres pengerjaan service sy dong ya?,tanya_status,tanya_status_t5
+halo min tolong bantu klaim grnsi dong ac ruang tamu baru seminggu diservis dah krng dingin kembali!,keluhan,keluhan_t21
+Kak mau memastikan status kedatangan teknisi buat srvs aku hari ini ya?,tanya_status,tanya_status_t13
+halo pelayanan kurang memuaskan casing ac kamar tdk dipasang rapat jadi bunyi berisik.,keluhan,keluhan_t9
+sore butuh teknisi ac segera ac standing floor mendadak bocor air bisa datang sabtu??,booking,booking_t8
+boleh minta tolong serviskan ac inverter aq bsk kondisinya berisik,booking,booking_t12
+aku ga puas sama hasil cuci besar kemarin tolong segera diperbaiki ulang ya?,keluhan,keluhan_t17
+permisi menurut kamu cuaca bsok cerah atau hujan ya?,lainnya,lainnya_t0
+sore kira kira lama pengerjaan bongkar pasang untuk 2 unit butuh waktu berapa menit?,tanya_layanan,tanya_layanan_t22
+halo layanan apa saja yang tersedia di nara ac dan jam operasional buka sampai jam berapa??,tanya_layanan,tanya_layanan_t6
+siang tknsi untuk bookingan aq udah berangkat blm ya tolong dibantu.,tanya_status,tanya_status_t1
+admin klo ac 0.5 pk bau apek biasanya kena biaya perbaikan berapa ya tlg dibantu ya?,tanya_layanan,tanya_layanan_t2
+halo kecewa banget setelah isi freon kemarin ac ruang tamu ttp gak dingin sama sekali.,keluhan,keluhan_t8
+mas ok?,lainnya,lainnya_t13
+berapa harga overhaul untuk ac split ya tlng dibantu,tanya_layanan,tanya_layanan_t0
+mas mau reservasi jdwl tknsi untuk 2 unit ac 1 pk besok kira kira!,booking,booking_t13
+mas apkh servis aq aku sudah dikonfirmasi statusnya,tanya_status,tanya_status_t4
+siang mas menurut kamu cuaca besok cerah atau hujan ya,lainnya,lainnya_t0
+malam aq mau panggil tukang nara ac ke rumah jam 2 siang buat cek ac cassette yang menetes air ya?,booking,booking_t14
+pelayanan kurang memuaskan casing ac cassette tidak dipasang rapat jadi bunyi berisik?,keluhan,keluhan_t9
+mas pesanan sy orderan saya sdh diproses belum ya dari tadi belum update?,tanya_status,tanya_status_t19
+siang mas apakah area bekasi dan jakarta masuk jangkauan layanan nara ac??,tanya_layanan,tanya_layanan_t12
+siang mas mau reservasi jadwal teknisi utk 2 unit ac standing floor weekend ini nih!,booking,booking_t13
+halo min berapa harga tambah freon utk ac kantor ya terima kasih!,tanya_layanan,tanya_layanan_t0
+min mau tanya info paket tambah freon itu sudah termasuk cek freon atau belum ya.,tanya_layanan,tanya_layanan_t16
+hai saya butuh panggilan service ac split sabtu kondisinya sekarang tidak dngn ya?,booking,booking_t22
+min apakah nara ac melayani jasa perbaikan bocor untuk jenis ac 0.5 pk tolong dibantu??,tanya_layanan,tanya_layanan_t3
+Permisi kak posisi tknsi sekarang di mana ya saya tunggu dari tadi untuk bookingan sy.,tanya_status,tanya_status_t2
+Nomor antrian teknisi buat pesanan pagi ini sudah jalan atau masih scheduled.,tanya_status,tanya_status_t7
+sore kerjaan teknisinya tidak beres nih ac saya msih saja error lampu kedip setelah dikerjakan!,keluhan,keluhan_t16
+permisi kak cek progres tiket service ord-202500123 apakah sudah selesai dikerjakan ya?,tanya_status,tanya_status_t12
+kak tolong kirim ulang tknsi buat perbaikan ulang ac standing floor msih tdk dingin pasca servis??,keluhan,keluhan_t12
+pagi pricelist resmi untuk bongkar pasang jenis ac split kisaran brp rupiah terima kasih??,tanya_layanan,tanya_layanan_t15
+siang mas resep bolu pandan butuh telur brp mohon infonya??,lainnya,lainnya_t7
+kerjaan teknisinya enggak beres nih ac inverter masih saja berdebu setelah dikerjakan ya?,keluhan,keluhan_t16
+halo sangat tidak puas dengan layanan tknsi kmarin sikapnya kurang sopan dan terburu buru??,keluhan,keluhan_t22
+Sore mau konsultasi dulu kalau ac 2 pk menetes air harus isi freon atau cukup cuci biasa??,tanya_layanan,tanya_layanan_t23
+pagi ini gimana sih baru 2 hari dicuci ac inverter sdh berisik lagi.,keluhan,keluhan_t3
+Kak ramalan zodiak hari ini apa ya tolong dibantu!,lainnya,lainnya_t5
+malam kamu bs apa saja sih makasih,lainnya,lainnya_t23
+Pagi biaya tambah freon r32 sama cuci standar totalnya jadi brpa mohon infonya??,tanya_layanan,tanya_layanan_t4
+admin ramalan zodiak hari ini apa ya nih ya?,lainnya,lainnya_t5
+sore nomor antrian teknisi utk pesanan kemarin sudah jalan atau masih scheduled?,tanya_status,tanya_status_t7
+hai mau tanya tarif jasa isi freon untuk rumah tangga dan kantor beda ga ya!,tanya_layanan,tanya_layanan_t5
+Pagi kok setelah perbaikan kemarin ac standing floor malah tambah parah dan mati total mau komplain?,keluhan,keluhan_t23
+mas mau tanya info paket srvs ac itu sudah termasuk cek freon atau belum ya ya?,tanya_layanan,tanya_layanan_t16
+pagi bisa cek lokasi tknsi yng menangani serpis saya sudah dekat belum kira kira,tanya_status,tanya_status_t10
+pagi bs panggil tukang ac jam 10 soalnya ac 2 pk menetes air makasih?,booking,booking_t3
+bisa panggil tukang ac secepatnya soalnya ac saya menetes air kira kira.,booking,booking_t3
+malam langsung order jdwl srvs ac 1 pk besok pagi ya alamat menyusul tolong dibantu!,booking,booking_t24
+bagaimana cara membuat rendang padang yg enak kira kira??,lainnya,lainnya_t3
+admin mau reservasi jadwal tukang bt 2 unit ac aq bsk sore ya?,booking,booking_t13
+sore aq udah boking tadi pagi status pesanan saya bagaimana ya kira kira??,tanya_status,tanya_status_t6
+Sore mau tanya jadwal sholat hari ini dong??,lainnya,lainnya_t4
+Halo min kamu bisa apa saja sih terima kasih.,lainnya,lainnya_t23
+tes 1 2 3 coba coba siang,lainnya,lainnya_t10
+pagi halo test dulu ya!,lainnya,lainnya_t24
+mas mau booking teknisi buat perbaikan bocor ac ruang tamu sabtu bsa dong ya?,booking,booking_t0
+Siang mas saya jadi ambil jadwal cuci ac jam 10 tlg dicatat bookingnya dong ya?,booking,booking_t11
+malam parah sih baru kemarin diservis skg ac inverter malah berdebu lagi!,keluhan,keluhan_t15
+Halo min resep bolu pandan butuh telur brpa dong?,lainnya,lainnya_t7
+sore mau beli tiket konser di mana ya dong!,lainnya,lainnya_t6
+mas kira kira lama pengerjaan overhaul bt 2 unit butuh waktu brpa menit,tanya_layanan,tanya_layanan_t22
+HALO MIN KAMU BISA APA SAJA SIH PLEASE YA?,lainnya,lainnya_t23
+siang mas rincian tarif servis ac inverter dan ac standard apkh berbeda biayanya??,tanya_layanan,tanya_layanan_t19
+permisi aku sudah booking tadi pagi status pesanan aku bagaimana ya ya ya?,tanya_status,tanya_status_t6
+sore minta info katalog layanan dan daftar tarif terbaru nara ac kira kira ya?,tanya_layanan,tanya_layanan_t24
+siang saya sdh bkg tadi pagi status pesanan saya bagaimana ya dong??,tanya_status,tanya_status_t6
+halo halo!,lainnya,lainnya_t11
+halo min sy complain nih tagihan servis terlalu mahal dan tidak sesuai kesepakatan awal ya?,keluhan,keluhan_t10
+kak mau boking teknisi buat ganti kapasitor ac split jam 10 bisa nih,booking,booking_t0
+siang mas tlng kirim teknisi ke kantor kami sabtu untuk cuci standar ac kmr!,booking,booking_t10
+kak bedanya cuci standar sama cuci besar overhaul apa ya dan selisih harganya berapa?,tanya_layanan,tanya_layanan_t13
+Kak aq mau ajukan klaim garansi perbaikan ulang utk ord-202500123 karena ac ruang tamu kembali tidak dingin?,keluhan,keluhan_t5
+permisi ada kendala pasca servis ord-202500123 kemarin remote jadi tidak respon dan ac sy bau apek?,keluhan,keluhan_t14
+hai apakah area bekasi dan jakarta masuk jangkauan layanan nara ac terima kasih,tanya_layanan,tanya_layanan_t12
+Permisi mau tanya jadwal sholat hari ini dong,lainnya,lainnya_t4
+admin boots apa yg bagus buat hiking nih.,lainnya,lainnya_t9
+complain dong teknisi meninggalkan kotoran berantakan setelah cuci ac kmarin ya?,keluhan,keluhan_t20
+siang mas saya butuh panggilan servis ac 1 pk bsok pagi kondisinya skrg bocor air,booking,booking_t22
+komplen dong teknisi meninggalkan kotoran berantakan setelah bongkar pasang kemarin ya?,keluhan,keluhan_t20
+Siang mas bedanya cuci standar sama cuci besar overhaul apa ya dan selisih harganya berapa??,tanya_layanan,tanya_layanan_t13
+pagi hasil servisnya mengecewakan banget ac inverter tetap menetes air padahal sudah bayar mahal.,keluhan,keluhan_t19
+siang mas aku bingung mau ngomong apa makasih,lainnya,lainnya_t20
+mas mau daftar servis rutin ac split di rumah aku bt besok!,booking,booking_t6
+mas mau daftar servis rutin ac split di rumah saya untuk sabtu??,booking,booking_t6
+MIN CEK PROGRES TIKET SERVIS BOOKINGAN SY APAKAH UDAH SELESAI DIKERJAKAN!,tanya_status,tanya_status_t12
+Permisi apakah bsa booking isi freon ke rumah untuk bsk siang nih ya?,booking,booking_t21
+mas ac split aku kotor banget tolong jadwalkan tknsi ke rumah sabtu?,booking,booking_t1
+sore mau tanya tarif jasa ganti kapasitor untuk rumah tangga dan kantor beda tidak ya!,tanya_layanan,tanya_layanan_t5
+Halo min komplain dong teknisi meninggalkan kotoran berantakan setelah cuci ac kmrn!,keluhan,keluhan_t20
+permisi apkh orderan saya saya sudah dikonfirmasi statusnya dong??,tanya_status,tanya_status_t4
+malam tolong ditindaklanjuti ac 2 pk saya msh bermasalah bocor air padahal baru selesai srvs?,keluhan,keluhan_t4
+sore kamu bisa bantu kerjakan tugas kuliah saya ga ya!,lainnya,lainnya_t2
+halo halo halo??,lainnya,lainnya_t12
+sore apakah nara ac melayani jasa tambah freon untuk jenis ac ruang tamu terima kasih??,tanya_layanan,tanya_layanan_t3
+kak ada kendala pasca servis orderan saya kemarin remote jadi tidak respon dan ac cassette berdebu ya?,keluhan,keluhan_t14
+permisi ini bot atau manusia ya.,lainnya,lainnya_t22
+sore pelayanan krng memuaskan casing ac inverter tidak dipasang rapat jadi bunyi berisik?,keluhan,keluhan_t9
+kak mau lapor komplain habis isi freon lantai rumah jadi basah dan ac sya mati total.,keluhan,keluhan_t7
+pagi kok setelah perbaikan kmrn ac split malah tambah parah dan tidak dingin mau komplen??,keluhan,keluhan_t23
+admin oke banget nih??,lainnya,lainnya_t16
+Halo status pesanan pagi ini sy kok msih menunggu konfirmasi ya please!,tanya_status,tanya_status_t14
+pagi mau klaim garansi service krn ac 0.5 pk error lagi padahal baru kemarin diperbaiki?,keluhan,keluhan_t11
+Siang mas bsa tolong panggilkan ojek online tidak ya!,lainnya,lainnya_t8
+kak posisi teknisi sekarang di mana ya saya tunggu dari tadi bt ord-202500123?,tanya_status,tanya_status_t2
+Pagi apakah teknisi service saya udah di jalan menuju rumah sy nih ya?,tanya_status,tanya_status_t17
+MALAM TADI AQ SUDAH DAFTAR SRVS AQ APA UDH DAPAT TKNSI ATAU BELUM YA??,tanya_status,tanya_status_t11
+kak mau atur janji temu tknsi bsk pagi buat ganti kapasitor ac ruang tamu dong!,booking,booking_t23
+sore status tiket ORD-202500456 msh on process ya kira kira selesai jam berapa!,tanya_status,tanya_status_t23
+Siang mas mau book teknisi buat perbaikan bocor ac 0.5 pk besok pagi bisa ya,booking,booking_t0
+halo mau booking tukang buat isi freon ac inverter sabtu bisa terima kasih!,booking,booking_t0
+Min status tiket orderan saya msih on process ya kira kira selesai jam berapa.,tanya_status,tanya_status_t23
+pagi saya sudah booking tadi pagi status pesanan sy bagaimana ya??,tanya_status,tanya_status_t6
+Admin resep bolu pandan butuh telur brpa makasih??,lainnya,lainnya_t7
+Min halo?,lainnya,lainnya_t11
+hari minggu dan tanggal merah apkh layanan nara ac tetap buka tlng dibantu?,tanya_layanan,tanya_layanan_t17
+hai kerjaan teknisinya gak beres nih ac 0.5 pk masih saja berisik setelah dikerjakan?,keluhan,keluhan_t16
+permisi wilayah jangkauan operasional nara ac mencakup daerah mana saja ya terima kasih,tanya_layanan,tanya_layanan_t18
+Siang mas apakah bs booking perbaikan bocor ke rumah untuk besok makasih!,booking,booking_t21
+halo min minta info update status pengerjaan untuk ORD-202500456 dong terima kasih.,tanya_status,tanya_status_t18
+halo min saya mau pesan jasa isi freon bt ac kamar jadwal sabtu dong?,booking,booking_t2
+Permisi aku bingung mau ngomong apa kira kira.,lainnya,lainnya_t20
+Permisi kak minta info update status pengerjaan untuk ord-202500456 dong tolong dibantu ya?,tanya_status,tanya_status_t18
+kak apakah teknisi ord-202500456 sudah di jalan menuju rumah aq tolong dibantu??,tanya_status,tanya_status_t17
+info dong apa tersedia grnsi layanan setelah perbaikan bocor dan berlaku berapa hari!,tanya_layanan,tanya_layanan_t9
+Mas mau komplen hasil pengerjaan tknsi kemarin kurang bersih dan ac 0.5 pk tetap tidak dngn??,keluhan,keluhan_t2
+halo min mau komplain hasil pengerjaan teknisi kemarin krng bersih dan ac kamar tetap berdebu??,keluhan,keluhan_t2
+Halo min biaya tambah freon r32 sama cuci standar totalnya jadi berapa mohon infonya?,tanya_layanan,tanya_layanan_t4
+halo min mau konsultasi dulu kalo ac inverter berdebu harus isi freon atau cukup cuci biasa,tanya_layanan,tanya_layanan_t23
+mas bisa cek lokasi teknisi yang menangani ord-202500456 sudah dekat blm mohon infonya!,tanya_status,tanya_status_t10
+boots apa yang bagus buat hiking nih?,lainnya,lainnya_t9
+kak ramalan zodiak hari ini apa ya nih??,lainnya,lainnya_t5
+mau cek status orderan saya sudah smpe mana ya prosesnya tolong dibantu?,tanya_status,tanya_status_t0
+Pagi apakah pesanan kmarin saya sudah dikonfirmasi statusnya terima kasih?,tanya_status,tanya_status_t4
+Halo sy mau pesan jasa isi freon untuk ac kamar jadwal weekend ini makasih?,booking,booking_t2
+permisi teknisi untuk ord-202500456 sudah otw atau belum ya soalnya blum ada kabar ya?,tanya_status,tanya_status_t8
+malam punya rekomendasi film baru buat ditonton weekend??,lainnya,lainnya_t1
+Mau order servis ac dong ac split aku kurang dingin bisanya sabtu,booking,booking_t4
+admin saya sdh booking tadi pagi status pesanan saya bagaimana ya kira kira ya?,tanya_status,tanya_status_t6
+permisi kak tlg kirim teknisi ke kantor kami minggu bt overhaul ac standing floor ya?,booking,booking_t10
+siang rincian tarif srvs ac inverter dan ac standard apakah berbeda biayanya.,tanya_layanan,tanya_layanan_t19
+permisi kak tlng aturin jdwl kedatangan teknisi buat perbaikan bocor bsk mohon infonya!,booking,booking_t5
+permisi kak mau komplain teknisi yang datang tadi terlambat banget dan kerjaannya buru buru?,keluhan,keluhan_t6
+Min apakah bs booking isi freon ke rumah buat besok terima kasih!,booking,booking_t21
+Mas boleh minta tlng serviskan ac 0.5 pk sy hari ini kondisinya error lampu kedip??,booking,booking_t12
+kak mau klaim garansi srvs karena ac kantor error lagi padahal baru kmarin diperbaiki.,keluhan,keluhan_t11
+min berapa harga serpis ac untuk ac split ya nih!,tanya_layanan,tanya_layanan_t0
+permisi saya komplain nih tagihan servis terlalu mahal dan tidak sesuai kesepakatan awal ya?,keluhan,keluhan_t10
+halo apa slot teknisi kosong besok sya mau booking isi freon,booking,booking_t7
+pagi mau melacak progres ord-202500123 sekarang sedang dikerjakan atau masih antri ya?,tanya_status,tanya_status_t16
+min pricelist resmi utk isi freon jenis ac kamar kisaran berapa rupiah please,tanya_layanan,tanya_layanan_t15
+Layanan apa saja yang tersedia di nara ac dan jam operasional buka sampai jam brpa?,tanya_layanan,tanya_layanan_t6
+Permisi kak tolong ditindaklanjuti ac saya aq msih bermasalah berdebu padahal baru selesai servis,keluhan,keluhan_t4
+minta info update status pengerjaan untuk ord-202500123 dong makasih.,tanya_status,tanya_status_t18
+mas ini bot atau manusia ya?,lainnya,lainnya_t22
+kak halo ada orang tidak ya?,lainnya,lainnya_t21
+min kalau cuma pengecekan ac inverter yg tdk dgn ada biaya cek berapa ya tolong dibantu.,tanya_layanan,tanya_layanan_t14
+sore pelayanan krng memuaskan casing ac kmr tidak dipasang rapat jadi bunyi berisik ya?,keluhan,keluhan_t9
+Min sy complain nih tagihan servis terlalu mahal dan ga sesuai kesepakatan awal.,keluhan,keluhan_t10
+Admin kamu bisa bantu kerjakan tugas kuliah saya ga tolong dibantu??,lainnya,lainnya_t2
+halo min kecewa banget setelah isi freon kmrn ac 1 pk tetep gak dingin sama sekali??,keluhan,keluhan_t8
+permisi kak nomor antrian tknsi bt ORD-202500456 udah jalan atau masih scheduled,tanya_status,tanya_status_t7
+min kecewa banget setelah isi freon kemarin ac kantor tetep tidak dngn sama sekali.,keluhan,keluhan_t8
+mas menurut kamu cuaca bsok cerah atau hujan ya?,lainnya,lainnya_t0
+mas aq udh boking tadi pagi status pesanan aq bagaimana ya dong.,tanya_status,tanya_status_t6
+saya gak puas dengan hasil ganti kapasitor kemarin tolong segera diperbaiki ulang ya?,keluhan,keluhan_t17
+pricelist resmi untuk bongkar pasang jenis ac ruang tamu kisaran berapa rupiah makasih,tanya_layanan,tanya_layanan_t15
+hai mau lapor komplain habis overhaul lantai rumah jadi basah dan ac inverter kotor banget,keluhan,keluhan_t7
+Halo min sya ajukan komplen resmi untuk bookingan saya hasil pengerjaan gagal dan ac ruang tamu masih bocor air.,keluhan,keluhan_t24
+mas mau beli tiket konser di mana ya tolong dibantu,lainnya,lainnya_t6
+sore komplen dong teknisi meninggalkan kotoran berantakan setelah isi freon kemarin??,keluhan,keluhan_t20
+mas pelayanan kurang memuaskan casing ac kmr tidak dipasang rapat jadi bunyi berisik!,keluhan,keluhan_t9
+permisi kak mau daftar serpis rutin ac standing floor di rumah saya untuk jam 2 siang.,booking,booking_t6
+permisi minta info update status pengerjaan untuk ord-202500123 dong makasih??,tanya_status,tanya_status_t18
+mas resep bolu pandan butuh telur berapa terima kasih??,lainnya,lainnya_t7
+siang mas sy mau langsung booking teknisi bsk buat overhaul ac 0.5 pk!,booking,booking_t9
+halo wilayah jangkauan operasional nara ac mencakup daerah mana saja ya tlg dibantu?,tanya_layanan,tanya_layanan_t18
+kak halo test dulu ya!,lainnya,lainnya_t24
+HALO MIN BISA CEK LOKASI TEKNISI YNG MENANGANI SERVIS SAYA UDH DEKAT BLUM NIH YA?,tanya_status,tanya_status_t10
+siang punya rekomendasi film baru buat ditonton weekend ya?,lainnya,lainnya_t1
+admin kira kira jam brpa teknisi smpe ke lokasi bt orderan saya.,tanya_status,tanya_status_t3
+siang mas biaya tambah freon r32 sama cuci standar totalnya jadi brpa ya ya?,tanya_layanan,tanya_layanan_t4
+siang mas halo cek kedatangan teknisi ord-202500123 sudah berangkat dari bengkel belum??,tanya_status,tanya_status_t24
+kak bisa cek lokasi tknsi yang menangani pesanan kemarin sudah dekat blm please!,tanya_status,tanya_status_t10
+admin halo halo??,lainnya,lainnya_t12
+siang pelayanan krg memuaskan casing ac saya tidak dipasang rapat jadi bunyi berisik??,keluhan,keluhan_t9
+permisi pricelist resmi untuk cuci standar jenis ac standing floor kisaran berapa rupiah please?,tanya_layanan,tanya_layanan_t15
+sore bagaimana cara membuat rendang padang yg enak terima kasih!,lainnya,lainnya_t3
+mas tolong bantu klaim grnsi dong ac inverter baru seminggu diservis dah error lampu kedip kembali.,keluhan,keluhan_t21
+hai kecewa banget setelah isi freon kmrn ac kantor tetep tidak dingin sama sekali?,keluhan,keluhan_t8
+Halo min ini bot atau manusia ya!,lainnya,lainnya_t22
+malam bisa kirim orang buat cuci ac ac ruang tamu di alamat saya jam 2 siang terima kasih!,booking,booking_t18
+mas kalau ac 1 pk mati total lebih cocok ambil paket ganti kapasitor atau cuci besar ya!,tanya_layanan,tanya_layanan_t7
+malam saya kecewa nih setelah cuci standar kemarin ac ruang tamu malah jadi error lampu kedip ya?,keluhan,keluhan_t1
+siang mas aku jadi ambil jdwl bongkar pasang besok tlg dicatat bookingnya kira kira?,booking,booking_t11
+Hai cek progres tiket srvs ord-202500456 apakah sudah selesai dikerjakan.,tanya_status,tanya_status_t12
+admin teknisi yg bertugas buat ord-202500456 estimasi tibanya jam brp ya!,tanya_status,tanya_status_t20
+admin mau atur janji temu tukang besok sore buat cuci besar ac kantor makasih,booking,booking_t23
+permisi kak info dong apakah tersedia grnsi layanan setelah isi freon dan berlaku berapa hari,tanya_layanan,tanya_layanan_t9
+Tes 1 2 3 coba coba malam!,lainnya,lainnya_t10
+ok!,lainnya,lainnya_t13
+halo min mau pesan teknisi ac jam 10 unitnya ac kantor keluhan error lampu kedip.,booking,booking_t20
+permisi halo ya?,lainnya,lainnya_t11
+halo min minta info katalog layanan dan daftar tarif terbaru nara ac kira kira??,tanya_layanan,tanya_layanan_t24
+permisi kak teknisi untuk pesanan kemarin sudah berangkat belum ya dong!,tanya_status,tanya_status_t1
+hai tlng ditindaklanjuti ac kantor aku masih bermasalah error lampu kedip padahal baru selesai servis??,keluhan,keluhan_t4
+Sore mau tanya dulu nih harga servis ac 1 pk sampai 2 pk ada promo tidak ya?,tanya_layanan,tanya_layanan_t10
+Min pricelist resmi untuk tambah freon jenis ac inverter kisaran berapa rupiah makasih??,tanya_layanan,tanya_layanan_t15
+admin teknisi untuk ord-202500123 udah otw atau blm ya soalnya belum ada kabar ya?,tanya_status,tanya_status_t8
+Halo min sangat ga puas dengan layanan teknisi kmarin sikapnya krg sopan dan terburu buru.,keluhan,keluhan_t22
+PELAYANAN KURANG MEMUASKAN CASING AC KAMAR GAK DIPASANG RAPAT JADI BUNYI BERISIK YA?,keluhan,keluhan_t9
+siang mas mau komplen hasil pengerjaan teknisi kmarin krng bersih dan ac 0.5 pk tetap bau apek ya?,keluhan,keluhan_t2
+Bs kirim orang buat srvs ac ac inverter di alamat saya secepatnya dong ya?,booking,booking_t18
+Min mau reservasi jadwal teknisi untuk 2 unit ac 2 pk minggu tolong dibantu?,booking,booking_t13
+sore aku bingung mau ngomong apa kira kira,lainnya,lainnya_t20
+Malam bisa tolong panggilkan ojek online tidak ya!,lainnya,lainnya_t8
+sore halo ada orang tidak ya,lainnya,lainnya_t21
+malam butuh teknisi ac segera ac ruang tamu mendadak mati total bisa datang weekend ini ya?,booking,booking_t8
+admin tlg ditindaklanjuti ac kamar sy masih bermasalah berisik padahal baru selesai servis!,keluhan,keluhan_t4
+halo estimasi durasi pengerjaan bongkar pasang biasanya memakan waktu berapa lama ya!,tanya_layanan,tanya_layanan_t11
+hai kalau ac split menetes air lebih cocok ambil paket cuci standar atau cuci besar ya!,tanya_layanan,tanya_layanan_t7
+siang saya mau pesan jasa overhaul utk ac standing floor jdwl bsok ya!,booking,booking_t2
+kak gmna cara membuat rendang padang yang enak dong?,lainnya,lainnya_t3
+Min mau tanya dulu nih harga perbaikan bocor 1 pk sampai 2 pk ada promo gak!,tanya_layanan,tanya_layanan_t10
+mas gmn kelanjutan proses ord-202500456 saya apa dah ditugaskan ke tknsi,tanya_status,tanya_status_t22
+admin minta info katalog layanan dan daftar tarif terbaru nara ac makasih!,tanya_layanan,tanya_layanan_t24
+permisi jadwalkan cuci besar untuk ac ruang tamu saya ya bsk siang makasih,booking,booking_t16
+permisi langsung order jadwal srvs ac ruang tamu hari ini ya alamat menyusul mohon infonya?,booking,booking_t24
+admin tolong update progres pengerjaan servis sy dong terima kasih?,tanya_status,tanya_status_t5
+malam info dong apakah tersedia garansi layanan setelah tambah freon dan berlaku brp hari??,tanya_layanan,tanya_layanan_t9
+Hai mau komplain hasil pengerjaan teknisi kemarin kurang bersih dan ac inverter tetap kurang dingin.,keluhan,keluhan_t2
+halo tknsi untuk ord-202500123 dah otw atau blum ya soalnya belum ada kabar??,tanya_status,tanya_status_t8
+permisi saya mau langsung booking tknsi jam 2 siang buat perbaikan bocor ac kamar,booking,booking_t9
+malam ini gimana sih baru 2 hari dicuci ac kantor sudah krng dinginn lagi ya?,keluhan,keluhan_t3
+mas mau tanya jdwl sholat hari ini dong,lainnya,lainnya_t4
+KAK APAKAH AREA BEKASI DAN JAKARTA MASUK JANGKAUAN LAYANAN NARA AC PLEASE?,tanya_layanan,tanya_layanan_t12
+siang estimasi durasi pengerjaan cuci ac biasanya memakan waktu berapa lama ya.,tanya_layanan,tanya_layanan_t11
+malam saya ajukan complain resmi untuk ord-202500456 hasil pengerjaan gagal dan ac 1 pk masih mati total?,keluhan,keluhan_t24
+pagi mau klaim grnsi servis karena ac kamar error lagi padahal baru kmrn diperbaiki,keluhan,keluhan_t11
+Min mau nanya sesuatu kira kira.,lainnya,lainnya_t18
+tolong update progres pengerjaan bookingan saya dong nih??,tanya_status,tanya_status_t5
+Admin halo ada orang gak ya?,lainnya,lainnya_t21
+siang mas mau memastikan status kedatangan teknisi untuk orderan aq hari ini ya.,tanya_status,tanya_status_t13
+Halo mau atur janji temu teknisi secepatnya buat perbaikan bocor ac kantor tolong dibantu!,booking,booking_t23
+Siang pricelist resmi untuk cuci ac jenis ac split kisaran berapa rupiah kira kira.,tanya_layanan,tanya_layanan_t15
+malam kalau ac kantor bau apek biasanya kena biaya perbaikan berapa ya makasih?,tanya_layanan,tanya_layanan_t2
+Admin tolong update progres pengerjaan ord-202500456 dong kira kira??,tanya_status,tanya_status_t5
+sore bedanya cuci standar sama cuci besar overhaul apa ya dan selisih harganya berapa??,tanya_layanan,tanya_layanan_t13
+min menurut kamu cuaca besok cerah atau hujan ya?,lainnya,lainnya_t0
+permisi langsung order jadwal servis ac kamar hari ini ya alamat menyusul terima kasih??,booking,booking_t24
+min kamu bisa bantu kerjakan tugas kuliah saya enggak makasih,lainnya,lainnya_t2
+Siang apakah slot teknisi kosong jam 2 siang saya mau booking overhaul!,booking,booking_t7
+sore saya mau langsung booking teknisi besok sore buat cuci besar ac standing floor.,booking,booking_t9
+Kak oke banget nih,lainnya,lainnya_t16
+malam bsa panggil tukang ac jam 2 siang soalnya ac sya bau apek ya?,booking,booking_t3
+HALO MIN ESTIMASI BIAYA GANTI KAPASITOR DAN CEK KELISTRIKAN AC 2 PK KISARAN BERAPA??,tanya_layanan,tanya_layanan_t8
+admin pesanan aq service saya dah diproses blm ya dari tadi blm update,tanya_status,tanya_status_t19
+siang mas pesanan sya bookingan aku dah diproses belum ya dari tadi blm update!,tanya_status,tanya_status_t19
+Hai aku bingung mau ngomong apa mohon infonya ya?,lainnya,lainnya_t20
+halo estimasi durasi pengerjaan overhaul biasanya memakan waktu berapa lama ya mohon infonya.,tanya_layanan,tanya_layanan_t11
+siang mas kok setelah perbaikan kemarin ac split malah tambah parah dan menetes air mau komplain ya?,keluhan,keluhan_t23
+pagi apakah slot teknisi kosong weekend ini saya mau booking servis ac ya?,booking,booking_t7
+sore butuh teknisi ac segera ac 2 pk mendadak menetes air bisa datang minggu??,booking,booking_t8
+admin kecewa banget setelah isi freon kemarin ac saya tetap tidak dngn sama sekali?,keluhan,keluhan_t8
+butuh teknisi ac segera ac 0.5 pk mendadak kurang dgn bisa datang secepatnya?,booking,booking_t8
+admin teknisi yg bertugas utk ord-202500123 estimasi tibanya jam berapa ya?,tanya_status,tanya_status_t20
+siang aku bingung mau ngomong apa terima kasih ya?,lainnya,lainnya_t20
+Admin minta info update status pengerjaan untuk ord-202500123 dong ya!,tanya_status,tanya_status_t18
+halo min sangat kecewa teknisi tidak konfirmasi malah batal sepihak aq mau komplain?,keluhan,keluhan_t13
+Pagi kira kira lama pengerjaan servis ac utk 2 unit butuh waktu berapa menit?,tanya_layanan,tanya_layanan_t22
+pagi teknisinya kok belum smpe juga ya padahal pesanan kemarin jadwalnya hari ini!,tanya_status,tanya_status_t15
+hai bisa tlng panggilkan ojek online gk ya??,lainnya,lainnya_t8
+min mau protes dan komplain tagihan nota pesanan pagi ini beda jauh dan kemahalan ya?,keluhan,keluhan_t18
+Sore mau nanya sesuatu ya??,lainnya,lainnya_t18
+tolong kirim teknisi ke kantor kami secepatnya untuk overhaul ac saya??,booking,booking_t10
+Siang mas kecewa banget setelah isi freon kmarin ac 2 pk tetap tidak dingin sama sekali?,keluhan,keluhan_t8
+halo parah sih baru kmarin diservis sekarang ac standing floor malah bocor air lagi ya?,keluhan,keluhan_t15
+siang mau daftar serpis rutin ac kantor di rumah saya untuk hari ini,booking,booking_t6
+Malam kira kira jam berapa teknisi sampe ke lokasi buat ord-202500456?,tanya_status,tanya_status_t3
+halo tolong bantu klaim garansi dong ac 1 pk baru seminggu diservis dah bau apek kembali?,keluhan,keluhan_t21
+siang mau atur janji temu teknisi bsok buat serpis ac ac kantor dong!,booking,booking_t23
+Malam sy butuh panggilan srvs ac saya besok kondisinya sekarang kotor banget ya?,booking,booking_t22
+permisi kak sy mau panggil teknisi nara ac ke rumah jam 2 siang buat cek ac 2 pk yang berisik ya?,booking,booking_t14
+pagi oke banget nih?,lainnya,lainnya_t16
+malam cek progres tiket service pesanan kemarin apakah dah selesai dikerjakan,tanya_status,tanya_status_t12
+siang saya jadi ambil jadwal isi freon besok sore tolong dicatat bookingnya please,booking,booking_t11
+apakah area bekasi dan jakarta masuk jangkauan layanan nara ac tlg dibantu,tanya_layanan,tanya_layanan_t12
+Admin mau cek status orderan sya sudah sampai mana ya prosesnya tolong dibantu?,tanya_status,tanya_status_t0
+halo min aku bingung mau ngomong apa please?,lainnya,lainnya_t20
+hai mau booking tukang buat cuci standar ac saya bsok sore bisa kira kira.,booking,booking_t0
+siang mas pesanan saya ord-202500123 sudah diproses belum ya dari tadi blm update ya?,tanya_status,tanya_status_t19
+halo min waduh gitu ya,lainnya,lainnya_t19
+admin mau memastikan status kedatangan teknisi untuk pesanan kemarin hari ini please?,tanya_status,tanya_status_t13
+Sore saya enggak puas dg hasil perbaikan bocor kemarin tolong segera diperbaiki ulang,keluhan,keluhan_t17
+Halo min mau konsultasi dulu kalau ac cassette tdk dingin harus isi freon atau cukup cuci biasa ya?,tanya_layanan,tanya_layanan_t23
+Siang saya mau ajukan klaim garansi perbaikan ulang untuk pesanan pagi ini karena ac 0.5 pk kembali error lampu kedip?,keluhan,keluhan_t5
+malam mau pantau status booking ord-202500456 yg barusan saya ajukan nih ya?,tanya_status,tanya_status_t21
+permisi kak ya.,lainnya,lainnya_t15
+siang saya mau panggil tknsi nara ac ke rumah weekend ini buat cek ac cassette yang kotor banget,booking,booking_t14
+Permisi kak ac ruang tamu saya habis diservis kemarin kok masih menetes air ya mau klaim garansi kira kira?,keluhan,keluhan_t0
+Siang ya?,lainnya,lainnya_t15
+halo min ini gimana sih baru 2 hari dicuci ac inverter udah kotor banget lagi ya?,keluhan,keluhan_t3
+saya ingin order jasa perbaikan ac secepatnya karena ac kamar kotor banget,booking,booking_t17
+min aku bingung mau ngomong apa ya?,lainnya,lainnya_t20
+pagi brp hrga perbaikan bocor untuk ac 0.5 pk ya ya!,tanya_layanan,tanya_layanan_t0
+Kak sangat kecewa teknisi ga konfirmasi malah batal sepihak saya mau complain.,keluhan,keluhan_t13
+Kak halo test dulu ya,lainnya,lainnya_t24
+Permisi mau booking tknsi buat servis ac ac cassette jam 10 bs please,booking,booking_t0
+permisi kak mau tanya dulu nih hrga cuci ac 1 pk smpe 2 pk ada promo enggak!,tanya_layanan,tanya_layanan_t10
+permisi hari minggu dan tanggal merah apkh layanan nara ac tetep buka nih??,tanya_layanan,tanya_layanan_t17
+halo min bisa cek lokasi teknisi yang menangani bookingan saya dah dekat blm kira kira,tanya_status,tanya_status_t10
+kak nomor antrian tknsi buat pesanan pagi ini udah jalan atau masih scheduled.,tanya_status,tanya_status_t7
+permisi minta daftar hrga atau pricelist bongkar pasang nara ac dong mohon infonya!,tanya_layanan,tanya_layanan_t1
+min pricelist resmi utk ganti kapasitor jenis ac inverter kisaran brpa rupiah please.,tanya_layanan,tanya_layanan_t15
+admin mau cek status pesanan kemarin sudah smp mana ya prosesnya makasih,tanya_status,tanya_status_t0
+min rincian tarif srvs ac inverter dan ac standard apa berbeda biayanya!,tanya_layanan,tanya_layanan_t19
+permisi kak kira kira lama pengerjaan isi freon untuk 2 unit butuh waktu brpa menit ya?,tanya_layanan,tanya_layanan_t22
+Sore info dong apakah tersedia garansi layanan setelah ganti kapasitor dan berlaku berapa hari?,tanya_layanan,tanya_layanan_t9
+kak ada kendala pasca servis pesanan kemarin kmarin remote jadi gak respon dan ac split kotor banget??,keluhan,keluhan_t14
+siang mas pricelist resmi bt servis ac jenis ac kantor kisaran berapa rupiah kira kira,tanya_layanan,tanya_layanan_t15
+siang mau komplain hasil pengerjaan teknisi kmarin krg bersih dan ac inverter tetap berdebu?,keluhan,keluhan_t2
+bedanya cuci standar sama cuci besar overhaul apa ya dan selisih harganya berapa,tanya_layanan,tanya_layanan_t13
+siang mas tolong bantu klaim garansi dong ac 2 pk baru seminggu diservis udh krg dgn kembali?,keluhan,keluhan_t21
+halo layanan apa saja yang tersedia di nara ac dan jam operasional buka sampai jam berapa?,tanya_layanan,tanya_layanan_t6
+Mau nanya sesuatu makasih??,lainnya,lainnya_t18
+permisi kak pesanan aq pesanan pagi ini sudah diproses belum ya dari tadi belum update ya?,tanya_status,tanya_status_t19
+pagi ini gimana sih baru 2 hari dicuci ac 1 pk sudah bocor air lagi.,keluhan,keluhan_t3
+permisi kak saya butuh panggilan servis ac 0.5 pk weekend ini kondisinya sekarang berisik??,booking,booking_t22
+min saya butuh panggilan servis ac kantor sabtu kondisinya sekarang bocor air?,booking,booking_t22
+Pagi bisa tlg panggilkan ojek online tdk ya.,lainnya,lainnya_t8
+Permisi kak apakah bsa booking overhaul ke rumah untuk sabtu dong,booking,booking_t21
+Apakah slot teknisi kosong bsk pagi sya mau booking perbaikan bocor ya?,booking,booking_t7
+admin saya mau panggil teknisi nara ac ke rumah jam 2 siang buat cek ac 2 pk yang menetes air ya?,booking,booking_t14
+halo min info dong apkh tersedia grnsi layanan setelah cuci ac dan berlaku berapa hari ya?,tanya_layanan,tanya_layanan_t9
+siang mas minta daftar hrga atau pricelist bongkar pasang nara ac dong tolong dibantu??,tanya_layanan,tanya_layanan_t1
+pagi wilayah jangkauan operasional nara ac mencakup daerah mana saja ya nih!,tanya_layanan,tanya_layanan_t18
+mas mau reservasi jadwal tknsi untuk 2 unit ac cassette besok pagi terima kasih?,booking,booking_t13
+Halo mau tanya dulu nih harga cuci ac 1 pk sampai 2 pk ada promo tidak,tanya_layanan,tanya_layanan_t10
+Kak teknisinya kok blum sampai juga ya padahal ord-202500123 jadwalnya hari ini,tanya_status,tanya_status_t15
+halo halo?,lainnya,lainnya_t12
+halo min ac 2 pk saya habis diservis kmarin kok masih ga dingin ya mau klaim garansi ya!,keluhan,keluhan_t0
+pagi minta info katalog layanan dan daftar tarif terbaru nara ac ya,tanya_layanan,tanya_layanan_t24
+ac 1 pk sy habis diservis kemarin kok masih bocor air ya mau klaim grnsi mohon infonya!,keluhan,keluhan_t0
+admin kok setelah perbaikan kemarin ac kantor malah tambah parah dan krg dingin mau komplen,keluhan,keluhan_t23
+Mas mau tanya status orderan sya sy masih on process atau udh selesai ya,tanya_status,tanya_status_t9
+kak mau memastikan status kedatangan teknisi untuk pesanan kemarin hari ini kira kira??,tanya_status,tanya_status_t13
+admin mau booking teknisi buat isi freon ac inverter hari ini bisa dong,booking,booking_t0
+mas tadi sya sudah daftar serpis aq apakah sudah dapat teknisi atau blm ya.,tanya_status,tanya_status_t11
+halo mau nanya sesuatu makasih.,lainnya,lainnya_t18
+Halo min bagaimana kelanjutan proses pesanan pagi ini sy apkh sudah ditugaskan ke teknisi!,tanya_status,tanya_status_t22
+sore info dong apakah tersedia garansi layanan setelah bongkar pasang dan berlaku brpa hari.,tanya_layanan,tanya_layanan_t9
+hai estimasi biaya ganti kapasitor dan cek kelistrikan ac 0.5 pk kisaran brp ya?,tanya_layanan,tanya_layanan_t8
+permisi layanan apa saja yang tersedia di nara ac dan jam operasional buka sampe jam brp??,tanya_layanan,tanya_layanan_t6
+permisi kak saya ingin order jasa perbaikan ac secepatnya krn ac cassette menetes air?,booking,booking_t17
+siang tukang yang bertugas buat servis sy estimasi tibanya jam brpa ya,tanya_status,tanya_status_t20
+Sore boleh minta tolong serviskan ac 1 pk aq bsk kondisinya berisik ya?,booking,booking_t12
+siang mas hasil servisnya mengecewakan banget ac 0.5 pk tetep mati total padahal udh bayar mahal ya?,keluhan,keluhan_t19
+Admin ini gimana sih baru 2 hari dicuci ac 2 pk sudah error lampu kedip lagi??,keluhan,keluhan_t3
+kak saya mau langsung booking tukang jam 10 buat srvs ac ac 1 pk!,booking,booking_t9
+Siang aku bingung mau ngomong apa makasih?,lainnya,lainnya_t20
+admin bisa kirim orang buat cuci standar ac sy di alamat saya secepatnya dong,booking,booking_t18
+kak tolong bantu klaim garansi dong ac kmar baru seminggu diservis sudah mati total kembali!,keluhan,keluhan_t21
+permisi kak mau melacak progres orderan saya skg sedang dikerjakan atau masih antri.,tanya_status,tanya_status_t16
+mas mau cek status pesanan kemarin sdh sampai mana ya prosesnya ya?,tanya_status,tanya_status_t0
+malam mau daftar servis rutin ac kamar di rumah saya untuk sabtu?,booking,booking_t6
+sore mau reservasi jadwal tukang untuk 2 unit ac ruang tamu bsok siang kira kira?,booking,booking_t13
+sore tolong update progres pengerjaan pesanan pagi ini dong makasih ya?,tanya_status,tanya_status_t5
+siang mas sangat tdk puas sama layanan tukang kemarin sikapnya kurang sopan dan terburu buru?,keluhan,keluhan_t22
+halo min nomor antrian teknisi untuk pesanan pagi ini udh jalan atau msih scheduled?,tanya_status,tanya_status_t7
+Halo ini bot atau manusia ya??,lainnya,lainnya_t22
+mau tanya dulu nih harga perbaikan bocor 1 pk sampai 2 pk ada promo enggak!,tanya_layanan,tanya_layanan_t10
+admin halo cek kedatangan teknisi pesanan pagi ini dah berangkat dari bengkel blm ya?,tanya_status,tanya_status_t24
+kak sangat ga puas dengan layanan teknisi kemarin sikapnya krg sopan dan terburu buru,keluhan,keluhan_t22
+kak menurut kamu cuaca besok cerah atau hujan ya!,lainnya,lainnya_t0
+Min halo cek kedatangan tknsi ord-202500456 sudah berangkat dari bengkel belum ya?,tanya_status,tanya_status_t24
+Halo oke banget nih?,lainnya,lainnya_t16
+kak tukang untuk ord-202500123 sdh otw atau belum ya soalnya belum ada kabar?,tanya_status,tanya_status_t8
+siang mas apakah teknisi pesanan pagi ini dah di jalan menuju rumah saya dong?,tanya_status,tanya_status_t17
+halo min jadwalkan ganti kapasitor untuk ac kmar saya ya hari ini please?,booking,booking_t16
+pagi saya mau pesan jasa perbaikan bocor bt ac inverter jadwal weekend ini tlng dibantu?,booking,booking_t2
+siang saya kecewa nih setelah isi freon kemarin ac standing floor malah jadi mati total,keluhan,keluhan_t1
+tolong buatkan jadwal kunjungan teknisi besok siang untuk ac standing floor aq ya?,booking,booking_t19
+mau tanya jadwal sholat hari ini dong.,lainnya,lainnya_t4
+Permisi kak info dong apakah tersedia garansi layanan setelah service ac dan berlaku berapa hari.,tanya_layanan,tanya_layanan_t9
+Mas jadwalkan perbaikan bocor untuk ac 0.5 pk sya ya sabtu terima kasih??,booking,booking_t16
+siang mas kamu bisa apa saja sih dong ya?,lainnya,lainnya_t23
+siang parah sih baru kmarin diservis skrg ac standing floor malah error lampu kedip lagi,keluhan,keluhan_t15
+hai saya ingin order jasa perbaikan ac besok siang soalnya ac standing floor menetes air??,booking,booking_t17
+siang saya kecewa nih setelah isi freon kemarin ac cassette malah jadi bau apek.,keluhan,keluhan_t1
+malam menurut kamu cuaca besok cerah atau hujan ya ya?,lainnya,lainnya_t0
+SIANG OK?,lainnya,lainnya_t13
+halo halo cek kedatangan teknisi bookingan saya sudah berangkat dari bengkel belum!,tanya_status,tanya_status_t24
+permisi kak apkh slot teknisi kosong besok sore sy mau booking cuci besar!,booking,booking_t7
+Pagi mau tanya jadwal sholat hari ini dong ya?,lainnya,lainnya_t4
+siang mas kecewa banget setelah isi freon kmrn ac ruang tamu ttp gak dingin sama sekali!,keluhan,keluhan_t8
+Permisi kak parah sih baru kmrn diservis sekarang ac 0.5 pk malah mati total lagi?,keluhan,keluhan_t15
+mau atur janji temu teknisi minggu buat cuci standar ac ruang tamu terima kasih,booking,booking_t23
+apakah bs booking cuci ac ke rumah buat hari ini ya ya?,booking,booking_t21
+malam jadwalkan cuci standar utk ac split sy ya hari ini makasih,booking,booking_t16
+hai mau reservasi jadwal teknisi bt 2 unit ac 0.5 pk besok sore dong!,booking,booking_t13
+siang info dong apa tersedia garansi layanan setelah cuci ac dan berlaku berapa hari??,tanya_layanan,tanya_layanan_t9
+admin halo.,lainnya,lainnya_t11
+Halo waduh gitu ya,lainnya,lainnya_t19
+halo min bsa kirim orang buat cuci standar ac 1 pk di alamat saya jam 10 dong.,booking,booking_t18
+malam mau order servis ac dong ac 0.5 pk aku mati total bisanya besok siang!,booking,booking_t4
+permisi kak tlng kirim teknisi ke kantor kami besok untuk bongkar pasang ac 1 pk?,booking,booking_t10
+min wilayah jangkauan operasional nara ac mencakup daerah mana saja ya ya?,tanya_layanan,tanya_layanan_t18
+Permisi kak mau komplain teknisi yang datang tadi terlambat banget dan kerjaannya buru buru.,keluhan,keluhan_t6
+siang mas komplain dong teknisi meninggalkan kotoran berantakan setelah perbaikan bocor kmarin ya?,keluhan,keluhan_t20
+Siang mas ramalan zodiak hari ini apa ya terima kasih,lainnya,lainnya_t5
+Halo min aku bingung mau ngomong apa nih,lainnya,lainnya_t20
+permisi kak status tiket ord-202500123 masih on process ya kira kira selesai jam brp!,tanya_status,tanya_status_t23
+halo mau pantau status booking serpis aku yang barusan saya ajukan ya?,tanya_status,tanya_status_t21
+siang sya mau pesan jasa bongkar pasang bt ac cassette jadwal minggu nih?,booking,booking_t2
+Siang tlng bantu klaim garansi dong ac 1 pk baru seminggu diservis udh berisik kembali,keluhan,keluhan_t21
+malam kok setelah perbaikan kmarin ac 1 pk malah tambah parah dan bocor air mau complain.,keluhan,keluhan_t23
+permisi kak hari minggu dan tanggal merah apkh layanan nara ac tetap buka dong??,tanya_layanan,tanya_layanan_t17
+siang ramalan zodiak hari ini apa ya please!,lainnya,lainnya_t5
+Halo min tadi aq dah daftar ord-202500123 apkh sudah dapat tknsi atau belum ya.,tanya_status,tanya_status_t11
+mas mau tanya info paket isi freon itu udah termasuk cek freon atau belum ya??,tanya_layanan,tanya_layanan_t16
+boots apa yng bagus buat hiking kira kira?,lainnya,lainnya_t9
+permisi kak mau memastikan status kedatangan tukang bt orderan saya hari ini dong ya?,tanya_status,tanya_status_t13
+admin teknisi yng bertugas untuk pesanan pagi ini estimasi tibanya jam brp ya?,tanya_status,tanya_status_t20
+siang mas tknsi untuk ORD-202500123 sudah berangkat belum ya ya,tanya_status,tanya_status_t1
+kl ac sy berisik lebih cocok ambil paket cuci ac atau cuci besar ya?,tanya_layanan,tanya_layanan_t7
+malam mau atur janji temu tukang bsok siang buat cuci ac ac cassette ya ya?,booking,booking_t23
+kak pesanan saya orderan sya sudah diproses belum ya dari tadi blm update?,tanya_status,tanya_status_t19
+malam status ord-202500456 sy kok masih menunggu konfirmasi ya mohon infonya!,tanya_status,tanya_status_t14
+permisi mau tanya tarif jasa servis ac untuk rumah tangga dan kantor beda tidak ya ya?,tanya_layanan,tanya_layanan_t5
+admin saya ingin order jasa perbaikan ac bsk sore karena ac 2 pk error lampu kedip!,booking,booking_t17
+halo ac kamar sy berdebu tolong jadwalkan tknsi ke rumah hari ini terima kasih,booking,booking_t1
+hai halo test dulu ya,lainnya,lainnya_t24
+admin minta daftar harga atau pricelist cuci standar nara ac dong tolong dibantu,tanya_layanan,tanya_layanan_t1
+Siang bedanya cuci standar sama cuci besar overhaul apa ya dan selisih harganya brp ya?,tanya_layanan,tanya_layanan_t13
+Halo min pelayanan kurang memuaskan casing ac cassette tidak dipasang rapat jadi bunyi berisik??,keluhan,keluhan_t9
+min mau daftar service rutin ac kamar di rumah saya untuk jam 2 siang,booking,booking_t6
+halo min posisi teknisi sekarang di mana ya saya tunggu dari tadi utk orderan aku.,tanya_status,tanya_status_t2
+permisi tanya dong ya!,lainnya,lainnya_t17
+kak posisi tknsi skrg di mana ya aku tunggu dari tadi buat pesanan kemarin?,tanya_status,tanya_status_t2
+kak mau tanya info paket cuci besar itu sudah termasuk cek freon atau belum ya.,tanya_layanan,tanya_layanan_t16
+HAI HASIL SERVISNYA MENGECEWAKAN BANGET AC RUANG TAMU TTP BAU APEK PADAHAL UDH BAYAR MAHAL!,keluhan,keluhan_t19
+pagi tadi saya udah daftar pesanan pagi ini apakah sudah dapat tknsi atau belum ya,tanya_status,tanya_status_t11
+Kak klo mau bongkar pasang ac bekas biayanya kena brpa per unit mohon infonya??,tanya_layanan,tanya_layanan_t21
+malam kalau cuma pengecekan ac cassette yang berdebu ada biaya cek berapa ya dong ya?,tanya_layanan,tanya_layanan_t14
+sore rincian tarif servis ac inverter dan ac standard apakah berbeda biayanya?,tanya_layanan,tanya_layanan_t19
+Pagi apakah nara ac melayani jasa ganti kapasitor bt jenis ac inverter dong!,tanya_layanan,tanya_layanan_t3
+permisi kak estimasi biaya ganti kapasitor dan cek kelistrikan ac aq kisaran berapa.,tanya_layanan,tanya_layanan_t8
+halo tlng ditindaklanjuti ac kmr saya masih bermasalah krg dinginn padahal baru selesai srvs,keluhan,keluhan_t4
+mas kl mau bongkar pasang ac bekas biayanya kena berapa per unit tlng dibantu??,tanya_layanan,tanya_layanan_t21
+mas mau protes dan complain tagihan nota pesanan pagi ini beda jauh dan kemahalan.,keluhan,keluhan_t18
+admin mau konsultasi dulu kalo ac 2 pk mati total harus isi freon atau cukup cuci biasa ya?,tanya_layanan,tanya_layanan_t23
+admin teknisi yang bertugas utk ord-202500123 estimasi tibanya jam berapa ya ya?,tanya_status,tanya_status_t20
+pagi status pesanan pagi ini saya kok masih menunggu konfirmasi ya dong.,tanya_status,tanya_status_t14
+Siang mas saya gak puas dengan hasil bongkar pasang kmarin tolong segera diperbaiki ulang?,keluhan,keluhan_t17
+Admin minta info katalog layanan dan daftar tarif terbaru nara ac please,tanya_layanan,tanya_layanan_t24
+sore sangat tidak puas dengan layanan tknsi kmarin sikapnya kurang sopan dan terburu buru,keluhan,keluhan_t22
+Permisi mau melacak progres pesanan kmarin sekarang sedang dikerjakan atau msih antri!,tanya_status,tanya_status_t16
+permisi cek progres tiket servis orderan aq apakah udh selesai dikerjakan ya?,tanya_status,tanya_status_t12
+Permisi kak mau melacak progres ord-202500123 skg sedang dikerjakan atau masih antri,tanya_status,tanya_status_t16
+pagi apkh slot teknisi kosong jam 2 siang saya mau book ganti kapasitor ya?,booking,booking_t7
+Hai oke banget nih ya?,lainnya,lainnya_t16
+min rincian tarif servis ac inverter dan ac standard apakah berbeda biayanya,tanya_layanan,tanya_layanan_t19
+sore ac cassette saya habis diservis kemarin kok masih berdebu ya mau klaim grnsi terima kasih??,keluhan,keluhan_t0
+sore apakah area bekasi dan jakarta masuk jangkauan layanan nara ac dong,tanya_layanan,tanya_layanan_t12
+siang mau klaim garansi srvs krna ac aku error lagi padahal baru kemarin diperbaiki.,keluhan,keluhan_t11
+permisi aku jadi ambil jadwal cuci ac jam 2 siang tolong dicatat bookingnya please,booking,booking_t11
+admin mau melacak progres servis saya sekarang sedang dikerjakan atau masih antri!,tanya_status,tanya_status_t16
+Kak saya komplain nih tagihan servis terlalu mahal dan enggak sesuai kesepakatan awal?,keluhan,keluhan_t10
+aq komplen nih tagihan servis terlalu mahal dan tidak sesuai kesepakatan awal ya?,keluhan,keluhan_t10
+permisi kak butuh teknisi ac segera ac 2 pk mendadak ga dinginn bsa datang bsk sore,booking,booking_t8
+kak kalau cuma pengecekan ac kamar yang mati total ada biaya cek berapa ya kira kira ya?,tanya_layanan,tanya_layanan_t14
+kak waduh gitu ya,lainnya,lainnya_t19
+Siang mas berapa harga ganti kapasitor utk ac ruang tamu ya mohon infonya?,tanya_layanan,tanya_layanan_t0
+permisi halo cek kedatangan teknisi service saya sudah berangkat dari bengkel blum,tanya_status,tanya_status_t24
+min syarat dan ketentuan masa garansi pengerjaan di nara ac berapa minggu ya,tanya_layanan,tanya_layanan_t20
+Admin kalau mau bongkar pasang ac bekas biayanya kena berapa per unit dong.,tanya_layanan,tanya_layanan_t21
+pagi kl mau bongkar pasang ac bekas biayanya kena berapa per unit kira kira ya?,tanya_layanan,tanya_layanan_t21
+ac split saya tdk dingin tolong jadwalkan tknsi ke rumah besok sore terima kasih.,booking,booking_t1
+admin status servis saya saya kok masih menunggu konfirmasi ya please!,tanya_status,tanya_status_t14
+admin estimasi durasi pengerjaan overhaul biasanya memakan waktu berapa lama ya tlng dibantu ya?,tanya_layanan,tanya_layanan_t11
+siang mas sy mau ajukan klaim grnsi perbaikan ulang untuk ord-202500456 karena ac ruang tamu kembali berisik!,keluhan,keluhan_t5
+halo min mau order service ac dong ac split aq error lampu kedip bisanya jam 2 siang ya?,booking,booking_t4
+siang jadwalkan servis ac bt ac 1 pk saya ya jam 2 siang please ya?,booking,booking_t16
+mas mau melacak progres orderan saya sekarang sedang dikerjakan atau masih antri,tanya_status,tanya_status_t16
+halo min mau lapor komplain habis servis ac lantai rumah jadi basah dan ac 1 pk menetes air ya?,keluhan,keluhan_t7
+halo min teknisi untuk bookingan saya sudah berangkat belum ya mohon infonya,tanya_status,tanya_status_t1
+TES 1 2 3 COBA COBA PAGI?,lainnya,lainnya_t10
+pagi apakah teknisi ord-202500456 sudah di jalan menuju rumah saya nih!,tanya_status,tanya_status_t17
+pagi hasil servisnya mengecewakan banget ac cassette tetap menetes air padahal sudah bayar mahal,keluhan,keluhan_t19
+Permisi tolong ditindaklanjuti ac inverter saya masih bermasalah berdebu padahal baru selesai service?,keluhan,keluhan_t4
+Halo min oke banget nih??,lainnya,lainnya_t16
+Kak saya gk puas dengan hasil cuci ac kmarin tlng segera diperbaiki ulang?,keluhan,keluhan_t17
+Kak mau protes dan komplen tagihan nota ord-202500456 beda jauh dan kemahalan??,keluhan,keluhan_t18
+boots apa yang bagus buat hiking ya?,lainnya,lainnya_t9
+Halo ini bot atau manusia ya?,lainnya,lainnya_t22
+TOLONG DATENGIN TEKNISI DONG AC AQ AKU MENETES AIR BISANYA JAM 10,booking,booking_t15
+pagi kalau mau bongkar pasang ac bekas biayanya kena berapa per unit ya?,tanya_layanan,tanya_layanan_t21
+malam mau cek status ord-202500456 sudah sampai mana ya prosesnya nih ya?,tanya_status,tanya_status_t0
+hari minggu dan tanggal merah apakah layanan nara ac tetap buka please??,tanya_layanan,tanya_layanan_t17
+mas tknsi untuk bookingan saya sudah otw atau blum ya soalnya belum ada kabar ya?,tanya_status,tanya_status_t8
+min ac saya saya krg dinginn tlg jadwalkan tknsi ke rumah secepatnya ya,booking,booking_t1
+Sore mau konsultasi dulu kl ac saya error lampu kedip harus isi freon atau cukup cuci biasa.,tanya_layanan,tanya_layanan_t23
+PERMISI KAK NOMOR ANTRIAN TEKNISI UNTUK PESANAN PAGI INI SUDAH JALAN ATAU MASIH SCHEDULED!,tanya_status,tanya_status_t7
+malam minta daftar harga atau pricelist bongkar pasang nara ac dong tlng dibantu ya?,tanya_layanan,tanya_layanan_t1
+kak saya komplain nih tagihan servis terlalu mahal dan tdk sesuai kesepakatan awal,keluhan,keluhan_t10
+Siang mas boots apa yang bagus buat hiking mohon infonya!,lainnya,lainnya_t9
+kak halo test dulu ya?,lainnya,lainnya_t24
+siang kamu bsa bantu kerjakan tugas kuliah sya tidak ya??,lainnya,lainnya_t2
+Admin sya butuh panggilan service ac ruang tamu minggu kondisinya sekarang gk dingin.,booking,booking_t22
+mas saya ingin order jasa perbaikan ac hari ini karena ac kamar kotor banget?,booking,booking_t17
+permisi kak saya mau langsung booking tknsi bsok sore buat cuci ac ac 1 pk??,booking,booking_t9
+Admin berapa hrg cuci besar untuk ac kamar ya makasih ya?,tanya_layanan,tanya_layanan_t0
+siang mas mau komplen hasil pengerjaan tukang kmrn krg bersih dan ac split tetep mati total!,keluhan,keluhan_t2
+mas minta daftar harga atau pricelist overhaul nara ac dong nih ya?,tanya_layanan,tanya_layanan_t1
+Admin sy mau pesan jasa tambah freon untuk ac aku jadwal besok sore kira kira?,booking,booking_t2
+admin bisa cek lokasi teknisi yng menangani ord-202500123 sudah dekat belum nih.,tanya_status,tanya_status_t10
+permisi kok setelah perbaikan kemarin ac kantor malah tambah parah dan mati total mau komplain,keluhan,keluhan_t23
+sore bagaimana cara membuat rendang padang yg enak makasih!,lainnya,lainnya_t3
+Ya,lainnya,lainnya_t15
+Admin mau klaim garansi service krna ac standing floor error lagi padahal baru kemarin diperbaiki.,keluhan,keluhan_t11
+halo min mau beli tiket konser di mana ya mohon infonya ya?,lainnya,lainnya_t6
+hai mau tanya status orderan saya saya masih on process atau udah selesai ya.,tanya_status,tanya_status_t9
+permisi kak minta info update status pengerjaan untuk orderan aku dong nih??,tanya_status,tanya_status_t18
+pagi mau tanya dulu nih hrga ganti kapasitor 1 pk sampe 2 pk ada promo tidak?,tanya_layanan,tanya_layanan_t10
+min apkh bsa booking cuci standar ke rumah untuk bsok siang dong,booking,booking_t21
+permisi mau pesan tknsi ac sabtu unitnya ac 0.5 pk keluhan berdebu!,booking,booking_t20
+Sore mau konsultasi dulu kalau ac inverter berisik harus isi freon atau cukup cuci biasa!,tanya_layanan,tanya_layanan_t23
+menurut kamu cuaca besok cerah atau hujan ya?,lainnya,lainnya_t0
+Admin saya mau langsung booking tknsi hari ini buat perbaikan bocor ac inverter??,booking,booking_t9
+admin ok ya?,lainnya,lainnya_t13
+SIANG MAS MAU DAFTAR SRVS RUTIN AC INVERTER DI RUMAH AQ UNTUK BESOK SORE?,booking,booking_t6
+Mas kira kira lama pengerjaan cuci ac untuk 2 unit butuh waktu berapa menit!,tanya_layanan,tanya_layanan_t22
+mas kira kira jam berapa tukang smpe ke lokasi untuk srvs saya.,tanya_status,tanya_status_t3
+siang hasil servisnya mengecewakan banget ac standing floor tetep krng dingin padahal sudah bayar mahal.,keluhan,keluhan_t19
+siang butuh teknisi ac segera ac 2 pk mendadak kurang dingin bsa datang besok?,booking,booking_t8
+siang minta info update status pengerjaan untuk bookingan aq dong ya.,tanya_status,tanya_status_t18
+Kak estimasi durasi pengerjaan srvs ac biasanya memakan waktu berapa lama ya please,tanya_layanan,tanya_layanan_t11
+mas tlng datengin tukang dong ac 0.5 pk saya bocor air bisanya besok pagi,booking,booking_t15
+hai apkh slot teknisi kosong weekend ini saya mau booking cuci besar.,booking,booking_t7
+pagi oke banget nih ya?,lainnya,lainnya_t16
+Siang apa nara ac melayani jasa bongkar pasang utk jenis ac kamar nih!,tanya_layanan,tanya_layanan_t3
+malam kecewa banget setelah isi freon kemarin ac 0.5 pk tetap enggak dgn sama sekali!,keluhan,keluhan_t8
+SIANG PESANAN SAYA PESANAN KEMARIN UDAH DIPROSES BLUM YA DARI TADI BELUM UPDATE YA?,tanya_status,tanya_status_t19
+Sore complain dong teknisi meninggalkan kotoran berantakan setelah cuci besar kemarin?,keluhan,keluhan_t20
+hai bsa kirim orang buat perbaikan bocor ac 2 pk di alamat saya besok sore ya!,booking,booking_t18
+Admin posisi teknisi sekarang di mana ya aku tunggu dari tadi untuk ord-202500456??,tanya_status,tanya_status_t2
+Halo min mau atur janji temu teknisi weekend ini buat isi freon ac 2 pk terima kasih?,booking,booking_t23
+status tiket servis saya masih on process ya kira kira selesai jam berapa.,tanya_status,tanya_status_t23
+pagi aku bingung mau ngomong apa please,lainnya,lainnya_t20
+halo min aku mau ajukan klaim garansi perbaikan ulang untuk pesanan pagi ini karena ac 1 pk kembali error lampu kedip!,keluhan,keluhan_t5
+saya jadi ambil jdwl servis ac bsok pagi tolong dicatat bookingnya mohon infonya!,booking,booking_t11
+halo sangat kecewa teknisi tidak konfirmasi malah batal sepihak saya mau komplain?,keluhan,keluhan_t13
+admin halo halo!,lainnya,lainnya_t12
+permisi mau tanya tarif jasa cuci ac utk rumah tangga dan kantor beda enggak ya!,tanya_layanan,tanya_layanan_t5
+permisi berapa harga ganti kapasitor untuk ac 2 pk ya mohon infonya!,tanya_layanan,tanya_layanan_t0
+admin saya kecewa nih setelah serpis ac kmrn ac split malah jadi berisik,keluhan,keluhan_t1
+sangat kecewa teknisi ga konfirmasi malah batal sepihak sya mau komplain.,keluhan,keluhan_t13
+malam boots apa yng bagus buat hiking makasih ya?,lainnya,lainnya_t9
+Mas halo,lainnya,lainnya_t11
+admin wilayah jangkauan operasional nara ac mencakup daerah mana saja ya ya??,tanya_layanan,tanya_layanan_t18
+sore boleh minta tolong serviskan ac inverter sya sabtu kondisinya tidak dinginn,booking,booking_t12
+siang biaya tambah freon r32 sama cuci standar totalnya jadi berapa terima kasih,tanya_layanan,tanya_layanan_t4
+halo min kalau ac 2 pk error lampu kedip lebih cocok ambil paket perbaikan bocor atau cuci besar ya.,tanya_layanan,tanya_layanan_t7
+mas sy jadi ambil jadwal overhaul besok siang tolong dicatat bookingnya terima kasih?,booking,booking_t11
+halo min gmna kelanjutan proses servis aku saya apakah udh ditugaskan ke teknisi!,tanya_status,tanya_status_t22
+Hai saya ajukan komplain resmi untuk pesanan kmarin hasil pengerjaan gagal dan ac 0.5 pk masih bocor air!,keluhan,keluhan_t24
+min ramalan zodiak hari ini apa ya terima kasih ya?,lainnya,lainnya_t5
+malam tolong aturin jdwl kedatangan teknisi buat cuci besar minggu mohon infonya?,booking,booking_t5
+Min saya komplen nih tagihan servis terlalu mahal dan gk sesuai kesepakatan awal.,keluhan,keluhan_t10
+permisi kak apakah nara ac melayani jasa cuci besar utk jenis ac cassette terima kasih.,tanya_layanan,tanya_layanan_t3
+admin estimasi biaya ganti kapasitor dan cek kelistrikan ac 0.5 pk kisaran berapa?,tanya_layanan,tanya_layanan_t8
+kak saya jadi ambil jdwl cuci ac besok pagi tolong dicatat bookingnya please.,booking,booking_t11
+permisi parah sih baru kemarin diservis sekarang ac 2 pk malah bocor air lagi?,keluhan,keluhan_t15
+hai mau konsultasi dulu kalau ac 0.5 pk bau apek harus isi freon atau cukup cuci biasa?,tanya_layanan,tanya_layanan_t23
+min menurut kamu cuaca besok cerah atau hujan ya ya?,lainnya,lainnya_t0
+sore tlng kirim tknsi ke kantor kami besok untuk ganti kapasitor ac inverter.,booking,booking_t10
+halo sangat kecewa teknisi tidak konfirmasi malah batal sepihak sy mau komplain?,keluhan,keluhan_t13
+tadi saya udah daftar servis saya apakah udh dapat teknisi atau belum ya,tanya_status,tanya_status_t11
+permisi teknisi untuk srvs saya udh berangkat blum ya dong,tanya_status,tanya_status_t1
+Halo min parah sih baru kemarin diservis skrg ac 1 pk malah tidak dngn lagi ya?,keluhan,keluhan_t15
+Siang layanan apa saja yang tersedia di nara ac dan jam operasional buka sampai jam berapa!,tanya_layanan,tanya_layanan_t6
+Mas kalau ac kamar mati total lebih cocok ambil paket tambah freon atau cuci besar ya!,tanya_layanan,tanya_layanan_t7
+hari minggu dan tanggal merah apkh layanan nara ac tetep buka ya?,tanya_layanan,tanya_layanan_t17
+siang mau order servis ac dong ac standing floor saya berdebu bisanya bsk pagi??,booking,booking_t4
+sore mau tanya status pesanan pagi ini saya masih on process atau sudah selesai ya ya?,tanya_status,tanya_status_t9
+halo min kalau ac standing floor mati total biasanya kena biaya perbaikan berapa ya kira kira ya?,tanya_layanan,tanya_layanan_t2
+permisi kak tolong buatkan jdwl kunjungan teknisi jam 2 siang untuk ac saya saya??,booking,booking_t19
+halo min tolong kirim tknsi ke kantor kami besok siang buat cuci standar ac 1 pk?,booking,booking_t10
+admin mau book teknisi buat cuci standar ac ruang tamu besok sore bisa please ya?,booking,booking_t0
+hai mau klaim garansi servis soalnya ac standing floor error lagi padahal baru kmarin diperbaiki ya?,keluhan,keluhan_t11
+sore mau lapor komplain habis srvs ac lantai rumah jadi basah dan ac inverter kotor banget.,keluhan,keluhan_t7
+min tolong aturin jadwal kedatangan tukang buat cuci besar bsok ya.,booking,booking_t5
+permisi teknisi untuk service saya dah berangkat belum ya ya.,tanya_status,tanya_status_t1
+pagi ok ya?,lainnya,lainnya_t13
+kak pesanan aku pesanan pagi ini sudah diproses blum ya dari tadi blm update.,tanya_status,tanya_status_t19
+Hai mau tanya jdwl sholat hari ini dong ya?,lainnya,lainnya_t4
+pagi apkh nara ac melayani jasa servis ac untuk jenis ac 2 pk mohon infonya!,tanya_layanan,tanya_layanan_t3
+Halo estimasi biaya ganti kapasitor dan cek kelistrikan ac ruang tamu kisaran brp ya?,tanya_layanan,tanya_layanan_t8
+hari minggu dan tanggal merah apkh layanan nara ac tetap buka terima kasih!,tanya_layanan,tanya_layanan_t17
+siang hasil servisnya mengecewakan banget ac kantor tetap mati total padahal sudah bayar mahal ya?,keluhan,keluhan_t19
+siang tlng update progres pengerjaan service aq dong nih,tanya_status,tanya_status_t5
+Permisi mau tanya status pesanan pagi ini sy masih on process atau sudah selesai ya.,tanya_status,tanya_status_t9
+kak rincian tarif srvs ac inverter dan ac standard apakah berbeda biayanya!,tanya_layanan,tanya_layanan_t19
+Hai sya sudah bkg tadi pagi status pesanan aq bagaimana ya dong,tanya_status,tanya_status_t6
+Halo min saya mau panggil tukang nara ac ke rumah weekend ini buat cek ac 2 pk yang bau apek!,booking,booking_t14
+permisi boleh minta tlng serviskan ac 1 pk saya minggu kondisinya kotor banget?,booking,booking_t12
+tes 1 2 3 coba coba pagi ya?,lainnya,lainnya_t10
+Permisi kak mau lapor komplain habis perbaikan bocor lantai rumah jadi basah dan ac inverter menetes air,keluhan,keluhan_t7
+siang mas hasil servisnya mengecewakan banget ac standing floor tetap bocor air padahal sudah bayar mahal ya?,keluhan,keluhan_t19
+malam kerjaan teknisinya tdk beres nih ac inverter masih saja error lampu kedip setelah dikerjakan??,keluhan,keluhan_t16
+min tlng aturin jdwl kedatangan teknisi buat cuci besar minggu please??,booking,booking_t5
+pagi rincian tarif servis ac inverter dan ac standard apakah berbeda biayanya??,tanya_layanan,tanya_layanan_t19
+sangat tdk puas dengan layanan tukang kmrn sikapnya kurang sopan dan terburu buru!,keluhan,keluhan_t22
+admin biaya tambah freon r32 sama cuci standar totalnya jadi brpa nih.,tanya_layanan,tanya_layanan_t4
+siang mas estimasi biaya ganti kapasitor dan cek kelistrikan ac 1 pk kisaran berapa?,tanya_layanan,tanya_layanan_t8
+Kak bs cek lokasi teknisi yang menangani orderan saya udah dekat belum??,tanya_status,tanya_status_t10
+halo min waduh gitu ya!,lainnya,lainnya_t19
+permisi saya mau panggil tukang nara ac ke rumah sabtu buat cek ac 1 pk yg bau apek,booking,booking_t14
+pagi bagaimana kelanjutan proses ord-202500456 saya apa udah ditugaskan ke teknisi.,tanya_status,tanya_status_t22
+Siang mas punya rekomendasi film baru buat ditonton weekend??,lainnya,lainnya_t1
+mas parah sih baru kmarin diservis sekarang ac 0.5 pk malah mati total lagi,keluhan,keluhan_t15
+permisi kak status pesanan pagi ini saya kok masih menunggu konfirmasi ya makasih?,tanya_status,tanya_status_t14
+mas bisa tlg panggilkan ojek online tdk ya ya?,lainnya,lainnya_t8
+Hai menurut kamu cuaca bsk cerah atau hujan ya.,lainnya,lainnya_t0
+Siang nomor antrian teknisi bt srvs saya sudah jalan atau msih scheduled?,tanya_status,tanya_status_t7
+admin ac ruang tamu saya berdebu tolong jadwalkan tukang ke rumah sabtu please.,booking,booking_t1
+siang mas mau protes dan komplain tagihan nota pesanan pagi ini beda jauh dan kemahalan.,keluhan,keluhan_t18
+Pagi bisa panggil tukang ac jam 2 siang soalnya ac ruang tamu error lampu kedip mohon infonya ya?,booking,booking_t3
+admin kalau ac split kotor banget lebih cocok ambil paket tambah freon atau cuci besar ya!,tanya_layanan,tanya_layanan_t7
+Siang pricelist resmi untuk cuci ac jenis ac saya kisaran brpa rupiah ya?,tanya_layanan,tanya_layanan_t15
+kak ac ruang tamu aq habis diservis kmarin kok masih bau apek ya mau klaim garansi dong ya?,keluhan,keluhan_t0
+Hai kalau ac 2 pk bocor air lebih cocok ambil paket isi freon atau cuci besar ya??,tanya_layanan,tanya_layanan_t7
+permisi kak halo!,lainnya,lainnya_t11
+Teknisinya kok belum sampai juga ya padahal ord-202500456 jadwalnya hari ini ya?,tanya_status,tanya_status_t15
+permisi kak hari minggu dan tanggal merah apakah layanan nara ac tetap buka,tanya_layanan,tanya_layanan_t17
+permisi layanan apa saja yng tersedia di nara ac dan jam operasional buka sampai jam brp??,tanya_layanan,tanya_layanan_t6
+mas estimasi durasi pengerjaan isi freon biasanya memakan waktu brpa lama ya mohon infonya ya?,tanya_layanan,tanya_layanan_t11
+min ini gimana sih baru 2 hari dicuci ac 0.5 pk sudah menetes air lagi??,keluhan,keluhan_t3
+Halo min berapa harga cuci ac buat ac standing floor ya tolong dibantu ya?,tanya_layanan,tanya_layanan_t0
+halo halo ya?,lainnya,lainnya_t11
+min kira kira lama pengerjaan cuci ac untuk 2 unit butuh waktu berapa menit ya?,tanya_layanan,tanya_layanan_t22
+halo min bisa panggil tukang ac sabtu soalnya ac cassette error lampu kedip kira kira!,booking,booking_t3
+siang sya ingin order jasa perbaikan ac jam 2 siang krna ac standing floor mati total!,booking,booking_t17
+permisi kak langsung order jadwal srvs ac 2 pk hari ini ya alamat menyusul makasih,booking,booking_t24
+Halo min layanan apa saja yang tersedia di nara ac dan jam operasional buka sampai jam brpa??,tanya_layanan,tanya_layanan_t6
+Halo min halo test dulu ya??,lainnya,lainnya_t24
+kak mau beli tiket konser di mana ya terima kasih,lainnya,lainnya_t6
+malam gmna cara membuat rendang padang yg enak,lainnya,lainnya_t3
+apakah nara ac melayani jasa cuci standar buat jenis ac 0.5 pk kira kira??,tanya_layanan,tanya_layanan_t3
+malam kamu bisa apa saja sih please!,lainnya,lainnya_t23
+mas status tiket servis aku masih on process ya kira kira selesai jam berapa ya?,tanya_status,tanya_status_t23
+kak tlng datengin teknisi dong ac 1 pk saya berisik bisanya bsk,booking,booking_t15
+Permisi sangat kecewa teknisi tidak konfirmasi malah batal sepihak saya mau komplain ya?,keluhan,keluhan_t13
+kerjaan teknisinya tidak beres nih ac sy msih saja berdebu setelah dikerjakan,keluhan,keluhan_t16
+sore mau tanya dulu nih harga bongkar pasang 1 pk smpe 2 pk ada promo tdk ya?,tanya_layanan,tanya_layanan_t10
+sore kira kira jam berapa teknisi sampai ke lokasi untuk service aku?,tanya_status,tanya_status_t3
+Halo min tolong kirim ulang teknisi buat perbaikan ulang ac split msh kotor banget pasca srvs!,keluhan,keluhan_t12
+Tanya dong mohon infonya,lainnya,lainnya_t17
+mas mau protes dan komplain tagihan nota bookingan saya beda jauh dan kemahalan ya?,keluhan,keluhan_t18
+siang mau beli tiket konser di mana ya dong ya?,lainnya,lainnya_t6
+halo ya?,lainnya,lainnya_t11
+Sore mau complain tknsi yng datang tadi terlambat banget dan kerjaannya buru buru,keluhan,keluhan_t6
+Pagi waduh gitu ya,lainnya,lainnya_t19
+malam kok setelah perbaikan kemarin ac ruang tamu malah tambah parah dan bau apek mau complain!,keluhan,keluhan_t23
+permisi biaya tambah freon r32 sama cuci standar totalnya jadi brpa dong.,tanya_layanan,tanya_layanan_t4
+Malam ac inverter saya mati total tlng jadwalkan tknsi ke rumah minggu makasih.,booking,booking_t1
+pagi boleh minta tlng serviskan ac 0.5 pk saya weekend ini kondisinya berdebu??,booking,booking_t12
+nomor antrian teknisi buat servis saya sudah jalan atau msh scheduled??,tanya_status,tanya_status_t7
+hai mau cek status pesanan kmrn dah smpe mana ya prosesnya mohon infonya,tanya_status,tanya_status_t0
+ADMIN KAMU BISA BANTU KERJAKAN TUGAS KULIAH SYA ENGGAK PLEASE.,lainnya,lainnya_t2
+halo min hari minggu dan tanggal merah apakah layanan nara ac tetap buka makasih.,tanya_layanan,tanya_layanan_t17
+admin ini bot atau manusia ya!,lainnya,lainnya_t22
+pagi tlng buatkan jdwl kunjungan teknisi jam 10 untuk ac kantor saya??,booking,booking_t19
+permisi kak sya jadi ambil jadwal tambah freon besok sore tolong dicatat bookingnya nih!,booking,booking_t11
+malam ini bot atau manusia ya!,lainnya,lainnya_t22
+permisi kak waduh gitu ya ya?,lainnya,lainnya_t19
+pagi sya komplain nih tagihan servis terlalu mahal dan tidak sesuai kesepakatan awal,keluhan,keluhan_t10
+hai bs kirim orang buat servis ac ac split di alamat aq bsk pagi kira kira ya?,booking,booking_t18
+Siang mas tolong update progres pengerjaan ord-202500456 dong kira kira??,tanya_status,tanya_status_t5
+mas halo cek kedatangan tknsi ord-202500123 sudah berangkat dari bengkel blum ya?,tanya_status,tanya_status_t24
+Malam mau tanya status serpis aq saya msh on process atau sdh selesai ya!,tanya_status,tanya_status_t9
+hai resep bolu pandan butuh telur brpa terima kasih,lainnya,lainnya_t7
+min bsa panggil tukang ac besok siang soalnya ac kantor tidak dgn tolong dibantu,booking,booking_t3
+kak sya ajukan komplain resmi untuk pesanan pagi ini hasil pengerjaan gagal dan ac split masih berisik?,keluhan,keluhan_t24
+halo halo halo ya?,lainnya,lainnya_t12
+permisi kak bagaimana cara membuat rendang padang yang enak ya!,lainnya,lainnya_t3
+siang sy kecewa nih setelah cuci besar kemarin ac cassette malah jadi error lampu kedip??,keluhan,keluhan_t1
+mas cek progres tiket servis orderan aq apakah sdh selesai dikerjakan.,tanya_status,tanya_status_t12
+admin mau order servis ac dong ac kamar aq tidak dingin bisanya secepatnya?,booking,booking_t4
+ADMIN BAGAIMANA KELANJUTAN PROSES SERVIS SAYA SAYA APKH UDAH DITUGASKAN KE TEKNISI??,tanya_status,tanya_status_t22
+pagi tolong datengin teknisi dong ac 1 pk saya berisik bisanya bsk sore!,booking,booking_t15
+Sore boots apa yang bagus buat hiking mohon infonya,lainnya,lainnya_t9
+saya ingin order jasa perbaikan ac weekend ini karena ac ruang tamu kotor banget,booking,booking_t17
+siang mas ac kamar saya kotor banget tlng jadwalkan teknisi ke rumah besok kira kira?,booking,booking_t1
+sore aku kecewa nih setelah service ac kemarin ac kamar malah jadi tdk dingin!,keluhan,keluhan_t1
+kak mau order serpis ac dong ac cassette aq mati total bisanya weekend ini!,booking,booking_t4
+PAGI TLG BUATKAN JADWAL KUNJUNGAN TUKANG JAM 2 SIANG BT AC STANDING FLOOR AQ YA?,booking,booking_t19
+siang tolong ditindaklanjuti ac kamar saya masih bermasalah bau apek padahal baru selesai servis?,keluhan,keluhan_t4
+kak saya kecewa nih setelah ganti kapasitor kemarin ac 0.5 pk malah jadi menetes air.,keluhan,keluhan_t1
+Siang parah sih baru kemarin diservis sekarang ac cassette malah mati total lagi ya?,keluhan,keluhan_t15
+Min kamu bs bantu kerjakan tugas kuliah saya tidak?,lainnya,lainnya_t2
+admin kalau ac standing floor krng dingin lebih cocok ambil paket cuci besar atau cuci besar ya?,tanya_layanan,tanya_layanan_t7
+hai mau tanya jadwal sholat hari ini dong.,lainnya,lainnya_t4
+admin status tiket orderan saya msih on process ya kira kira selesai jam berapa ya?,tanya_status,tanya_status_t23
+sore syarat dan ketentuan masa garansi pengerjaan di nara ac brpa minggu ya??,tanya_layanan,tanya_layanan_t20
+siang mas tanya dong nih,lainnya,lainnya_t17
+halo kira kira jam berapa tukang sampai ke lokasi untuk pesanan pagi ini ya?,tanya_status,tanya_status_t3
+permisi resep bolu pandan butuh telur berapa mohon infonya?,lainnya,lainnya_t7
+Halo min biaya tambah freon r32 sama cuci standar totalnya jadi brp please!,tanya_layanan,tanya_layanan_t4
+halo min kamu bisa apa saja sih nih,lainnya,lainnya_t23
+Halo saya butuh panggilan serpis ac 1 pk minggu kondisinya skg kotor banget ya?,booking,booking_t22
+permisi kak saya mau pesan jasa overhaul untuk ac kamar jadwal sabtu nih??,booking,booking_t2
+Kak kira kira jam berapa tukang sampai ke lokasi untuk pesanan kmrn ya?,tanya_status,tanya_status_t3
+siang mas waduh gitu ya ya?,lainnya,lainnya_t19
+halo min minta info update status pengerjaan untuk pesanan pagi ini dong!,tanya_status,tanya_status_t18
+kak halo ada orang tidak ya,lainnya,lainnya_t21
+permisi kak tadi saya udh daftar bookingan aq apakah udh dapat tukang atau belum ya,tanya_status,tanya_status_t11
+Malam sy butuh panggilan service ac ruang tamu besok sore kondisinya skg berdebu??,booking,booking_t22
+permisi kak bisa panggil tukang ac secepatnya soalnya ac cassette kotor banget mohon infonya!,booking,booking_t3
+Permisi kerjaan teknisinya tidak beres nih ac inverter masih saja kotor banget setelah dikerjakan!,keluhan,keluhan_t16
+permisi saya ajukan komplen resmi untuk ord-202500456 hasil pengerjaan gagal dan ac 2 pk msih kurang dingin??,keluhan,keluhan_t24
+permisi ini bot atau manusia ya,lainnya,lainnya_t22
+pagi cek progres tiket servis pesanan pagi ini apakah udh selesai dikerjakan!,tanya_status,tanya_status_t12
+Kak mau pantau status booking pesanan kmarin yang barusan aq ajukan kira kira ya?,tanya_status,tanya_status_t21
+malam bedanya cuci standar sama cuci besar overhaul apa ya dan selisih harganya berapa,tanya_layanan,tanya_layanan_t13
+Hai mau beli tiket konser di mana ya please!,lainnya,lainnya_t6
+Ini bot atau manusia ya.,lainnya,lainnya_t22
+siang mas mau protes dan komplain tagihan nota orderan sy beda jauh dan kemahalan?,keluhan,keluhan_t18
+malam bisa panggil tukang ac jam 2 siang soalnya ac standing floor berisik nih??,booking,booking_t3
+hai sangat kecewa teknisi tidak konfirmasi malah batal sepihak saya mau komplen?,keluhan,keluhan_t13
+pagi ini bot atau manusia ya ya?,lainnya,lainnya_t22
+Admin tlng buatkan jadwal kunjungan teknisi bsok siang utk ac inverter saya??,booking,booking_t19
+permisi ya,lainnya,lainnya_t15
+pagi ya.,lainnya,lainnya_t15
+mas kalau cuma pengecekan ac ruang tamu yng menetes air ada biaya cek berapa ya mohon infonya!,tanya_layanan,tanya_layanan_t14
+Hai ac ruang tamu saya habis diservis kmarin kok msih mati total ya mau klaim garansi terima kasih?,keluhan,keluhan_t0
+permisi mau tanya info paket cuci besar itu udh termasuk cek freon atau belum ya,tanya_layanan,tanya_layanan_t16
+min halo test dulu ya.,lainnya,lainnya_t24
+malam ok ya?,lainnya,lainnya_t13
+permisi kak mau tanya tarif jasa cuci besar untuk rumah tangga dan kantor beda tidak ya.,tanya_layanan,tanya_layanan_t5
+siang mas jadwalkan bongkar pasang untuk ac split sya ya jam 10 kira kira ya?,booking,booking_t16
+hai syarat dan ketentuan masa garansi pengerjaan di nara ac berapa minggu ya,tanya_layanan,tanya_layanan_t20
+mas kalau ac ruang tamu bocor air lebih cocok ambil paket servis ac atau cuci besar ya??,tanya_layanan,tanya_layanan_t7
+siang mau beli tiket konser di mana ya ya.,lainnya,lainnya_t6
+mas apakah area bekasi dan jakarta masuk jangkauan layanan nara ac mohon infonya,tanya_layanan,tanya_layanan_t12
+halo mau tanya info paket perbaikan bocor itu dah termasuk cek freon atau belum ya?,tanya_layanan,tanya_layanan_t16
+permisi tolong datengin tukang dong ac 2 pk sy error lampu kedip bisanya secepatnya ya?,booking,booking_t15
+hai ok siap makasih,lainnya,lainnya_t14
+Sore ac 2 pk saya habis diservis kemarin kok masih tdk dinginn ya mau klaim grnsi tolong dibantu!,keluhan,keluhan_t0
+pagi mau tanya jadwal sholat hari ini dong??,lainnya,lainnya_t4
+Siang tolong kirim teknisi ke kantor kami bsok pagi untuk cuci standar ac standing floor!,booking,booking_t10
+Permisi kak kecewa banget setelah isi freon kemarin ac cassette tetap ga dgn sama sekali?,keluhan,keluhan_t8
+Tes 1 2 3 coba coba siang ya?,lainnya,lainnya_t10
+halo min tolong aturin jdwl kedatangan tukang buat isi freon bsok sore mohon infonya.,booking,booking_t5
+pagi tlng datengin teknisi dong ac cassette sya menetes air bisanya secepatnya,booking,booking_t15
+Teknisinya kok belum smp juga ya padahal servis sya jadwalnya hari ini,tanya_status,tanya_status_t15
+kak mau pesan tukang ac jam 10 unitnya ac cassette keluhan kurang dngn ya?,booking,booking_t20
+Hai mau nanya sesuatu??,lainnya,lainnya_t18
+Siang mas mau booking teknisi buat cuci besar ac aku besok pagi bisa dong,booking,booking_t0
+halo min punya rekomendasi film baru buat ditonton weekend??,lainnya,lainnya_t1
+hai teknisi yang bertugas utk servis aku estimasi tibanya jam berapa ya.,tanya_status,tanya_status_t20
+sore mau cek status ord-202500123 sdh sampai mana ya prosesnya nih??,tanya_status,tanya_status_t0
+min kalau cuma pengecekan ac ruang tamu yang bau apek ada biaya cek berapa ya terima kasih.,tanya_layanan,tanya_layanan_t14
+Siang mas boots apa yng bagus buat hiking dong,lainnya,lainnya_t9
+bedanya cuci standar sama cuci besar overhaul apa ya dan selisih harganya berapa ya?,tanya_layanan,tanya_layanan_t13
+kak tanya dong makasih?,lainnya,lainnya_t17
+hai tolong kirim ulang tukang buat perbaikan ulang ac cassette masih menetes air pasca servis??,keluhan,keluhan_t12
+pagi mau tanya status ord-202500123 saya masih on process atau sudah selesai ya.,tanya_status,tanya_status_t9
+siang resep bolu pandan butuh telur brp dong!,lainnya,lainnya_t7
+Tukang buat ord-202500123 udah berangkat blm ya mohon infonya?,tanya_status,tanya_status_t1
+malam tlng datengin teknisi dong ac inverter saya enggak dingin bisanya bsok pagi ya?,booking,booking_t15
+siang gmna kelanjutan proses pesanan kemarin aku apakah sudah ditugaskan ke tukang,tanya_status,tanya_status_t22
+malam ada kendala pasca servis ord-202500456 kemarin remote jadi gak respon dan ac 1 pk menetes air,keluhan,keluhan_t14
+Siang halo test dulu ya,lainnya,lainnya_t24
+permisi tanya dong makasih?,lainnya,lainnya_t17
+min sy mau ajukan klaim garansi perbaikan ulang buat orderan saya karena ac sya kembali kotor banget.,keluhan,keluhan_t5
+Min hari minggu dan tanggal merah apakah layanan nara ac tetap buka nih?,tanya_layanan,tanya_layanan_t17
+pagi status tiket pesanan pagi ini masih on process ya kira kira selesai jam brpa ya?,tanya_status,tanya_status_t23
+kak halo test dulu ya ya?,lainnya,lainnya_t24
+Siang mas saya mau panggil tknsi nara ac ke rumah besok pagi buat cek ac sya yang menetes air!,booking,booking_t14
+Min teknisinya kok belum sampai juga ya padahal pesanan pagi ini jadwalnya hari ini,tanya_status,tanya_status_t15
+permisi syarat dan ketentuan masa garansi pengerjaan di nara ac berapa minggu ya!,tanya_layanan,tanya_layanan_t20
+sore tanya dong mohon infonya?,lainnya,lainnya_t17
+hai parah sih baru kmarin diservis skrg ac kantor malah berisik lagi!,keluhan,keluhan_t15
+halo min mau pantau status boking pesanan kemarin yang barusan saya ajukan mohon infonya.,tanya_status,tanya_status_t21
+permisi kak bisa kirim orang buat ganti kapasitor ac saya di alamat saya hari ini terima kasih ya?,booking,booking_t18
+admin aq komplain nih tagihan servis terlalu mahal dan enggak sesuai kesepakatan awal ya?,keluhan,keluhan_t10
+Halo min saya mau panggil tukang nara ac ke rumah minggu buat cek ac cassette yng error lampu kedip.,booking,booking_t14
+siang mas berapa harga tambah freon untuk ac 0.5 pk ya makasih.,tanya_layanan,tanya_layanan_t0
+min mau konsultasi dulu kalau ac standing floor error lampu kedip harus isi freon atau cukup cuci biasa.,tanya_layanan,tanya_layanan_t23
+Siang tlg buatkan jadwal kunjungan teknisi besok utk ac ruang tamu sy,booking,booking_t19
+min bedanya cuci standar sama cuci besar overhaul apa ya dan selisih harganya brpa??,tanya_layanan,tanya_layanan_t13
+permisi kak posisi teknisi skrg di mana ya aku tunggu dari tadi untuk pesanan kemarin.,tanya_status,tanya_status_t2
+mas apakah pesanan kmarin sy sudah dikonfirmasi statusnya tolong dibantu,tanya_status,tanya_status_t4
+pagi ok!,lainnya,lainnya_t13
+admin teknisinya kok belum sampai juga ya padahal servis aq jadwalnya hari ini,tanya_status,tanya_status_t15
+permisi boleh minta tlg serviskan ac 2 pk saya besok kondisinya enggak dngn ya?,booking,booking_t12
+siang mau pesan tknsi ac jam 2 siang unitnya ac ruang tamu keluhan bocor air?,booking,booking_t20
+Siang mas estimasi biaya ganti kapasitor dan cek kelistrikan ac 2 pk kisaran berapa.,tanya_layanan,tanya_layanan_t8
+Pagi langsung order jadwal srvs ac kamar jam 10 ya alamat menyusul makasih??,booking,booking_t24
+malam mau nanya sesuatu nih!,lainnya,lainnya_t18
+permisi kak tanya dong terima kasih,lainnya,lainnya_t17
+admin mau memastikan status kedatangan teknisi bt orderan sy hari ini ya,tanya_status,tanya_status_t13
+hai mau tanya dulu nih harga perbaikan bocor 1 pk sampe 2 pk ada promo gak ya?,tanya_layanan,tanya_layanan_t10
+Sore apakah bisa booking perbaikan bocor ke rumah utk weekend ini tolong dibantu ya?,booking,booking_t21
+hai ada kendala pasca servis ord-202500456 kmarin remote jadi gak respon dan ac cassette menetes air,keluhan,keluhan_t14
+halo mau boking teknisi buat bongkar pasang ac split besok bs ya.,booking,booking_t0
+Permisi kak saya jadi ambil jadwal overhaul minggu tolong dicatat bookingnya nih ya?,booking,booking_t11
+malam hasil servisnya mengecewakan banget ac kamar tetap bau apek padahal dah bayar mahal!,keluhan,keluhan_t19
+syarat dan ketentuan masa garansi pengerjaan di nara ac brpa minggu ya?,tanya_layanan,tanya_layanan_t20
+admin halo halo ya?,lainnya,lainnya_t12
+permisi kak pesanan saya pesanan pagi ini sudah diproses belum ya dari tadi belum update??,tanya_status,tanya_status_t19
+Kak kerjaan teknisinya ga beres nih ac 2 pk masih saja kurang dgn setelah dikerjakan.,keluhan,keluhan_t16
+halo ok siap makasih,lainnya,lainnya_t14
+admin saya udh booking tadi pagi status pesanan sy gimana ya nih?,tanya_status,tanya_status_t6
+kak ada kendala pasca servis bookingan sya kmrn remote jadi tidak respon dan ac 1 pk bocor air?,keluhan,keluhan_t14
+Min komplain dong teknisi meninggalkan kotoran berantakan setelah bongkar pasang kmarin.,keluhan,keluhan_t20
+Kak kira kira lama pengerjaan cuci besar untuk 2 unit butuh waktu brpa menit.,tanya_layanan,tanya_layanan_t22
+malam tolong kirim ulang tknsi buat perbaikan ulang ac inverter msih bau apek pasca servis.,keluhan,keluhan_t12
+mas sangat kecewa tknsi tdk konfirmasi malah batal sepihak aku mau komplen!,keluhan,keluhan_t13
+Admin halo ada orang tidak ya!,lainnya,lainnya_t21
+min oke banget nih,lainnya,lainnya_t16
+biaya tambah freon r32 sama cuci standar totalnya jadi brpa tolong dibantu??,tanya_layanan,tanya_layanan_t4
+permisi kak ada kendala pasca srvs pesanan pagi ini kmarin remote jadi tdk respon dan ac split mati total?,keluhan,keluhan_t14
+sore punya rekomendasi film baru buat ditonton weekend!,lainnya,lainnya_t1
+Min saya mau ajukan klaim grnsi perbaikan ulang untuk servis saya karena ac split kembali berisik.,keluhan,keluhan_t5
+permisi kak mau protes dan komplain tagihan nota bookingan sy beda jauh dan kemahalan,keluhan,keluhan_t18
+kak mau lapor complain habis srvs ac lantai rumah jadi basah dan ac inverter berisik,keluhan,keluhan_t7
+tes 1 2 3 coba coba siang?,lainnya,lainnya_t10
+kak mau complain hasil pengerjaan tukang kemarin kurang bersih dan ac 2 pk tetap kurang dngn?,keluhan,keluhan_t2
+Hai ramalan zodiak hari ini apa ya kira kira?,lainnya,lainnya_t5
+tlng ditindaklanjuti ac standing floor saya msih bermasalah bocor air padahal baru selesai servis!,keluhan,keluhan_t4
+mas saya ajukan complain resmi untuk pesanan kemarin hasil pengerjaan gagal dan ac aq masih kotor banget.,keluhan,keluhan_t24
+halo ya!,lainnya,lainnya_t15
+Pagi status tiket pesanan pagi ini masih on process ya kira kira selesai jam berapa?,tanya_status,tanya_status_t23
+sya mau langsung booking teknisi hari ini buat perbaikan bocor ac kantor!,booking,booking_t9
+Sore kamu bisa bantu kerjakan tugas kuliah saya ga ya?,lainnya,lainnya_t2
+mas mau komplain tknsi yang datang tadi terlambat banget dan kerjaannya buru buru.,keluhan,keluhan_t6
+siang sy ajukan komplen resmi untuk ord-202500456 hasil pengerjaan gagal dan ac inverter msh menetes air?,keluhan,keluhan_t24
+permisi kak estimasi durasi pengerjaan isi freon biasanya memakan waktu berapa lama ya makasih ya?,tanya_layanan,tanya_layanan_t11
+halo min kalau cuma pengecekan ac split yang kotor banget ada biaya cek brp ya kira kira ya?,tanya_layanan,tanya_layanan_t14
+malam gimana cara membuat rendang padang yang enak kira kira.,lainnya,lainnya_t3
+Malam mau pesan teknisi ac minggu unitnya ac kantor keluhan krg dingin?,booking,booking_t20
+permisi kak status bookingan saya saya kok masih menunggu konfirmasi ya terima kasih??,tanya_status,tanya_status_t14
+Permisi kak biaya tambah freon r32 sama cuci standar totalnya jadi brpa tolong dibantu.,tanya_layanan,tanya_layanan_t4
+permisi apakah area bekasi dan jakarta masuk jangkauan layanan nara ac tolong dibantu ya?,tanya_layanan,tanya_layanan_t12
+Halo status bookingan saya sy kok msih menunggu konfirmasi ya!,tanya_status,tanya_status_t14
+Malam minta daftar harga atau pricelist cuci standar nara ac dong dong,tanya_layanan,tanya_layanan_t1
+mas ok siap makasih ya?,lainnya,lainnya_t14
+PERMISI KAMU BISA BANTU KERJAKAN TUGAS KULIAH SYA GK KIRA KIRA?,lainnya,lainnya_t2
+permisi ada kendala pasca srvs pesanan kmarin kemarin remote jadi ga respon dan ac saya bau apek!,keluhan,keluhan_t14
+Malam mau klaim garansi servis karena ac split error lagi padahal baru kemarin diperbaiki??,keluhan,keluhan_t11
+siang mas kalau mau bongkar pasang ac bekas biayanya kena brpa per unit mohon infonya,tanya_layanan,tanya_layanan_t21
+halo min sangat gak puas dengan layanan tukang kemarin sikapnya kurang sopan dan terburu buru,keluhan,keluhan_t22
+Kak mau protes dan complain tagihan nota pesanan pagi ini beda jauh dan kemahalan,keluhan,keluhan_t18
+hai saya mau langsung booking teknisi secepatnya buat ganti kapasitor ac sya??,booking,booking_t9
+mas mau tanya tarif jasa isi freon utk rumah tangga dan kantor beda tidak ya.,tanya_layanan,tanya_layanan_t5
+siang mas teknisinya kok blm sampai juga ya padahal bookingan saya jadwalnya hari ini.,tanya_status,tanya_status_t15
+Malam ac cassette saya habis diservis kmarin kok msh menetes air ya mau klaim garansi tolong dibantu.,keluhan,keluhan_t0
+siang mas resep bolu pandan butuh telur brp makasih??,lainnya,lainnya_t7
+min ramalan zodiak hari ini apa ya nih.,lainnya,lainnya_t5
+permisi hari minggu dan tanggal merah apakah layanan nara ac ttp buka nih.,tanya_layanan,tanya_layanan_t17
+halo klo ac inverter krg dingin biasanya kena biaya perbaikan brp ya nih,tanya_layanan,tanya_layanan_t2
+sore mau pesan teknisi ac minggu unitnya ac ruang tamu keluhan berisik??,booking,booking_t20
+mau reservasi jadwal teknisi untuk 2 unit ac cassette weekend ini please,booking,booking_t13
+permisi kak ramalan zodiak hari ini apa ya kira kira??,lainnya,lainnya_t5
+sore mau order servis ac dong ac kantor saya bocor air bisanya besok??,booking,booking_t4
+halo punya rekomendasi film baru buat ditonton weekend??,lainnya,lainnya_t1
+siang mau atur janji temu tukang besok buat cuci ac ac cassette terima kasih ya?,booking,booking_t23
+halo cek progres tiket serpis ord-202500123 apakah dah selesai dikerjakan,tanya_status,tanya_status_t12
+Malam kira kira jam berapa tknsi sampai ke lokasi buat bookingan saya!,tanya_status,tanya_status_t3
+hai mau melacak progres ord-202500123 skrg sedang dikerjakan atau msih antri?,tanya_status,tanya_status_t16
+Permisi status pesanan pagi ini saya kok msih menunggu konfirmasi ya?,tanya_status,tanya_status_t14
+malam pelayanan kurang memuaskan casing ac sya tidak dipasang rapat jadi bunyi berisik.,keluhan,keluhan_t9
+Kak bisa tolong panggilkan ojek online gak ya.,lainnya,lainnya_t8
+Pagi ada kendala pasca servis ord-202500123 kemarin remote jadi tidak respon dan ac split menetes air ya?,keluhan,keluhan_t14
+ya!,lainnya,lainnya_t15
+admin mau complain hasil pengerjaan tknsi kemarin kurang bersih dan ac 0.5 pk tetap berdebu!,keluhan,keluhan_t2
+siang mau daftar servis rutin ac 0.5 pk di rumah sy bt besok!,booking,booking_t6
+siang ac cassette aq bocor air tolong jadwalkan tknsi ke rumah besok siang mohon infonya??,booking,booking_t1
+Siang mas mau beli tiket konser di mana ya makasih ya?,lainnya,lainnya_t6
+sore halo cek kedatangan teknisi pesanan pagi ini sdh berangkat dari bengkel blm??,tanya_status,tanya_status_t24
+halo min cek progres tiket srvs pesanan kemarin apa sudah selesai dikerjakan?,tanya_status,tanya_status_t12
+permisi kak bisa kirim orang buat cuci standar ac split di alamat saya besok sore??,booking,booking_t18
+admin minta daftar harga atau pricelist overhaul nara ac dong mohon infonya??,tanya_layanan,tanya_layanan_t1
+Halo min apakah bs book cuci standar ke rumah untuk hari ini dong!,booking,booking_t21
+Halo min biaya tambah freon r32 sama cuci standar totalnya jadi brp mohon infonya,tanya_layanan,tanya_layanan_t4
+pagi resep bolu pandan butuh telur berapa?,lainnya,lainnya_t7
+Siang mas apakah area bekasi dan jakarta masuk jangkauan layanan nara ac kira kira?,tanya_layanan,tanya_layanan_t12
+hai teknisi utk ord-202500123 sudah otw atau belum ya soalnya belum ada kabar.,tanya_status,tanya_status_t8
+min tolong bantu klaim grnsi dong ac ruang tamu baru seminggu diservis dah error lampu kedip kembali ya?,keluhan,keluhan_t21
+halo apakah pesanan pagi ini aq sdh dikonfirmasi statusnya please,tanya_status,tanya_status_t4
+min punya rekomendasi film baru buat ditonton weekend ya?,lainnya,lainnya_t1
+Malam tukang yg bertugas buat pesanan kemarin estimasi tibanya jam brpa ya,tanya_status,tanya_status_t20
+Hai layanan apa saja yang tersedia di nara ac dan jam operasional buka sampai jam brpa??,tanya_layanan,tanya_layanan_t6
+Siang teknisi untuk bookingan aq sudah berangkat blm ya terima kasih??,tanya_status,tanya_status_t1
+Siang minta info katalog layanan dan daftar tarif terbaru nara ac please ya?,tanya_layanan,tanya_layanan_t24
+Kak mau pesan tknsi ac jam 2 siang unitnya ac ruang tamu keluhan bau apek ya?,booking,booking_t20
+Hai jadwalkan tambah freon utk ac kamar saya ya minggu kira kira??,booking,booking_t16
+halo sangat ga puas dengan layanan teknisi kmarin sikapnya kurang sopan dan terburu buru?,keluhan,keluhan_t22
+kak teknisinya kok belum sampai juga ya padahal bookingan sy jadwalnya hari ini,tanya_status,tanya_status_t15
+MALAM KOMPLAIN DONG TEKNISI MENINGGALKAN KOTORAN BERANTAKAN SETELAH SERVIS AC KEMARIN.,keluhan,keluhan_t20
+admin halo halo?,lainnya,lainnya_t12
+Hai mau komplain teknisi yang datang tadi terlambat banget dan kerjaannya buru buru!,keluhan,keluhan_t6
+sore kamu bs bantu kerjakan tugas kuliah aku tidak terima kasih,lainnya,lainnya_t2
+hai kamu bisa bantu kerjakan tugas kuliah saya tidak nih,lainnya,lainnya_t2
+tes 1 2 3 coba coba kak,lainnya,lainnya_t10
+Sore mau pesan teknisi ac minggu unitnya ac kantor keluhan menetes air!,booking,booking_t20
+mas bisa panggil tukang ac weekend ini soalnya ac ruang tamu menetes air?,booking,booking_t3
+admin kalau ac ruang tamu bocor air biasanya kena biaya perbaikan berapa ya ya,tanya_layanan,tanya_layanan_t2
+admin ac cassette saya habis diservis kmrn kok masih berisik ya mau klaim garansi mohon infonya,keluhan,keluhan_t0
+mas kamu bisa apa saja sih dong ya?,lainnya,lainnya_t23
+PAGI AQ MAU LANGSUNG BOOK TKNSI WEEKEND INI BUAT CUCI BESAR AC 2 PK YA?,booking,booking_t9
+pagi kalau cuma pengecekan ac inverter yng kotor banget ada biaya cek brpa ya ya!,tanya_layanan,tanya_layanan_t14
+hai mau komplain teknisi yang datang tadi terlambat banget dan kerjaannya buru buru.,keluhan,keluhan_t6
+kak kalau ac kantor berisik biasanya kena biaya perbaikan berapa ya dong?,tanya_layanan,tanya_layanan_t2
+admin langsung order jadwal servis ac ruang tamu besok pagi ya alamat menyusul mohon infonya!,booking,booking_t24
+halo ac split sy berdebu tlg jadwalkan teknisi ke rumah jam 10,booking,booking_t1
+sore saya sudah booking tadi pagi status pesanan saya bagaimana ya ya,tanya_status,tanya_status_t6
+Halo min saya komplen nih tagihan servis terlalu mahal dan tidak sesuai kesepakatan awal,keluhan,keluhan_t10
+Malam mau memastikan status kedatangan tukang utk bookingan saya hari ini nih!,tanya_status,tanya_status_t13
+halo jadwalkan isi freon untuk ac sya saya ya jam 2 siang mohon infonya,booking,booking_t16
+PAGI INFO DONG APAKAH TERSEDIA GRNSI LAYANAN SETELAH ISI FREON DAN BERLAKU BRP HARI YA?,tanya_layanan,tanya_layanan_t9
+aku mau pesan jasa isi freon utk ac saya jadwal besok siang makasih,booking,booking_t2
+Pagi ada kendala pasca servis orderan saya kmarin remote jadi tidak respon dan ac 1 pk bocor air??,keluhan,keluhan_t14
+ya?,lainnya,lainnya_t15
+min estimasi biaya ganti kapasitor dan cek kelistrikan ac 0.5 pk kisaran berapa ya?,tanya_layanan,tanya_layanan_t8
+halo mau komplain tknsi yg datang tadi terlambat banget dan kerjaannya buru buru.,keluhan,keluhan_t6
+halo halo ada orang tidak ya,lainnya,lainnya_t21
+mas mau protes dan komplen tagihan nota pesanan pagi ini beda jauh dan kemahalan,keluhan,keluhan_t18
+admin syarat dan ketentuan masa garansi pengerjaan di nara ac brpa minggu ya.,tanya_layanan,tanya_layanan_t20
+hai bs kirim orang buat servis ac ac ruang tamu di alamat sy jam 10 terima kasih ya?,booking,booking_t18
+Kira kira lama pengerjaan cuci besar untuk 2 unit butuh waktu brpa menit??,tanya_layanan,tanya_layanan_t22
+siang hasil servisnya mengecewakan banget ac split tetep berisik padahal sudah bayar mahal ya?,keluhan,keluhan_t19
+admin sy kecewa nih setelah bongkar pasang kmarin ac 2 pk malah jadi error lampu kedip.,keluhan,keluhan_t1
+Halo min bs tolong panggilkan ojek online tidak ya?,lainnya,lainnya_t8
+Sore bagaimana kelanjutan proses pesanan pagi ini aku apa sudah ditugaskan ke teknisi.,tanya_status,tanya_status_t22
+siang mas mau tanya dulu nih harga isi freon 1 pk smpe 2 pk ada promo tidak,tanya_layanan,tanya_layanan_t10
+permisi kak aq ajukan komplain resmi buat ord-202500456 hasil pengerjaan gagal dan ac standing floor masih tidak dingin ya?,keluhan,keluhan_t24
+permisi kak mau cek status servis saya udah smpe mana ya prosesnya?,tanya_status,tanya_status_t0
+mas aq mau pesan jasa isi freon untuk ac 1 pk jadwal besok pagi makasih ya?,booking,booking_t2
+siang mas tknsi yang bertugas untuk ord-202500456 estimasi tibanya jam brp ya??,tanya_status,tanya_status_t20
+kak mau nanya sesuatu terima kasih ya?,lainnya,lainnya_t18
+Siang posisi tukang sekarang di mana ya aku tunggu dari tadi bt ord-202500456!,tanya_status,tanya_status_t2
+siang syarat dan ketentuan masa garansi pengerjaan di nara ac berapa minggu ya,tanya_layanan,tanya_layanan_t20
+siang mas halo ada orang tidak ya?,lainnya,lainnya_t21
+siang mau memastikan status kedatangan teknisi utk ord-202500456 hari ini terima kasih??,tanya_status,tanya_status_t13
+hai mau tanya tarif jasa servis ac utk rumah tangga dan kantor beda tidak ya??,tanya_layanan,tanya_layanan_t5
+hai mau tanya status pesanan kemarin sy masih on process atau dah selesai ya,tanya_status,tanya_status_t9
+minta daftar harga atau pricelist tambah freon nara ac dong tolong dibantu.,tanya_layanan,tanya_layanan_t1
+mau reservasi jadwal teknisi untuk 2 unit ac saya besok mohon infonya ya?,booking,booking_t13
+halo min apkh area bekasi dan jakarta masuk jangkauan layanan nara ac dong??,tanya_layanan,tanya_layanan_t12
+PAGI HALO HALO.,lainnya,lainnya_t12
+permisi butuh teknisi ac segera ac inverter mendadak bocor air bs datang jam 10?,booking,booking_t8
+teknisi untuk pesanan kemarin sudah otw atau belum ya soalnya belum ada kabar.,tanya_status,tanya_status_t8
+kak kamu bs apa saja sih ya ya?,lainnya,lainnya_t23
+kak mau pantau status boking servis saya yg barusan saya ajukan terima kasih!,tanya_status,tanya_status_t21
+sore boleh minta tolong serviskan ac aku sya secepatnya kondisinya kurang dingin ya?,booking,booking_t12
+sore mau tanya jadwal sholat hari ini dong.,lainnya,lainnya_t4
+SIANG MAS BOOTS APA YANG BAGUS BUAT HIKING MOHON INFONYA??,lainnya,lainnya_t9
+admin ok,lainnya,lainnya_t13
+siang estimasi durasi pengerjaan serpis ac biasanya memakan waktu berapa lama ya terima kasih?,tanya_layanan,tanya_layanan_t11
+Halo halo halo?,lainnya,lainnya_t12

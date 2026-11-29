@@ -186,12 +186,16 @@ Nara-AC-Local/
 │   ├── uploads/                       # Work order photos and payment transfer proofs (.gitkeep)
 │   └── package.json                   # Backend dependencies, scripts, and Jest configuration
 │
-├── ai-service/                        # Python FastAPI NLP & Entity Extraction Microservice
-│   ├── main.py                        # /predict-intent, /extract-entities, /health API
-│   ├── train.py                       # Supervised intent model training pipeline
-│   ├── ml_compat.py                   # Pure-Python TF-IDF & classifier fallback for sandbox environments
-│   ├── test_ai_improvements.py        # 25 automated NLP unit tests
-│   └── requirements.txt               # Python package dependencies
+├── ai-service/                        # Python FastAPI Dual-Engine + RAG Microservice (v2.1.0)
+│   ├── main.py                        # /chat, /estimate (alias /estimate-service), /segment, /predict-intent, /health
+│   ├── engine_a_utils.py              # Normalisasi teks chat (slang + konteks) untuk Engine A
+│   ├── engine_b_utils.py              # Feature engineering estimator (rasio_usia_pk) untuk Engine B
+│   ├── engine_c_utils.py              # Preprocessor RFM (log1p + imputasi median anti-leakage) untuk Engine C
+│   ├── rag_service.py                 # Layer 2 GenAI RAG: retrieval CSV pricelist + Gemini API
+│   ├── models/                        # Artefak model terlatih (.pkl) + metadata (metrik, MD5, kategori valid)
+│   ├── training/                      # Notebook training final (Engine A/B/C) + generator dataset deterministik
+│   ├── test_service.py                # 14 automated API tests (intent, fallback, estimasi, segmentasi)
+│   └── requirements.txt               # Dependencies ter-pin versi (scikit-learn, FastAPI, google-genai)
 │
 ├── data-science/                      # Governed Operational Analytics & Demand Forecasting
 │   ├── data/                          # Original raw operational CSV datasets
@@ -335,7 +339,11 @@ streamlit run dashboard.py --server.port 8501
 - **Backend API Base:** `http://localhost:4000/api/v1`
 - **API Health Check:** `http://localhost:4000/health`
 - **OpenAPI / Swagger Documentation:** `http://localhost:4000/api/docs`
-- **AI NLP Microservice:** `http://localhost:8000/docs`
+- **AI NLP Microservice (v2.1.0):** `http://localhost:8000/docs`
+  - `POST /chat` — Engine A intent routing + Layer 2 Gemini RAG + `FALLBACK_KLARIFIKASI` untuk pesan ambigu/off-topic
+  - `POST /estimate` (alias `/estimate-service`) — Engine B estimasi biaya (dibulatkan ke Rp 1.000) & durasi + rentang estimasi ± MAE
+  - `POST /segment` — Engine C segmentasi pelanggan RFM + K-Means (Champions, Loyal, Berisiko Hilang, dst.)
+  - Notebook training reproducible: `ai-service/training/engine_A_final.ipynb`, `engine_B_final.ipynb`, `engine_C_final.ipynb`
 - **Data Science Streamlit Dashboard:** `http://localhost:8501`
 
 ### 7.2 Default Seed Credentials (Development)
