@@ -1,5 +1,6 @@
 {
   "model_name": "Random Forest",
+  "model_file": "tabular_estimator_model_final.pkl",
   "notebook_version": "engine_B_final v2",
   "cv_r2_score": 0.926,
   "features": [
@@ -8,6 +9,24 @@
     "kapasitas_pk",
     "usia_ac_tahun",
     "keluhan_utama",
+    "penggantian_sparepart",
+    "freon_ditambahkan"
+  ],
+  "processed_features": [
+    "kapasitas_pk",
+    "usia_ac_tahun",
+    "rasio_usia_pk",
+    "tipe_customer_Bisnis/Kantor",
+    "tipe_customer_Rumah Tangga",
+    "tipe_ac_Cassette",
+    "tipe_ac_Split Inverter",
+    "tipe_ac_Split Standard",
+    "tipe_ac_Standing Floor",
+    "keluhan_utama_AC Kurang Dingin",
+    "keluhan_utama_AC Mati Total / Error",
+    "keluhan_utama_Bocor Air / Menetes",
+    "keluhan_utama_Cuci Rutin / Berdebu",
+    "keluhan_utama_Suara Berisik / Bau",
     "penggantian_sparepart",
     "freon_ditambahkan"
   ],
@@ -67,5 +86,5 @@
   },
   "sklearn_version": "1.9.1",
   "model_md5": "51fb959803bd4f66821daadb281dbb5f",
-  "exported_at": "2026-11-23 10:42:22"
+  "exported_at": "2026-12-02 11:00:00"
 }

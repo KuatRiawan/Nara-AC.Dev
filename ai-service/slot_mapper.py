@@ -238,7 +238,7 @@ if __name__ == "__main__":
     print(json.dumps(mapped, indent=2, ensure_ascii=False))
 
     # Uji langsung ke Engine B .pkl di folder models/
-    model_b_path = Path(__file__).resolve().parent / "models" / "tabular_estimator_model.pkl"
+    model_b_path = Path(__file__).resolve().parent / "models" / "tabular_estimator_model_final.pkl"
     meta_b_path = Path(__file__).resolve().parent / "models" / "engine_b_metadata.json"
     if model_b_path.exists() and meta_b_path.exists():
         import joblib

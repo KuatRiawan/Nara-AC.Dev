@@ -119,15 +119,15 @@ def _load_models() -> None:
         if state["engine_a_active"] == "none":
             state["engine_a_active"] = "svm_fallback"
 
-    # 3. Engine B: Random Forest Multi-Output Estimator
-    eb_path = MODELS_DIR / "tabular_estimator_model.pkl"
+    # 3. Engine B: Random Forest / Gradient Boosting Multi-Output Estimator
+    eb_path = MODELS_DIR / "tabular_estimator_model_final.pkl"
     eb_meta_path = MODELS_DIR / "engine_b_metadata.json"
     if eb_path.exists() and eb_meta_path.exists():
         state["engine_b"] = joblib.load(eb_path)
         state["engine_b_meta"] = json.loads(eb_meta_path.read_text(encoding="utf-8"))
 
     # 4. Engine C: K-Means RFM Customer Segmentation
-    ec_path = MODELS_DIR / "customer_segmentation_model.pkl"
+    ec_path = MODELS_DIR / "customer_segmentation_model_final.pkl"
     ec_meta_path = MODELS_DIR / "engine_c_metadata.json"
     if ec_path.exists() and ec_meta_path.exists():
         state["engine_c"] = joblib.load(ec_path)
