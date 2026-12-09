@@ -1,0 +1,71 @@
+{
+  "model_name": "Random Forest",
+  "notebook_version": "engine_B_final v2",
+  "cv_r2_score": 0.926,
+  "features": [
+    "tipe_customer",
+    "tipe_ac",
+    "kapasitas_pk",
+    "usia_ac_tahun",
+    "keluhan_utama",
+    "penggantian_sparepart",
+    "freon_ditambahkan"
+  ],
+  "targets": [
+    "total_biaya",
+    "durasi_menit"
+  ],
+  "valid_categories": {
+    "tipe_customer": [
+      "Bisnis/Kantor",
+      "Rumah Tangga"
+    ],
+    "tipe_ac": [
+      "Cassette",
+      "Split Inverter",
+      "Split Standard",
+      "Standing Floor"
+    ],
+    "keluhan_utama": [
+      "AC Kurang Dingin",
+      "AC Mati Total / Error",
+      "Bocor Air / Menetes",
+      "Cuci Rutin / Berdebu",
+      "Suara Berisik / Bau"
+    ]
+  },
+  "estimasi_output_rules": {
+    "biaya_kelipatan_pembulatan": 1000,
+    "rentang_biaya": "MAE +/- 56,572 Rp",
+    "rentang_durasi": "MAE +/- 6 menit",
+    "durasi_min_menit": 15
+  },
+  "metrics_test": {
+    "total_biaya": {
+      "Model": "Random Forest",
+      "Target": "total_biaya",
+      "MAE (Test)": 56571.55,
+      "RMSE (Test)": 123327.23,
+      "R2 (Train)": 0.9405,
+      "R2 (Test)": 0.8834,
+      "Gap R2": 0.0571
+    },
+    "durasi_menit": {
+      "Model": "Random Forest",
+      "Target": "durasi_menit",
+      "MAE (Test)": 5.82,
+      "RMSE (Test)": 8.75,
+      "R2 (Train)": 0.9827,
+      "R2 (Test)": 0.9626,
+      "Gap R2": 0.0201
+    }
+  },
+  "dataset_info": {
+    "source": "generate_engine_b_dataset.py (deterministik, seed 42, harga dari pricelist resmi)",
+    "n_rows": 1200,
+    "n_rows_done": 1056
+  },
+  "sklearn_version": "1.9.1",
+  "model_md5": "51fb959803bd4f66821daadb281dbb5f",
+  "exported_at": "2026-11-23 10:42:22"
+}
