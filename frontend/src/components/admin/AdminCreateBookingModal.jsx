@@ -110,7 +110,7 @@ export default function AdminCreateBookingModal({
 
   const calculatedCost = useMemo(() => {
     const unit = Number(jumlahUnit) || 1;
-    const base = selectedServiceObj ? Number(selectedServiceObj.harga) : 75000;
+    const base = selectedServiceObj ? Number(selectedServiceObj.harga ?? 0) : 0;
     const subtotal = base * unit;
     return {
       subtotal,

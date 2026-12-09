@@ -2,7 +2,8 @@ import json
 import os
 
 def create_capstone_notebook():
-    notebook_path = r"C:\Users\rosis\.gemini\antigravity\scratch\capstone-cv-nara\data-science\notebooks\01_analisis_dan_pemodelan_servis_ac.ipynb"
+    base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    notebook_path = os.path.join(base_dir, "notebooks", "01_analisis_dan_pemodelan_servis_ac.ipynb")
     
     cells = [
         {

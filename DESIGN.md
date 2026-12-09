@@ -20,7 +20,7 @@
 
 ## 3. Palet Warna & Rasio Kontras WCAG AA (`R-25`, `R-28`, `R-29`)
 
-Maksimal 3 kelompok warna inti ditambah warna status semantik, terverifikasi melalui `.agents/skills/antislop-human/contrast-check.py`:
+Maksimal 3 kelompok warna inti ditambah warna status semantik, terverifikasi sesuai standar rasio kontras WCAG 2.2 AA:
 
 | Peran | Token / Hex | Kontras pada `#FFFFFF` / `#F8FAFC` | Alasan Penggunaan (1-Line Reason) |
 |---|---|---|---|

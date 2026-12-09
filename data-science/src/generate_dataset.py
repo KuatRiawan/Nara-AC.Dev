@@ -181,7 +181,8 @@ def generate_ac_service_data(num_records=1350, seed=42):
     return df
 
 if __name__ == "__main__":
-    out_dir = r"C:\Users\rosis\.gemini\antigravity\scratch\capstone-cv-nara\data-science\data"
+    base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    out_dir = os.path.join(base_dir, "data")
     os.makedirs(out_dir, exist_ok=True)
     
     print("Membuat dataset riwayat servis AC dengan parameter predictive maintenance...")

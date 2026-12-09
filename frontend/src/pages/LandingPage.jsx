@@ -9,17 +9,12 @@ import { Badge } from '../components/ui/badge';
 import CompanyLogo from '../components/CompanyLogo';
 import FAQAccordion from '../components/landing/FAQAccordion';
 import ClientLogoMarquee from '../components/landing/ClientLogoMarquee';
-import GallerySection from '../components/landing/GallerySection';
 import GoogleReviewsSection from '../components/landing/GoogleReviewsSection';
-import DigitalExperienceSection from '../components/landing/DigitalExperienceSection';
 import MobileNav from '../components/landing/MobileNav';
 import AirflowBreeze from '../components/landing/AirflowBreeze';
-import EstimatorCard from '../components/landing/EstimatorCard';
-import TrackerCard from '../components/landing/TrackerCard';
 import HeroInteractiveCard from '../components/landing/HeroInteractiveCard';
-import StickyBottomBooking from '../components/landing/StickyBottomBooking';
-import ScrollToTopButton from '../components/ui/ScrollToTopButton';
 import Footer from '../components/layout/Footer';
+import ChatbotWidget from '../components/ChatbotWidget';
 
 const easeOutCubic = [0.16, 1, 0.3, 1];
 
@@ -90,10 +85,12 @@ export default function LandingPage() {
   }, []);
 
   const [liveServices, setLiveServices] = useState([]);
+  const [servicesLoading, setServicesLoading] = useState(true);
   const [activeCatalogTab, setActiveCatalogTab] = useState('cuci'); // 'cuci' | 'pasang_bongkar' | 'diagnosa'
 
   useEffect(() => {
     let active = true;
+    setServicesLoading(true);
     api.get('/services')
       .then(res => {
         if (!active) return;
@@ -103,6 +100,9 @@ export default function LandingPage() {
         }
       })
       .catch(() => {
+      })
+      .finally(() => {
+        if (active) setServicesLoading(false);
       });
     return () => { active = false; };
   }, []);
@@ -110,20 +110,38 @@ export default function LandingPage() {
   const catalogPackages = useMemo(() => {
     const list = Array.isArray(liveServices) ? liveServices : [];
 
-    // Cuci services
-    const std = list.find(s => s.kode === 'SRV-CUCI-01' || (s.nama_layanan || '').toLowerCase().includes('standard') || s.id === 1);
-    const foam = list.find(s => s.kode === 'SRV-CUCI-051-RMH-FOAM' || (s.nama_layanan || '').toLowerCase().includes('foam') || s.id === 44);
-    const semioh = list.find(s => s.kode === 'SRV-CUCI-CORE' || ((s.nama_layanan || '').toLowerCase().includes('semi') && (s.nama_layanan || '').toLowerCase().includes('overhaul')) || s.id === 4);
-    const overhaul = list.find(s => s.kode === 'SRV-CUCI-FREON' || ((s.nama_layanan || '').toLowerCase().includes('overhaul') && !(s.nama_layanan || '').toLowerCase().includes('semi')) || s.id === 5);
+    // Cuci services (prioritaskan kode unik agar tidak salah tangkap id=1)
+    const std =
+      list.find(s => s.kode === 'SRV-CUCI-01') ||
+      list.find(s => /cuci\s+(biasa|standard)/i.test(s.nama_layanan || ''));
+    const foam =
+      list.find(s => s.kode === 'SRV-CUCI-051-RMH-FOAM') ||
+      list.find(s => (s.nama_layanan || '').toLowerCase().includes('foam'));
+    const semioh =
+      list.find(s => s.kode === 'SRV-CUCI-CORE') ||
+      list.find(s => (s.nama_layanan || '').toLowerCase().includes('semi') && (s.nama_layanan || '').toLowerCase().includes('overhaul'));
+    const overhaul =
+      list.find(s => s.kode === 'SRV-CUCI-FREON') ||
+      list.find(s => (s.nama_layanan || '').toLowerCase().includes('overhaul') && !(s.nama_layanan || '').toLowerCase().includes('semi'));
 
     // Pasang & Bongkar
-    const pasang = list.find(s => s.kode === 'SRV-INST-051-RMH-PASANG' || (s.nama_layanan || '').toLowerCase().includes('pasang') || s.id === 62);
-    const bongkar = list.find(s => s.kode === 'SRV-BONGKAR-01' || (s.nama_layanan || '').toLowerCase().includes('bongkar') || s.id === 2);
+    const pasang =
+      list.find(s => s.kode === 'SRV-INST-051-RMH-PASANG') ||
+      list.find(s => (s.nama_layanan || '').toLowerCase().includes('pasang') && !(s.nama_layanan || '').toLowerCase().includes('bongkar'));
+    const bongkar =
+      list.find(s => s.kode === 'SRV-BONGKAR-01') ||
+      list.find(s => (s.nama_layanan || '').toLowerCase().includes('bongkar'));
 
     // Diagnosa & Freon
-    const cekRingan = list.find(s => s.kode === 'SRV-LAIN-CEK-RINGAN' || s.id === 109);
-    const cekBerat = list.find(s => s.kode === 'SRV-LAIN-CEK-BERAT' || s.id === 110);
-    const freon10 = list.find(s => s.kode === 'SRV-FREON-051-R32-10PSI' || s.id === 57);
+    const cekRingan =
+      list.find(s => s.kode === 'SRV-LAIN-CEK-RINGAN') ||
+      list.find(s => (s.nama_layanan || '').toLowerCase().includes('cek ringan'));
+    const cekBerat =
+      list.find(s => s.kode === 'SRV-LAIN-CEK-BERAT') ||
+      list.find(s => (s.nama_layanan || '').toLowerCase().includes('cek berat'));
+    const freon10 =
+      list.find(s => s.kode === 'SRV-FREON-051-R32-10PSI') ||
+      list.find(s => (s.nama_layanan || '').toLowerCase().includes('tambah freon'));
 
     return {
       cuci: [
@@ -138,7 +156,7 @@ export default function LandingPage() {
           deskripsi: 'Pembersihan filter dan kisi evaporator untuk unit yang masih dingin normal dan rutin diservis berkala.',
           harga: std?.harga !== undefined ? Number(std.harga) : 75000,
           durasi_menit: std?.durasi_menit !== undefined ? Number(std.durasi_menit) : 60,
-          garansi: 'Garansi 14 Hari',
+          garansi: `Garansi ${std?.garansi_hari !== undefined ? Number(std.garansi_hari) : 14} Hari`,
           highlights: [
             'Cuci cover casing & filter',
             'Cuci kisi permukaan evaporator',
@@ -159,7 +177,7 @@ export default function LandingPage() {
           deskripsi: 'Pencucian intensif menggunakan chemical foam agent perontok kerak minyak, jamur & lendir evaporator.',
           harga: foam?.harga !== undefined ? Number(foam.harga) : 115000,
           durasi_menit: foam?.durasi_menit !== undefined ? Number(foam.durasi_menit) : 75,
-          garansi: 'Garansi 14 Hari',
+          garansi: `Garansi ${foam?.garansi_hari !== undefined ? Number(foam.garansi_hari) : 14} Hari`,
           highlights: [
             'SEMUA cakupan Cuci Standard',
             'Chemical foaming agent anti-kerak',
@@ -180,7 +198,7 @@ export default function LandingPage() {
           deskripsi: 'Bongkar talang air & rotor fan blower. Solusi mutlak untuk AC bocor air, bau apek, dan hembusan angin lemah.',
           harga: semioh?.harga !== undefined ? Number(semioh.harga) : 200000,
           durasi_menit: semioh?.durasi_menit !== undefined ? Number(semioh.durasi_menit) : 90,
-          garansi: 'Garansi Nyata 30 Hari',
+          garansi: `Garansi Nyata ${semioh?.garansi_hari !== undefined ? Number(semioh.garansi_hari) : 30} Hari`,
           highlights: [
             'SEMUA cakupan Cuci Foam',
             'Bongkar total rotor fan & talang air',
@@ -202,7 +220,7 @@ export default function LandingPage() {
           deskripsi: 'Bongkar total seluruh unit indoor dan perendaman chemical wash evaporator untuk performa dingin maksimal seperti baru.',
           harga: overhaul?.harga !== undefined ? Number(overhaul.harga) : 350000,
           durasi_menit: overhaul?.durasi_menit !== undefined ? Number(overhaul.durasi_menit) : 120,
-          garansi: 'Garansi Dingin 45 Hari',
+          garansi: `Garansi Dingin ${overhaul?.garansi_hari !== undefined ? Number(overhaul.garansi_hari) : 45} Hari`,
           highlights: [
             'Bongkar total seluruh unit indoor turun ke bawah',
             'Perendaman chemical soak evaporator tuntas',
@@ -225,7 +243,7 @@ export default function LandingPage() {
           deskripsi: 'Pemasangan unit indoor & outdoor waterpass rapi, proses vakum pipa standar pabrikan & uji performa pendinginan.',
           harga: pasang?.harga !== undefined ? Number(pasang.harga) : 300000,
           durasi_menit: pasang?.durasi_menit !== undefined ? Number(pasang.durasi_menit) : 120,
-          garansi: 'Garansi Instalasi 30 Hari',
+          garansi: `Garansi Instalasi ${pasang?.garansi_hari !== undefined ? Number(pasang.garansi_hari) : 30} Hari`,
           highlights: [
             'Bracket indoor & outdoor waterpass presisi',
             'Vakum pipa standar instalasi pabrikan',
@@ -343,12 +361,10 @@ export default function LandingPage() {
             <CompanyLogo dark={false} iconSize="h-8 sm:h-9" />
           </Link>
 
-          <nav className="hidden lg:flex items-center gap-4 xl:gap-7 text-xs xl:text-sm font-bold text-slate-700">
+          <nav className="hidden lg:flex items-center gap-5 xl:gap-7 text-xs xl:text-sm font-bold text-slate-700">
             {[
               { id: 'layanan', label: 'Layanan' },
-              { id: 'keunggulan', label: 'Keunggulan' },
               { id: 'cara-kerja', label: 'Cara Kerja' },
-              { id: 'galeri', label: 'Dokumentasi' },
               { id: 'ulasan', label: 'Ulasan' },
               { id: 'faq', label: 'FAQ' },
             ].map((item) => (
@@ -429,11 +445,11 @@ export default function LandingPage() {
 
           <AirflowBreeze />
 
-          <div className="max-w-7xl mx-auto w-full relative z-10 grid lg:grid-cols-12 gap-8 lg:gap-16 items-center">
+          <div className="max-w-7xl mx-auto w-full relative z-10 grid lg:grid-cols-12 gap-8 lg:gap-14 items-center">
 
             <motion.div
               style={{ y: yHeroLeft }}
-              className="lg:col-span-7 space-y-5 sm:space-y-7 text-center lg:text-left"
+              className="lg:col-span-7 min-w-0 space-y-5 sm:space-y-7 text-center lg:text-left"
             >
               <motion.h1
                 initial={{ opacity: 0, y: 20 }}
@@ -526,7 +542,7 @@ export default function LandingPage() {
 
             <motion.div
               style={{ y: yHeroRight }}
-              className="lg:col-span-5 relative"
+              className="lg:col-span-5 min-w-0 w-full relative"
             >
               <HeroInteractiveCard services={liveServices} />
             </motion.div>
@@ -631,9 +647,13 @@ export default function LandingPage() {
 
                       <div className="mb-6 pb-6 border-b border-sky-100">
                         <div className="flex items-baseline gap-1.5">
-                          <span className="text-2xl sm:text-3xl font-black text-slate-900">
-                            Rp {pkg.harga.toLocaleString('id-ID')}
-                          </span>
+                          {servicesLoading && liveServices.length === 0 ? (
+                            <span className="inline-block h-8 w-36 rounded-lg bg-slate-200 animate-pulse" aria-label="Memuat tarif resmi" />
+                          ) : (
+                            <span className="text-2xl sm:text-3xl font-black text-slate-900">
+                              Rp {pkg.harga.toLocaleString('id-ID')}
+                            </span>
+                          )}
                           <span className="text-xs text-slate-500 font-semibold">/ unit</span>
                         </div>
                         <div className="flex items-center gap-2 mt-1.5">
@@ -869,13 +889,9 @@ export default function LandingPage() {
           </div>
         </section>
 
-        <GallerySection />
-
         <GoogleReviewsSection />
 
-        <DigitalExperienceSection />
-
-        <section id="profil" className="py-24 bg-white relative border-t border-sky-100/60">
+        <section id="profil" className="py-16 sm:py-20 bg-white relative border-t border-sky-100/60">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
 
@@ -1102,7 +1118,7 @@ export default function LandingPage() {
               <ul className="space-y-2.5 text-xs sm:text-sm text-slate-600">
                 <li className="flex items-center gap-2.5">
                   <Phone className="w-4 h-4 text-emerald-600 shrink-0" />
-                  <a href={buildWhatsAppUrl(whatsappNumber)} target="_blank" rel="noreferrer" className="hover:text-blue-600 transition-colors">
+                  <a href={buildWhatsAppUrl(whatsappNumber)} target="_blank" rel="noopener noreferrer" className="hover:text-blue-600 transition-colors">
                     {profile?.phone || 'WhatsApp'} (WhatsApp)
                     <span className="sr-only"> (buka di tab baru)</span>
                   </a>
@@ -1135,9 +1151,7 @@ export default function LandingPage() {
 
         <Footer variant="landing" />
 
-        <StickyBottomBooking />
-
-        <ScrollToTopButton />
+        <ChatbotWidget />
       </main>
 
     </div>

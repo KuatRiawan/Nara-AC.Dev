@@ -182,7 +182,7 @@ export default function PrivacyPolicyPage() {
               </div>
               <div className="flex items-center gap-2">
                 <Phone className="w-4 h-4 text-emerald-600" />
-                <a href="https://wa.me/6281385293137" target="_blank" rel="noreferrer" className="text-emerald-700 hover:underline">
+                <a href="https://wa.me/6281385293137" target="_blank" rel="noopener noreferrer" className="text-emerald-700 hover:underline">
                   WhatsApp / Telepon Resmi: 0813-8529-3137
                 </a>
               </div>

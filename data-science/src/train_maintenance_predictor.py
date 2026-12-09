@@ -13,9 +13,10 @@ from sklearn.ensemble import RandomForestRegressor, GradientBoostingRegressor
 from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
 
 def train_maintenance_model():
-    data_dir = r"C:\Users\rosis\.gemini\antigravity\scratch\capstone-cv-nara\data-science\data"
+    base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    data_dir = os.path.join(base_dir, "data")
     clean_path = os.path.join(data_dir, "data_servis_ac_clean.csv")
-    model_dir = r"C:\Users\rosis\.gemini\antigravity\scratch\capstone-cv-nara\data-science\models"
+    model_dir = os.path.join(base_dir, "models")
     os.makedirs(model_dir, exist_ok=True)
 
     print("=" * 60)

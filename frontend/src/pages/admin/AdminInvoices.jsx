@@ -250,7 +250,7 @@ export default function AdminInvoices({ bookings: propBookings, onBookingUpdated
   const invoicesData = useMemo(() => {
     return bookings.map(b => {
       const unit = b.jumlah_unit || 1;
-      const basePrice = b.layanan?.harga || 75000;
+      const basePrice = Number(b.layanan?.harga ?? b.harga ?? 0);
       const subtotal = basePrice * unit;
       
       const isMember = Boolean(b.is_member || b.customer_is_member || b.customer?.has_account);

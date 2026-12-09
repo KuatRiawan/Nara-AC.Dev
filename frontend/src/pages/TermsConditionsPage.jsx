@@ -256,7 +256,7 @@ export default function TermsConditionsPage() {
             <a
               href="https://wa.me/6281385293137?text=Halo%20Admin%20NARA%20AC,%20saya%20ingin%20bertanya%20mengenai%20syarat%20dan%20ketentuan%20layanan."
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               className="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm px-5 py-2.5 rounded-xl transition-colors shrink-0 shadow-sm"
             >
               <Phone className="w-4 h-4" />

@@ -223,7 +223,7 @@ export default function AdminHome({ bookings = [], technicians = [], loading = f
       }
 
       const unit = b.jumlah_unit || 1;
-      const basePrice = b.layanan?.harga || b.harga || 75000;
+      const basePrice = Number(b.layanan?.harga ?? b.harga ?? 0);
       const subtotal = basePrice * unit;
       const isMember = Boolean(b.is_member || b.customer_is_member || b.customer?.has_account);
       const discount = (b.diskon !== undefined && b.diskon !== null) ? Number(b.diskon) : 0;

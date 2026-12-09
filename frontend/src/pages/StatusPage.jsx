@@ -958,12 +958,22 @@ export default function StatusPage({ initialInvoiceOpen = false }) {
             <Button
               type="submit"
               disabled={loading || !kodeInput.trim()}
-              className="h-12 px-4 sm:px-6 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs shadow-md shadow-blue-600/20 cursor-pointer flex items-center justify-center gap-1.5 shrink-0"
+              className="h-12 px-4 sm:px-6 rounded-2xl bg-blue-600 hover:bg-blue-700 disabled:bg-slate-200 disabled:text-slate-600 disabled:shadow-none disabled:opacity-100 text-white font-bold text-xs shadow-md shadow-blue-600/20 cursor-pointer flex items-center justify-center gap-1.5 shrink-0"
             >
               {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Search className="w-4 h-4" />}
               <span>Lacak</span>
             </Button>
           </form>
+
+          {!booking && !loading && (
+            <p className="mt-3 text-xs text-slate-600">
+              Kode tiket dikirim lewat WhatsApp setelah booking (contoh: <span className="font-mono font-bold text-slate-800">AC-2026-0001</span>).{' '}
+              Lupa kode?{' '}
+              <Link to="/login" className="text-blue-700 hover:underline font-semibold">
+                Masuk Portal Member
+              </Link>
+            </p>
+          )}
         </div>
 
         {error && (

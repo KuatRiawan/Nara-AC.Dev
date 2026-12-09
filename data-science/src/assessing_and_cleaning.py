@@ -3,7 +3,8 @@ import pandas as pd
 import numpy as np
 
 def run_assessing_and_cleaning():
-    data_dir = r"C:\Users\rosis\.gemini\antigravity\scratch\capstone-cv-nara\data-science\data"
+    base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    data_dir = os.path.join(base_dir, "data")
     raw_path = os.path.join(data_dir, "data_servis_ac_raw.csv")
     clean_path = os.path.join(data_dir, "data_servis_ac_clean.csv")
 

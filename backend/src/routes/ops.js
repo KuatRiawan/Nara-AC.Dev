@@ -162,19 +162,19 @@ router.post('/predict-cost', optionalAuth, validate(Joi.object({
   keluhan_utama: Joi.string().allow('', null).default('AC Kurang Dingin'),
 })), wrap(async (req, res) => {
   try {
-    const resp = await aiClient.predictCost(req.valid.body);
+    const resp = await aiClient.predictCost(req.body);
     return res.json(resp);
   } catch (_err) {
     // Fallback cerdas sesuai data science formula
-    const pk = Number(req.valid.body.kapasitas_pk) || 1.0;
-    const usia = Number(req.valid.body.usia_ac_tahun) || 3;
+    const pk = Number(req.body.kapasitas_pk) || 1.0;
+    const usia = Number(req.body.usia_ac_tahun) || 3;
     let base = 150000;
-    if (req.valid.body.tipe_ac === 'Cassette') base += 100000;
-    if (req.valid.body.tipe_ac === 'Standing Floor') base += 80000;
-    if (req.valid.body.tipe_customer === 'Bisnis/Kantor') base += 30000;
+    if (req.body.tipe_ac === 'Cassette') base += 100000;
+    if (req.body.tipe_ac === 'Standing Floor') base += 80000;
+    if (req.body.tipe_customer === 'Bisnis/Kantor') base += 30000;
     base += Math.round(pk * 45000);
     base += Math.round(usia * 15000);
-    if (req.valid.body.keluhan_utama?.includes('Freon') || req.valid.body.keluhan_utama?.includes('Dingin')) base += 50000;
+    if (req.body.keluhan_utama?.includes('Freon') || req.body.keluhan_utama?.includes('Dingin')) base += 50000;
     const est = Math.round(base / 1000) * 1000;
     return res.json({
       status: 'success',
@@ -200,11 +200,11 @@ router.post('/predict-maintenance', optionalAuth, validate(Joi.object({
   service_completion_date: Joi.string().pattern(/^\d{4}-\d{2}-\d{2}$/).allow(null, '')
 })), wrap(async (req, res) => {
   try {
-    const resp = await aiClient.predictMaintenance(req.valid.body);
+    const resp = await aiClient.predictMaintenance(req.body);
     return res.json(resp);
   } catch (_err) {
-    const days = req.valid.body.tipe_customer === 'Bisnis/Kantor' ? 45 : 90;
-    const baseDate = req.valid.body.service_completion_date ? new Date(req.valid.body.service_completion_date) : new Date();
+    const days = req.body.tipe_customer === 'Bisnis/Kantor' ? 45 : 90;
+    const baseDate = req.body.service_completion_date ? new Date(req.body.service_completion_date) : new Date();
     const nextDate = new Date(baseDate.getTime() + days * 86400000);
     const nextDateStr = nextDate.toISOString().slice(0, 10);
     return res.json({

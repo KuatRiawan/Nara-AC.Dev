@@ -116,28 +116,55 @@ export default function BookingPage() {
   const [userHasInteracted, setUserHasInteracted] = useState(false);
   const [aiCostEstimate, setAiCostEstimate] = useState(null);
   const [loadingAiCost, setLoadingAiCost] = useState(false);
+  const [aiCostError, setAiCostError] = useState('');
+
+  const normalizeComplaintCategory = useCallback((rawText) => {
+    const text = String(rawText || '').trim().toLowerCase();
+    if (!text) return 'Cuci Rutin / Berdebu';
+    if (/(mati|error|tidak nyala|gak nyala|kedip|trip|jeglek|listrik|modul|kompresor)/.test(text)) {
+      return 'AC Mati Total / Error';
+    }
+    if (/(berisik|bunyi|getar|bau|apek|asam)/.test(text)) {
+      return 'Suara Berisik / Bau';
+    }
+    if (/(kurang dingin|tidak dingin|gak dingin|panas|freon|angin)/.test(text)) {
+      return 'AC Kurang Dingin';
+    }
+    if (/(bocor|netes|menetes|air|rembes|talang)/.test(text)) {
+      return 'Bocor Air / Menetes';
+    }
+    return 'Cuci Rutin / Berdebu';
+  }, []);
 
   const fetchAiCostEstimate = useCallback(async (customKeluhan) => {
-    const keluhanText = (typeof customKeluhan === 'string' ? customKeluhan : form.keluhan).trim() || 'AC Kurang Dingin';
+    const rawKeluhan = typeof customKeluhan === 'string' ? customKeluhan : form.keluhan;
+    const normalizedKeluhan = normalizeComplaintCategory(rawKeluhan);
+    const mappedCustomerType = propertyType === 'kantor' ? 'Bisnis/Kantor' : 'Rumah Tangga';
+    const mappedPk = acCapacity === '1.5-2' ? 2.0 : 1.0;
+
     try {
       setLoadingAiCost(true);
+      setAiCostError('');
       const res = await api.post('/predict-cost', {
-        tipe_customer: 'Rumah Tangga',
+        tipe_customer: mappedCustomerType,
         tipe_ac: 'Split Standard',
-        kapasitas_pk: 1.0,
+        kapasitas_pk: mappedPk,
         usia_ac_tahun: 3,
-        keluhan_utama: keluhanText,
+        keluhan_utama: normalizedKeluhan,
       });
       const data = res?.data?.data || res?.data;
       if (data && data.estimated_cost) {
-        setAiCostEstimate(data);
+        setAiCostEstimate({
+          ...data,
+          kategori_terdeteksi: normalizedKeluhan,
+        });
       }
-    } catch (_) {
-      // Fallback silent
+    } catch {
+      setAiCostError('Estimasi AI sedang tidak tersedia. Tarif katalog di Ringkasan tetap dapat digunakan.');
     } finally {
       setLoadingAiCost(false);
     }
-  }, [form.keluhan]);
+  }, [form.keluhan, propertyType, acCapacity, normalizeComplaintCategory]);
 
   const [operatingSettings, setOperatingSettings] = useState({
     open: '08:00',
@@ -234,14 +261,14 @@ export default function BookingPage() {
 
   useEffect(() => {
     try {
-      const savedDraft = localStorage.getItem('bookingFormDraft');
+      const savedDraft = sessionStorage.getItem('bookingFormDraft');
       if (savedDraft && !userHasInteracted) {
         const draft = JSON.parse(savedDraft);
         const ONE_DAY = 24 * 60 * 60 * 1000;
         if (Date.now() - (draft.timestamp || 0) < ONE_DAY) {
           setShowRestoreDraft(true);
         } else {
-          localStorage.removeItem('bookingFormDraft');
+          sessionStorage.removeItem('bookingFormDraft');
         }
       }
     } catch (_) {}
@@ -377,11 +404,7 @@ export default function BookingPage() {
           jumlah_unit: preselectedUnits > 0 ? preselectedUnits : 1,
           tanggal: prev.tanggal || defaultDate,
           jam: prev.jam || '',
-          keluhan: preselectedPaket === 'semioh' || preselectedPaket === 'core'
-            ? 'Request Paket Cuci Semi Overhaul'
-            : preselectedPaket === 'overhaul' || preselectedPaket === 'core_freon'
-              ? 'Request Paket Cuci Overhaul Total'
-              : prev.keluhan,
+          keluhan: prev.keluhan,
         }));
       })
       .catch(() => setError('Gagal memuat layanan. Pastikan koneksi internet stabil.'))
@@ -688,13 +711,13 @@ export default function BookingPage() {
 
   const restoreDraft = () => {
     try {
-      const savedDraft = localStorage.getItem('bookingFormDraft');
+      const savedDraft = sessionStorage.getItem('bookingFormDraft');
       if (savedDraft) {
         const draft = JSON.parse(savedDraft);
         delete draft.timestamp;
         setForm((prev) => ({ ...prev, ...draft }));
         setShowRestoreDraft(false);
-        localStorage.removeItem('bookingFormDraft');
+        sessionStorage.removeItem('bookingFormDraft');
         setHasUnsavedChanges(false);
         setUserHasInteracted(true);
       }
@@ -703,7 +726,7 @@ export default function BookingPage() {
 
   const discardDraft = () => {
     try {
-      localStorage.removeItem('bookingFormDraft');
+      sessionStorage.removeItem('bookingFormDraft');
       setShowRestoreDraft(false);
       setHasUnsavedChanges(false);
       setUserHasInteracted(false);
@@ -713,7 +736,7 @@ export default function BookingPage() {
   useEffect(() => {
     if (step > 1 && step < 5) {
       try {
-        localStorage.setItem('bookingFormDraft', JSON.stringify({
+        sessionStorage.setItem('bookingFormDraft', JSON.stringify({
           ...form,
           timestamp: Date.now(),
           currentStep: step,
@@ -727,7 +750,7 @@ export default function BookingPage() {
     setForm(newForm);
     if (!userHasInteracted) setUserHasInteracted(true);
     try {
-      localStorage.setItem('bookingFormDraft', JSON.stringify({
+      sessionStorage.setItem('bookingFormDraft', JSON.stringify({
         ...newForm,
         timestamp: Date.now(),
       }));
@@ -845,7 +868,7 @@ export default function BookingPage() {
       setHasUnsavedChanges(false);
       setUserHasInteracted(false);
       try {
-        localStorage.removeItem('bookingFormDraft');
+        sessionStorage.removeItem('bookingFormDraft');
         localStorage.setItem('nara_booking_sync_timestamp', Date.now().toString());
         localStorage.setItem('nara_notification_sync', Date.now().toString());
       } catch (_) {}
@@ -907,11 +930,11 @@ export default function BookingPage() {
   };
 
   const complaintTags = [
-    'AC Bocor Air Menetes',
+    'Cuci Rutin / Berdebu',
+    'Bocor Air / Menetes',
     'AC Kurang Dingin',
-    'Bau Apek & Berdebu',
-    'Hembusan Angin Pelan',
-    'Perawatan Servis Rutin',
+    'Suara Berisik / Bau',
+    'AC Mati Total / Error',
   ];
 
   const handleAddComplaint = (tag) => {
@@ -2251,23 +2274,33 @@ export default function BookingPage() {
 
                         {/* AI Cost Estimation by Data Science Team (A26-CS054) */}
                         <div className="mt-4 p-4 rounded-2xl bg-sky-50/70 border border-sky-200/80 shadow-xs">
-                          <div className="flex items-center justify-between mb-2">
+                          <div className="flex items-center justify-between gap-2 mb-2">
                             <div className="flex items-center gap-2 text-slate-900 font-bold text-xs">
-                              <Calculator className="w-4 h-4 text-blue-600" />
-                              <span>Kalkulasi Estimasi Biaya Servis</span>
+                              <Calculator className="w-4 h-4 text-blue-600 shrink-0" />
+                              <span>Estimasi Total Biaya Penanganan (AI)</span>
                             </div>
-                            <button
-                              type="button"
-                              onClick={() => fetchAiCostEstimate()}
-                              className="text-[11px] font-semibold text-blue-700 hover:text-blue-800 underline cursor-pointer"
-                            >
-                              {loadingAiCost ? 'Menghitung...' : 'Hitung Estimasi'}
-                            </button>
+                            {aiCostEstimate && (
+                              <button
+                                type="button"
+                                onClick={() => fetchAiCostEstimate()}
+                                className="text-[11px] font-semibold text-blue-700 hover:text-blue-800 underline cursor-pointer"
+                              >
+                                {loadingAiCost ? 'Menghitung...' : 'Hitung Ulang'}
+                              </button>
+                            )}
                           </div>
                           {aiCostEstimate ? (
                             <div className="space-y-1.5">
-                              <div className="flex items-baseline justify-between pt-1">
-                                <span className="text-xs text-slate-600 font-medium">Rentang Biaya Estimasi:</span>
+                              {aiCostEstimate.kategori_terdeteksi && (
+                                <div className="flex items-center justify-between gap-2 text-[11px] text-slate-600">
+                                  <span>Kategori Analisa:</span>
+                                  <span className="font-semibold text-slate-800 bg-white px-2 py-0.5 rounded-md border border-sky-200/80">
+                                    {aiCostEstimate.kategori_terdeteksi}
+                                  </span>
+                                </div>
+                              )}
+                              <div className="flex items-baseline justify-between pt-1 gap-2">
+                                <span className="text-xs text-slate-600 font-medium">Perkiraan Total Lapangan:</span>
                                 <span className="text-sm font-black text-blue-700 font-mono">
                                   Rp {aiCostEstimate.lower_bound?.toLocaleString('id-ID')} - Rp {aiCostEstimate.upper_bound?.toLocaleString('id-ID')}
                                 </span>
@@ -2277,16 +2310,23 @@ export default function BookingPage() {
                               </p>
                             </div>
                           ) : (
-                            <div className="flex items-center justify-between text-xs text-slate-600">
-                              <span>Pilih tag keluhan di atas untuk menghitung perkiraan rentang biaya servis.</span>
-                              <Button
-                                type="button"
-                                variant="outline"
-                                onClick={() => fetchAiCostEstimate()}
-                                className="h-7 px-3 text-[11px] font-bold bg-white text-blue-700 border-blue-200 hover:bg-blue-50"
-                              >
-                                {loadingAiCost ? 'Memproses...' : 'Cek Estimasi'}
-                              </Button>
+                            <div className="space-y-2">
+                              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-xs text-slate-600">
+                                <span>Ingin perkiraan biaya tambahan berdasarkan keluhan AC?</span>
+                                <Button
+                                  type="button"
+                                  variant="outline"
+                                  onClick={() => fetchAiCostEstimate()}
+                                  className="h-8 px-3.5 text-xs font-bold bg-white text-blue-700 border-blue-200 hover:bg-blue-50 shrink-0"
+                                >
+                                  {loadingAiCost ? 'Memproses...' : 'Cek Estimasi AI'}
+                                </Button>
+                              </div>
+                              {aiCostError && (
+                                <p className="text-[11px] font-medium text-amber-800 bg-amber-50 border border-amber-200 rounded-lg px-2.5 py-1.5">
+                                  {aiCostError}
+                                </p>
+                              )}
                             </div>
                           )}
                         </div>

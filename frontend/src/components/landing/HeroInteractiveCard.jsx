@@ -16,10 +16,18 @@ export default function HeroInteractiveCard({ services = [] }) {
 
   const serviceOptions = useMemo(() => {
     const list = Array.isArray(services) ? services : [];
-    const std = list.find(s => s.kode === 'SRV-CUCI-01' || (s.nama_layanan || '').toLowerCase().includes('standard') || s.id === 1);
-    const foam = list.find(s => s.kode === 'SRV-CUCI-051-RMH-FOAM' || (s.nama_layanan || '').toLowerCase().includes('foam') || s.id === 44);
-    const cr = list.find(s => s.kode === 'SRV-CUCI-CORE' || ((s.nama_layanan || '').toLowerCase().includes('semi') && (s.nama_layanan || '').toLowerCase().includes('overhaul')) || s.id === 4);
-    const cf = list.find(s => s.kode === 'SRV-CUCI-FREON' || ((s.nama_layanan || '').toLowerCase().includes('overhaul') && !(s.nama_layanan || '').toLowerCase().includes('semi')) || s.id === 5);
+    const std =
+      list.find(s => s.kode === 'SRV-CUCI-01') ||
+      list.find(s => /cuci\s+(biasa|standard)/i.test(s.nama_layanan || ''));
+    const foam =
+      list.find(s => s.kode === 'SRV-CUCI-051-RMH-FOAM') ||
+      list.find(s => (s.nama_layanan || '').toLowerCase().includes('foam'));
+    const cr =
+      list.find(s => s.kode === 'SRV-CUCI-CORE') ||
+      list.find(s => (s.nama_layanan || '').toLowerCase().includes('semi') && (s.nama_layanan || '').toLowerCase().includes('overhaul'));
+    const cf =
+      list.find(s => s.kode === 'SRV-CUCI-FREON') ||
+      list.find(s => (s.nama_layanan || '').toLowerCase().includes('overhaul') && !(s.nama_layanan || '').toLowerCase().includes('semi'));
 
     return {
       standard: {
@@ -111,43 +119,44 @@ export default function HeroInteractiveCard({ services = [] }) {
   };
 
   return (
-    <div className="relative">
+    <div className="relative w-full max-w-full min-w-0">
       <motion.div
         animate={{
           opacity: [0.3, 0.55, 0.3],
           scale: [0.98, 1.02, 0.98],
         }}
         transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
-        className="absolute -inset-2 bg-gradient-to-r from-blue-400/40 via-sky-300/40 to-cyan-400/40 rounded-3xl blur-2xl pointer-events-none"
+        className="absolute inset-0 bg-gradient-to-r from-blue-400/35 via-sky-300/35 to-cyan-400/35 rounded-3xl blur-2xl pointer-events-none"
       />
 
-      <div className="relative bg-white/95 backdrop-blur-2xl p-6 sm:p-7 rounded-3xl border border-sky-100 shadow-2xl shadow-blue-900/10 text-left overflow-hidden">
+      <div className="relative w-full bg-white/95 backdrop-blur-2xl p-4 sm:p-6 rounded-3xl border border-sky-100 shadow-2xl shadow-blue-900/10 text-left overflow-hidden">
         
-        <div className="flex p-1.5 bg-sky-50/80 rounded-2xl border border-sky-100 mb-6 gap-1.5">
+        <div className="flex p-1 bg-sky-50/80 rounded-2xl border border-sky-100 mb-5 gap-1">
           <button
             type="button"
             onClick={() => setActiveTab('estimator')}
-            className={`flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition-all cursor-pointer ${
+            className={`flex-1 min-w-0 py-2.5 px-2 sm:px-3 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
               activeTab === 'estimator'
                 ? 'bg-white text-blue-700 shadow-xs border border-sky-200'
                 : 'text-slate-600 hover:text-slate-900 hover:bg-white/50'
             }`}
           >
-            <Calculator className="w-4 h-4 text-blue-600" />
-            <span>Kalkulator Estimasi</span>
+            <Calculator className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-blue-600 shrink-0" />
+            <span className="truncate">Estimasi Biaya</span>
           </button>
 
           <button
             type="button"
             onClick={() => setActiveTab('tracker')}
-            className={`flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition-all cursor-pointer ${
+            aria-label="Lacak Status Tiket"
+            className={`flex-1 min-w-0 py-2.5 px-2 sm:px-3 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
               activeTab === 'tracker'
                 ? 'bg-white text-blue-700 shadow-xs border border-sky-200'
                 : 'text-slate-600 hover:text-slate-900 hover:bg-white/50'
             }`}
           >
-            <Search className="w-4 h-4 text-blue-600" />
-            <span>Lacak Status Tiket</span>
+            <Search className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-blue-600 shrink-0" />
+            <span className="truncate">Lacak Tiket</span>
           </button>
         </div>
 
@@ -170,13 +179,13 @@ export default function HeroInteractiveCard({ services = [] }) {
                     {unitCount} Unit Terpilih
                   </span>
                 </div>
-                <div className="grid grid-cols-4 gap-2">
+                <div className="grid grid-cols-4 gap-1.5 sm:gap-2">
                   {[1, 2, 3, 4].map((num) => (
                     <button
                       key={num}
                       type="button"
                       onClick={() => setUnitCount(num)}
-                      className={`py-2 px-3 rounded-xl text-xs font-bold border transition-all cursor-pointer text-center ${
+                      className={`py-2 px-1 sm:px-3 rounded-xl text-[11px] sm:text-xs font-bold border transition-all cursor-pointer text-center whitespace-nowrap ${
                         unitCount === num
                           ? 'bg-blue-600 text-white border-blue-600 shadow-md shadow-blue-500/20'
                           : 'bg-sky-50/60 text-slate-700 border-sky-100 hover:bg-sky-100/60'
