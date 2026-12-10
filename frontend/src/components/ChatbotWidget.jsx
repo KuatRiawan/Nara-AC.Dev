@@ -146,7 +146,7 @@ export default function ChatbotWidget({
       }
     ]);
     try {
-      await api.delete(`/chat/${conversationId}`).catch(() => {});
+      await api.post('/ai/reset', { conversationId }).catch(() => {});
     } catch {}
   };
 

@@ -1,13 +1,45 @@
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Calculator, Clock, ShieldCheck, ArrowRight, Check, Sparkles } from 'lucide-react';
 import { Button } from '../ui/button';
+import api from '../../api';
+
+const SERVICE_TO_AI_PARAMS = {
+  standard: { keluhan_utama: 'Cuci Rutin / Berdebu', usia_ac_tahun: 2 },
+  foam: { keluhan_utama: 'Cuci Rutin / Berdebu', usia_ac_tahun: 4 },
+  semioh: { keluhan_utama: 'Bocor Air / Menetes', usia_ac_tahun: 5 },
+  overhaul: { keluhan_utama: 'AC Mati Total / Error', usia_ac_tahun: 7 },
+};
 
 export default function EstimatorCard({ services = [] }) {
   const navigate = useNavigate();
   const [unitCount, setUnitCount] = useState(2);
   const [selectedService, setSelectedService] = useState('semioh'); // 'standard' | 'foam' | 'semioh' | 'overhaul'
+  const [aiEstimate, setAiEstimate] = useState(null);
+
+  useEffect(() => {
+    let active = true;
+    const params = SERVICE_TO_AI_PARAMS[selectedService] || SERVICE_TO_AI_PARAMS.semioh;
+    api.post('/ai/estimate', {
+      tipe_customer: 'Rumah Tangga',
+      tipe_ac: 'Split Standard',
+      kapasitas_pk: 1.0,
+      usia_ac_tahun: params.usia_ac_tahun,
+      keluhan_utama: params.keluhan_utama,
+      penggantian_sparepart: 0,
+      freon_ditambahkan: 0,
+    }).then((res) => {
+      if (!active) return;
+      const d = res?.data || res;
+      if (d && d.estimasi_rentang_biaya) {
+        setAiEstimate(d);
+      }
+    }).catch(() => {
+      if (active) setAiEstimate(null);
+    });
+    return () => { active = false; };
+  }, [selectedService]);
 
   const serviceOptions = useMemo(() => {
     const list = Array.isArray(services) ? services : [];
@@ -199,6 +231,18 @@ export default function EstimatorCard({ services = [] }) {
               </span>
               <span className="font-bold text-slate-800">± {calculation.estTime} Menit</span>
             </div>
+
+            {aiEstimate && (
+              <div className="flex items-center justify-between text-[11px] text-indigo-700 bg-indigo-50/80 px-2.5 py-1.5 rounded-lg border border-indigo-200/70">
+                <span className="font-semibold flex items-center gap-1">
+                  <Sparkles className="w-3 h-3 text-indigo-600" />
+                  Prediksi AI /unit:
+                </span>
+                <span className="font-bold">
+                  {aiEstimate.estimasi_rentang_biaya} · {aiEstimate.rentang_durasi_menit}
+                </span>
+              </div>
+            )}
 
             <div className="flex items-center justify-between text-xs text-slate-600">
               <span className="flex items-center gap-1">
