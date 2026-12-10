@@ -1,9 +1,10 @@
 # =========================================================================
 #  NARA AC AI SERVICE — Production Dockerfile
-#  Python 3.11 Slim
+#  Python 3.12 Slim (requirements mem-pin numpy>=2.5 yang butuh Python >=3.12;
+#  venv training & deployment juga Python 3.12+)
 # =========================================================================
 
-FROM python:3.11-slim
+FROM python:3.12-slim
 
 WORKDIR /app
 

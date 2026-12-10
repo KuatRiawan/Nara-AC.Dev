@@ -608,7 +608,6 @@ def chat_endpoint(req: ChatRequest) -> dict[str, Any]:
 
 
 @app.post("/estimate", dependencies=[Depends(verify_api_key)])
-@app.post("/estimate-service", deprecated=True, dependencies=[Depends(verify_api_key)])
 def estimate_endpoint(req: EstimateRequest) -> dict[str, Any]:
     """Direct Engine B: Prediksi estimasi biaya (Rp) dan durasi kerja (Menit)."""
     return {"status": "success", **run_engine_b(req.model_dump())}
@@ -677,7 +676,7 @@ class PredictCostRequest(BaseModel):
     keluhan_utama: str = "Cuci Rutin / Berdebu"
 
 
-@app.post("/predict-cost")
+@app.post("/predict-cost", dependencies=[Depends(verify_api_key)])
 def predict_cost_endpoint(req: PredictCostRequest) -> dict[str, Any]:
     """Data Science Model 1: Estimasi Biaya Servis Awal (Booking-Time)."""
     cost_model = _load_ds_model("cost")
@@ -724,7 +723,7 @@ class PredictMaintenanceRequest(BaseModel):
     service_completion_date: str | None = None
 
 
-@app.post("/predict-maintenance")
+@app.post("/predict-maintenance", dependencies=[Depends(verify_api_key)])
 def predict_maintenance_endpoint(req: PredictMaintenanceRequest) -> dict[str, Any]:
     """Data Science Model 2: Predictive Maintenance & Reminder (Post-Service)."""
     from datetime import datetime, timedelta

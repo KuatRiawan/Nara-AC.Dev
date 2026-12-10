@@ -113,6 +113,9 @@ const segmentSchema = Joi.object({
   rata_rata_jeda_order_hari: Joi.number().min(0).allow(null).optional(),
 });
 
+// WARISAN/kompatibilitas: UI admin kini memakai POST /admin/customers/:id/segment
+// (hasil tersimpan di DB via segmentationService). Rute ini tetap tersedia untuk
+// pemanggilan langsung tanpa persistensi.
 router.post('/ai/segment', requireAuth(['admin']), aiLimiter, validate(segmentSchema), wrap(async (req, res) => {
   res.json(await aiClient.segment(req.body));
 }));

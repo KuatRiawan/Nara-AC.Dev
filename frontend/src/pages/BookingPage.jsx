@@ -13,6 +13,7 @@ import ScrollToTopButton from '../components/ui/ScrollToTopButton';
 import PageHeader from '../components/layout/PageHeader';
 import Footer from '../components/layout/Footer';
 import { cn } from '../lib/utils';
+import { hargaCuci, hargaInstalasi, hargaDiagnosa } from '../data/pricelist';
 import { useBusinessProfile, buildWhatsAppUrl, COPYRIGHT_TEXT } from '../hooks/useBusinessProfile';
 import { useContextualBack } from '../hooks/useContextualBack';
 import { useFocusTrap } from '../hooks/useFocusTrap';
@@ -322,6 +323,22 @@ export default function BookingPage() {
     const preselectedUnits = parseInt(params.get('units') || params.get('jumlah') || '1', 10);
     const preselectedAcUnitId = params.get('ac_unit_id');
 
+    // Prefill dari chatbot: ukuran AC (kapasitas/pk) & tempat (lokasi/property)
+    const preselectedKapasitas = (params.get('kapasitas') || params.get('pk') || '').trim();
+    if (preselectedKapasitas === '0.5-1' || preselectedKapasitas === '1.5-2') {
+      setAcCapacity(preselectedKapasitas);
+    } else if (/^[12](\.[05])?$/.test(preselectedKapasitas)) {
+      setAcCapacity(parseFloat(preselectedKapasitas) > 1 ? '1.5-2' : '0.5-1');
+    }
+    const preselectedLokasi = (params.get('lokasi') || params.get('property') || '').trim().toLowerCase();
+    if (preselectedLokasi.includes('apart') || preselectedLokasi.includes('kos')) {
+      setPropertyType('apartemen');
+    } else if (preselectedLokasi.includes('kantor') || preselectedLokasi.includes('perusahaan') || preselectedLokasi.includes('bisnis')) {
+      setPropertyType('kantor');
+    } else if (preselectedLokasi.includes('rumah')) {
+      setPropertyType('rumah');
+    }
+
     if (preselectedKategori && ['cuci', 'pasang_bongkar', 'diagnosa'].includes(preselectedKategori)) {
       setMainCategory(preselectedKategori);
     }
@@ -411,10 +428,6 @@ export default function BookingPage() {
       .finally(() => setLoading(false));
   }, []);
 
-  const selectedService = useMemo(() => {
-    return services.find((s) => String(s.id) === String(form.layanan_id)) || null;
-  }, [services, form.layanan_id]);
-
   // Dapatkan 4 paket Cuci / 2 paket Pasang-Bongkar / 2 Diagnosa sesuai Tempat & PK
   const resolvedMainServices = useMemo(() => {
     if (!services || services.length === 0) return [];
@@ -464,6 +477,8 @@ export default function BookingPage() {
         if (!svc) return null;
         return {
           ...svc,
+          // Sumber harga = pricelist resmi (identik dengan chatbot RAG), bukan service_catalog DB
+          harga: hargaCuci(acCapacity, propertyType, t.key) ?? svc.harga,
           tierKey: t.key,
           customLabel: t.label,
           badge: t.badge,
@@ -486,6 +501,8 @@ export default function BookingPage() {
         if (!svc) return null;
         return {
           ...svc,
+          // Sumber harga = pricelist resmi (identik dengan chatbot RAG), bukan service_catalog DB
+          harga: hargaInstalasi(acCapacity, propertyType, t.key) ?? svc.harga,
           tierKey: t.key,
           customLabel: t.label,
           badge: t.badge,
@@ -504,6 +521,8 @@ export default function BookingPage() {
         if (!svc) return null;
         return {
           ...svc,
+          // Sumber harga = pricelist resmi (identik dengan chatbot RAG), bukan service_catalog DB
+          harga: hargaDiagnosa(d.key === 'diagnosa_berat' ? 'berat' : 'ringan') ?? svc.harga,
           tierKey: d.key,
           customLabel: d.label,
           badge: d.badge,
@@ -514,6 +533,15 @@ export default function BookingPage() {
 
     return [];
   }, [services, propertyType, acCapacity, mainCategory]);
+
+  // Harga layanan terpilih = entri tier yang sudah di-override pricelist resmi
+  // (identik dengan chatbot RAG), fallback ke service_catalog bila tidak terpetakan.
+  const selectedService = useMemo(() => {
+    const svc = services.find((s) => String(s.id) === String(form.layanan_id)) || null;
+    if (!svc) return null;
+    const mapped = resolvedMainServices.find((s) => String(s.id) === String(svc.id));
+    return mapped || svc;
+  }, [services, form.layanan_id, resolvedMainServices]);
 
   // Daftar Add-On Lapangan Terstruktur (Freon, Kapasitor, Flushing, dll)
   const resolvedAddons = useMemo(() => {

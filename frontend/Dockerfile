@@ -22,9 +22,11 @@ FROM nginx:alpine
 RUN apk add --no-cache openssl
 
 COPY --from=builder /app/dist /usr/share/nginx/html
-COPY nginx.conf /etc/nginx/conf.d/default.conf
+COPY nginx.conf /etc/nginx/templates-src/default.conf.template
+COPY nginx-site.conf /etc/nginx/snippets/nara-site.conf
 COPY docker-entrypoint.sh /docker-entrypoint.sh
-RUN chmod +x /docker-entrypoint.sh
+# Normalisasi line ending (repo dikembangkan di Windows; CRLF merusak shebang) + chmod
+RUN sed -i 's/\r$//' /docker-entrypoint.sh && chmod +x /docker-entrypoint.sh
 
 EXPOSE 80 443
 

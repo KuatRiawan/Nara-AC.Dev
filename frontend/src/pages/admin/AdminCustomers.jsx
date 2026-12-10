@@ -91,40 +91,8 @@ export default function AdminCustomers() {
     if (!cust) return;
     setLoadingAiSegment(true);
     try {
-      const bookingsList = Array.isArray(cust.bookings) ? cust.bookings : [];
-      const dates = bookingsList
-        .map((b) => new Date(b.jadwal_mulai || b.created_at))
-        .filter((d) => !Number.isNaN(d.getTime()))
-        .sort((a, b) => a - b);
-
-      const freq = bookingsList.length || Number(cust.total_booking || 0);
-      const monetary = bookingsList.length > 0
-        ? bookingsList.reduce((acc, b) => acc + Number(b.total_harga || b.harga || 0), 0)
-        : Number(cust.total_belanja || 0);
-
-      let recency = -1;
-      if (dates.length > 0) {
-        const lastDate = dates[dates.length - 1];
-        recency = Math.max(0, Math.round((Date.now() - lastDate.getTime()) / (1000 * 60 * 60 * 24)));
-      } else if (freq > 0) {
-        recency = 30;
-      }
-
-      let avgGap = null;
-      if (dates.length >= 2) {
-        let totalGap = 0;
-        for (let i = 1; i < dates.length; i += 1) {
-          totalGap += Math.max(0, (dates[i] - dates[i - 1]) / (1000 * 60 * 60 * 24));
-        }
-        avgGap = Math.round(totalGap / (dates.length - 1));
-      }
-
-      const res = await api.post('/ai/segment', {
-        recency_hari: recency,
-        frequency_total_order: freq,
-        monetary_total_kotor: Math.max(0, monetary),
-        rata_rata_jeda_order_hari: avgGap,
-      });
+      // RFM & scoring dihitung backend (satu sumber kebenaran); hasil ikut tersimpan di DB.
+      const res = await api.post(`/admin/customers/${cust.id}/segment`);
       setAiSegment(res?.data || res);
     } catch (err) {
       showError(getErrorMessage(err, 'Gagal menganalisis segmen AI pelanggan.'));
@@ -427,12 +395,12 @@ export default function AdminCustomers() {
                     <Badge variant="outline" className="bg-slate-50 text-slate-700 font-mono text-xs font-bold">
                       {selectedCustomer.kode_pelanggan || `CUST-${String(selectedCustomer.id).padStart(3, '0')}`}
                     </Badge>
-                    {selectedCustomer.segmen_rfm && (
+                    {(selectedCustomer.segmen || selectedCustomer.segmen_rfm) && (
                       <span className={cn(
                         "text-xs px-2.5 py-0.5 rounded-lg font-bold border",
-                        getRfmBadge(selectedCustomer.segmen_rfm)?.bg || "bg-blue-50 text-blue-700 border-blue-200"
+                        getRfmBadge(selectedCustomer.segmen || selectedCustomer.segmen_rfm)?.bg || "bg-blue-50 text-blue-700 border-blue-200"
                       )}>
-                        {selectedCustomer.segmen_rfm} {selectedCustomer.skor_rfm ? `(Skor: ${selectedCustomer.skor_rfm})` : ''}
+                        {selectedCustomer.segmen || selectedCustomer.segmen_rfm} {selectedCustomer.segmen_sumber ? `(${selectedCustomer.segmen_sumber === 'kmeans' ? 'K-Means' : 'Kuantil'})` : selectedCustomer.skor_rfm ? `(Skor: ${selectedCustomer.skor_rfm})` : ''}
                       </span>
                     )}
                     {Number(selectedCustomer.total_belanja || 0) > 0 && (
@@ -507,12 +475,14 @@ export default function AdminCustomers() {
               <div className="mt-4 pt-3.5 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-indigo-50/60 px-3.5 py-2.5 rounded-xl border border-indigo-100">
                 <div className="flex items-center gap-2 flex-wrap">
                   <Sparkles className="w-4 h-4 text-indigo-600 shrink-0" />
-                  <span className="text-xs font-bold text-slate-700">Engine C (K-Means):</span>
+                  <span className="text-xs font-bold text-slate-700">
+                    Segmen ({aiSegment.sumber === 'kmeans' ? 'Engine C · K-Means' : 'RFM Kuantil'}):
+                  </span>
                   <span className={cn(
                     "text-xs px-2.5 py-0.5 rounded-lg font-bold border",
                     getRfmBadge(aiSegment.segmen)?.bg || "bg-indigo-100 text-indigo-700 border-indigo-200"
                   )}>
-                    {aiSegment.segmen} (Cluster {aiSegment.cluster})
+                    {aiSegment.segmen}{aiSegment.cluster != null ? ` (Cluster ${aiSegment.cluster})` : ''}
                   </span>
                 </div>
                 <p className="text-xs text-slate-700 font-medium">{aiSegment.rekomendasi_aksi}</p>
@@ -1053,12 +1023,12 @@ export default function AdminCustomers() {
                             <span className="font-mono text-xs text-slate-500 font-bold">
                               {c.kode_pelanggan || `CUST-${String(c.id).padStart(3, '0')}`}
                             </span>
-                            {c.segmen_rfm && (
+                            {(c.segmen || c.segmen_rfm) && (
                               <span className={cn(
                                 "text-[10px] px-1.5 py-0.2 rounded-md font-bold border",
-                                getRfmBadge(c.segmen_rfm)?.bg || "bg-slate-50 text-slate-700 border-slate-200"
+                                getRfmBadge(c.segmen || c.segmen_rfm)?.bg || "bg-slate-50 text-slate-700 border-slate-200"
                               )}>
-                                {c.segmen_rfm}
+                                {c.segmen || c.segmen_rfm}
                               </span>
                             )}
                           </div>

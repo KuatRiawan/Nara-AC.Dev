@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Search, Calculator, Clock, ShieldCheck, ArrowRight, Check, AlertCircle, CheckCircle2 } from 'lucide-react';
 import { Button } from '../ui/button';
+import { hargaCuci } from '../../data/pricelist';
 
 export default function HeroInteractiveCard({ services = [] }) {
   const navigate = useNavigate();
@@ -36,7 +37,7 @@ export default function HeroInteractiveCard({ services = [] }) {
         serviceId: std?.id || 1,
         name: 'Cuci AC Standard',
         badge: 'Rutin',
-        basePrice: std?.harga !== undefined ? Number(std.harga) : 75000,
+        basePrice: hargaCuci('0.5-1', 'rumah', 'biasa'),
         durationPerUnit: std?.durasi_menit !== undefined ? Number(std.durasi_menit) : 60,
         warranty: '14 Hari',
         desc: 'Pembersihan filter & evaporator ringan',
@@ -47,7 +48,7 @@ export default function HeroInteractiveCard({ services = [] }) {
         serviceId: foam?.id || 44,
         name: 'Cuci Foam / Sabun',
         badge: 'Chemical Foam',
-        basePrice: foam?.harga !== undefined ? Number(foam.harga) : 115000,
+        basePrice: hargaCuci('0.5-1', 'rumah', 'foam'),
         durationPerUnit: foam?.durasi_menit !== undefined ? Number(foam.durasi_menit) : 75,
         warranty: '14 Hari',
         desc: 'Chemical foaming agent rontokkan lendir & kerak',
@@ -58,7 +59,7 @@ export default function HeroInteractiveCard({ services = [] }) {
         serviceId: cr?.id || 4,
         name: 'Cuci Semi Overhaul',
         badge: 'Paling Diminati',
-        basePrice: cr?.harga !== undefined ? Number(cr.harga) : 200000,
+        basePrice: hargaCuci('0.5-1', 'rumah', 'semioh'),
         durationPerUnit: cr?.durasi_menit !== undefined ? Number(cr.durasi_menit) : 90,
         warranty: '30 Hari',
         desc: 'Bongkar blower, talang air & tuntas bocor air',
@@ -69,7 +70,7 @@ export default function HeroInteractiveCard({ services = [] }) {
         serviceId: cf?.id || 5,
         name: 'Cuci Overhaul Total',
         badge: 'Restorasi Total',
-        basePrice: cf?.harga !== undefined ? Number(cf.harga) : 350000,
+        basePrice: hargaCuci('0.5-1', 'rumah', 'overhaul'),
         durationPerUnit: cf?.durasi_menit !== undefined ? Number(cf.durasi_menit) : 120,
         warranty: '45 Hari',
         desc: 'Bongkar total & perendaman chemical soak menyeluruh',

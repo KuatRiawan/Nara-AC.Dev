@@ -9,6 +9,7 @@ const { normalizePhone } = require('../utils/ids');
 const { audit, notify } = require('../services/common');
 const wf = require('../services/workflowService');
 const bs = require('../services/bookingService');
+const segmentation = require('../services/segmentationService');
 const dash = require('../services/dashboardService');
 const { wibDateString, startOfWibDay, parseDateTimeInput, DAY_MS } = require('../utils/time');
 
@@ -65,6 +66,8 @@ router.get('/customers', validate(Joi.object({
   const rows = (await query(
     `SELECT c.id, c.nama, c.kontak, c.alamat, c.aktif, c.created_at,
        c.kode_pelanggan, c.segmen_pelanggan, c.segmen_rfm, c.skor_rfm, c.total_belanja, c.terdaftar_member,
+       c.segmen, c.segmen_sumber, c.segmen_discored_at,
+       c.rfm_recency_hari, c.rfm_frequency, c.rfm_monetary, c.rfm_jeda_hari,
        (SELECT COUNT(*)::int FROM bookings b WHERE b.customer_id=c.id) AS total_booking,
        (SELECT COUNT(*)::int FROM ac_units u WHERE u.customer_id=c.id AND u.aktif) AS total_unit,
        (SELECT MAX(b.jadwal_mulai) FROM bookings b WHERE b.customer_id=c.id) AS booking_terakhir,
@@ -88,6 +91,16 @@ router.get('/customers/:id', validate(idParam, 'params'), wrap(async (req, res) 
     query("SELECT id, title, message, is_read, created_at FROM notifications WHERE target_role='customer' AND target_id=$1 ORDER BY created_at DESC LIMIT 20", [id]),
   ]);
   res.json({ ...c, ac_units: units.rows, history: history.rows, upcoming: upcoming.rows, feedback: feedback.rows, notifications: notifs.rows });
+}));
+
+router.post('/customers/:id/segment', validate(idParam, 'params'), wrap(async (req, res) => {
+  const out = await segmentation.refreshCustomer(Number(req.params.id));
+  if (!out) throw E.notFound('Pelanggan tidak ditemukan.');
+  res.json(out);
+}));
+
+router.post('/segments/run', validate(Joi.object({}), 'body'), wrap(async (_req, res) => {
+  res.json(await segmentation.runSegmentationBatch());
 }));
 
 router.post('/customers', validate(Joi.object({
