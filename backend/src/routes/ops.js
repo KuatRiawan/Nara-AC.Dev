@@ -70,10 +70,51 @@ router.post('/ai/predict-intent', optionalAuth, aiLimiter, validate(msgSchema), 
   });
 }));
 
+const resetSchema = Joi.object({
+  conversationId: Joi.string().trim().min(1).max(100),
+  session_id: Joi.string().trim().min(1).max(100),
+}).or('conversationId', 'session_id');
+
 router.post('/ai/answer', optionalAuth, aiLimiter, validate(msgSchema), wrap(async (req, res) => {
   const userId = req.user ? req.user.id : (req.body.conversationId || null);
   const userRole = req.user ? req.user.role : null;
   res.json(await chat.handleChat(req.body.text || req.body.message, userId, userRole));
+}));
+
+router.post('/ai/reset', optionalAuth, aiLimiter, validate(resetSchema), wrap(async (req, res) => {
+  const sessionId = req.user ? String(req.user.id) : (req.body.conversationId || req.body.session_id);
+  res.json(await chat.resetSession(sessionId));
+}));
+
+const estimateSchema = Joi.object({
+  tipe_customer: Joi.string().valid('Bisnis/Kantor', 'Rumah Tangga').required(),
+  tipe_ac: Joi.string().valid('Cassette', 'Split Inverter', 'Split Standard', 'Standing Floor').required(),
+  kapasitas_pk: Joi.number().greater(0).max(10).required(),
+  usia_ac_tahun: Joi.number().integer().min(0).max(50).required(),
+  keluhan_utama: Joi.string().valid(
+    'AC Kurang Dingin',
+    'AC Mati Total / Error',
+    'Bocor Air / Menetes',
+    'Cuci Rutin / Berdebu',
+    'Suara Berisik / Bau'
+  ).required(),
+  penggantian_sparepart: Joi.number().valid(0, 1).default(0),
+  freon_ditambahkan: Joi.number().valid(0, 1).default(0),
+});
+
+router.post('/ai/estimate', optionalAuth, aiLimiter, validate(estimateSchema), wrap(async (req, res) => {
+  res.json(await aiClient.estimate(req.body));
+}));
+
+const segmentSchema = Joi.object({
+  recency_hari: Joi.number().required(),
+  frequency_total_order: Joi.number().min(0).required(),
+  monetary_total_kotor: Joi.number().min(0).required(),
+  rata_rata_jeda_order_hari: Joi.number().min(0).allow(null).optional(),
+});
+
+router.post('/ai/segment', requireAuth(['admin']), aiLimiter, validate(segmentSchema), wrap(async (req, res) => {
+  res.json(await aiClient.segment(req.body));
 }));
 
 router.get('/ai/status', requireAuth(['admin']), validate(Joi.object({}), 'query'), wrap(async (_req, res) => {
