@@ -9,6 +9,7 @@ NARA AC AI-Service (FastAPI v3.0 — Triple-Engine + Layer 2 GenAI RAG).
 """
 from __future__ import annotations
 
+import hmac
 import json
 import os
 import time
@@ -21,8 +22,11 @@ import numpy as np
 import pandas as pd
 import sklearn
 from dotenv import load_dotenv
-from fastapi import FastAPI, HTTPException
+from fastapi import Depends, FastAPI, HTTPException, Request
+from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
+from fastapi.security import APIKeyHeader
 from pydantic import BaseModel, Field
 
 # Wajib diimpor agar joblib dapat deserialisasi custom transformer Engine B & C
@@ -155,6 +159,9 @@ def _load_models() -> None:
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
+    app_env = os.getenv("APP_ENV", "development").strip().lower()
+    if app_env == "production" and not os.getenv("AI_API_KEY", "").strip():
+        raise RuntimeError("AI_API_KEY wajib diisi saat APP_ENV=production.")
     _load_models()
     yield
 
@@ -166,13 +173,71 @@ app = FastAPI(
     lifespan=lifespan,
 )
 
+_raw_origins = os.getenv(
+    "CORS_ORIGINS",
+    "http://localhost:5173,http://127.0.0.1:5173,http://localhost:4000,http://127.0.0.1:4000",
+)
+_cors_origins = [o.strip() for o in _raw_origins.split(",") if o.strip() and o.strip() != "*"]
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origins=_cors_origins,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+_api_key_header = APIKeyHeader(name="X-AI-API-Key", auto_error=False)
+
+
+def verify_api_key(api_key: str | None = Depends(_api_key_header)) -> None:
+    expected = os.getenv("AI_API_KEY", "").strip()
+    if not expected:
+        return
+    if not api_key or not hmac.compare_digest(api_key, expected):
+        raise HTTPException(
+            status_code=401,
+            detail="Header X-AI-API-Key tidak valid atau tidak ditemukan.",
+        )
+
+
+def _error_code_for_status(status_code: int) -> str:
+    return {
+        400: "VALIDATION_ERROR",
+        401: "UNAUTHORIZED",
+        409: "CONFLICT",
+        422: "VALIDATION_ERROR",
+        503: "SERVICE_UNAVAILABLE",
+    }.get(status_code, "INTERNAL_ERROR")
+
+
+@app.exception_handler(HTTPException)
+async def http_exception_handler(_request: Request, exc: HTTPException) -> JSONResponse:
+    code = _error_code_for_status(exc.status_code)
+    message = exc.detail if isinstance(exc.detail, str) else "Permintaan gagal diproses."
+    return JSONResponse(
+        status_code=exc.status_code,
+        content={
+            "error": {"code": code, "message": message, "detail": exc.detail},
+            "detail": exc.detail,
+        },
+    )
+
+
+@app.exception_handler(RequestValidationError)
+async def validation_exception_handler(_request: Request, exc: RequestValidationError) -> JSONResponse:
+    errors = exc.errors()
+    return JSONResponse(
+        status_code=422,
+        content={
+            "error": {
+                "code": "VALIDATION_ERROR",
+                "message": "Validasi payload gagal.",
+                "detail": errors,
+            },
+            "detail": errors,
+        },
+    )
 
 
 class ChatRequest(BaseModel):
@@ -184,6 +249,10 @@ class ChatRequest(BaseModel):
         default=None,
         description="Opsional: data status order real-time dari backend Express untuk intent tanya_status",
     )
+
+
+class ResetSessionRequest(BaseModel):
+    session_id: str = Field(..., min_length=1, description="ID sesi percakapan yang akan direset")
 
 
 class PredictIntentRequest(BaseModel):
@@ -275,8 +344,12 @@ def run_engine_b(features: dict[str, Any]) -> dict[str, Any]:
         "estimasi_biaya": est_biaya,
         "estimasi_biaya_formatted": f"Rp {est_biaya:,}".replace(",", "."),
         "estimasi_rentang_biaya": f"Rp {biaya_min:,} - Rp {biaya_max:,}".replace(",", "."),
+        "estimasi_biaya_min": biaya_min,
+        "estimasi_biaya_max": biaya_max,
         "estimasi_durasi_menit": est_durasi,
         "rentang_durasi_menit": f"{durasi_min} - {durasi_max} menit",
+        "durasi_menit_min": durasi_min,
+        "durasi_menit_max": durasi_max,
     }
 
 
@@ -306,9 +379,10 @@ def lookup_order_local(order_id: str | None) -> dict[str, Any]:
 
 
 @app.get("/health")
-def health_check() -> dict[str, Any]:
-    return {
-        "status": "ok",
+def health_check() -> Any:
+    is_ready = state["engine_a_active"] != "none" and state["engine_b"] is not None
+    payload = {
+        "status": "ok" if is_ready else "degraded",
         "version": "3.0.0",
         "engine_a_active": state["engine_a_active"],
         "engine_a_indobert_ready": state["engine_a_indobert"] is not None,
@@ -318,15 +392,24 @@ def health_check() -> dict[str, Any]:
         "rag_pricelist_rows": len(state["rag"].df) if state["rag"] else 0,
         "sklearn_version": sklearn.__version__,
     }
+    if not is_ready:
+        return JSONResponse(status_code=503, content=payload)
+    return payload
 
 
-@app.delete("/chat/{session_id}")
+@app.post("/chat/reset", dependencies=[Depends(verify_api_key)])
+def reset_chat_session_post(req: ResetSessionRequest) -> dict[str, Any]:
+    existed = state["sessions"].reset(req.session_id)
+    return {"session_id": req.session_id, "reset": True, "had_previous_session": existed}
+
+
+@app.delete("/chat/{session_id}", deprecated=True, dependencies=[Depends(verify_api_key)])
 def reset_chat_session(session_id: str) -> dict[str, Any]:
     existed = state["sessions"].reset(session_id)
     return {"session_id": session_id, "reset": True, "had_previous_session": existed}
 
 
-@app.post("/predict-intent")
+@app.post("/predict-intent", dependencies=[Depends(verify_api_key)])
 def predict_intent_endpoint(req: PredictIntentRequest) -> dict[str, Any]:
     """Endpoint inferensi intent langsung (kompatibel penuh dengan backend Express)."""
     nlp = run_engine_a(req.text)
@@ -341,7 +424,7 @@ def predict_intent_endpoint(req: PredictIntentRequest) -> dict[str, Any]:
     }
 
 
-@app.post("/chat")
+@app.post("/chat", dependencies=[Depends(verify_api_key)])
 def chat_endpoint(req: ChatRequest) -> dict[str, Any]:
     user_text = (req.message or req.text or "").strip()
     if not user_text:
@@ -463,6 +546,7 @@ def chat_endpoint(req: ChatRequest) -> dict[str, Any]:
 
     return {
         "status": "success",
+        "model_version": "3.0.0",
         "session_id": req.session_id,
         "engine_a_used": nlp["engine"],
         "intent": active_intent,
@@ -483,14 +567,14 @@ def chat_endpoint(req: ChatRequest) -> dict[str, Any]:
     }
 
 
-@app.post("/estimate")
-@app.post("/estimate-service")
+@app.post("/estimate", dependencies=[Depends(verify_api_key)])
+@app.post("/estimate-service", deprecated=True, dependencies=[Depends(verify_api_key)])
 def estimate_endpoint(req: EstimateRequest) -> dict[str, Any]:
     """Direct Engine B: Prediksi estimasi biaya (Rp) dan durasi kerja (Menit)."""
-    return run_engine_b(req.model_dump())
+    return {"status": "success", **run_engine_b(req.model_dump())}
 
 
-@app.post("/segment")
+@app.post("/segment", dependencies=[Depends(verify_api_key)])
 def segment_endpoint(req: SegmentRequest) -> dict[str, Any]:
     """Direct Engine C: Segmentasi pelanggan berbasis RFM + K-Means (k=6)."""
     model = state["engine_c"]
@@ -511,6 +595,7 @@ def segment_endpoint(req: SegmentRequest) -> dict[str, Any]:
     info = meta["cluster_map"][str(cluster)]
     label = info["label"]
     return {
+        "status": "success",
         "cluster": cluster,
         "segmen": label,
         "rekomendasi_aksi": SEGMENT_RECOMMENDATIONS.get(label, "Pantau aktivitas pelanggan secara berkala."),

@@ -1,0 +1,397 @@
+openapi: 3.1.0
+info:
+  title: NARA AC AI-Service
+  description: Triple-Engine ML (IndoBERT Joint Intent+NER, Random Forest Estimator,
+    K-Means RFM) + Layer 2 Gemini RAG
+  version: 3.0.0
+paths:
+  /health:
+    get:
+      summary: Health Check
+      operationId: health_check_health_get
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                title: Response Health Check Health Get
+  /chat/reset:
+    post:
+      summary: Reset Chat Session Post
+      operationId: reset_chat_session_post_chat_reset_post
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ResetSessionRequest'
+        required: true
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                additionalProperties: true
+                type: object
+                title: Response Reset Chat Session Post Chat Reset Post
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+      security:
+      - APIKeyHeader: []
+  /chat/{session_id}:
+    delete:
+      summary: Reset Chat Session
+      operationId: reset_chat_session_chat__session_id__delete
+      deprecated: true
+      security:
+      - APIKeyHeader: []
+      parameters:
+      - name: session_id
+        in: path
+        required: true
+        schema:
+          type: string
+          title: Session Id
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+                title: Response Reset Chat Session Chat  Session Id  Delete
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /predict-intent:
+    post:
+      summary: Predict Intent Endpoint
+      description: Endpoint inferensi intent langsung (kompatibel penuh dengan backend
+        Express).
+      operationId: predict_intent_endpoint_predict_intent_post
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PredictIntentRequest'
+        required: true
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                additionalProperties: true
+                type: object
+                title: Response Predict Intent Endpoint Predict Intent Post
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+      security:
+      - APIKeyHeader: []
+  /chat:
+    post:
+      summary: Chat Endpoint
+      operationId: chat_endpoint_chat_post
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ChatRequest'
+        required: true
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                additionalProperties: true
+                type: object
+                title: Response Chat Endpoint Chat Post
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+      security:
+      - APIKeyHeader: []
+  /estimate-service:
+    post:
+      summary: Estimate Endpoint
+      description: 'Direct Engine B: Prediksi estimasi biaya (Rp) dan durasi kerja
+        (Menit).'
+      operationId: estimate_endpoint_estimate_service_post
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EstimateRequest'
+        required: true
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                additionalProperties: true
+                type: object
+                title: Response Estimate Endpoint Estimate Service Post
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+      deprecated: true
+      security:
+      - APIKeyHeader: []
+  /estimate:
+    post:
+      summary: Estimate Endpoint
+      description: 'Direct Engine B: Prediksi estimasi biaya (Rp) dan durasi kerja
+        (Menit).'
+      operationId: estimate_endpoint_estimate_post
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EstimateRequest'
+        required: true
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                additionalProperties: true
+                type: object
+                title: Response Estimate Endpoint Estimate Post
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+      security:
+      - APIKeyHeader: []
+  /segment:
+    post:
+      summary: Segment Endpoint
+      description: 'Direct Engine C: Segmentasi pelanggan berbasis RFM + K-Means (k=6).'
+      operationId: segment_endpoint_segment_post
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SegmentRequest'
+        required: true
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                additionalProperties: true
+                type: object
+                title: Response Segment Endpoint Segment Post
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+      security:
+      - APIKeyHeader: []
+components:
+  schemas:
+    ChatRequest:
+      properties:
+        session_id:
+          type: string
+          title: Session Id
+          description: ID sesi percakapan pelanggan
+          default: default-session
+        message:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Message
+          description: Pesan teks bebas pelanggan
+        text:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Text
+          description: Alias teks pelanggan dari Express backend
+        reset_session:
+          type: boolean
+          title: Reset Session
+          description: Reset memori slot sesi sebelum memproses pesan
+          default: false
+        order_context:
+          anyOf:
+          - additionalProperties: true
+            type: object
+          - type: 'null'
+          title: Order Context
+          description: 'Opsional: data status order real-time dari backend Express
+            untuk intent tanya_status'
+      type: object
+      title: ChatRequest
+    EstimateRequest:
+      properties:
+        tipe_customer:
+          type: string
+          enum:
+          - Bisnis/Kantor
+          - Rumah Tangga
+          title: Tipe Customer
+        tipe_ac:
+          type: string
+          enum:
+          - Cassette
+          - Split Inverter
+          - Split Standard
+          - Standing Floor
+          title: Tipe Ac
+        kapasitas_pk:
+          type: number
+          maximum: 10.0
+          exclusiveMinimum: 0.0
+          title: Kapasitas Pk
+        usia_ac_tahun:
+          type: integer
+          maximum: 50.0
+          minimum: 0.0
+          title: Usia Ac Tahun
+        keluhan_utama:
+          type: string
+          enum:
+          - AC Kurang Dingin
+          - AC Mati Total / Error
+          - Bocor Air / Menetes
+          - Cuci Rutin / Berdebu
+          - Suara Berisik / Bau
+          title: Keluhan Utama
+        penggantian_sparepart:
+          type: integer
+          enum:
+          - 0
+          - 1
+          title: Penggantian Sparepart
+          default: 0
+        freon_ditambahkan:
+          type: integer
+          enum:
+          - 0
+          - 1
+          title: Freon Ditambahkan
+          default: 0
+      type: object
+      required:
+      - tipe_customer
+      - tipe_ac
+      - kapasitas_pk
+      - usia_ac_tahun
+      - keluhan_utama
+      title: EstimateRequest
+    HTTPValidationError:
+      properties:
+        detail:
+          items:
+            $ref: '#/components/schemas/ValidationError'
+          type: array
+          title: Detail
+      type: object
+      title: HTTPValidationError
+    PredictIntentRequest:
+      properties:
+        text:
+          type: string
+          minLength: 1
+          title: Text
+          description: Teks pesan untuk inferensi intent
+      type: object
+      required:
+      - text
+      title: PredictIntentRequest
+    ResetSessionRequest:
+      properties:
+        session_id:
+          type: string
+          minLength: 1
+          title: Session Id
+          description: ID sesi percakapan yang akan direset
+      type: object
+      required:
+      - session_id
+      title: ResetSessionRequest
+    SegmentRequest:
+      properties:
+        recency_hari:
+          type: number
+          title: Recency Hari
+        frequency_total_order:
+          type: number
+          minimum: 0.0
+          title: Frequency Total Order
+        monetary_total_kotor:
+          type: number
+          minimum: 0.0
+          title: Monetary Total Kotor
+        rata_rata_jeda_order_hari:
+          anyOf:
+          - type: number
+            minimum: 0.0
+          - type: 'null'
+          title: Rata Rata Jeda Order Hari
+      type: object
+      required:
+      - recency_hari
+      - frequency_total_order
+      - monetary_total_kotor
+      title: SegmentRequest
+    ValidationError:
+      properties:
+        loc:
+          items:
+            anyOf:
+            - type: string
+            - type: integer
+          type: array
+          title: Location
+        msg:
+          type: string
+          title: Message
+        type:
+          type: string
+          title: Error Type
+        input:
+          title: Input
+        ctx:
+          type: object
+          title: Context
+      type: object
+      required:
+      - loc
+      - msg
+      - type
+      title: ValidationError
+  securitySchemes:
+    APIKeyHeader:
+      type: apiKey
+      in: header
+      name: X-AI-API-Key

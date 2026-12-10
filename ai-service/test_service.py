@@ -2,12 +2,15 @@
 """
 Pengujian End-to-End Lengkap ai-service NARA AC (FastAPI TestClient).
 """
+import os
 from fastapi.testclient import TestClient
 from main import app
 
 
 def run_tests():
-    with TestClient(app) as client:
+    api_key = os.getenv("AI_API_KEY", "").strip()
+    headers = {"X-AI-API-Key": api_key} if api_key else {}
+    with TestClient(app, headers=headers) as client:
         print("=" * 70)
         print("1. GET /health")
         r = client.get("/health")
