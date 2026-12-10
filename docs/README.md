@@ -47,6 +47,8 @@ Berikut adalah direktori lengkap modul dokumentasi teknis sistem NARA AC yang te
     - Manual operasional untuk Pelanggan, Teknisi Lapangan, dan Administrator Operasional.
 16. [16. Daftar Istilah & Glosarium Teknis](./16-DAFTAR-ISTILAH.md)
     - Glosarium istilah teknis rekayasa perangkat lunak dan istilah teknis pendingin ruangan (HVAC).
+17. [17. Desain API & Kontrak Antarmuka](./17-DESAIN-API.md)
+    - Rancangan kontrak AI Service, integrasi Backend↔AI, dan Backend REST `/api/v1`: konvensi galat, paginasi, idempotensi, matriks timeout, serta analisis kesenjangan implementasi.
 
 ---
 
