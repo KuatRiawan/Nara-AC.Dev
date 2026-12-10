@@ -602,6 +602,141 @@ def segment_endpoint(req: SegmentRequest) -> dict[str, Any]:
     }
 
 
+# =========================================================================
+# DATA SCIENCE INTEGRATION ENDPOINTS (API_CONTRACT_DS.md)
+# =========================================================================
+
+_ds_models: dict[str, Any] = {"cost": None, "maint": None}
+
+
+def _load_ds_model(kind: str):
+    if _ds_models[kind] is not None:
+        return _ds_models[kind]
+    base_dir = Path(__file__).resolve().parent
+    filename = (
+        "best_cost_estimator_model.joblib"
+        if kind == "cost"
+        else "best_maintenance_predictor_model.joblib"
+    )
+    candidates = [
+        base_dir / "models" / filename,
+        base_dir.parent / "data-science" / "models" / filename,
+    ]
+    for p in candidates:
+        if p.exists():
+            _ds_models[kind] = joblib.load(p)
+            return _ds_models[kind]
+    return None
+
+
+class PredictCostRequest(BaseModel):
+    tipe_customer: str = "Rumah Tangga"
+    tipe_ac: str = "Split Standard"
+    kapasitas_pk: float = 1.0
+    usia_ac_tahun: int = 3
+    keluhan_utama: str = "Cuci Rutin / Berdebu"
+
+
+@app.post("/predict-cost")
+def predict_cost_endpoint(req: PredictCostRequest) -> dict[str, Any]:
+    """Data Science Model 1: Estimasi Biaya Servis Awal (Booking-Time)."""
+    cost_model = _load_ds_model("cost")
+    if cost_model is None:
+        raise HTTPException(status_code=503, detail="Model Estimasi Biaya belum tersedia.")
+    try:
+        input_df = pd.DataFrame([{
+            "tipe_customer": req.tipe_customer,
+            "tipe_ac": req.tipe_ac,
+            "kapasitas_pk": float(req.kapasitas_pk),
+            "usia_ac_tahun": int(req.usia_ac_tahun),
+            "keluhan_utama": req.keluhan_utama,
+        }])
+        pred = float(cost_model.predict(input_df)[0])
+        mae_margin = 36000.0
+        estimated_cost = int(round(pred / 1000.0) * 1000)
+        lower_bound = max(75000, int(round((pred - mae_margin) / 1000.0) * 1000))
+        upper_bound = int(round((pred + mae_margin) / 1000.0) * 1000)
+        return {
+            "status": "success",
+            "data": {
+                "estimated_cost": estimated_cost,
+                "lower_bound": lower_bound,
+                "upper_bound": upper_bound,
+                "currency": "IDR",
+                "disclaimer": (
+                    "Estimasi awal ini dihitung berdasarkan gejala keluhan dan kapasitas unit. "
+                    "Biaya final ditentukan setelah pengecekan fisik di lokasi."
+                ),
+            },
+        }
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Gagal memprediksi biaya servis: {str(e)}")
+
+
+class PredictMaintenanceRequest(BaseModel):
+    tipe_customer: str = "Bisnis/Kantor"
+    tipe_ac: str = "Cassette"
+    kapasitas_pk: float = 2.0
+    usia_ac_tahun: int = 4
+    jenis_layanan: str = "Tambah/Isi Freon & Cuci"
+    freon_ditambahkan: int = 1
+    penggantian_sparepart: int = 0
+    service_completion_date: str | None = None
+
+
+@app.post("/predict-maintenance")
+def predict_maintenance_endpoint(req: PredictMaintenanceRequest) -> dict[str, Any]:
+    """Data Science Model 2: Predictive Maintenance & Reminder (Post-Service)."""
+    from datetime import datetime, timedelta
+
+    maint_model = _load_ds_model("maint")
+    if maint_model is None:
+        raise HTTPException(status_code=503, detail="Model Predictive Maintenance belum tersedia.")
+    try:
+        input_df = pd.DataFrame([{
+            "tipe_customer": req.tipe_customer,
+            "tipe_ac": req.tipe_ac,
+            "kapasitas_pk": float(req.kapasitas_pk),
+            "usia_ac_tahun": int(req.usia_ac_tahun),
+            "jenis_layanan": req.jenis_layanan,
+            "freon_ditambahkan": int(req.freon_ditambahkan),
+            "penggantian_sparepart": int(req.penggantian_sparepart),
+        }])
+        pred_days = float(maint_model.predict(input_df)[0])
+        est_days = max(14, int(round(pred_days)))
+        base_date = datetime.now()
+        if req.service_completion_date:
+            try:
+                base_date = datetime.strptime(req.service_completion_date, "%Y-%m-%d")
+            except Exception:
+                pass
+        next_date = base_date + timedelta(days=est_days)
+        next_maintenance_date = next_date.strftime("%Y-%m-%d")
+        if est_days < 70:
+            urgency_level = "Tinggi (<70 hari)"
+        elif est_days <= 100:
+            urgency_level = "Standar (70-100 hari)"
+        else:
+            urgency_level = "Rendah (>100 hari)"
+        reminder_msg = (
+            f"Halo Bapak/Ibu Pelanggan CV Nara Teknindotama, berdasarkan riwayat perawatan "
+            f"unit AC {req.tipe_ac} ({req.kapasitas_pk} PK) Anda pada {base_date.strftime('%d/%m/%Y')}, "
+            f"kami merekomendasikan jadwal perawatan berkala berikutnya pada {next_date.strftime('%d %B %Y')} "
+            f"(sekitar {est_days} hari lagi). Ketik 'booking' untuk konfirmasi jadwal kunjungan teknisi."
+        )
+        return {
+            "status": "success",
+            "data": {
+                "recommended_interval_days": est_days,
+                "next_maintenance_date": next_maintenance_date,
+                "urgency_level": urgency_level,
+                "reminder_message_template": reminder_msg,
+            },
+        }
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Gagal memprediksi jadwal servis: {str(e)}")
+
+
 if __name__ == "__main__":
     import uvicorn
 

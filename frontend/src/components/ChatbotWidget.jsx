@@ -78,7 +78,7 @@ export default function ChatbotWidget({
     { 
       id: 'msg-welcome',
       role: 'bot', 
-      text: 'Halo Kak! Selamat datang di NARA AC 😊 Ada yang bisa saya bantu seputar info tarif, booking teknisi, cek status order, atau klaim garansi servis hari ini?' 
+      text: 'Halo Kak! Selamat datang di NARA AC. Ada yang bisa saya bantu seputar info tarif, booking teknisi, cek status order, atau klaim garansi servis hari ini?' 
     }
   ]);
   const [input, setInput] = useState('');

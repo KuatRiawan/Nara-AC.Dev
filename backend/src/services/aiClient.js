@@ -60,6 +60,19 @@ const estimate = (payload) => call('/estimate', { body: payload, timeoutMs: 1000
 
 const segment = (payload) => call('/segment', { body: payload, timeoutMs: 10000 });
 
+const predictCost = (data) => call('/predict-cost', { body: data });
+
+const predictMaintenance = (data) => call('/predict-maintenance', { body: data });
+
 const health = () => call('/health', { method: 'GET', timeoutMs: 2500 });
 
-module.exports = { predictIntent, chat, resetSession, estimate, segment, health };
+module.exports = {
+  predictIntent,
+  chat,
+  resetSession,
+  estimate,
+  segment,
+  predictCost,
+  predictMaintenance,
+  health,
+};

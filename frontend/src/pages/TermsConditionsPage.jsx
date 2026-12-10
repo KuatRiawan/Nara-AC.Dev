@@ -2,33 +2,21 @@ import { Link } from 'react-router-dom';
 import { useContextualBack } from '../hooks/useContextualBack';
 import { ArrowLeft, FileText, ShieldCheck, Phone, Building2, AlertCircle, Bot, CreditCard, Wrench } from 'lucide-react';
 import CompanyLogo from '../components/CompanyLogo';
+import PageHeader from '../components/layout/PageHeader';
+import Footer from '../components/layout/Footer';
 
 export default function TermsConditionsPage() {
   const handleBack = useContextualBack('/');
   return (
     <div className="min-h-screen bg-slate-50 text-slate-800 flex flex-col font-sans">
-      <header className="bg-white/90 backdrop-blur-md sticky top-0 z-40 border-b border-slate-200">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between">
-          <Link to="/" className="flex items-center hover:opacity-90 transition-opacity">
-            <CompanyLogo dark={false} iconSize="h-9 sm:h-10" />
-          </Link>
-          <button type="button" onClick={handleBack} className="inline-flex items-center gap-1.5 text-sm font-semibold text-blue-600 hover:text-blue-700 bg-blue-50 hover:bg-blue-100 px-3.5 py-1.5 rounded-full transition-colors cursor-pointer"><ArrowLeft className="w-4 h-4" /><span>Kembali</span></button>
-        </div>
-      </header>
+      <PageHeader onBack={handleBack} backLabel="Kembali" />
 
-      <section className="bg-gradient-to-b from-blue-700 via-blue-600 to-sky-600 text-white py-16 px-4 sm:px-6">
-        <div className="max-w-4xl mx-auto text-center space-y-4">
-          <div className="inline-flex items-center gap-2 bg-blue-600/30 border border-blue-400/30 px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold text-blue-200 backdrop-blur-sm">
-            <FileText className="w-4 h-4 text-blue-300" />
-            <span>Perjanjian Layanan, Harga, Pembayaran &amp; Ketentuan Garansi</span>
-          </div>
+      <section className="bg-gradient-to-b from-blue-700 via-blue-600 to-sky-600 text-white py-14 px-4 sm:px-6">
+        <div className="max-w-4xl mx-auto text-center space-y-3">
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight">
             Syarat &amp; Ketentuan Layanan
           </h1>
-          <p className="text-slate-200 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed">
-            Pedoman hak, kewajiban, keanggotaan (membership), penjadwalan, pembayaran, laporan kerja teknisi, serta ketentuan garansi resmi pengerjaan servis AC oleh CV. Nara Teknindotama.
-          </p>
-          <p className="text-xs text-slate-400 font-medium">
+          <p className="text-xs text-blue-200 font-medium">
             Terakhir diperbarui: 17 Oktober 2026 &bull; Berlaku untuk seluruh pelanggan residensial dan korporat (B2B) NARA AC
           </p>
         </div>
@@ -268,7 +256,7 @@ export default function TermsConditionsPage() {
             <a
               href="https://wa.me/6281385293137?text=Halo%20Admin%20NARA%20AC,%20saya%20ingin%20bertanya%20mengenai%20syarat%20dan%20ketentuan%20layanan."
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               className="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm px-5 py-2.5 rounded-xl transition-colors shrink-0 shadow-sm"
             >
               <Phone className="w-4 h-4" />
@@ -279,20 +267,7 @@ export default function TermsConditionsPage() {
         </div>
       </main>
 
-      <footer className="bg-white border-t border-slate-200 py-6 text-xs text-slate-500">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
-          <p>© 2026 CV. Nara Teknindotama. Seluruh hak cipta dilindungi.</p>
-          <div className="flex items-center gap-3 font-medium">
-            <Link to="/terms" className="hover:text-blue-600 transition-colors">
-              Syarat &amp; Ketentuan
-            </Link>
-            <span className="text-slate-300">&bull;</span>
-            <Link to="/privacy" className="hover:text-blue-600 transition-colors">
-              Kebijakan Privasi
-            </Link>
-          </div>
-        </div>
-      </footer>
+      <Footer />
     </div>
   );
 }

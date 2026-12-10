@@ -12,6 +12,8 @@ import { useToast } from '../components/ui/toast';
 import { useBusinessProfile, buildWhatsAppUrl, COPYRIGHT_TEXT } from '../hooks/useBusinessProfile';
 import { useContextualBack } from '../hooks/useContextualBack';
 import OfficialInvoicePaper from '../components/OfficialInvoicePaper';
+import PageHeader from '../components/layout/PageHeader';
+import Footer from '../components/layout/Footer';
 import { Badge } from '../components/ui/badge';
 import {
   Search,
@@ -31,7 +33,6 @@ import {
   X,
   AlertTriangle,
   MessageSquare,
-  Sparkles,
   CalendarDays,
   Ticket,
   Star,
@@ -925,51 +926,22 @@ export default function StatusPage({ initialInvoiceOpen = false }) {
         }
       `}</style>
 
-      <header className="bg-white/90 backdrop-blur-md border-b border-sky-100/80 sticky top-0 z-40 print:hidden">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 flex justify-between items-center">
-          <Link to="/" className="flex items-center hover:opacity-90 transition-opacity">
-            <CompanyLogo iconSize="h-8" />
-          </Link>
-
-          <div className="flex items-center gap-3">
-            <Link to="/booking">
-              <Button
-                size="sm"
-                className="bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-bold shadow-md shadow-blue-600/20 flex items-center gap-1.5 cursor-pointer"
-              >
-                <CalendarDays className="w-3.5 h-3.5" />
-                <span>Booking Baru</span>
-              </Button>
-            </Link>
-
-            <Button
-              type="button"
-              variant="outline"
-              size="sm"
-              onClick={goBack}
-              className="rounded-xl border-slate-200 text-slate-700 text-xs font-bold hover:bg-slate-100 flex items-center gap-1.5 cursor-pointer"
-            >
-              <ArrowLeft className="w-3.5 h-3.5" />
-              <span>{fallbackLabel}</span>
-            </Button>
-          </div>
-        </div>
-      </header>
+      <PageHeader
+        bookingAction={true}
+        bookingUrl="/booking"
+        bookingLabel="Booking Baru"
+        onBack={goBack}
+        backLabel={fallbackLabel}
+      />
 
       <main className="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 print:hidden">
         <div className="text-center max-w-2xl mx-auto mb-8">
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-bold uppercase tracking-wider border border-blue-200 mb-3">
-            <FileText className="w-3.5 h-3.5" /> Pelacakan Tiket Digital Real-Time
-          </span>
-          <h1 className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight mb-2">
+          <h1 className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">
             Lacak Status Servis AC
           </h1>
-          <p className="text-slate-500 text-xs sm:text-sm">
-            Pantau aktivitas pengerjaan teknisi, riwayat status, pembayaran, garansi, dan unduh E-Invoice resmi.
-          </p>
 
           <form onSubmit={handleSearch} className="mt-6 flex items-center gap-2 max-w-md mx-auto">
-            <div className="relative flex-1">
+            <div className="relative flex-1 min-w-0">
               <Search className="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
               <label htmlFor="status-search" className="sr-only">Masukkan kode booking</label>
               <Input
@@ -977,8 +949,8 @@ export default function StatusPage({ initialInvoiceOpen = false }) {
                 type="text"
                 value={kodeInput}
                 onChange={(e) => setKodeInput(e.target.value.toUpperCase())}
-                placeholder="Contoh: NARA-AC... atau BK-..."
-                className="h-12 pl-10 uppercase font-mono font-bold tracking-wider rounded-2xl border-slate-200 bg-white shadow-xs focus:ring-2 focus:ring-blue-500 text-sm"
+                placeholder="Kode tiket: AC-... / BK-..."
+                className="h-12 pl-10 pr-3 uppercase font-mono font-bold tracking-wider rounded-2xl border-slate-200 bg-white shadow-xs focus:ring-2 focus:ring-blue-500 text-xs sm:text-sm"
                 required
                 aria-label="Kode booking"
               />
@@ -986,12 +958,22 @@ export default function StatusPage({ initialInvoiceOpen = false }) {
             <Button
               type="submit"
               disabled={loading || !kodeInput.trim()}
-              className="h-12 px-6 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs shadow-md shadow-blue-600/20 cursor-pointer flex items-center gap-1.5"
+              className="h-12 px-4 sm:px-6 rounded-2xl bg-blue-600 hover:bg-blue-700 disabled:bg-slate-200 disabled:text-slate-600 disabled:shadow-none disabled:opacity-100 text-white font-bold text-xs shadow-md shadow-blue-600/20 cursor-pointer flex items-center justify-center gap-1.5 shrink-0"
             >
               {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Search className="w-4 h-4" />}
               <span>Lacak</span>
             </Button>
           </form>
+
+          {!booking && !loading && (
+            <p className="mt-3 text-xs text-slate-600">
+              Kode tiket dikirim lewat WhatsApp setelah booking (contoh: <span className="font-mono font-bold text-slate-800">AC-2026-0001</span>).{' '}
+              Lupa kode?{' '}
+              <Link to="/login" className="text-blue-700 hover:underline font-semibold">
+                Masuk Portal Member
+              </Link>
+            </p>
+          )}
         </div>
 
         {error && (
@@ -1205,7 +1187,7 @@ export default function StatusPage({ initialInvoiceOpen = false }) {
                       <Clock className="w-5 h-5" />
                     </div>
                     <div>
-                      <h4 className="text-sm font-black text-sky-950">Jadwal Terdaftar — Menunggu Alokasi Teknisi</h4>
+                      <h4 className="text-sm font-black text-sky-950">Jadwal Terdaftar : Menunggu Alokasi Teknisi</h4>
                       <p className="text-xs text-sky-800 mt-0.5">
                         Tiket servis Anda sudah terdaftar. Tim operasional sedang menetapkan teknisi untuk rute lokasi Anda.
                       </p>
@@ -1395,7 +1377,7 @@ export default function StatusPage({ initialInvoiceOpen = false }) {
                         <h4 className="font-black text-sm text-slate-900">Garansi Pengerjaan &amp; Komponen Resmi</h4>
                         <p className="text-xs text-slate-500 font-medium">
                           {hasQualifyingReview
-                            ? 'Ulasan servis telah tercatat — Anda dapat langsung mengajukan klaim garansi jika diperlukan'
+                            ? 'Ulasan servis telah tercatat. Anda dapat langsung mengajukan klaim garansi jika diperlukan'
                             : 'Ulasan servis diperlukan 1 kali sebelum mengajukan klaim garansi'}
                         </p>
                       </div>
@@ -1484,10 +1466,7 @@ export default function StatusPage({ initialInvoiceOpen = false }) {
                 <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 border-b border-slate-200 pb-3">
                   <div className="flex items-center gap-2">
                     <CreditCard className="w-5 h-5 text-blue-600" />
-                    <div>
-                      <h4 className="font-black text-sm text-slate-900">Skema, Metode &amp; Bukti Pembayaran</h4>
-                      <p className="text-xs text-slate-500 font-medium">Pengaturan tagihan dan unggah foto bukti transfer bank</p>
-                    </div>
+                    <h4 className="font-black text-sm text-slate-900">Skema, Metode &amp; Bukti Pembayaran</h4>
                   </div>
                   <Badge variant={booking.status_pembayaran === 'paid' ? 'success' : 'secondary'} className="text-xs font-bold uppercase">
                     {booking.status_pembayaran === 'paid' ? 'LUNAS (PAID)' : 'TAGIHAN AKTIF (PENDING)'}
@@ -1610,8 +1589,8 @@ export default function StatusPage({ initialInvoiceOpen = false }) {
               </div>
 
               <div className="pt-6 mt-6 border-t border-slate-100 space-y-4">
-                <div className="flex flex-wrap items-center justify-between gap-3">
-                  <div className="flex flex-wrap items-center gap-2">
+                <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+                  <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 w-full sm:w-auto">
                     {['scheduled', 'rescheduled'].includes((booking.status || '').toLowerCase()) && (
                       <>
                         <Button
@@ -1619,7 +1598,7 @@ export default function StatusPage({ initialInvoiceOpen = false }) {
                           variant="outline"
                           size="sm"
                           onClick={() => setIsRescheduleModalOpen(true)}
-                          className="rounded-xl border-slate-200 text-slate-700 text-xs font-bold hover:bg-slate-50 cursor-pointer h-9"
+                          className="w-full sm:w-auto justify-center rounded-xl border-slate-200 text-slate-700 text-xs font-bold hover:bg-slate-50 cursor-pointer h-9"
                         >
                           Ubah Jadwal
                         </Button>
@@ -1629,7 +1608,7 @@ export default function StatusPage({ initialInvoiceOpen = false }) {
                           variant="outline"
                           size="sm"
                           onClick={() => setIsCancelModalOpen(true)}
-                          className="rounded-xl border-rose-200 text-rose-600 hover:bg-rose-50 text-xs font-bold cursor-pointer h-9"
+                          className="w-full sm:w-auto justify-center rounded-xl border-rose-200 text-rose-600 hover:bg-rose-50 text-xs font-bold cursor-pointer h-9"
                         >
                           Batalkan
                         </Button>
@@ -1637,19 +1616,19 @@ export default function StatusPage({ initialInvoiceOpen = false }) {
                     )}
 
                     {booking.status === 'done' && !hasQualifyingReview && (
-                      <Link to={`/feedback/${booking.kode_booking}`}>
+                      <Link to={`/feedback/${booking.kode_booking}`} className="w-full sm:w-auto col-span-2 sm:col-span-1">
                         <Button
                           size="sm"
-                          className="bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold flex items-center gap-1.5 cursor-pointer h-9"
+                          className="w-full sm:w-auto justify-center bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold flex items-center gap-1.5 cursor-pointer h-9"
                         >
-                          <Sparkles className="w-3.5 h-3.5" />
+                          <Star className="w-3.5 h-3.5" />
                           <span>Beri Ulasan Servis</span>
                         </Button>
                       </Link>
                     )}
 
                     {booking.status === 'done' && hasQualifyingReview && (
-                      <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold">
+                      <span className="col-span-2 sm:col-span-1 inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold">
                         <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
                         Ulasan Terverifikasi ({existingFeedback?.rating || 5}/5)
                       </span>
@@ -1662,7 +1641,7 @@ export default function StatusPage({ initialInvoiceOpen = false }) {
                           setClaimModalError('');
                           setIsClaimModalOpen(true);
                         }}
-                        className="bg-amber-600 hover:bg-amber-700 text-white rounded-xl text-xs font-bold flex items-center gap-1.5 cursor-pointer h-9"
+                        className="w-full sm:w-auto justify-center col-span-2 sm:col-span-1 bg-amber-600 hover:bg-amber-700 text-white rounded-xl text-xs font-bold flex items-center gap-1.5 cursor-pointer h-9"
                       >
                         <ShieldCheck className="w-3.5 h-3.5" />
                         <span>Ajukan Klaim Garansi</span>
@@ -1670,13 +1649,13 @@ export default function StatusPage({ initialInvoiceOpen = false }) {
                     )}
                   </div>
 
-                  <div className="flex flex-wrap items-center gap-2">
+                  <div className="grid grid-cols-1 sm:flex sm:flex-wrap items-center gap-2 w-full sm:w-auto">
                     <Button
                       type="button"
                       size="sm"
                       aria-label="Cetak Invoice Resmi"
                       onClick={() => setIsInvoiceOpen(true)}
-                      className="rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold flex items-center gap-1.5 shadow-sm cursor-pointer h-9 px-4"
+                      className="w-full sm:w-auto justify-center rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold flex items-center gap-1.5 shadow-sm cursor-pointer h-9 px-4"
                     >
                       <Printer className="w-3.5 h-3.5" />
                       <span>Cetak Invoice Resmi</span>
@@ -1688,7 +1667,7 @@ export default function StatusPage({ initialInvoiceOpen = false }) {
                       size="sm"
                       disabled={waDeliveryState.status === 'sending'}
                       onClick={handleSendWhatsAppInvoice}
-                      className="rounded-xl border-blue-200 bg-blue-50/70 text-blue-700 hover:bg-blue-100 text-xs font-bold flex items-center gap-1.5 cursor-pointer h-9 px-3.5"
+                      className="w-full sm:w-auto justify-center rounded-xl border-blue-200 bg-blue-50/70 text-blue-700 hover:bg-blue-100 text-xs font-bold flex items-center gap-1.5 cursor-pointer h-9 px-3.5"
                     >
                       {waDeliveryState.status === 'sending' ? (
                         <Loader2 className="w-3.5 h-3.5 animate-spin text-blue-600" />
@@ -1710,12 +1689,13 @@ export default function StatusPage({ initialInvoiceOpen = false }) {
                       href={buildWhatsAppUrl(whatsappNumber, `Halo Admin NARA AC, saya butuh bantuan terkait tiket servis ${booking.kode_booking}`)}
                       target="_blank"
                       rel="noopener noreferrer"
+                      className="w-full sm:w-auto"
                     >
                       <Button
                         type="button"
                         variant="outline"
                         size="sm"
-                        className="rounded-xl border-slate-200 text-slate-700 hover:bg-slate-100 text-xs font-bold flex items-center gap-1.5 cursor-pointer h-9 px-3.5"
+                        className="w-full sm:w-auto justify-center rounded-xl border-slate-200 text-slate-700 hover:bg-slate-100 text-xs font-bold flex items-center gap-1.5 cursor-pointer h-9 px-3.5"
                       >
                         <MessageSquare className="w-3.5 h-3.5 text-emerald-600" />
                         <span>Bantuan CS</span>
@@ -1774,20 +1754,20 @@ export default function StatusPage({ initialInvoiceOpen = false }) {
             exit={{ opacity: 0, scale: 0.96 }}
             className="invoice-modal-card bg-white w-full max-w-4xl rounded-3xl shadow-2xl border border-slate-200 overflow-hidden flex flex-col max-h-[90vh] print:max-w-none print:w-full print:rounded-none print:shadow-none print:border-none print:max-h-none print:h-auto print:overflow-visible print:block"
           >
-            <div className="p-4 bg-gradient-to-r from-blue-600 to-blue-700 text-white flex items-center justify-between print:hidden">
-              <span className="text-xs font-bold text-white flex items-center gap-1.5">
-                <FileText className="w-4 h-4 text-sky-200" />
-                Pratinjau E-Invoice Resmi CV. Nara Teknindotama
+            <div className="p-3 sm:p-4 bg-gradient-to-r from-blue-600 to-blue-700 text-white flex flex-wrap sm:flex-nowrap items-center justify-between gap-2.5 print:hidden">
+              <span className="text-xs font-bold text-white flex items-center gap-1.5 truncate">
+                <FileText className="w-4 h-4 text-sky-200 shrink-0" />
+                <span className="truncate">Pratinjau E-Invoice Resmi NARA AC</span>
               </span>
 
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-2 shrink-0 ml-auto">
                 <Button
                   size="sm"
                   onClick={handlePrintInvoice}
-                  className="h-8 px-3 rounded-lg bg-white text-blue-700 hover:bg-blue-50 font-bold text-xs flex items-center gap-1.5 cursor-pointer"
+                  className="h-8 px-2.5 sm:px-3 rounded-lg bg-white text-blue-700 hover:bg-blue-50 font-bold text-xs flex items-center gap-1 sm:gap-1.5 cursor-pointer"
                 >
                   <Printer className="w-3.5 h-3.5" />
-                  <span>Cetak / Unduh PDF</span>
+                  <span>Cetak PDF</span>
                 </Button>
 
                 <button
@@ -2106,7 +2086,7 @@ export default function StatusPage({ initialInvoiceOpen = false }) {
 
                     <div>
                       <label htmlFor="claim-photo-upload" className="font-bold text-slate-700 block mb-1">
-                        Foto Bukti Kondisi AC (Opsional — JPG/PNG/WEBP Maks 5 MB)
+                        Foto Bukti Kondisi AC (Opsional: JPG/PNG/WEBP Maks 5 MB)
                       </label>
                       <input
                         id="claim-photo-upload"
@@ -2197,7 +2177,7 @@ export default function StatusPage({ initialInvoiceOpen = false }) {
 
                 <div>
                   <label htmlFor="proof-file-input" className="font-bold text-slate-700 block mb-1.5">
-                    Pilih Foto / Tangkapan Layar Bukti Transfer (JPG, PNG, WEBP — Maks 5 MB) *
+                    Pilih Foto / Tangkapan Layar Bukti Transfer (JPG, PNG, WEBP: Maks 5 MB) *
                   </label>
                   <label
                     htmlFor="proof-file-input"
@@ -2211,7 +2191,7 @@ export default function StatusPage({ initialInvoiceOpen = false }) {
                           className="max-h-44 w-auto mx-auto rounded-xl object-contain border border-slate-200 bg-white"
                         />
                         <span className="text-[11px] font-bold text-blue-600 block">
-                          {proofFile?.name} ({Math.round((proofFile?.size || 0) / 1024)} KB) — Klik untuk mengganti foto
+                          {proofFile?.name} ({Math.round((proofFile?.size || 0) / 1024)} KB) : Klik untuk mengganti foto
                         </span>
                       </div>
                     ) : (
@@ -2373,20 +2353,7 @@ export default function StatusPage({ initialInvoiceOpen = false }) {
         )}
       </AnimatePresence>
 
-      <footer className="bg-white border-t border-slate-200/80 py-6 text-xs text-slate-500 mt-auto print:hidden">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
-          <p>{COPYRIGHT_TEXT}</p>
-          <div className="flex items-center gap-3 font-medium">
-            <Link to="/terms-conditions" className="hover:text-blue-600 transition-colors">
-              Syarat &amp; Ketentuan
-            </Link>
-            <span className="text-slate-300">&bull;</span>
-            <Link to="/privacy-policy" className="hover:text-blue-600 transition-colors">
-              Kebijakan Privasi
-            </Link>
-          </div>
-        </div>
-      </footer>
+      <Footer />
     </div>
   );
 }

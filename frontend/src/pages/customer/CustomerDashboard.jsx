@@ -10,7 +10,7 @@ import {
   CalendarCheck,
   Plus,
   Wind,
-  Sparkles,
+  Award,
   ShieldCheck,
   Copy,
   Check,
@@ -206,26 +206,18 @@ export default function CustomerDashboard({ onOpenNotif }) {
           <div className="space-y-3 max-w-2xl">
             <div className="flex flex-wrap items-center gap-2">
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-black bg-white/15 text-white border border-white/25 backdrop-blur-md">
-                <Sparkles className="w-3.5 h-3.5 text-amber-300" />
+                <Award className="w-3.5 h-3.5 text-amber-300" />
                 MEMBER RESMI NARA AC
               </span>
               <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-white/15 text-sky-50 border border-white/20">
                 <ShieldCheck className="w-3.5 h-3.5 text-emerald-300" />
                 ID: #MBR-{String(user?.id || 1).padStart(4, '0')}
               </span>
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-emerald-500/25 text-emerald-100 border border-emerald-300/30">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-300" />
-                Member Resmi NARA AC
-              </span>
             </div>
 
             <h1 className="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight text-white">
               Halo, {user?.nama || user?.name || 'Pelanggan Setia'}
             </h1>
-
-            <p className="text-sm sm:text-base text-blue-50 leading-relaxed">
-              Selamat datang di portal servis resmi CV. Nara Teknindotama. Nikmati layanan teknisi tersertifikasi, jaminan <strong className="text-white font-bold">garansi pengerjaan 14/30/45 hari</strong>, serta pemantauan histori unit AC Anda.
-            </p>
 
             <div className="flex flex-wrap items-center gap-4 text-xs text-sky-100 pt-1">
               <span>WhatsApp: <strong className="text-white">{user?.kontak || '0813-8529-3137'}</strong></span>
@@ -268,14 +260,11 @@ export default function CustomerDashboard({ onOpenNotif }) {
               <CheckCircle2 className="w-5 h-5" />
             </div>
           </div>
-          <div className="mt-2">
+          <div className="mt-2 flex items-baseline justify-between">
             <p className="text-3xl font-black text-slate-900 group-hover:text-emerald-600 transition-colors">
               {data?.history_count || 0}
             </p>
-            <p className="text-xs text-slate-500 mt-0.5 flex items-center gap-1">
-              <span>Servis selesai</span>
-              <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
-            </p>
+            <ChevronRight className="w-4 h-4 text-slate-400" />
           </div>
         </motion.div>
 
@@ -287,19 +276,16 @@ export default function CustomerDashboard({ onOpenNotif }) {
           className="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs hover:shadow-md hover:border-blue-200 transition-all cursor-pointer group flex flex-col justify-between"
         >
           <div className="flex items-center justify-between">
-            <span className="text-xs font-bold uppercase tracking-wider text-slate-500">Unit AC</span>
+            <span className="text-xs font-bold uppercase tracking-wider text-slate-500">Unit AC Terdaftar</span>
             <div className="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center">
               <Wind className="w-5 h-5" />
             </div>
           </div>
-          <div className="mt-2">
+          <div className="mt-2 flex items-baseline justify-between">
             <p className="text-3xl font-black text-slate-900 group-hover:text-blue-600 transition-colors">
               {data?.ac_units_count || 0}
             </p>
-            <p className="text-xs text-slate-500 mt-0.5 flex items-center gap-1">
-              <span>Unit terdaftar</span>
-              <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
-            </p>
+            <ChevronRight className="w-4 h-4 text-slate-400" />
           </div>
         </motion.div>
 
@@ -311,17 +297,14 @@ export default function CustomerDashboard({ onOpenNotif }) {
           className="bg-gradient-to-br from-blue-50 to-sky-50/70 p-5 rounded-2xl border border-blue-200/80 shadow-xs hover:shadow-md transition-all cursor-pointer group flex flex-col justify-between"
         >
           <div className="flex items-center justify-between">
-            <span className="text-xs font-bold uppercase tracking-wider text-blue-700">Benefit Member</span>
+            <span className="text-xs font-bold uppercase tracking-wider text-blue-700">Garansi Member</span>
             <div className="w-10 h-10 rounded-xl bg-blue-600 text-white flex items-center justify-center shadow-xs">
-              <Sparkles className="w-5 h-5 text-amber-300" />
+              <Award className="w-5 h-5 text-amber-300" />
             </div>
           </div>
-          <div className="mt-2">
-            <p className="text-2xl font-black text-blue-900">Garansi</p>
-            <p className="text-xs text-blue-700 font-medium mt-0.5 flex items-center gap-1">
-              <span>Hingga 45 hari resmi</span>
-              <ChevronRight className="w-3.5 h-3.5 text-blue-400" />
-            </p>
+          <div className="mt-2 flex items-baseline justify-between">
+            <p className="text-2xl font-black text-blue-900">s.d. 45 Hari</p>
+            <ChevronRight className="w-4 h-4 text-blue-400" />
           </div>
         </motion.div>
       </div>
@@ -344,23 +327,23 @@ export default function CustomerDashboard({ onOpenNotif }) {
             )}
           </div>
 
-          <CardContent className="p-6">
+          <CardContent className="p-4 sm:p-6">
             {activeBooking ? (
-              <div className="space-y-5">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-2xl bg-gradient-to-r from-sky-50/80 to-blue-50/40 border border-sky-100">
+              <div className="space-y-4 sm:space-y-5">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 sm:p-4 rounded-2xl bg-gradient-to-r from-sky-50/80 to-blue-50/40 border border-sky-100">
                   <div>
-                    <span className="text-xs font-semibold text-blue-600 uppercase tracking-wider">Layanan Terpilih</span>
-                    <h3 className="font-black text-lg sm:text-xl text-slate-900">
+                    <span className="text-[11px] sm:text-xs font-semibold text-blue-600 uppercase tracking-wider">Layanan Terpilih</span>
+                    <h3 className="font-black text-base sm:text-xl text-slate-900">
                       {activeBooking.nama_layanan || activeBooking.layanan?.nama_layanan || 'Service AC'}
                     </h3>
                   </div>
                   <div>{getStatusBadge(activeBooking.status)}</div>
                 </div>
 
-                <div className="flex items-center justify-between p-3 rounded-xl bg-slate-50 border border-slate-200/80 text-xs">
-                  <div className="flex items-center gap-2 truncate">
+                <div className="flex flex-wrap sm:flex-nowrap items-center justify-between gap-2 p-3 rounded-xl bg-slate-50 border border-slate-200/80 text-xs">
+                  <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
                     <span className="font-bold text-slate-500 shrink-0">Kode Booking:</span>
-                    <code className="font-mono font-bold text-slate-800 bg-white px-2 py-0.5 rounded border border-slate-200 truncate max-w-[200px] sm:max-w-xs">
+                    <code className="font-mono font-bold text-slate-800 bg-white px-1.5 sm:px-2 py-0.5 rounded border border-slate-200 truncate max-w-[120px] xs:max-w-[150px] sm:max-w-xs">
                       {activeBooking.kode_booking}
                     </code>
                   </div>
@@ -369,7 +352,7 @@ export default function CustomerDashboard({ onOpenNotif }) {
                     variant="ghost"
                     size="sm"
                     onClick={() => handleCopyCode(activeBooking.kode_booking)}
-                    className="h-8 px-2.5 text-xs font-bold text-blue-600 hover:text-blue-700 hover:bg-blue-50 rounded-lg shrink-0 flex items-center gap-1.5 cursor-pointer"
+                    className="h-8 px-2 sm:px-2.5 text-xs font-bold text-blue-600 hover:text-blue-700 hover:bg-blue-50 rounded-lg shrink-0 flex items-center gap-1.5 cursor-pointer ml-auto sm:ml-0"
                   >
                     {copiedCode ? (
                       <>
@@ -385,21 +368,21 @@ export default function CustomerDashboard({ onOpenNotif }) {
                   </Button>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div className="p-3.5 rounded-xl border border-slate-100 bg-slate-50/50">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
+                  <div className="p-3 sm:p-3.5 rounded-xl border border-slate-100 bg-slate-50/50">
                     <div className="flex items-center gap-2 text-slate-500 mb-1">
                       <Clock className="w-4 h-4 text-blue-600" />
-                      <span className="text-xs font-bold uppercase tracking-wider">Jadwal Servis</span>
+                      <span className="text-[11px] sm:text-xs font-bold uppercase tracking-wider">Jadwal Servis</span>
                     </div>
                     <p className="font-bold text-slate-800 text-xs sm:text-sm mt-0.5">
                       {formatIndonesianDate(activeBooking.jadwal_mulai)}
                     </p>
                   </div>
 
-                  <div className="p-3.5 rounded-xl border border-slate-100 bg-slate-50/50">
+                  <div className="p-3 sm:p-3.5 rounded-xl border border-slate-100 bg-slate-50/50">
                     <div className="flex items-center gap-2 text-slate-500 mb-1">
                       <UserCheck className="w-4 h-4 text-blue-600" />
-                      <span className="text-xs font-bold uppercase tracking-wider">Teknisi Bertugas</span>
+                      <span className="text-[11px] sm:text-xs font-bold uppercase tracking-wider">Teknisi Bertugas</span>
                     </div>
                     {activeBooking.teknisi_nama ? (
                       <div className="flex items-center gap-2 mt-0.5">
@@ -420,22 +403,22 @@ export default function CustomerDashboard({ onOpenNotif }) {
                   </div>
 
                   {activeBooking.alamat && (
-                    <div className="col-span-1 sm:col-span-2 p-3.5 rounded-xl border border-slate-100 bg-slate-50/50">
+                    <div className="col-span-1 sm:col-span-2 p-3 sm:p-3.5 rounded-xl border border-slate-100 bg-slate-50/50">
                       <div className="flex items-center gap-2 text-slate-500 mb-1">
                         <MapPin className="w-4 h-4 text-blue-600" />
-                        <span className="text-xs font-bold uppercase tracking-wider">Lokasi Pengerjaan</span>
+                        <span className="text-[11px] sm:text-xs font-bold uppercase tracking-wider">Lokasi Pengerjaan</span>
                       </div>
                       <p className="text-xs text-slate-700 line-clamp-2">{activeBooking.alamat}</p>
                     </div>
                   )}
                 </div>
 
-                <div className="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+                <div className="pt-3 border-t border-slate-100 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5">
                   <Button
                     variant="outline"
                     size="sm"
                     onClick={() => navigate(`/status/${activeBooking.kode_booking}`)}
-                    className="rounded-xl border-slate-200 text-slate-700 hover:bg-slate-50 text-xs font-bold cursor-pointer"
+                    className="w-full sm:w-auto rounded-xl border-slate-200 text-slate-700 hover:bg-slate-50 text-xs font-bold cursor-pointer h-10 sm:h-9"
                   >
                     <FileText className="w-3.5 h-3.5 mr-1.5 text-blue-600" />
                     <span>Lihat E-Invoice</span>
@@ -444,7 +427,7 @@ export default function CustomerDashboard({ onOpenNotif }) {
                   <Button
                     size="sm"
                     onClick={() => navigate(`/status/${activeBooking.kode_booking}`)}
-                    className="bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-black shadow-xs cursor-pointer flex items-center gap-1.5 px-4"
+                    className="w-full sm:w-auto bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-black shadow-xs cursor-pointer flex items-center justify-center gap-1.5 px-4 h-10 sm:h-9"
                   >
                     <span>Lacak Status Real-Time</span>
                     <ChevronRight className="w-3.5 h-3.5" />
@@ -490,7 +473,6 @@ export default function CustomerDashboard({ onOpenNotif }) {
                     <Wind className="w-5 h-5" />
                   </div>
                   <h3 className="font-black text-slate-900 text-xs">Unit AC Saya</h3>
-                  <p className="text-[11px] text-slate-500 mt-0.5">Kelola &amp; pantau PK</p>
                 </button>
 
                 <button
@@ -501,7 +483,6 @@ export default function CustomerDashboard({ onOpenNotif }) {
                     <FileText className="w-5 h-5" />
                   </div>
                   <h3 className="font-black text-slate-900 text-xs">Riwayat Servis</h3>
-                  <p className="text-[11px] text-slate-500 mt-0.5">Faktur &amp; garansi</p>
                 </button>
 
                 <button
@@ -512,7 +493,6 @@ export default function CustomerDashboard({ onOpenNotif }) {
                     <Settings className="w-5 h-5" />
                   </div>
                   <h3 className="font-black text-slate-900 text-xs">Pengaturan Akun</h3>
-                  <p className="text-[11px] text-slate-500 mt-0.5">Profil, sandi &amp; WA</p>
                 </button>
 
                 <button
@@ -523,7 +503,6 @@ export default function CustomerDashboard({ onOpenNotif }) {
                     <ShieldCheck className="w-5 h-5" />
                   </div>
                   <h3 className="font-black text-slate-900 text-xs">Klaim Garansi</h3>
-                  <p className="text-[11px] text-slate-500 mt-0.5">14 / 30 / 45 Hari</p>
                 </button>
               </div>
 
@@ -537,10 +516,7 @@ export default function CustomerDashboard({ onOpenNotif }) {
                   <div className="w-8 h-8 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0 shadow-2xs">
                     <MessageCircle className="w-4 h-4" />
                   </div>
-                  <div>
-                    <p className="text-xs font-black text-slate-900">Bantuan CS &amp; Konsultasi WhatsApp</p>
-                    <p className="text-[10px] text-slate-500 font-medium">Respon cepat teknisi resmi NARA AC</p>
-                  </div>
+                  <p className="text-xs font-black text-slate-900">Bantuan CS &amp; Konsultasi WhatsApp</p>
                 </div>
                 <ChevronRight className="w-4 h-4 text-emerald-600" />
               </a>

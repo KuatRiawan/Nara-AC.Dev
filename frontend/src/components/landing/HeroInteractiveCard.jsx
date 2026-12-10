@@ -1,7 +1,7 @@
 import { useState, useMemo } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Search, Calculator, Clock, ShieldCheck, ArrowRight, Check, AlertCircle, Sparkles } from 'lucide-react';
+import { Search, Calculator, Clock, ShieldCheck, ArrowRight, Check, AlertCircle, CheckCircle2 } from 'lucide-react';
 import { Button } from '../ui/button';
 
 export default function HeroInteractiveCard({ services = [] }) {
@@ -16,10 +16,18 @@ export default function HeroInteractiveCard({ services = [] }) {
 
   const serviceOptions = useMemo(() => {
     const list = Array.isArray(services) ? services : [];
-    const std = list.find(s => s.kode === 'SRV-CUCI-01' || (s.nama_layanan || '').toLowerCase().includes('standard') || s.id === 1);
-    const foam = list.find(s => s.kode === 'SRV-CUCI-051-RMH-FOAM' || (s.nama_layanan || '').toLowerCase().includes('foam') || s.id === 44);
-    const cr = list.find(s => s.kode === 'SRV-CUCI-CORE' || ((s.nama_layanan || '').toLowerCase().includes('semi') && (s.nama_layanan || '').toLowerCase().includes('overhaul')) || s.id === 4);
-    const cf = list.find(s => s.kode === 'SRV-CUCI-FREON' || ((s.nama_layanan || '').toLowerCase().includes('overhaul') && !(s.nama_layanan || '').toLowerCase().includes('semi')) || s.id === 5);
+    const std =
+      list.find(s => s.kode === 'SRV-CUCI-01') ||
+      list.find(s => /cuci\s+(biasa|standard)/i.test(s.nama_layanan || ''));
+    const foam =
+      list.find(s => s.kode === 'SRV-CUCI-051-RMH-FOAM') ||
+      list.find(s => (s.nama_layanan || '').toLowerCase().includes('foam'));
+    const cr =
+      list.find(s => s.kode === 'SRV-CUCI-CORE') ||
+      list.find(s => (s.nama_layanan || '').toLowerCase().includes('semi') && (s.nama_layanan || '').toLowerCase().includes('overhaul'));
+    const cf =
+      list.find(s => s.kode === 'SRV-CUCI-FREON') ||
+      list.find(s => (s.nama_layanan || '').toLowerCase().includes('overhaul') && !(s.nama_layanan || '').toLowerCase().includes('semi'));
 
     return {
       standard: {
@@ -111,43 +119,44 @@ export default function HeroInteractiveCard({ services = [] }) {
   };
 
   return (
-    <div className="relative">
+    <div className="relative w-full max-w-full min-w-0">
       <motion.div
         animate={{
           opacity: [0.3, 0.55, 0.3],
           scale: [0.98, 1.02, 0.98],
         }}
         transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
-        className="absolute -inset-2 bg-gradient-to-r from-blue-400/40 via-sky-300/40 to-cyan-400/40 rounded-3xl blur-2xl pointer-events-none"
+        className="absolute inset-0 bg-gradient-to-r from-blue-400/35 via-sky-300/35 to-cyan-400/35 rounded-3xl blur-2xl pointer-events-none"
       />
 
-      <div className="relative bg-white/95 backdrop-blur-2xl p-6 sm:p-7 rounded-3xl border border-sky-100 shadow-2xl shadow-blue-900/10 text-left overflow-hidden">
+      <div className="relative w-full bg-white/95 backdrop-blur-2xl p-4 sm:p-6 rounded-3xl border border-sky-100 shadow-2xl shadow-blue-900/10 text-left overflow-hidden">
         
-        <div className="flex p-1.5 bg-sky-50/80 rounded-2xl border border-sky-100 mb-6 gap-1.5">
+        <div className="flex p-1 bg-sky-50/80 rounded-2xl border border-sky-100 mb-5 gap-1">
           <button
             type="button"
             onClick={() => setActiveTab('estimator')}
-            className={`flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition-all cursor-pointer ${
+            className={`flex-1 min-w-0 py-2.5 px-2 sm:px-3 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
               activeTab === 'estimator'
                 ? 'bg-white text-blue-700 shadow-xs border border-sky-200'
                 : 'text-slate-600 hover:text-slate-900 hover:bg-white/50'
             }`}
           >
-            <Calculator className="w-4 h-4 text-blue-600" />
-            <span>Kalkulator Estimasi</span>
+            <Calculator className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-blue-600 shrink-0" />
+            <span className="truncate">Estimasi Biaya</span>
           </button>
 
           <button
             type="button"
             onClick={() => setActiveTab('tracker')}
-            className={`flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition-all cursor-pointer ${
+            aria-label="Lacak Status Tiket"
+            className={`flex-1 min-w-0 py-2.5 px-2 sm:px-3 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
               activeTab === 'tracker'
                 ? 'bg-white text-blue-700 shadow-xs border border-sky-200'
                 : 'text-slate-600 hover:text-slate-900 hover:bg-white/50'
             }`}
           >
-            <Search className="w-4 h-4 text-blue-600" />
-            <span>Lacak Status Tiket</span>
+            <Search className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-blue-600 shrink-0" />
+            <span className="truncate">Lacak Tiket</span>
           </button>
         </div>
 
@@ -170,13 +179,13 @@ export default function HeroInteractiveCard({ services = [] }) {
                     {unitCount} Unit Terpilih
                   </span>
                 </div>
-                <div className="grid grid-cols-4 gap-2">
+                <div className="grid grid-cols-4 gap-1.5 sm:gap-2">
                   {[1, 2, 3, 4].map((num) => (
                     <button
                       key={num}
                       type="button"
                       onClick={() => setUnitCount(num)}
-                      className={`py-2 px-3 rounded-xl text-xs font-bold border transition-all cursor-pointer text-center ${
+                      className={`py-2 px-1 sm:px-3 rounded-xl text-[11px] sm:text-xs font-bold border transition-all cursor-pointer text-center whitespace-nowrap ${
                         unitCount === num
                           ? 'bg-blue-600 text-white border-blue-600 shadow-md shadow-blue-500/20'
                           : 'bg-sky-50/60 text-slate-700 border-sky-100 hover:bg-sky-100/60'
@@ -199,15 +208,15 @@ export default function HeroInteractiveCard({ services = [] }) {
                       <div
                         key={opt.id}
                         onClick={() => setSelectedService(opt.id)}
-                        className={`p-3 rounded-xl border transition-all cursor-pointer flex items-center justify-between ${
+                        className={`p-2.5 sm:p-3 rounded-xl border transition-all cursor-pointer flex items-center justify-between gap-2 ${
                           isSelected
                             ? 'bg-blue-50/80 border-blue-500 shadow-xs'
                             : 'bg-white border-sky-100 hover:border-sky-300'
                         }`}
                       >
-                        <div className="flex items-center gap-2.5">
+                        <div className="flex items-center gap-2 sm:gap-2.5 min-w-0 flex-1">
                           <div
-                            className={`w-4 h-4 rounded-full border flex items-center justify-center ${
+                            className={`w-4 h-4 rounded-full border flex items-center justify-center shrink-0 ${
                               isSelected
                                 ? 'border-blue-600 bg-blue-600 text-white'
                                 : 'border-slate-300 bg-white'
@@ -215,19 +224,19 @@ export default function HeroInteractiveCard({ services = [] }) {
                           >
                             {isSelected && <Check className="w-3 h-3 stroke-[3]" />}
                           </div>
-                          <div>
-                            <p className="text-xs font-bold text-slate-900 flex items-center gap-1.5">
-                              {opt.name}
-                              <span className="text-xs font-bold text-blue-600 bg-sky-100 px-1.5 py-0.2 rounded">
+                          <div className="min-w-0">
+                            <p className="text-xs font-bold text-slate-900 flex items-center gap-1.5 flex-wrap">
+                              <span>{opt.name}</span>
+                              <span className="text-[10px] font-bold text-blue-600 bg-sky-100 px-1.5 py-0.2 rounded">
                                 {opt.badge}
                               </span>
                             </p>
-                            <p className="text-xs text-slate-500">{opt.desc}</p>
+                            <p className="text-[11px] text-slate-500 truncate">{opt.desc}</p>
                           </div>
                         </div>
-                        <span className="text-xs font-extrabold text-slate-900 font-mono">
+                        <span className="text-xs font-extrabold text-slate-900 font-mono shrink-0 text-right">
                           Rp {(opt.basePrice / 1000).toLocaleString('id-ID')}k
-                          <span className="text-xs font-normal text-slate-500">/unit</span>
+                          <span className="text-[10px] font-normal text-slate-500 block sm:inline sm:ml-0.5">/unit</span>
                         </span>
                       </div>
                     );
@@ -253,14 +262,6 @@ export default function HeroInteractiveCard({ services = [] }) {
                     Garansi Resmi:
                   </span>
                   <span className="font-bold text-emerald-700">{calculation.warranty} Penuh</span>
-                </div>
-
-                <div className="flex items-center justify-between text-xs text-blue-700 bg-blue-50/80 px-2.5 py-1.5 rounded-lg border border-blue-200/80">
-                  <span className="font-semibold flex items-center gap-1">
-                    <Sparkles className="w-3.5 h-3.5 text-blue-600" />
-                    Standar Layanan:
-                  </span>
-                  <span className="font-bold">Teknisi Tersertifikasi &amp; SOP Presisi</span>
                 </div>
 
                 <div className="pt-2 border-t border-sky-200 flex items-center justify-between">
@@ -292,11 +293,7 @@ export default function HeroInteractiveCard({ services = [] }) {
               className="space-y-4"
             >
               <div>
-                <span className="text-xs font-bold tracking-widest uppercase text-blue-600">Portal Publik</span>
-                <h4 className="text-lg font-black text-slate-900 mt-0.5">Lacak Status Pengerjaan</h4>
-                <p className="text-xs text-slate-600 mt-1">
-                  Masukkan kode tiket booking resmi untuk memantau perjalanan teknisi secara langsung.
-                </p>
+                <h4 className="text-lg font-black text-slate-900">Lacak Status Pengerjaan</h4>
               </div>
 
               <form onSubmit={handleTrackSubmit} className="space-y-3 pt-2">

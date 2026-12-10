@@ -7,6 +7,7 @@ node_modules/
 .env
 .env.*
 !.env.example
+!.env.production.example
 *.pem
 *.key
 *.cert
@@ -50,6 +51,7 @@ yarn-error.log*
 pnpm-debug.log*
 .DS_Store
 Thumbs.db
+*.app/
 
 # IDE & Editor Configurations
 .vscode/*
@@ -65,7 +67,8 @@ ai-service/models/*.joblib
 
 # ML Model Artifacts (Pickle files)
 *.pkl
-data-science/data/*.csv
+!data-science/data/data_servis_ac_clean.csv
+!data-science/data/data_servis_ac_raw.csv
 
 # Uploaded Media (Preserve directory via .gitkeep)
 backend/uploads/*
@@ -79,6 +82,9 @@ design-system/
 
 # Audit Reports & Local Docs
 NARA_AC*.md
+!NARA_AC_MOBILE_UI_UX_AUDIT.md
+!NARA_AC_MOBILE_REGRESSION_CHECKLIST.md
+!NARA_AC_IMPLEMENTATION_STATUS.md
 AUDIT_REPORT*.md
 AI_IMPROVEMENT_DOCUMENTATION.md
 test.md

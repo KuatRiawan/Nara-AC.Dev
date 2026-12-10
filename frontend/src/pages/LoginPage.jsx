@@ -5,6 +5,8 @@ import { AuthContext } from '../AuthContext';
 import { Button } from '../components/ui/button';
 import { Input } from '../components/ui/input';
 import CompanyLogo from '../components/CompanyLogo';
+import PageHeader from '../components/layout/PageHeader';
+import Footer from '../components/layout/Footer';
 import { useBusinessProfile, buildWhatsAppUrl, COPYRIGHT_TEXT } from '../hooks/useBusinessProfile';
 import { useContextualBack } from '../hooks/useContextualBack';
 import api from '../api';
@@ -19,13 +21,11 @@ import {
   Lock,
   Phone,
   MessageSquare,
-  Sparkles,
   Shield,
   Clock,
   AlertTriangle,
   CheckCircle2,
   FileText,
-  Star,
   Zap,
   PhoneCall,
   X,
@@ -229,40 +229,20 @@ export default function LoginPage() {
         <div className="absolute -top-12 right-1/4 w-80 h-80 bg-sky-100/40 rounded-full blur-3xl" />
       </div>
 
-      <header className="bg-white/90 backdrop-blur-md border-b border-sky-100/80 sticky top-0 z-40 transition-all">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 flex justify-between items-center">
-          <Link to="/" className="flex items-center hover:opacity-90 transition-opacity">
-            <CompanyLogo iconSize="h-8 sm:h-9" />
-          </Link>
+      <PageHeader
+        onBack={handleBack}
+        backLabel="Kembali"
+        badge={
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-bold border border-blue-200/80">
+            <ShieldCheck className="w-3.5 h-3.5 text-blue-600" /> Portal Pelanggan &amp; Member
+          </span>
+        }
+      />
 
-          <div className="flex items-center gap-3">
-            <span className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-bold border border-blue-200/80">
-              <ShieldCheck className="w-3.5 h-3.5 text-blue-600" /> Portal Pelanggan &amp; Member
-            </span>
-
-            <Button
-              type="button"
-              variant="outline"
-              size="sm"
-              onClick={handleBack}
-              className="rounded-xl border-slate-200 text-slate-700 text-xs font-bold hover:bg-slate-100 flex items-center gap-1.5 cursor-pointer shadow-2xs"
-            >
-              <ArrowLeft className="w-3.5 h-3.5" />
-              <span>Kembali</span>
-            </Button>
-          </div>
-        </div>
-      </header>
-
-      <div className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 flex items-center">
+      <div className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-12 flex items-center">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 w-full items-center">
 
-          <div className="lg:col-span-7 space-y-6">
-
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50/80 border border-blue-200 text-blue-700 text-xs font-bold shadow-2xs">
-              <Sparkles className="w-4 h-4 text-blue-600" />
-              <span>Keanggotaan Eksklusif Nara Member Care</span>
-            </div>
+          <div className="lg:col-span-7 space-y-6 order-2 lg:order-1">
 
             <div className="space-y-3">
               <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 tracking-tight leading-tight">
@@ -280,7 +260,7 @@ export default function LoginPage() {
                   <MessageSquare className="w-4 h-4" />
                 </div>
                 <h2 className="text-xs font-black text-slate-800 mb-1">WhatsApp OTP Cepat</h2>
-                <p className="text-xs text-slate-500 leading-normal">
+                <p className="text-xs text-slate-600 leading-normal">
                   Login instan menggunakan kode 6-digit WhatsApp tanpa perlu repot password.
                 </p>
               </div>
@@ -290,7 +270,7 @@ export default function LoginPage() {
                   <Gift className="w-4 h-4" />
                 </div>
                 <h2 className="text-xs font-black text-slate-800 mb-1">Prioritas Layanan Member</h2>
-                <p className="text-xs text-slate-500 leading-normal">
+                <p className="text-xs text-slate-600 leading-normal">
                   Prioritas penjadwalan teknisi dan histori servis unit AC langsung dari unit pertama.
                 </p>
               </div>
@@ -300,7 +280,7 @@ export default function LoginPage() {
                   <FileText className="w-4 h-4" />
                 </div>
                 <h2 className="text-xs font-black text-slate-800 mb-1">Garansi &amp; E-Invoice</h2>
-                <p className="text-xs text-slate-500 leading-normal">
+                <p className="text-xs text-slate-600 leading-normal">
                   Klaim garansi pengerjaan s.d 45 hari dan unduh faktur resmi tersimpan rapi.
                 </p>
               </div>
@@ -309,25 +289,25 @@ export default function LoginPage() {
 
             <div className="pt-2 flex flex-wrap items-center gap-6 text-xs text-slate-600 border-t border-slate-200/70">
               <div className="flex items-center gap-1.5">
-                <Star className="w-4 h-4 text-amber-500 fill-amber-400" />
-                <span className="font-black text-slate-900">4.9/5.0</span>
-                <span className="text-slate-500">Kepuasan Pelanggan</span>
+                <ShieldCheck className="w-4 h-4 text-emerald-600" />
+                <span className="font-black text-slate-900 font-mono">NIB: 2805250066735</span>
+                <span className="text-slate-600">Badan Hukum Resmi</span>
               </div>
               <div className="flex items-center gap-1.5">
                 <CheckCircle2 className="w-4 h-4 text-blue-600" />
-                <span className="font-black text-slate-900">2.500+</span>
-                <span className="text-slate-500">Unit Terdaftar</span>
+                <span className="font-black text-slate-900">SOP 7 Langkah</span>
+                <span className="text-slate-600">Standar Pengerjaan</span>
               </div>
               <div className="flex items-center gap-1.5">
-                <PhoneCall className="w-4 h-4 text-emerald-600" />
-                <span className="font-black text-slate-900">24 Jam</span>
-                <span className="text-slate-500">Dukungan CS</span>
+                <Award className="w-4 h-4 text-sky-600" />
+                <span className="font-black text-slate-900">s.d. 45 Hari</span>
+                <span className="text-slate-600">Garansi Resmi</span>
               </div>
             </div>
 
           </div>
 
-          <div className="lg:col-span-5">
+          <div className="lg:col-span-5 order-1 lg:order-2">
             <motion.div
               initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
@@ -337,15 +317,9 @@ export default function LoginPage() {
               <div className="absolute -bottom-16 -left-16 w-40 h-40 bg-sky-50 rounded-full blur-2xl pointer-events-none" />
 
               <div className="mb-5 relative z-10">
-                <span className="text-xs font-bold text-blue-600 uppercase tracking-wider block mb-1">
-                  Portal Autentikasi Member
-                </span>
                 <h2 className="text-2xl font-black text-slate-900 tracking-tight">
                   Masuk ke Akun
                 </h2>
-                <p className="text-xs text-slate-500 mt-1">
-                  Pilih metode masuk yang paling nyaman untuk Anda.
-                </p>
               </div>
 
               <div className="flex rounded-2xl bg-slate-100/90 p-1 mb-5 border border-slate-200/70 relative z-10">
@@ -440,9 +414,6 @@ export default function LoginPage() {
                             className="h-11 pl-10 text-xs font-semibold rounded-xl border-slate-200 bg-slate-50/50 focus:bg-white focus:ring-2 focus:ring-blue-500/20 focus:border-blue-600 transition-all font-mono"
                           />
                         </div>
-                        <p className="text-[11px] text-slate-500 leading-normal">
-                          Pastikan nomor WhatsApp Anda aktif untuk menerima kode verifikasi OTP 6-digit.
-                        </p>
                       </div>
 
                       <Button
@@ -811,20 +782,7 @@ export default function LoginPage() {
         )}
       </AnimatePresence>
 
-      <footer className="bg-white border-t border-slate-200/80 py-6 text-xs text-slate-500 mt-auto">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
-          <p className="font-medium text-slate-600">{COPYRIGHT_TEXT}</p>
-          <div className="flex items-center gap-3 font-medium">
-            <Link to="/terms" className="hover:text-blue-600 transition-colors">
-              Syarat &amp; Ketentuan
-            </Link>
-            <span className="text-slate-300">&bull;</span>
-            <Link to="/privacy" className="hover:text-blue-600 transition-colors">
-              Kebijakan Privasi
-            </Link>
-          </div>
-        </div>
-      </footer>
+      <Footer />
     </div>
   );
 }
