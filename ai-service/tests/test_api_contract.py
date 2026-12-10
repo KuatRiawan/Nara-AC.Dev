@@ -174,6 +174,33 @@ class TestAIServiceContract(unittest.TestCase):
         opts = cors_mw[0].kwargs
         self.assertNotIn("*", opts.get("allow_origins", []))
 
+    def test_session_store_supports_redis_backend_with_ttl(self) -> None:
+        fake_db: dict[str, str] = {}
+
+        class FakeRedis:
+            def get(self, k: str):
+                return fake_db.get(k)
+
+            def setex(self, k: str, ttl: int, val: str):
+                self.last_ttl = ttl
+                fake_db[k] = val
+
+            def delete(self, k: str) -> int:
+                return 1 if fake_db.pop(k, None) is not None else 0
+
+        fake_redis = FakeRedis()
+        store = main.SessionStore(ttl_seconds=1800, redis_client=fake_redis)
+        sess = store.get_or_create("u-redis-1")
+        sess["active_intent"] = "booking"
+        store.save("u-redis-1", sess)
+
+        self.assertIn("chat:session:u-redis-1", fake_db)
+        self.assertEqual(fake_redis.last_ttl, 1800)
+        loaded = store.get_or_create("u-redis-1")
+        self.assertEqual(loaded["active_intent"], "booking")
+        self.assertTrue(store.reset("u-redis-1"))
+        self.assertFalse(store.reset("u-redis-1"))
+
 
 if __name__ == "__main__":
     unittest.main()

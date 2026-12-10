@@ -375,7 +375,9 @@ Endpoint percakapan utama: Engine A → slot filling → Engine B (estimasi) →
 
 > ⚠️ **Temuan:** `/chat` mengembalikan `400` dengan `{detail: "<string>"}`, sedangkan validasi Pydantic mengembalikan `422` dengan `{detail: [<objek>]}`. **Dua bentuk berbeda untuk galat yang sama jenisnya.** 🔷 **Usulan:** bungkus dengan exception handler global yang memetakan keduanya ke `{ error: { code, message, detail } }` — bentuk yang sama dengan backend.
 
-### 4.4 `DELETE /chat/{session_id}` ✅
+### 4.4 `POST /chat/reset` ✅ & `DELETE /chat/{session_id}` ⚠️ *(Deprecated)*
+- `POST /chat/reset` dengan body `{ "session_id": "..." }` adalah endpoint utama untuk mereset memori sesi.
+- `DELETE /chat/{session_id}` dipertahankan untuk kompatibilitas mundur.
 
 Mereset memori slot satu sesi.
 
@@ -477,7 +479,9 @@ Direct Engine C — segmentasi RFM + K-Means (`k=6`). **Idempoten.**
 
 **Galat:** `503` bila model belum dimuat.
 
-### 4.7 🔷 `POST /rag/index` — **BELUM ADA, WAJIB DIBUAT**
+### 4.7–4.8 `POST /rag/index` & `POST /rag/answer` — **DEPRECATED / CONSOLIDATED (Opsi 2)**
+
+> ✅ **Keputusan Arsitektur (Opsi 2):** Layer 2 RAG (75 tarif resmi CSV + Gemini) telah dikonsolidasikan langsung ke dalam `POST /chat`. Pemanggilan `ragIndex()` dan `ragAnswer()` di `backend/src/services/aiClient.js` telah dihapus, sehingga tidak ada lagi celah `404`.
 
 > ⚠️ **Celah kontrak kritis.** `aiClient.ragIndex()` memanggil endpoint ini, tetapi `ai-service/main.py` **tidak mendefinisikannya**. Setiap pemanggilan `answerService()` di `chatService.js` akan gagal `404` → `aiClient` melempar `Error` dengan `aiStatus = 404` → `handleChat` menangkap dan jatuh ke alur lokal. Fitur RAG berbasis korpus **tidak pernah aktif**.
 

@@ -61,9 +61,24 @@ SEGMENT_RECOMMENDATIONS: dict[str, str] = {
 
 
 class SessionStore:
-    def __init__(self, ttl_seconds: int = SESSION_TTL_SECONDS):
+    def __init__(self, ttl_seconds: int = SESSION_TTL_SECONDS, redis_client: Any = None):
         self.ttl = ttl_seconds
         self._store: dict[str, dict[str, Any]] = {}
+        self._redis = redis_client
+        if self._redis is None:
+            redis_url = os.getenv("REDIS_URL", "").strip()
+            if redis_url:
+                try:
+                    import redis  # type: ignore
+                    self._redis = redis.Redis.from_url(redis_url, decode_responses=True)
+                    self._redis.ping()
+                    print("[STARTUP] SessionStore menggunakan Redis.")
+                except Exception as e:
+                    print(f"[WARN] Redis tidak tersedia ({e}), menggunakan in-memory SessionStore.")
+                    self._redis = None
+
+    def _rkey(self, session_id: str) -> str:
+        return f"chat:session:{session_id}"
 
     def _cleanup(self) -> None:
         now = time.time()
@@ -72,6 +87,21 @@ class SessionStore:
             del self._store[sid]
 
     def get_or_create(self, session_id: str) -> dict[str, Any]:
+        if self._redis is not None:
+            raw = self._redis.get(self._rkey(session_id))
+            if raw:
+                sess = json.loads(raw)
+                sess["updated_at"] = time.time()
+                return sess
+            sess = {
+                "active_intent": None,
+                "collected_slots": {},
+                "history": [],
+                "updated_at": time.time(),
+            }
+            self.save(session_id, sess)
+            return sess
+
         self._cleanup()
         if session_id not in self._store:
             self._store[session_id] = {
@@ -84,7 +114,16 @@ class SessionStore:
         sess["updated_at"] = time.time()
         return sess
 
+    def save(self, session_id: str, sess: dict[str, Any]) -> None:
+        sess["updated_at"] = time.time()
+        if self._redis is not None:
+            self._redis.setex(self._rkey(session_id), self.ttl, json.dumps(sess, ensure_ascii=False))
+        else:
+            self._store[session_id] = sess
+
     def reset(self, session_id: str) -> bool:
+        if self._redis is not None:
+            return bool(self._redis.delete(self._rkey(session_id)))
         return self._store.pop(session_id, None) is not None
 
 
@@ -536,6 +575,7 @@ def chat_endpoint(req: ChatRequest) -> dict[str, Any]:
     sess["history"].append({"role": "user", "content": user_text})
     sess["history"].append({"role": "assistant", "content": rag_res["reply"]})
     sess["history"] = sess["history"][-6:]
+    state["sessions"].save(req.session_id, sess)
 
     next_action_map = {
         "OPEN_BOOKING_FORM": "open_booking",
