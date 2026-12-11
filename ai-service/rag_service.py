@@ -317,8 +317,8 @@ class NaraPricelistRAG:
         elif intent == "tanya_status":
             if missing_slots:
                 system_instruction = base_rules + (
-                    "4. Pelanggan ingin mengecek status pesanan/teknisi tetapi belum menyebutkan nomor order/invoice.\n"
-                    "5. Minta dengan sopan nomor ordernya (contoh: ORD-202500123 atau SRV-2025-00588).\n"
+                    "4. Pelanggan ingin mengecek status pesanan/teknisi tetapi belum menyebutkan nomor booking/invoice.\n"
+                    "5. Minta dengan sopan nomor bookingnya (contoh: BK-20261014-0001 atau AC-WXYZ).\n"
                 )
                 prompt = (
                     f"RIWAYAT CHAT:\n{history_str}\n\n"
@@ -326,7 +326,7 @@ class NaraPricelistRAG:
                 )
                 fallback_reply = (
                     "Siap Kak, saya bantu cek progres pesanannya. "
-                    "Boleh infokan nomor order/invoice-nya dulu (contoh: ORD-202500123 atau SRV-2025-00588)?"
+                    "Boleh infokan nomor booking-nya dulu (contoh: BK-20261014-0001 atau AC-WXYZ)?"
                 )
             else:
                 order_id = collected_slots.get("ORDER_ID", "-")

@@ -36,6 +36,9 @@ module.exports = {
   })(),
   telegramBotToken: process.env.TELEGRAM_BOT_TOKEN || '',
   schedulerEnabled: process.env.SCHEDULER_ENABLED !== 'false',
+  // Engine C: 'auto' = kuantil sampai data riil cukup, lalu K-Means; paksa 'quantile' | 'kmeans'
+  segmentScorer: (process.env.SEGMENT_SCORER || 'auto').toLowerCase(),
+  segmentKmeansMinCustomers: Number(process.env.SEGMENT_KMEANS_MIN_CUSTOMERS || 150),
   demoPassword: (() => {
     const p = process.env.DEMO_PASSWORD;
     if (isProd) {

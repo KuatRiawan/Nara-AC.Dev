@@ -1,10 +1,16 @@
 openapi: 3.0.0
 info:
   title: Nara AC API
-  version: 1.0.0
-  description: API Documentation for Nara AC Services
+  version: 1.1.0
+  description: API Documentation for Nara AC Services (Backend Core + AI Proxy v3.0.0)
 servers:
   - url: /api/v1
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
 paths:
   /auth/login:
     post:
@@ -38,3 +44,123 @@ paths:
       responses:
         '200':
           description: OK
+  /ai/answer:
+    post:
+      summary: Chatbot multi-turn (Engine A + Slot-Filling + Engine B + RAG)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                text:
+                  type: string
+                message:
+                  type: string
+                conversationId:
+                  type: string
+      responses:
+        '200':
+          description: Chatbot reply with optional estimation, order_info, and ui_action
+  /ai/reset:
+    post:
+      summary: Reset chatbot session memory (Express + AI-Service)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                conversationId:
+                  type: string
+                session_id:
+                  type: string
+      responses:
+        '200':
+          description: Session reset confirmation
+  /ai/predict-intent:
+    post:
+      summary: Direct Engine A intent & NER classification
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                text:
+                  type: string
+      responses:
+        '200':
+          description: Intent classification result
+  /ai/estimate:
+    post:
+      summary: Direct Engine B cost & duration estimator (7 features)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [tipe_customer, tipe_ac, kapasitas_pk, usia_ac_tahun, keluhan_utama]
+              properties:
+                tipe_customer:
+                  type: string
+                  enum: [Bisnis/Kantor, Rumah Tangga]
+                tipe_ac:
+                  type: string
+                  enum: [Cassette, Split Inverter, Split Standard, Standing Floor]
+                kapasitas_pk:
+                  type: number
+                usia_ac_tahun:
+                  type: integer
+                keluhan_utama:
+                  type: string
+                penggantian_sparepart:
+                  type: integer
+                  enum: [0, 1]
+                freon_ditambahkan:
+                  type: integer
+                  enum: [0, 1]
+      responses:
+        '200':
+          description: Cost and duration estimation with string & numeric bounds
+  /ai/segment:
+    post:
+      summary: Direct Engine C RFM customer segmentation (Admin only)
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [recency_hari, frequency_total_order, monetary_total_kotor]
+              properties:
+                recency_hari:
+                  type: number
+                frequency_total_order:
+                  type: number
+                monetary_total_kotor:
+                  type: number
+                rata_rata_jeda_order_hari:
+                  type: number
+                  nullable: true
+      responses:
+        '200':
+          description: Customer segment & action recommendation
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden (Admin only)
+  /ai/status:
+    get:
+      summary: AI-Service health status proxy (Admin only)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: AI service availability status

@@ -18,4 +18,21 @@ else
         -subj "/CN=narateknindotama.duckdns.org" >/dev/null 2>&1 || true
 fi
 
+# Render konfigurasi nginx: FORCE_HTTPS=false (dev lokal) menyajikan situs via HTTP
+# tanpa redirect; default true = perilaku production (redirect 301 ke HTTPS).
+if [ "${FORCE_HTTPS:-true}" = "false" ]; then
+    echo "[nginx] FORCE_HTTPS=false -> situs disajikan langsung di port 80 (mode dev lokal)"
+    HTTP80_MODE=$(printf '    root /usr/share/nginx/html;
+    index index.html;
+    location / { try_files $uri $uri/ /index.html; }
+    location ~* \.(?:css|js|woff2?|ttf|eot|svg|png|jpe?g|webp|gif|ico)$ { expires 30d; }
+    location /api/ { proxy_pass http://backend:4000; proxy_set_header Host $host; proxy_set_header X-Forwarded-Proto $scheme; client_max_body_size 10M; }
+    location /ai/ { proxy_pass http://ai-service:8000/; proxy_set_header Host $host; }')
+else
+    HTTP80_MODE=$(printf '    # Redirect all other HTTP traffic to HTTPS
+    location / { return 301 https://$host$request_uri; }')
+fi
+HTTP80_MODE="$HTTP80_MODE" envsubst '${HTTP80_MODE}' \
+    < /etc/nginx/templates-src/default.conf.template > /etc/nginx/conf.d/default.conf
+
 exec nginx -g "daemon off;"

@@ -7,6 +7,54 @@ import {
   Tag, Clock, ChevronRight, Sparkles, Info
 } from 'lucide-react';
 import { cn } from '../lib/utils';
+import { buildWhatsAppUrl } from '../hooks/useBusinessProfile';
+
+// ===== Helper: ubah slot chatbot -> URL form booking (prefill agar user tidak mengisi 2x) =====
+const tierFromLayanan = (layanan) => {
+  const s = (Array.isArray(layanan) ? layanan.join(' ') : String(layanan || '')).toLowerCase();
+  if (s.includes('semi')) return 'semioh';
+  if (s.includes('overhaul')) return 'overhaul';
+  if (s.includes('foam') || s.includes('sabun')) return 'foam';
+  if (s.includes('bongkar')) return 'bongkar';
+  if (s.includes('pasang')) return 'pasang';
+  if (s.includes('cuci') || s.includes('servis')) return 'biasa';
+  if (s.includes('cek') || s.includes('diagnosa') || s.includes('rusak') || s.includes('error') || s.includes('keluhan')) return 'diagnosa';
+  return null;
+};
+
+const kapasitasFromPk = (pk) => {
+  const raw = Array.isArray(pk) ? pk[0] : pk;
+  const n = parseFloat(String(raw ?? '').replace(',', '.'));
+  if (!Number.isFinite(n) || n <= 0) return null;
+  return n > 1.25 ? '1.5-2' : '0.5-1';
+};
+
+const lokasiFromSlot = (lokasi) => {
+  const s = String(lokasi || '').toLowerCase();
+  if (s.includes('apart') || s.includes('kos')) return 'apartemen';
+  if (s.includes('kantor') || s.includes('perusahaan') || s.includes('bisnis')) return 'kantor';
+  if (s.includes('rumah')) return 'rumah';
+  return null;
+};
+
+const buildBookingUrl = (slots = {}) => {
+  const params = new URLSearchParams();
+  const tier = tierFromLayanan(slots.LAYANAN);
+  if (tier) {
+    if (tier === 'pasang' || tier === 'bongkar') params.set('kategori', 'pasang_bongkar');
+    else if (tier === 'diagnosa') params.set('kategori', 'diagnosa');
+    else params.set('kategori', 'cuci');
+    params.set('tier', tier);
+  }
+  const kapasitas = kapasitasFromPk(slots.PK);
+  if (kapasitas) params.set('kapasitas', kapasitas);
+  const lokasi = lokasiFromSlot(slots.LOKASI);
+  if (lokasi) params.set('lokasi', lokasi);
+  const units = parseInt(Array.isArray(slots.JUMLAH_UNIT) ? slots.JUMLAH_UNIT[0] : (slots.JUMLAH_UNIT || slots.UNIT || ''), 10);
+  if (Number.isFinite(units) && units > 0) params.set('units', String(units));
+  const qs = params.toString();
+  return `/booking${qs ? `?${qs}` : ''}`;
+};
 
 // Helper pemformat teks markdown ringan & responsif
 function FormattedMessage({ text }) {
@@ -146,7 +194,7 @@ export default function ChatbotWidget({
       }
     ]);
     try {
-      await api.delete(`/chat/${conversationId}`).catch(() => {});
+      await api.post('/ai/reset', { conversationId }).catch(() => {});
     } catch {}
   };
 
@@ -191,12 +239,56 @@ export default function ChatbotWidget({
           text: rawAction.text || rawAction.label || 'Buka Layanan',
           link: rawAction.link || rawAction.path || '/booking',
         };
+        // Aksi booking: lengkapi URL dengan prefill slot yang sudah dijawab di chat
+        // agar user tidak perlu mengisi ukuran AC / lokasi dua kali di form.
+        if ((rawAction.type === 'open_booking' || action.link === '/booking') && (data?.prefill_data || collectedSlots)) {
+          const pref = data?.prefill_data || {};
+          action = {
+            text: 'Isi Form Booking Sekarang',
+            link: buildBookingUrl({
+              LAYANAN: pref.layanan_raw || collectedSlots?.LAYANAN,
+              PK: pref.kapasitas_pk ?? collectedSlots?.PK,
+              LOKASI: pref.lokasi_raw || collectedSlots?.LOKASI,
+              UNIT: pref.jumlah_unit || collectedSlots?.JUMLAH_UNIT,
+            }),
+          };
+        } else if (rawAction.type === 'open_status' || action.link === '/status') {
+          // Lacak pesanan: langsung ke halaman status kode terkait, bukan daftar umum
+          const kode = data?.order_info?.order_id || collectedSlots?.ORDER_ID || '';
+          if (kode) {
+            action = {
+              text: 'Lihat Detail Status Pengerjaan',
+              link: `/status/${encodeURIComponent(String(kode).toUpperCase())}`,
+            };
+          }
+        }
       } else if (data?.next_action === 'open_booking') {
-        action = { text: 'Pesan Servis Sekarang', link: '/booking' };
+        const pref = data?.prefill_data || {};
+        action = {
+          text: 'Isi Form Booking Sekarang',
+          link: buildBookingUrl({
+            LAYANAN: pref.layanan_raw || collectedSlots?.LAYANAN,
+            PK: pref.kapasitas_pk ?? collectedSlots?.PK,
+            LOKASI: pref.lokasi_raw || collectedSlots?.LOKASI,
+            UNIT: pref.jumlah_unit || collectedSlots?.JUMLAH_UNIT,
+          }),
+        };
       } else if (data?.next_action === 'open_status') {
-        action = { text: 'Cek Status Pengerjaan', link: '/status' };
+        const kode = data?.order_info?.order_id || collectedSlots?.ORDER_ID || '';
+        action = kode
+          ? { text: 'Lihat Detail Status Pengerjaan', link: `/status/${encodeURIComponent(String(kode).toUpperCase())}` }
+          : { text: 'Cek Status Pengerjaan', link: '/status' };
       } else if (data?.next_action === 'open_complaint') {
         action = { text: 'Ajukan Klaim Garansi', link: '/claims' };
+      }
+
+      // Alur booking: walau slot belum lengkap, selalu sediakan tombol form yang ter-prefill
+      // agar user tidak perlu mengisi dua kali (ukuran AC & lokasi sudah diketahui asisten).
+      if (!action && data?.intent === 'booking') {
+        action = {
+          text: 'Lanjut Isi Form Booking',
+          link: buildBookingUrl({ ...activeSlots, ...(collectedSlots || {}) }),
+        };
       }
 
       const botMessage = { 
@@ -226,7 +318,6 @@ export default function ChatbotWidget({
     { label: '💰 Cek Tarif Cuci 1 PK', query: 'Berapa biaya cuci AC 1 PK di rumah?' },
     { label: '🛠️ Estimasi & Booking', query: 'Mau booking cuci biasa dan tambah freon R32' },
     { label: '🚚 Lacak Pesanan', query: 'Bagaimana cara mengecek status pengerjaan teknisi?' },
-    { label: '🛡️ Ketentuan Garansi', query: 'Apakah pengerjaan servis AC ada garansi resminya?' },
   ];
 
   const quickFeatures = [
@@ -245,7 +336,7 @@ export default function ChatbotWidget({
     {
       icon: Truck,
       title: 'Lacak Progres Teknisi',
-      desc: 'Ketik nomor order (contoh: SRV-2025-00588 / INV)',
+      desc: 'Ketik nomor booking (contoh: BK-20261014-0001 / AC-WXYZ)',
       query: 'Saya mau cek status teknisi untuk pesanan saya',
     },
     {
@@ -307,9 +398,6 @@ export default function ChatbotWidget({
                   <h3 id="chatbot-heading" className="font-semibold text-sm sm:text-base leading-tight text-white truncate">
                     Asisten Cerdas NARA AC
                   </h3>
-                  <span className="hidden sm:inline-flex items-center gap-1 text-[10px] font-bold tracking-wider uppercase px-1.5 py-0.5 rounded bg-blue-500/20 text-sky-300 border border-blue-400/30">
-                    <Sparkles className="w-2.5 h-2.5" /> IndoBERT + RAG
-                  </span>
                 </div>
                 <p className="text-xs text-sky-200/90 flex items-center gap-1.5 mt-0.5">
                   <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
@@ -426,6 +514,20 @@ export default function ChatbotWidget({
                                   Asumsi awal: {m.estimation.assumed_defaults.join(', ')}
                                 </p>
                               )}
+                              <p className="text-[11px] text-amber-800 bg-amber-50 border border-amber-200/80 rounded-lg px-2.5 py-1.5 mt-2.5 flex items-start gap-1.5">
+                                <Info className="w-3 h-3 shrink-0 mt-0.5 text-amber-600" />
+                                <span>
+                                  Ini masih estimasi. Untuk lebih jelasnya hubungi{' '}
+                                  <a
+                                    href={buildWhatsAppUrl('6281385293137', 'Halo Admin NARA AC, saya ingin konfirmasi estimasi biaya dari chatbot.')}
+                                    target="_blank"
+                                    rel="noreferrer"
+                                    className="font-bold underline underline-offset-2"
+                                  >
+                                    admin
+                                  </a>.
+                                </span>
+                              </p>
                             </div>
                           )}
 

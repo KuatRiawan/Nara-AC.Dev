@@ -304,27 +304,12 @@ async function predictIntent(text) {
   }
 }
 
-let indexedHash = null;
-async function ensureIndexed(corpus) {
-  if (indexedHash === corpus.hash) return;
-  await ai.ragIndex(corpus.docs, corpus.hash);
-  indexedHash = corpus.hash;
+function resetIndexCache() {
+  // Opsi 2: RAG dikonsolidasikan ke POST /chat; dipertahankan sebagai no-op demi kompatibilitas ekspor.
 }
-function resetIndexCache() { indexedHash = null; }
 
-async function answerService(message) {
-  const corpus = await buildCorpus();
-  await ensureIndexed(corpus);
-  try {
-    return await ai.ragAnswer(message, corpus.hash);
-  } catch (e) {
-    if (e.aiStatus === 409) { // indeks AI service kedaluwarsa / restart
-      indexedHash = null;
-      await ensureIndexed(corpus);
-      return ai.ragAnswer(message, corpus.hash);
-    }
-    throw e;
-  }
+async function answerService() {
+  throw E.unavailable('Endpoint /rag/answer dikonsolidasikan ke POST /chat.', { reason: 'consolidated' });
 }
 
 function unavailableWithFallback(e) {
@@ -338,6 +323,39 @@ function unavailableWithFallback(e) {
   });
 }
 
+async function resetSession(sessionId) {
+  const sid = String(sessionId || 'default-session');
+  conversationStates.delete(sid);
+  try {
+    return await ai.resetSession(sid);
+  } catch (err) {
+    console.warn('[chatService] ai-service /chat/reset gagal:', err.message);
+    return { session_id: sid, reset: true, had_previous_session: false };
+  }
+}
+
+async function lookupOrderContext(message) {
+  const m = BOOKING_CODE_RE.exec(message);
+  if (!m) return undefined;
+  const code = m[0].toUpperCase();
+  try {
+    const s = await publicStatusByCode(code);
+    return {
+      found: true,
+      order_id: s.kode_booking,
+      tanggal: s.jadwal_mulai ? String(s.jadwal_mulai).slice(0, 10) : null,
+      status_pekerjaan: s.status,
+      jenis_layanan: s.layanan || s.nama_layanan || null,
+      status_pembayaran: s.status_pembayaran || null,
+    };
+  } catch (e) {
+    if (e && e.status === 404) {
+      return { found: false, order_id: code };
+    }
+    return undefined;
+  }
+}
+
 async function handleChat(message, userId = null, userRole = null) {
   const t0 = Date.now();
   
@@ -349,7 +367,9 @@ async function handleChat(message, userId = null, userRole = null) {
 
   // Prioritaskan respons cerdas dari AI Service (Engine A + RAG Gemini + CSV Pricelist)
   try {
-    const aiRes = await ai.chat(message, userId || 'default-session');
+    const orderContext = await lookupOrderContext(message);
+    const chatOpts = orderContext ? { orderContext } : undefined;
+    const aiRes = await ai.chat(message, userId || 'default-session', chatOpts);
     if (aiRes && aiRes.status === 'success' && aiRes.reply) {
       const actions = [];
       if (aiRes.next_action === 'open_booking') {
@@ -363,7 +383,7 @@ async function handleChat(message, userId = null, userRole = null) {
       const doneDirect = async (payload, rute) => {
         await logInference({
           text: message, intent: aiRes.intent, confidence: aiRes.confidence, endpoint: '/ai/answer', rute,
-          fallback: false, latency: Date.now() - t0, modelVersion: '2.0.0',
+          fallback: false, latency: Date.now() - t0, modelVersion: aiRes.model_version || '3.0.0',
         });
         if (state && payload.jawaban) {
           state.history.push({ role: 'bot', text: payload.jawaban, timestamp: Date.now() });
@@ -1541,6 +1561,7 @@ module.exports = {
   predictIntent, 
   buildCorpus, 
   resetIndexCache, 
+  resetSession,
   FALLBACK_HELP,
   getConversationState,
   clearConversationState,

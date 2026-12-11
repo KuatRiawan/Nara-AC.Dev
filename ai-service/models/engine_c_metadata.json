@@ -1,5 +1,6 @@
 {
   "model_name": "K-Means (RFM Customer Segmentation)",
+  "model_file": "customer_segmentation_model_final.pkl",
   "notebook_version": "engine_C_final v1",
   "k": 6,
   "features": [
@@ -86,6 +87,13 @@
       "6": 0.413
     },
     "silhouette_best": 0.413,
+    "davies_bouldin_scores": {
+      "3": 1.0433,
+      "4": 0.8764,
+      "5": 0.7162,
+      "6": 0.7434
+    },
+    "davies_bouldin_best": 0.7434,
     "ari_vs_rule_based_rfm": 0.3092,
     "note": "unsupervised - tidak ada klaim akurasi; validasi via konsistensi struktur"
   },
@@ -95,5 +103,5 @@
   },
   "sklearn_version": "1.9.1",
   "model_md5": "83725fa9144b111ecfbe38079f1810b3",
-  "exported_at": "2026-11-23 10:45:16"
+  "exported_at": "2026-12-02 11:00:07"
 }

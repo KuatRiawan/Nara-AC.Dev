@@ -35,16 +35,44 @@ async function call(path, { method = 'POST', body, timeoutMs = config.aiTimeoutM
     if (res.status >= 500) throw E.unavailable('Layanan AI mengalami gangguan.', { reason: `http_${res.status}` });
     throw err;
   }
+  if (data === null) {
+    throw E.unavailable('Respons layanan AI tidak valid.', { reason: 'invalid_response' });
+  }
   return data;
 }
 
 const predictIntent = (text) => call('/predict-intent', { body: { text } });
-const chat = (message, sessionId = 'default-session') => call('/chat', { body: { message, session_id: String(sessionId || 'default-session') }, timeoutMs: 25000 });
+
+const chat = (message, sessionId = 'default-session', options = {}) => {
+  const body = {
+    message,
+    session_id: String(sessionId || 'default-session'),
+  };
+  if (options.orderContext !== undefined) body.order_context = options.orderContext;
+  if (options.resetSession !== undefined) body.reset_session = Boolean(options.resetSession);
+  return call('/chat', { body, timeoutMs: 25000 });
+};
+
+const resetSession = (sessionId) =>
+  call('/chat/reset', { body: { session_id: String(sessionId || 'default-session') }, timeoutMs: 5000 });
+
 const estimate = (payload) => call('/estimate', { body: payload, timeoutMs: 10000 });
+
+const segment = (payload) => call('/segment', { body: payload, timeoutMs: 10000 });
+
 const predictCost = (data) => call('/predict-cost', { body: data });
+
 const predictMaintenance = (data) => call('/predict-maintenance', { body: data });
-const ragIndex = (documents, corpusHash) => call('/rag/index', { body: { documents, corpus_hash: corpusHash }, timeoutMs: 60000 });
-const ragAnswer = (question, corpusHash) => call('/rag/answer', { body: { question, corpus_hash: corpusHash }, timeoutMs: Math.max(config.aiTimeoutMs, 20000) });
+
 const health = () => call('/health', { method: 'GET', timeoutMs: 2500 });
 
-module.exports = { predictIntent, chat, estimate, predictCost, predictMaintenance, ragIndex, ragAnswer, health };
+module.exports = {
+  predictIntent,
+  chat,
+  resetSession,
+  estimate,
+  segment,
+  predictCost,
+  predictMaintenance,
+  health,
+};

@@ -37,6 +37,12 @@ services:
       NODE_ENV: production
       AI_API_KEY: ${AI_API_KEY:-nara_internal_ai_key_2026}
       AI_CONFIDENCE_THRESHOLD: ${AI_CONFIDENCE_THRESHOLD:-0.55}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-flash-lite-latest}
+      REDIS_URL: redis://redis:6379/0
+    depends_on:
+      redis:
+        condition: service_healthy
     healthcheck:
       test: ["CMD", "curl", "-f", "http://127.0.0.1:8000/health"]
       interval: 10s
@@ -72,6 +78,8 @@ services:
       AI_API_KEY: ${AI_API_KEY:-nara_internal_ai_key_2026}
       AI_CONFIDENCE_THRESHOLD: ${AI_CONFIDENCE_THRESHOLD:-0.55}
       AI_TIMEOUT_MS: ${AI_TIMEOUT_MS:-6000}
+      SEGMENT_SCORER: ${SEGMENT_SCORER:-auto}
+      SEGMENT_KMEANS_MIN_CUSTOMERS: ${SEGMENT_KMEANS_MIN_CUSTOMERS:-150}
       DEMO_PASSWORD: ${DEMO_PASSWORD:-Admin123NaraSecure!}
       CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost,http://localhost:80,http://127.0.0.1}
       SCHEDULER_ENABLED: ${SCHEDULER_ENABLED:-true}
@@ -101,6 +109,8 @@ services:
       dockerfile: Dockerfile
     container_name: nara-frontend
     restart: always
+    environment:
+      FORCE_HTTPS: ${FORCE_HTTPS:-true}
     ports:
       - "${PORT_HTTP:-80}:80"
       - "${PORT_HTTPS:-443}:443"
@@ -132,6 +142,22 @@ services:
       timeout: 5s
       retries: 3
       start_period: 15s
+    networks:
+      - nara-network
+
+  # -----------------------------------------------------------------------
+  # 6. Redis — penyimpanan sesi chat multi-turn ai-service (tahan restart)
+  # -----------------------------------------------------------------------
+  redis:
+    image: redis:7-alpine
+    container_name: nara-redis
+    restart: always
+    command: ["redis-server", "--save", "", "--appendonly", "no"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
     networks:
       - nara-network
 
