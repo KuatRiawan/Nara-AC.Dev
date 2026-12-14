@@ -12,8 +12,10 @@ from __future__ import annotations
 import hmac
 import json
 import os
+import re
 import time
 from contextlib import asynccontextmanager
+from datetime import datetime, timedelta
 from pathlib import Path
 from typing import Any, Literal
 
@@ -23,16 +25,18 @@ import pandas as pd
 import sklearn
 from dotenv import load_dotenv
 from fastapi import Depends, FastAPI, HTTPException, Request
+from fastapi.encoders import jsonable_encoder
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from fastapi.security import APIKeyHeader
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 
-# Wajib diimpor agar joblib dapat deserialisasi custom transformer Engine B & C
+# Wajib diimpor agar joblib dapat deserialisasi custom transformer Engine A, B, & C
+import engine_a_utils  # noqa: F401
 import engine_b_utils  # noqa: F401
 import engine_c_utils  # noqa: F401
-from indobert_service import IndoBERTService
+from indobert_service import IndoBERTService, evaluate_guardrail, has_hvac_domain_signal
 from rag_service import NaraPricelistRAG
 from slot_mapper import (
     build_engine_b_payload,
@@ -142,6 +146,15 @@ state: dict[str, Any] = {
 }
 
 
+def _resolve_artifact(directory: Path, *candidates: str) -> Path | None:
+    """Kembalikan path artefak pertama yang ada dari daftar kandidat (urut prioritas)."""
+    for name in candidates:
+        p = directory / name
+        if p.exists():
+            return p
+    return None
+
+
 def _load_models() -> None:
     mode = os.getenv("ENGINE_A_MODE", "indobert").strip().lower()
 
@@ -153,14 +166,19 @@ def _load_models() -> None:
         except Exception as e:
             print(f"[WARN] Gagal memuat IndoBERT ONNX ({e}), beralih ke SVM fallback...")
 
-    # 2. Engine A Baseline/Fallback: SVM v4
+    # 2. Engine A Baseline/Fallback: SVM v4 (OPSIONAL — service tetap sehat tanpa nlp_intent_model.pkl)
     svm_path = MODELS_DIR / "nlp_intent_model.pkl"
     svm_meta_path = MODELS_DIR / "engine_a_metadata.json"
     if svm_path.exists() and svm_meta_path.exists():
-        state["engine_a_svm"] = joblib.load(svm_path)
-        state["engine_a_svm_meta"] = json.loads(svm_meta_path.read_text(encoding="utf-8"))
-        if state["engine_a_active"] == "none":
-            state["engine_a_active"] = "svm_fallback"
+        try:
+            state["engine_a_svm"] = joblib.load(svm_path)
+            state["engine_a_svm_meta"] = json.loads(svm_meta_path.read_text(encoding="utf-8"))
+            if state["engine_a_active"] == "none":
+                state["engine_a_active"] = "svm_fallback"
+        except Exception as e:
+            print(f"[WARN] Gagal memuat SVM fallback opsional ({e}); dilanjutkan tanpa SVM.")
+    else:
+        print("[INFO] SVM fallback (nlp_intent_model.pkl) tidak tersedia — opsional, dilewati.")
 
     # 3. Engine B: Random Forest / Gradient Boosting Multi-Output Estimator
     eb_path = MODELS_DIR / "tabular_estimator_model_final.pkl"
@@ -169,12 +187,13 @@ def _load_models() -> None:
         state["engine_b"] = joblib.load(eb_path)
         state["engine_b_meta"] = json.loads(eb_meta_path.read_text(encoding="utf-8"))
 
-    # 4. Engine C: K-Means RFM Customer Segmentation
-    ec_path = MODELS_DIR / "customer_segmentation_model_final.pkl"
+    # 4. Engine C: K-Means RFM Customer Segmentation (prioritas *_final.pkl, fallback nama lama)
+    ec_path = _resolve_artifact(MODELS_DIR, "customer_segmentation_model_final.pkl", "customer_segmentation_model.pkl")
     ec_meta_path = MODELS_DIR / "engine_c_metadata.json"
-    if ec_path.exists() and ec_meta_path.exists():
+    if ec_path is not None and ec_meta_path.exists():
         state["engine_c"] = joblib.load(ec_path)
         state["engine_c_meta"] = json.loads(ec_meta_path.read_text(encoding="utf-8"))
+        print(f"[STARTUP] Engine C dimuat dari {ec_path.name}")
 
     # 5. Layer 2 GenAI RAG
     pricelist_path = DATA_DIR / "PRICELIST_INTERNAL_NARA_AC_SPLITWALL_CLEAN.csv"
@@ -198,9 +217,9 @@ def _load_models() -> None:
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    app_env = os.getenv("APP_ENV", "development").strip().lower()
-    if app_env == "production" and not os.getenv("AI_API_KEY", "").strip():
-        raise RuntimeError("AI_API_KEY wajib diisi saat APP_ENV=production.")
+    app_env = (os.getenv("APP_ENV") or os.getenv("NODE_ENV", "development")).strip().lower()
+    if app_env in {"production", "prod"} and not os.getenv("AI_API_KEY", "").strip():
+        raise RuntimeError("AI_API_KEY wajib diisi saat APP_ENV/NODE_ENV=production.")
     _load_models()
     yield
 
@@ -265,7 +284,8 @@ async def http_exception_handler(_request: Request, exc: HTTPException) -> JSONR
 
 @app.exception_handler(RequestValidationError)
 async def validation_exception_handler(_request: Request, exc: RequestValidationError) -> JSONResponse:
-    errors = exc.errors()
+    # ctx dapat memuat objek ValueError (validator kustom) -> pastikan JSON-serializable
+    errors = jsonable_encoder(exc.errors(), custom_encoder={Exception: str})
     return JSONResponse(
         status_code=422,
         content={
@@ -312,6 +332,9 @@ class EstimateRequest(BaseModel):
     ]
     penggantian_sparepart: Literal[0, 1] = 0
     freon_ditambahkan: Literal[0, 1] = 0
+    # Opsional (aditif, backward-compatible): konteks tarif untuk Hybrid Pricelist Guard
+    lokasi_tempat: Literal["RUMAH", "APARTEMEN", "KANTOR/PERUSAHAAN"] | None = None
+    jenis_cuci: Literal["CUCI BIASA", "CUCI FOAM/SABUN", "CUCI SEMI OVER HOUL", "CUCI OVERHOUL"] | None = None
 
 
 class SegmentRequest(BaseModel):
@@ -326,7 +349,13 @@ def run_engine_a(message: str) -> dict[str, Any]:
         res = state["engine_a_indobert"].predict(message)
 
         # Hybrid Ensemble Tie-Breaker: jika IndoBERT fallback/ragu, validasi ulang dengan SVM v4
-        if res["fallback"] and state["engine_a_svm"] is not None:
+        # (hasil yang ditolak guardrail injection/non-HVAC atau tanpa sinyal domain HVAC tidak boleh di-rescue)
+        if (
+            res["fallback"]
+            and state["engine_a_svm"] is not None
+            and not res.get("guardrail")
+            and has_hvac_domain_signal(message, res.get("entities"))
+        ):
             svm_model = state["engine_a_svm"]
             svm_probs = svm_model.predict_proba([message])[0]
             best_idx = int(np.argmax(svm_probs))
@@ -341,6 +370,17 @@ def run_engine_a(message: str) -> dict[str, Any]:
         return res
 
     if state["engine_a_svm"] is not None and state["engine_a_svm_meta"] is not None:
+        guardrail = evaluate_guardrail(message)
+        if guardrail:
+            return {
+                "intent": "lainnya",
+                "confidence": 1.0,
+                "entities": {},
+                "fallback": True,
+                "latency_ms": 0.0,
+                "engine": "svm_fallback",
+                "guardrail": guardrail,
+            }
         model = state["engine_a_svm"]
         meta = state["engine_a_svm_meta"]
         probs = model.predict_proba([message])[0]
@@ -348,6 +388,8 @@ def run_engine_a(message: str) -> dict[str, Any]:
         intent = str(model.classes_[best_idx])
         conf = float(probs[best_idx])
         threshold = float(meta.get("confidence_threshold", 0.55))
+        if intent in DOMAIN_INTENTS and not has_hvac_domain_signal(message, {}):
+            intent = "lainnya"
         return {
             "intent": intent,
             "confidence": round(conf, 4),
@@ -360,7 +402,115 @@ def run_engine_a(message: str) -> dict[str, Any]:
     raise HTTPException(status_code=503, detail="Engine A tidak tersedia.")
 
 
-def run_engine_b(features: dict[str, Any]) -> dict[str, Any]:
+# Grid PK untuk jaminan monotonic (PK lebih besar tidak boleh lebih murah dari PK lebih kecil)
+PK_MONOTONIC_GRID = (0.5, 1.0, 1.5, 2.0, 2.5, 3.0, 4.0, 5.0, 7.5, 10.0)
+SPLITWALL_ONLY_TYPES = ("Split Standard", "Split Inverter")
+
+
+def _pk_bucket(pk: float) -> str | None:
+    """Bucket PK pricelist CSV (hanya Splitwall 0,5-2 PK)."""
+    if pk <= 1.0:
+        return "0,5PK-1PK"
+    if pk <= 2.0:
+        return "1,5PK-2PK"
+    return None
+
+
+def _csv_price(jenis: str, bucket: str | None, tempat: str) -> int | None:
+    """Harga baris pricelist CSV (tier tempat spesifik, fallback 'SEMUA LOKASI'). None jika tidak ada."""
+    rag = state.get("rag")
+    if rag is None or bucket is None:
+        return None
+    df = rag.df
+    base = df[(df["JENIS"] == jenis) & (df["UKURAN AC"] == bucket)]
+    for tp in (tempat, "SEMUA LOKASI"):
+        rows = base[base["TEMPAT"] == tp]
+        if not rows.empty:
+            return int(rows.iloc[0]["HARGA"])
+    return None
+
+
+def _tempat_from_features(features: dict[str, Any]) -> str:
+    return "KANTOR/PERUSAHAAN" if features.get("tipe_customer") == "Bisnis/Kantor" else "RUMAH"
+
+
+def _predict_monotonic(model: Any, feature_names: list[str], features: dict[str, Any]) -> tuple[float, float, float]:
+    """
+    Prediksi RF dengan jaminan PK non-decreasing: running-max atas grid PK lebih kecil
+    (fitur lain identik). Return (biaya, durasi, biaya_mentah_pk_diminta).
+    """
+    pk = float(features["kapasitas_pk"])
+    smaller = [g for g in PK_MONOTONIC_GRID if g < pk - 1e-9]
+    rows = [{**features, "kapasitas_pk": g} for g in smaller] + [features]
+    preds = model.predict(pd.DataFrame(rows)[feature_names])
+    return (
+        float(np.max(preds[:, 0])),
+        float(np.max(preds[:, 1])),
+        float(preds[-1, 0]),
+    )
+
+
+def apply_pricelist_guard(
+    model: Any,
+    feature_names: list[str],
+    features: dict[str, Any],
+    pricing_context: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    """
+    Hybrid Pricelist Floor & Monotonic Post-Processing Guard (AI-BUG-03) — tanpa retrain Engine B:
+    1. PK monotonic (running-max atas grid PK lebih kecil).
+    2. Floor harga cuci dari pricelist CSV (varian & tier tempat; Overhaul/Apartemen dihormati).
+    3. Freon aditif: biaya(freon=1) >= biaya(freon=0) + harga freon dasar CSV.
+    Floor CSV hanya untuk Splitwall <= 2 PK; di luar itu hanya monotonic.
+    """
+    ctx = pricing_context or {}
+    tempat = ctx.get("tempat") or _tempat_from_features(features)
+    pk = float(features["kapasitas_pk"])
+    splitwall_in_range = features["tipe_ac"] in SPLITWALL_ONLY_TYPES and pk <= 2.0
+    bucket = _pk_bucket(pk) if splitwall_in_range else None
+    adjustments: list[str] = []
+
+    base_features = {**features, "freon_ditambahkan": 0}
+    biaya0, durasi0, raw0 = _predict_monotonic(model, feature_names, base_features)
+    raw_requested = raw0
+    if biaya0 > raw0 + 0.5:
+        adjustments.append("pk_monotonic")
+
+    jenis_cuci = ctx.get("jenis_cuci")
+    if jenis_cuci is None and features["keluhan_utama"] == "Cuci Rutin / Berdebu":
+        jenis_cuci = "CUCI BIASA"
+    if bucket is not None and jenis_cuci:
+        floor = _csv_price(jenis_cuci, bucket, tempat)
+        if floor is not None and biaya0 < floor:
+            adjustments.append(f"pricelist_floor:{jenis_cuci}@{tempat}/{bucket}={floor}")
+            biaya0 = float(floor)
+
+    biaya, durasi = biaya0, durasi0
+    if int(features["freon_ditambahkan"]) == 1:
+        biaya1, durasi1, raw1 = _predict_monotonic(model, feature_names, features)
+        raw_requested = raw1
+        freon_bucket = _pk_bucket(min(pk, 2.0))
+        refill = bool(ctx.get("freon_isi_ulang"))
+        freon_name = (
+            f"ISI ULANG FREON {ctx.get('freon_jenis', 'R32')}/150PSI"
+            if refill
+            else f"TAMBAH FREON {ctx.get('freon_jenis', 'R32')}/10PSI"
+        )
+        freon_cost = _csv_price(freon_name, freon_bucket, "SEMUA LOKASI") or 0
+        biaya = max(biaya1, biaya0 + freon_cost)
+        durasi = max(durasi1, durasi0)
+        if biaya > biaya1 + 0.5:
+            adjustments.append(f"freon_additive:+{freon_cost}")
+
+    return {
+        "biaya": biaya,
+        "durasi": durasi,
+        "raw_model_biaya": int(round(raw_requested)),
+        "adjustments": adjustments,
+    }
+
+
+def run_engine_b(features: dict[str, Any], pricing_context: dict[str, Any] | None = None) -> dict[str, Any]:
     model = state["engine_b"]
     meta = state["engine_b_meta"]
     if model is None or meta is None:
@@ -369,8 +519,10 @@ def run_engine_b(features: dict[str, Any]) -> dict[str, Any]:
     mae_biaya = float(meta["metrics_test"]["total_biaya"]["MAE (Test)"])
     mae_durasi = float(meta["metrics_test"]["durasi_menit"]["MAE (Test)"])
 
-    df_in = pd.DataFrame([features])[meta["features"]]
-    pred = model.predict(df_in)[0]
+    feature_names = list(meta["features"])
+    clean_features = {k: features[k] for k in feature_names}
+    guarded = apply_pricelist_guard(model, feature_names, clean_features, pricing_context)
+    pred = (guarded["biaya"], guarded["durasi"])
 
     est_biaya = max(0, int(round(pred[0] / 1000.0) * 1000))
     est_durasi = max(15, int(round(pred[1])))
@@ -389,6 +541,11 @@ def run_engine_b(features: dict[str, Any]) -> dict[str, Any]:
         "rentang_durasi_menit": f"{durasi_min} - {durasi_max} menit",
         "durasi_menit_min": durasi_min,
         "durasi_menit_max": durasi_max,
+        "pricing_guard": {
+            "applied": bool(guarded["adjustments"]),
+            "raw_model_biaya": guarded["raw_model_biaya"],
+            "adjustments": guarded["adjustments"],
+        },
     }
 
 
@@ -419,7 +576,12 @@ def lookup_order_local(order_id: str | None) -> dict[str, Any]:
 
 @app.get("/health")
 def health_check() -> Any:
-    is_ready = state["engine_a_active"] != "none" and state["engine_b"] is not None
+    # Readiness: Engine A (apa pun yang aktif), B, dan C wajib siap. SVM fallback bersifat OPSIONAL.
+    is_ready = (
+        state["engine_a_active"] != "none"
+        and state["engine_b"] is not None
+        and state["engine_c"] is not None
+    )
     payload = {
         "status": "ok" if is_ready else "degraded",
         "version": "3.0.0",
@@ -493,7 +655,11 @@ def chat_endpoint(req: ChatRequest) -> dict[str, Any]:
     )
 
     is_short_followup = len(user_text.split()) <= 6
-    if (
+    if nlp.get("guardrail"):
+        # Prompt injection / topik non-HVAC: jangan merge entitas, jangan carry-over, tanpa ui_action
+        active_intent = "lainnya"
+        collected_slots = prev_slots
+    elif (
         prev_intent in DOMAIN_INTENTS
         and prev_missing
         and filled_new_slot
@@ -529,7 +695,7 @@ def chat_endpoint(req: ChatRequest) -> dict[str, Any]:
 
     if active_intent == "booking" and not missing_slots:
         mapped = build_engine_b_payload(collected_slots)
-        est = run_engine_b(mapped["features"])
+        est = run_engine_b(mapped["features"], mapped.get("pricing_context"))
         estimation_result = {
             **est,
             "engine_b_features": mapped["features"],
@@ -610,7 +776,14 @@ def chat_endpoint(req: ChatRequest) -> dict[str, Any]:
 @app.post("/estimate", dependencies=[Depends(verify_api_key)])
 def estimate_endpoint(req: EstimateRequest) -> dict[str, Any]:
     """Direct Engine B: Prediksi estimasi biaya (Rp) dan durasi kerja (Menit)."""
-    return {"status": "success", **run_engine_b(req.model_dump())}
+    payload = req.model_dump()
+    pricing_context = {
+        "tempat": payload.pop("lokasi_tempat", None) or _tempat_from_features(payload),
+        "jenis_cuci": payload.pop("jenis_cuci", None),
+        "freon_jenis": "R32",
+        "freon_isi_ulang": False,
+    }
+    return {"status": "success", **run_engine_b(payload, pricing_context)}
 
 
 @app.post("/segment", dependencies=[Depends(verify_api_key)])
@@ -621,9 +794,14 @@ def segment_endpoint(req: SegmentRequest) -> dict[str, Any]:
     if model is None or meta is None:
         raise HTTPException(status_code=503, detail="Engine C (Customer Segmentation) belum dimuat.")
 
-    # Guard deterministik untuk pendaftar baru tanpa transaksi (konsisten dengan Cluster 3)
-    if req.frequency_total_order == 0 or req.recency_hari < 0:
+    # Guard deterministik: Cluster 3 HANYA untuk pendaftar baru tanpa transaksi (frequency == 0)
+    if req.frequency_total_order == 0:
         cluster = 3
+    elif req.recency_hari < 0:
+        raise HTTPException(
+            status_code=422,
+            detail="recency_hari tidak boleh negatif jika frequency_total_order > 0.",
+        )
     else:
         payload = req.model_dump()
         if payload["rata_rata_jeda_order_hari"] is None:
@@ -722,11 +900,35 @@ class PredictMaintenanceRequest(BaseModel):
     penggantian_sparepart: int = 0
     service_completion_date: str | None = None
 
+    @field_validator("service_completion_date")
+    @classmethod
+    def _validate_service_completion_date(cls, v: str | None) -> str | None:
+        """Strict YYYY-MM-DD (422 jika format/kalender tidak valid) — tidak ada silent fallback."""
+        if v is None:
+            return v
+        v = v.strip()
+        if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", v):
+            raise ValueError("service_completion_date harus berformat YYYY-MM-DD.")
+        try:
+            datetime.strptime(v, "%Y-%m-%d")
+        except ValueError:
+            raise ValueError("service_completion_date bukan tanggal kalender yang valid (YYYY-MM-DD).")
+        return v
+
+
+BULAN_ID = (
+    "Januari", "Februari", "Maret", "April", "Mei", "Juni",
+    "Juli", "Agustus", "September", "Oktober", "November", "Desember",
+)
+
+
+def format_tanggal_id(d: datetime) -> str:
+    return f"{d.day:02d} {BULAN_ID[d.month - 1]} {d.year}"
+
 
 @app.post("/predict-maintenance", dependencies=[Depends(verify_api_key)])
 def predict_maintenance_endpoint(req: PredictMaintenanceRequest) -> dict[str, Any]:
     """Data Science Model 2: Predictive Maintenance & Reminder (Post-Service)."""
-    from datetime import datetime, timedelta
 
     maint_model = _load_ds_model("maint")
     if maint_model is None:
@@ -745,10 +947,7 @@ def predict_maintenance_endpoint(req: PredictMaintenanceRequest) -> dict[str, An
         est_days = max(14, int(round(pred_days)))
         base_date = datetime.now()
         if req.service_completion_date:
-            try:
-                base_date = datetime.strptime(req.service_completion_date, "%Y-%m-%d")
-            except Exception:
-                pass
+            base_date = datetime.strptime(req.service_completion_date, "%Y-%m-%d")  # sudah divalidasi Pydantic
         next_date = base_date + timedelta(days=est_days)
         next_maintenance_date = next_date.strftime("%Y-%m-%d")
         if est_days < 70:
@@ -760,7 +959,7 @@ def predict_maintenance_endpoint(req: PredictMaintenanceRequest) -> dict[str, An
         reminder_msg = (
             f"Halo Bapak/Ibu Pelanggan CV Nara Teknindotama, berdasarkan riwayat perawatan "
             f"unit AC {req.tipe_ac} ({req.kapasitas_pk} PK) Anda pada {base_date.strftime('%d/%m/%Y')}, "
-            f"kami merekomendasikan jadwal perawatan berkala berikutnya pada {next_date.strftime('%d %B %Y')} "
+            f"kami merekomendasikan jadwal perawatan berkala berikutnya pada {format_tanggal_id(next_date)} "
             f"(sekitar {est_days} hari lagi). Ketik 'booking' untuk konfirmasi jadwal kunjungan teknisi."
         )
         return {

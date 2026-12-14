@@ -67,6 +67,10 @@ ai-service/models/*.joblib
 
 # ML Model Artifacts (Pickle files)
 *.pkl
+# Production model artifacts yang wajib ikut repo (Engine A SVM ~489 KiB + Engine B ~5,6 MiB + Engine C ~2,6 KiB)
+!ai-service/models/nlp_intent_model.pkl
+!ai-service/models/tabular_estimator_model_final.pkl
+!ai-service/models/customer_segmentation_model_final.pkl
 !data-science/data/data_servis_ac_clean.csv
 !data-science/data/data_servis_ac_raw.csv
 

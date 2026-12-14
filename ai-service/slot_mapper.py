@@ -65,6 +65,57 @@ def map_lokasi_to_tipe_customer(raw_lokasi: str | None) -> tuple[str, bool]:
     return "Rumah Tangga", True
 
 
+def map_lokasi_to_tempat(raw_lokasi: str | None) -> str:
+    """Petakan lokasi ke tier tarif pricelist CSV ('RUMAH' | 'APARTEMEN' | 'KANTOR/PERUSAHAAN')."""
+    if not raw_lokasi:
+        return "RUMAH"
+    low = raw_lokasi.lower()
+    if re.search(r"\b(?:apartemen|apartment|apart|apt)\b", low):
+        return "APARTEMEN"
+    if any(k in low for k in BISNIS_KEYWORDS):
+        return "KANTOR/PERUSAHAAN"
+    return "RUMAH"
+
+
+_SYMPTOM_KEYWORDS = (
+    "mati", "error", "kedip", "tidak nyala", "ga nyala", "gak nyala", "tdk nyala", "kapasitor", "sparepart",
+    "bocor", "netes", "menetes", "berisik", "bunyi", "bau", "apek", "dingin", "dngn", "panas",
+)
+
+
+def detect_pricing_context(
+    layanan_list: list[str] | None,
+    keluhan_list: list[str] | None,
+    lokasi: str | None,
+) -> dict[str, Any]:
+    """
+    Konteks harga tambahan (di luar 7 fitur Engine B) untuk Hybrid Pricelist Guard:
+    tier tempat, varian cuci (nama persis di CSV), jenis freon, & flag isi ulang.
+    """
+    combined = " ".join((layanan_list or []) + (keluhan_list or [])).lower()
+    jenis_cuci: str | None = None
+    if re.search(r"over\s*h[oa]u?l", combined):
+        jenis_cuci = "CUCI SEMI OVER HOUL" if "semi" in combined else "CUCI OVERHOUL"
+    elif "foam" in combined or "sabun" in combined:
+        jenis_cuci = "CUCI FOAM/SABUN"
+    elif "cuci" in combined:
+        jenis_cuci = "CUCI BIASA"
+
+    if "r22" in combined:
+        freon_jenis = "R22"
+    elif "r410" in combined:
+        freon_jenis = "R410"
+    else:
+        freon_jenis = "R32"
+
+    return {
+        "tempat": map_lokasi_to_tempat(lokasi),
+        "jenis_cuci": jenis_cuci,
+        "freon_jenis": freon_jenis,
+        "freon_isi_ulang": bool(re.search(r"isi\s*ulang", combined)),
+    }
+
+
 def map_tipe_ac(raw_tipe: str | None) -> tuple[str, bool]:
     """Petakan teks tipe AC ke salah satu dari 4 nilai valid Engine B."""
     if not raw_tipe:
@@ -104,6 +155,12 @@ def map_keluhan_and_flags(
         keluhan = "Bocor Air / Menetes"
     elif any(k in combined for k in ("berisik", "bunyi", "bau", "apek")):
         keluhan = "Suara Berisik / Bau"
+    elif (
+        any(k in combined for k in ("cuci", "overhaul", "overhoul", "foam", "sabun"))
+        and not any(k in combined for k in _SYMPTOM_KEYWORDS)
+    ):
+        # Layanan cuci (+ opsional tambah freon) tidak boleh kolaps ke 'AC Kurang Dingin' (AI-BUG-03)
+        keluhan = "Cuci Rutin / Berdebu"
     elif any(k in combined for k in ("dingin", "dngn", "panas", "freon")):
         keluhan = "AC Kurang Dingin"
     else:
@@ -211,6 +268,11 @@ def build_engine_b_payload(
     return {
         "features": features,
         "assumed_defaults": assumed_defaults,
+        "pricing_context": detect_pricing_context(
+            collected_slots.get("LAYANAN"),
+            collected_slots.get("KELUHAN"),
+            collected_slots.get("LOKASI"),
+        ),
     }
 
 
