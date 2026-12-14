@@ -1,0 +1,48 @@
+{
+  "model_name": "SVM (LinearSVC)",
+  "notebook_version": "engine_A_final v4",
+  "best_params": {
+    "clf__estimator__C": 2.0,
+    "clf__estimator__class_weight": null
+  },
+  "classes": [
+    "booking",
+    "keluhan",
+    "lainnya",
+    "tanya_layanan",
+    "tanya_status"
+  ],
+  "confidence_threshold": 0.55,
+  "routing_map": {
+    "tanya_layanan": "LAYER_2_GEMINI_RAG",
+    "booking": "UI_FORM_BOOKING_&_ENGINE_B",
+    "tanya_status": "UI_CEK_STATUS_ORDER",
+    "keluhan": "UI_FORM_KOMPLAIN_GARANSI",
+    "lainnya": "FALLBACK_KLARIFIKASI"
+  },
+  "metrics_test": {
+    "Model": "SVM (LinearSVC)",
+    "Best CV F1": 0.9171,
+    "Test Accuracy": 0.944,
+    "Test Precision (W)": 0.9508,
+    "Test Recall (W)": 0.944,
+    "Test F1-Weighted": 0.9435,
+    "Wild-Test Acc (%)": 92.9,
+    "Wild-Test F1 (W)": 0.9286
+  },
+  "dataset_info": {
+    "source": "generator in-notebook v4 (template + injeksi slang, seed 42)",
+    "n_rows": 1250,
+    "n_templates": 125,
+    "n_classes": 5,
+    "split": "StratifiedGroupKFold(5) anti-leakage"
+  },
+  "wild_test": {
+    "n": 28,
+    "accuracy_pct": 92.9,
+    "note": "pesan tulisan-tangan di luar distribusi template"
+  },
+  "sklearn_version": "1.9.1",
+  "model_md5": "37d53e81b88fc71a15536e23c54894b8",
+  "exported_at": "2026-11-23 10:49:04"
+}

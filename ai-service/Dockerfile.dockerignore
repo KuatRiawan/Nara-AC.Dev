@@ -1,0 +1,25 @@
+# Dipakai Docker / BuildKit untuk ai-service/Dockerfile dengan build context = root repo.
+# Pola whitelist: kecualikan semuanya di root, lalu izinkan ai-service/** & data-science/models/*.joblib.
+*
+
+!ai-service
+!ai-service/**
+!data-science
+!data-science/models
+!data-science/models/*.joblib
+
+# Pengecualian di dalam ai-service (setara ai-service/.dockerignore lama;
+# ai-service/models/indobert_joint_nara/** dan ai-service/data/*.csv tetap ikut)
+**/venv/
+**/.venv/
+**/__pycache__/
+**/*.pyc
+**/.pytest_cache/
+**/.env
+**/*.log
+**/.vscode
+**/*.docx
+ai-service/training/
+ai-service/tests/
+ai-service/docs/
+ai-service/openapi.yaml

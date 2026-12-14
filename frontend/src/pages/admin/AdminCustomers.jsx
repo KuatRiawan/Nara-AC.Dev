@@ -1,7 +1,7 @@
 import { useState, useEffect, useCallback, useMemo } from 'react';
 import { useLocation, useSearchParams } from 'react-router-dom';
 import api from '../../api';
-import { Search, Plus, User, MapPin, Phone, History, AirVent, ChevronRight, ChevronLeft, MessageSquare, Edit2, Trash2, Star, X, RefreshCw, ExternalLink, Layers } from 'lucide-react';
+import { Search, Plus, User, MapPin, Phone, History, AirVent, ChevronRight, ChevronLeft, MessageSquare, Edit2, Trash2, Star, X, RefreshCw, ExternalLink, Layers, Sparkles } from 'lucide-react';
 import { useToast } from '../../components/ui/toast';
 import { getErrorMessage } from '../../utils/errors';
 import { Button } from '../../components/ui/button';
@@ -25,6 +25,12 @@ export default function AdminCustomers() {
   const [selectedCustomer, setSelectedCustomer] = useState(null);
   const [loadingDetail, setLoadingDetail] = useState(false);
   const [activeTab, setActiveTab] = useState('units'); // units | history | feedback
+  const [aiSegment, setAiSegment] = useState(null);
+  const [loadingAiSegment, setLoadingAiSegment] = useState(false);
+
+  useEffect(() => {
+    setAiSegment(null);
+  }, [selectedCustomer?.id]);
 
   const [showAddCustomerModal, setShowAddCustomerModal] = useState(false);
   const [editingCustomer, setEditingCustomer] = useState(null);
@@ -66,10 +72,13 @@ export default function AdminCustomers() {
     if (s.includes('loyal')) {
       return { label: segment, bg: 'bg-blue-50 text-blue-700 border-blue-200' };
     }
-    if (s.includes('potential') || s.includes('promising')) {
+    if (s.includes('potensial') || s.includes('potential') || s.includes('promising')) {
       return { label: segment, bg: 'bg-sky-50 text-sky-700 border-sky-200' };
     }
-    if (s.includes('risk') || s.includes('hibernat') || s.includes('sleep') || s.includes('attention')) {
+    if (s.includes('belum transaksi')) {
+      return { label: segment, bg: 'bg-slate-100 text-slate-700 border-slate-200' };
+    }
+    if (s.includes('berisiko') || s.includes('risk') || s.includes('hibernat') || s.includes('sleep') || s.includes('attention')) {
       return { label: segment, bg: 'bg-amber-50 text-amber-700 border-amber-200' };
     }
     if (s.includes('lost') || s.includes('churn')) {
@@ -77,6 +86,20 @@ export default function AdminCustomers() {
     }
     return { label: segment, bg: 'bg-slate-50 text-slate-700 border-slate-200' };
   };
+
+  const analyzeCustomerSegment = useCallback(async (cust) => {
+    if (!cust) return;
+    setLoadingAiSegment(true);
+    try {
+      // RFM & scoring dihitung backend (satu sumber kebenaran); hasil ikut tersimpan di DB.
+      const res = await api.post(`/admin/customers/${cust.id}/segment`);
+      setAiSegment(res?.data || res);
+    } catch (err) {
+      showError(getErrorMessage(err, 'Gagal menganalisis segmen AI pelanggan.'));
+    } finally {
+      setLoadingAiSegment(false);
+    }
+  }, [showError]);
 
   const formatRupiah = (num) => {
     if (!num && num !== 0) return 'Rp 0';
@@ -372,12 +395,12 @@ export default function AdminCustomers() {
                     <Badge variant="outline" className="bg-slate-50 text-slate-700 font-mono text-xs font-bold">
                       {selectedCustomer.kode_pelanggan || `CUST-${String(selectedCustomer.id).padStart(3, '0')}`}
                     </Badge>
-                    {selectedCustomer.segmen_rfm && (
+                    {(selectedCustomer.segmen || selectedCustomer.segmen_rfm) && (
                       <span className={cn(
                         "text-xs px-2.5 py-0.5 rounded-lg font-bold border",
-                        getRfmBadge(selectedCustomer.segmen_rfm)?.bg || "bg-blue-50 text-blue-700 border-blue-200"
+                        getRfmBadge(selectedCustomer.segmen || selectedCustomer.segmen_rfm)?.bg || "bg-blue-50 text-blue-700 border-blue-200"
                       )}>
-                        {selectedCustomer.segmen_rfm} {selectedCustomer.skor_rfm ? `(Skor: ${selectedCustomer.skor_rfm})` : ''}
+                        {selectedCustomer.segmen || selectedCustomer.segmen_rfm} {selectedCustomer.segmen_sumber ? `(${selectedCustomer.segmen_sumber === 'kmeans' ? 'K-Means' : 'Kuantil'})` : selectedCustomer.skor_rfm ? `(Skor: ${selectedCustomer.skor_rfm})` : ''}
                       </span>
                     )}
                     {Number(selectedCustomer.total_belanja || 0) > 0 && (
@@ -414,7 +437,7 @@ export default function AdminCustomers() {
                           const parsed = formatAddressDisplay(selectedCustomer.alamat);
                           return parsed.patokan ? (
                             <span className="inline-flex items-center gap-1 text-xs text-amber-800 bg-amber-50 px-2 py-0.5 rounded-md border border-amber-200/60 font-medium w-fit">
-                              <span>📍 Patokan:</span>
+                              <span>Patokan:</span>
                               <span className="font-bold">{parsed.patokan}</span>
                             </span>
                           ) : null;
@@ -425,7 +448,17 @@ export default function AdminCustomers() {
                 </div>
               </div>
 
-              <div className="flex items-center gap-2.5 w-full md:w-auto">
+              <div className="flex items-center gap-2.5 w-full md:w-auto flex-wrap">
+                <Button
+                  variant="outline"
+                  size="sm"
+                  disabled={loadingAiSegment}
+                  onClick={() => analyzeCustomerSegment(selectedCustomer)}
+                  className="rounded-xl border-indigo-200 bg-indigo-50/70 text-indigo-700 hover:bg-indigo-100 text-xs font-bold h-9 px-3.5 flex items-center gap-1.5 cursor-pointer shadow-sm"
+                >
+                  <Sparkles className="w-3.5 h-3.5 text-indigo-600" />
+                  <span>{loadingAiSegment ? 'Menganalisis...' : 'Analisis AI CRM'}</span>
+                </Button>
                 <Button
                   variant="outline"
                   size="sm"
@@ -437,6 +470,24 @@ export default function AdminCustomers() {
                 </Button>
               </div>
             </div>
+
+            {aiSegment && (
+              <div className="mt-4 pt-3.5 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-indigo-50/60 px-3.5 py-2.5 rounded-xl border border-indigo-100">
+                <div className="flex items-center gap-2 flex-wrap">
+                  <Sparkles className="w-4 h-4 text-indigo-600 shrink-0" />
+                  <span className="text-xs font-bold text-slate-700">
+                    Segmen ({aiSegment.sumber === 'kmeans' ? 'Engine C · K-Means' : 'RFM Kuantil'}):
+                  </span>
+                  <span className={cn(
+                    "text-xs px-2.5 py-0.5 rounded-lg font-bold border",
+                    getRfmBadge(aiSegment.segmen)?.bg || "bg-indigo-100 text-indigo-700 border-indigo-200"
+                  )}>
+                    {aiSegment.segmen}{aiSegment.cluster != null ? ` (Cluster ${aiSegment.cluster})` : ''}
+                  </span>
+                </div>
+                <p className="text-xs text-slate-700 font-medium">{aiSegment.rekomendasi_aksi}</p>
+              </div>
+            )}
           </div>
 
         <div className="flex items-center gap-2 border-b border-slate-200 pb-2 overflow-x-auto scrollbar-none">
@@ -503,7 +554,6 @@ export default function AdminCustomers() {
             <div className="flex justify-between items-center">
               <div>
                 <h3 className="font-black text-slate-900 text-base">Inventaris Unit AC Pelanggan</h3>
-                <p className="text-xs text-slate-500">Unit AC terdaftar yang siap dipilih saat penjadwalan servis.</p>
               </div>
               {acUnitsList.length > 0 && (
                 <Button
@@ -624,7 +674,6 @@ export default function AdminCustomers() {
           <div className="space-y-4">
             <div>
               <h3 className="font-black text-slate-900 text-base">Riwayat Servis Pelanggan</h3>
-              <p className="text-xs text-slate-500">Seluruh catatan tiket pekerjaan servis AC yang pernah dipesan oleh pelanggan ini.</p>
             </div>
 
             <div className="bg-white rounded-2xl border border-slate-200/90 shadow-sm overflow-hidden">
@@ -771,7 +820,6 @@ export default function AdminCustomers() {
           <div className="space-y-4">
             <div>
               <h3 className="font-black text-slate-900 text-base">Ulasan & Kepuasan Pelanggan</h3>
-              <p className="text-xs text-slate-500">Feedback kepuasan yang dikirimkan pelanggan setelah teknisi menyelesaikan pekerjaan.</p>
             </div>
 
             {feedbackList.length === 0 ? (
@@ -820,9 +868,6 @@ export default function AdminCustomers() {
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <h1 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">Data Pelanggan & Unit AC</h1>
-            <p className="text-xs sm:text-sm text-slate-500 mt-1">
-              Direktori pelanggan CV. Nara Teknindotama terintegrasi dengan data kepemilikan unit AC dan riwayat servis.
-            </p>
           </div>
 
           <div className="flex items-center gap-2.5 flex-wrap">
@@ -846,7 +891,6 @@ export default function AdminCustomers() {
             <div>
               <span className="text-xs font-bold text-slate-500 uppercase tracking-wider block">Total Pelanggan</span>
               <span className="text-2xl sm:text-3xl font-black text-slate-900 mt-1 block">{metrics.totalCust}</span>
-              <span className="text-xs text-slate-500 font-medium mt-0.5 block">Tercatat di sistem</span>
             </div>
             <div className="w-12 h-12 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center font-bold">
               <User className="w-6 h-6" />
@@ -857,7 +901,6 @@ export default function AdminCustomers() {
             <div>
               <span className="text-xs font-bold text-blue-600 uppercase tracking-wider block">Unit AC Terdaftar</span>
               <span className="text-2xl sm:text-3xl font-black text-blue-700 mt-1 block">{metrics.totalAC} Unit</span>
-              <span className="text-xs text-slate-500 font-medium mt-0.5 block">Aset terpasang aktif</span>
             </div>
             <div className="w-12 h-12 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center font-bold">
               <AirVent className="w-6 h-6" />
@@ -868,7 +911,6 @@ export default function AdminCustomers() {
             <div>
               <span className="text-xs font-bold text-emerald-600 uppercase tracking-wider block">Integrasi CRM</span>
               <span className="text-base sm:text-lg font-black text-slate-900 mt-1 block">Profil & AC Terpusat</span>
-              <span className="text-xs text-slate-500 font-medium mt-0.5 block">Riwayat servis terekam</span>
             </div>
             <div className="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center font-bold">
               <Layers className="w-6 h-6" />
@@ -981,12 +1023,12 @@ export default function AdminCustomers() {
                             <span className="font-mono text-xs text-slate-500 font-bold">
                               {c.kode_pelanggan || `CUST-${String(c.id).padStart(3, '0')}`}
                             </span>
-                            {c.segmen_rfm && (
+                            {(c.segmen || c.segmen_rfm) && (
                               <span className={cn(
                                 "text-[10px] px-1.5 py-0.2 rounded-md font-bold border",
-                                getRfmBadge(c.segmen_rfm)?.bg || "bg-slate-50 text-slate-700 border-slate-200"
+                                getRfmBadge(c.segmen || c.segmen_rfm)?.bg || "bg-slate-50 text-slate-700 border-slate-200"
                               )}>
-                                {c.segmen_rfm}
+                                {c.segmen || c.segmen_rfm}
                               </span>
                             )}
                           </div>
@@ -1055,7 +1097,7 @@ export default function AdminCustomers() {
                         )}
                         {parsed.patokan && (
                           <span className="text-xs text-amber-700 bg-amber-50 px-1.5 py-0.5 rounded-md border border-amber-200/60 font-medium truncate max-w-[180px]">
-                            📍 {parsed.patokan}
+                            Patokan: {parsed.patokan}
                           </span>
                         )}
                       </div>
@@ -1163,7 +1205,7 @@ export default function AdminCustomers() {
                                 )}
                                 {parsed.patokan && (
                                   <span className="text-xs text-amber-700 bg-amber-50 px-1.5 py-0.5 rounded-md border border-amber-200/60 font-medium truncate max-w-[130px]" title={`Patokan: ${parsed.patokan}`}>
-                                    📍 {parsed.patokan}
+                                    Patokan: {parsed.patokan}
                                   </span>
                                 )}
                                 {!parsed.city && !parsed.district && !parsed.patokan && c.alamat && (

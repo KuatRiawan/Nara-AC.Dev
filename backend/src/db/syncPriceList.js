@@ -840,7 +840,12 @@ async function syncPriceList() {
 
     // 2. Insert or update all remaining items
     for (const item of SERVICES_CATALOG) {
-      if (item.id && preservedIds.includes(item.id)) continue;
+      if (item.id && preservedIds.includes(item.id)) {
+        // Sudah diproses di langkah 1 HANYA bila barisnya memang ada (kode terpasang).
+        const exists = await client.query('SELECT 1 FROM service_catalog WHERE kode = $1', [item.kode]);
+        if (exists.rowCount > 0) continue;
+        // ID dipertahankan tidak ada di DB ini (fresh/partial DB) -> biarkan upsert by kode di bawah.
+      }
 
       await client.query(`
         INSERT INTO service_catalog (

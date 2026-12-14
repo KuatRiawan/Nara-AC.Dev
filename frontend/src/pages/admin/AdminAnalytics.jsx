@@ -19,7 +19,6 @@ import {
 import {
   Bot,
   BrainCircuit,
-  Sparkles,
   TrendingUp,
   Users,
   Wrench,
@@ -70,7 +69,13 @@ export default function AdminAnalytics() {
   const [b2bSearch, setB2bSearch] = useState('');
   const [showAllB2b, setShowAllB2b] = useState(false);
 
-  const streamlitUrl = import.meta.env.VITE_STREAMLIT_URL || 'http://localhost:8501';
+  const streamlitUrl = useMemo(() => {
+    if (import.meta.env.VITE_STREAMLIT_URL) return import.meta.env.VITE_STREAMLIT_URL;
+    if (typeof window !== 'undefined' && window.location) {
+      return `${window.location.protocol}//${window.location.hostname}:8501`;
+    }
+    return 'http://localhost:8501';
+  }, []);
 
   useEffect(() => {
     const handleKeyDown = (e) => {
@@ -302,13 +307,10 @@ export default function AdminAnalytics() {
           <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
             Analitik Operasional, Keuangan & Data Science
           </h1>
-          <p className="text-xs sm:text-sm text-slate-500 mt-1">
-            Metrik transaksional terverifikasi (PostgreSQL) dipadukan dengan peramalan permintaan 14 hari & profil RFM Data Science CV. Nara Teknindotama.
-          </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
-          <div className="flex items-center gap-1.5 bg-white p-1.5 rounded-xl border border-slate-200 shadow-2xs text-xs">
+        <div className="flex flex-col sm:flex-row sm:items-center gap-2.5 w-full lg:w-auto">
+          <div className="flex items-center justify-between sm:justify-start gap-1.5 bg-white p-1.5 rounded-xl border border-slate-200 shadow-2xs text-xs w-full sm:w-auto">
             <Input
               type="date"
               value={dari}
@@ -318,9 +320,9 @@ export default function AdminAnalytics() {
                 if (val && sampai) fetchData(val, sampai);
               }}
               aria-label="Tanggal Mulai Analitik"
-              className="h-8 text-xs border-0 bg-transparent px-2 w-32 font-semibold"
+              className="h-8 text-xs border-0 bg-transparent px-2 flex-1 sm:w-32 font-semibold min-w-0"
             />
-            <span className="text-slate-400">s/d</span>
+            <span className="text-slate-400 shrink-0">s/d</span>
             <Input
               type="date"
               value={sampai}
@@ -330,45 +332,47 @@ export default function AdminAnalytics() {
                 if (dari && val) fetchData(dari, val);
               }}
               aria-label="Tanggal Akhir Analitik"
-              className="h-8 text-xs border-0 bg-transparent px-2 w-32 font-semibold"
+              className="h-8 text-xs border-0 bg-transparent px-2 flex-1 sm:w-32 font-semibold min-w-0"
             />
           </div>
 
-          <div className="flex items-center gap-1">
-            <button
-              type="button"
-              onClick={() => applyPresetRange(7, 7)}
-              className="px-2.5 py-1.5 rounded-lg bg-white border border-slate-200 hover:bg-blue-50 text-xs font-bold text-slate-600 cursor-pointer"
-            >
-              14 Hari
-            </button>
-            <button
-              type="button"
-              onClick={() => applyPresetRange(29, 14)}
-              className="px-2.5 py-1.5 rounded-lg bg-white border border-slate-200 hover:bg-blue-50 text-xs font-bold text-slate-600 cursor-pointer"
-            >
-              30 Hari
-            </button>
-            <button
-              type="button"
-              onClick={() => applyPresetRange(89, 30)}
-              className="px-2.5 py-1.5 rounded-lg bg-white border border-slate-200 hover:bg-blue-50 text-xs font-bold text-slate-600 cursor-pointer"
-            >
-              90 Hari
-            </button>
-          </div>
+          <div className="flex items-center gap-1.5 w-full sm:w-auto justify-between sm:justify-start">
+            <div className="flex items-center gap-1">
+              <button
+                type="button"
+                onClick={() => applyPresetRange(7, 7)}
+                className="px-2.5 py-1.5 rounded-lg bg-white border border-slate-200 hover:bg-blue-50 text-xs font-bold text-slate-600 cursor-pointer"
+              >
+                14 Hari
+              </button>
+              <button
+                type="button"
+                onClick={() => applyPresetRange(29, 14)}
+                className="px-2.5 py-1.5 rounded-lg bg-white border border-slate-200 hover:bg-blue-50 text-xs font-bold text-slate-600 cursor-pointer"
+              >
+                30 Hari
+              </button>
+              <button
+                type="button"
+                onClick={() => applyPresetRange(89, 30)}
+                className="px-2.5 py-1.5 rounded-lg bg-white border border-slate-200 hover:bg-blue-50 text-xs font-bold text-slate-600 cursor-pointer"
+              >
+                90 Hari
+              </button>
+            </div>
 
-          <Button
-            onClick={() => {
-              setStreamlitError(false);
-              setShowStreamlitModal(true);
-            }}
-            variant="outline"
-            className="rounded-xl border-blue-200 bg-blue-50/60 text-blue-700 hover:bg-blue-100 font-bold text-xs flex items-center gap-1.5 cursor-pointer h-9"
-          >
-            <Terminal className="w-4 h-4 text-blue-600" />
-            <span>DS Lab</span>
-          </Button>
+            <Button
+              onClick={() => {
+                setStreamlitError(false);
+                setShowStreamlitModal(true);
+              }}
+              variant="outline"
+              className="rounded-xl border-blue-200 bg-blue-50/60 text-blue-700 hover:bg-blue-100 font-bold text-xs flex items-center gap-1.5 cursor-pointer h-9 shrink-0"
+            >
+              <Terminal className="w-4 h-4 text-blue-600" />
+              <span>DS Lab</span>
+            </Button>
+          </div>
         </div>
       </div>
 
@@ -471,27 +475,17 @@ export default function AdminAnalytics() {
         </div>
       </div>
 
-      {/* ============================================================== */}
-      {/* LAPORAN LABA RUGI & PROFITABILITAS EKSEKUTIF (PROFIT & LOSS)    */}
-      {/* ============================================================== */}
+      {/* LAPORAN LABA RUGI & PROFITABILITAS EKSEKUTIF (PROFIT & LOSS) */}
       <div className="bg-white rounded-3xl border border-slate-200/90 shadow-xs p-6 space-y-6">
         {/* Top Header & Master Status */}
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b border-slate-100">
-          <div className="space-y-1">
-            <div className="flex items-center gap-2">
-              <span className="p-1.5 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200">
-                <DollarSign className="w-4 h-4" />
-              </span>
-              <span className="text-xs font-black uppercase tracking-wider text-slate-500">
-                Executive Financial Overview
-              </span>
-            </div>
+          <div className="flex items-center gap-2.5">
+            <span className="p-2 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200">
+              <DollarSign className="w-4 h-4" />
+            </span>
             <h2 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">
               Laporan Laba Rugi &amp; Profitabilitas Bisnis
             </h2>
-            <p className="text-xs text-slate-500">
-              Rekonsiliasi arus kas masuk riil, estimasi biaya operasional bahan/teknisi, dan laba bersih proyek komersial.
-            </p>
           </div>
 
           {/* Master Status Badge: Untung vs Rugi */}
@@ -618,9 +612,6 @@ export default function AdminAnalytics() {
                   {pnlSummary.marginLaba}%
                 </span>
               </div>
-              <div className="text-[10px] text-slate-400 italic">
-                *Sudah dikurangi material freon, fee operasional teknisi, dan retur.
-              </div>
             </div>
           </div>
         </div>
@@ -628,15 +619,10 @@ export default function AdminAnalytics() {
         {/* Interactive B2B Projects Audit Table */}
         <div className="space-y-3 pt-2">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div>
-              <h3 className="text-sm font-bold text-slate-900 flex items-center gap-2">
-                <BarChart3 className="w-4 h-4 text-blue-600" />
-                <span>Rincian Laba &amp; Rugi per Kontrak Proyek B2B ({b2bProjects.length} Proyek)</span>
-              </h3>
-              <p className="text-xs text-slate-500">
-                Audit transparansi proyek komersial: mendeteksi proyek yang menghasilkan surplus vs pengeluaran vendor (defisit).
-              </p>
-            </div>
+            <h3 className="text-sm font-bold text-slate-900 flex items-center gap-2">
+              <BarChart3 className="w-4 h-4 text-blue-600" />
+              <span>Rincian Laba &amp; Rugi per Kontrak Proyek B2B ({b2bProjects.length} Proyek)</span>
+            </h3>
 
             {/* Filter buttons & search */}
             <div className="flex flex-wrap items-center gap-2">
@@ -776,17 +762,12 @@ export default function AdminAnalytics() {
       {(rfmGov || regGov || b2bGov) && (
         <div className="bg-gradient-to-r from-blue-700 via-blue-600 to-sky-600 rounded-2xl p-5 sm:p-6 text-white shadow-md">
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-4">
-            <div>
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/15 text-sky-100 text-[11px] font-bold uppercase tracking-wider">
-                <BrainCircuit className="w-3.5 h-3.5" />
-                Governed Data Science Pipeline (CV. Nara Teknindotama)
-              </span>
-              <h2 className="text-lg sm:text-xl font-extrabold mt-1">
-                Rekonsiliasi Dataset Historis Tervalidasi & Peramalan Permintaan
-              </h2>
-            </div>
+            <h2 className="text-lg sm:text-xl font-extrabold flex items-center gap-2">
+              <BrainCircuit className="w-5 h-5 text-sky-200" />
+              <span>Rekonsiliasi Dataset Historis &amp; Peramalan Permintaan</span>
+            </h2>
             <div className="text-xs text-blue-100 font-mono">
-              Model: {dsForecastSource?.model_version || 'nara-ds-v2.1-ridge-ts'} · Holdout 74 Hari MAE: {dsForecastSource?.metrik?.daily_order_MAE ?? '1.29'}
+              Model: {dsForecastSource?.model_version || 'nara-ds-v2.1-ridge-ts'} · MAE: {dsForecastSource?.metrik?.daily_order_MAE ?? '1.29'}
             </div>
           </div>
 
@@ -838,7 +819,7 @@ export default function AdminAnalytics() {
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2.5">
             <div className="p-2 bg-blue-50 text-blue-600 rounded-xl border border-blue-200/60">
-              <Sparkles className="w-4 h-4" />
+              <TrendingUp className="w-4 h-4" />
             </div>
             <div>
               <h3 className="font-bold text-sm text-slate-900">Rekomendasi & Peringatan Operasional</h3>
@@ -882,14 +863,9 @@ export default function AdminAnalytics() {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <div className="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs space-y-4">
           <div className="flex items-center justify-between">
-            <div>
-              <h3 className="font-bold text-sm text-slate-900">
-                Prediksi Permintaan Harian (Data Science 14 Hari)
-              </h3>
-              <p className="text-xs text-slate-500 mt-0.5">
-                Output model Autoregressive Ridge Regression beserta rentang ketidakpastian
-              </p>
-            </div>
+            <h3 className="font-bold text-sm text-slate-900">
+              Prediksi Permintaan Harian (Data Science 14 Hari)
+            </h3>
             <div className="p-2 bg-blue-50 text-blue-600 rounded-xl">
               <TrendingUp className="w-4 h-4" />
             </div>
@@ -945,14 +921,9 @@ export default function AdminAnalytics() {
 
         <div className="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs space-y-4">
           <div className="flex items-center justify-between">
-            <div>
-              <h3 className="font-bold text-sm text-slate-900">
-                Distribusi Beban Kerja & Penyelesaian Teknisi
-              </h3>
-              <p className="text-xs text-slate-500 mt-0.5">
-                Perbandingan tiket terjadwal, sedang dikerjakan, dan selesai per teknisi
-              </p>
-            </div>
+            <h3 className="font-bold text-sm text-slate-900">
+              Distribusi Beban Kerja & Penyelesaian Teknisi
+            </h3>
             <div className="p-2 bg-teal-50 text-teal-600 rounded-xl">
               <Users className="w-4 h-4" />
             </div>
@@ -994,10 +965,7 @@ export default function AdminAnalytics() {
               <div className="p-2 bg-blue-50 text-blue-600 rounded-xl">
                 <Layers className="w-4 h-4" />
               </div>
-              <div>
-                <h3 className="font-bold text-sm text-slate-900">Layanan Paling Sering Digunakan</h3>
-                <p className="text-xs text-slate-500">Peringkat paket layanan berdasarkan volume order & unit AC</p>
-              </div>
+              <h3 className="font-bold text-sm text-slate-900">Layanan Paling Sering Digunakan</h3>
             </div>
           </div>
 
@@ -1040,10 +1008,7 @@ export default function AdminAnalytics() {
               <div className="p-2 bg-amber-50 text-amber-600 rounded-xl">
                 <Clock className="w-4 h-4" />
               </div>
-              <div>
-                <h3 className="font-bold text-sm text-slate-900">Booking Pelanggan Terjadwal</h3>
-                <p className="text-xs text-slate-500">Daftar jadwal kunjungan aktif & penugasan teknisi</p>
-              </div>
+              <h3 className="font-bold text-sm text-slate-900">Booking Pelanggan Terjadwal</h3>
             </div>
             <span className="text-xs font-bold text-blue-600">
               {schedMetrics.daftar_jadwal?.length || 0} Jadwal Aktif
@@ -1166,25 +1131,25 @@ export default function AdminAnalytics() {
               onClick={(e) => {
                 if (e.target === e.currentTarget) setShowStreamlitModal(false);
               }}
-              className="fixed inset-0 z-[9999] overflow-y-auto bg-slate-950/70 backdrop-blur-xs flex justify-center items-center p-4"
+              className="fixed inset-0 z-[9999] overflow-y-auto bg-slate-950/70 backdrop-blur-xs flex justify-center items-center p-2 sm:p-4"
             >
-              <div className="bg-white rounded-3xl max-w-5xl w-full h-[85vh] shadow-2xl border border-slate-200 overflow-hidden flex flex-col">
-                <div className="p-4 sm:p-5 bg-gradient-to-r from-blue-600 to-blue-700 text-white flex items-center justify-between shrink-0">
-                  <div className="flex items-center gap-3">
-                    <div className="p-2 bg-white/15 rounded-xl">
-                      <Terminal className="w-5 h-5" />
+              <div className="bg-white rounded-2xl sm:rounded-3xl max-w-5xl w-full h-[90dvh] sm:h-[85vh] shadow-2xl border border-slate-200 overflow-hidden flex flex-col">
+                <div className="p-3.5 sm:p-5 bg-gradient-to-r from-blue-600 to-blue-700 text-white flex items-center justify-between shrink-0 gap-2">
+                  <div className="flex items-center gap-2.5 min-w-0">
+                    <div className="p-2 bg-white/15 rounded-xl shrink-0">
+                      <Terminal className="w-4 h-4 sm:w-5 sm:h-5" />
                     </div>
-                    <div>
-                      <h3 className="font-bold text-sm text-white">Streamlit Data Science Explorer</h3>
-                      <p className="text-xs text-blue-100 font-mono">{streamlitUrl}</p>
+                    <div className="min-w-0">
+                      <h3 className="font-bold text-xs sm:text-sm text-white truncate">Streamlit Data Science Explorer</h3>
+                      <p className="text-[11px] sm:text-xs text-blue-100 font-mono truncate max-w-[170px] sm:max-w-xs">{streamlitUrl}</p>
                     </div>
                   </div>
-                  <div className="flex items-center gap-2">
+                  <div className="flex items-center gap-1.5 shrink-0">
                     <a
                       href={streamlitUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="p-2 rounded-xl text-blue-100 hover:text-white hover:bg-white/10 text-xs font-bold flex items-center gap-1"
+                      className="p-1.5 sm:p-2 rounded-xl text-blue-100 hover:text-white hover:bg-white/10 text-xs font-bold flex items-center gap-1 cursor-pointer"
                     >
                       <ExternalLink className="w-4 h-4" />
                       <span className="hidden sm:inline">Tab Baru</span>

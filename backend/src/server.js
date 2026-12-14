@@ -2,6 +2,7 @@ const config = require('./config');
 const { createApp } = require('./app');
 const { migrate } = require('./db/migrate');
 const { startScheduler } = require('./services/reminderService');
+const segmentation = require('./services/segmentationService');
 
 async function main() {
   if (process.env.NODE_ENV !== 'production' && process.env.AUTO_MIGRATE !== 'false') {
@@ -15,6 +16,7 @@ async function main() {
     console.log(`[api] http://localhost:${config.port}/api/v1  docs: /api/docs  health: /health`);
   });
   startScheduler();
+  segmentation.startScheduler();
 }
 
 main().catch((e) => { console.error('Gagal start:', e); process.exit(1); });

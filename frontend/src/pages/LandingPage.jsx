@@ -3,22 +3,18 @@ import { Link, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence, useScroll, useTransform, useSpring } from 'framer-motion';
 import api from '../api';
 import { useBusinessProfile, buildWhatsAppUrl } from '../hooks/useBusinessProfile';
-import { CalendarCheck, Search, ArrowRight, CheckCircle2, ShieldCheck, Clock, Sparkles, MapPin, Phone, Mail, Wind, ChevronRight, FileText, ChevronDown, Check, X, HelpCircle, User, Camera, Printer, RotateCcw, Ticket, Wrench, AlertCircle, Award, ExternalLink, Calendar } from 'lucide-react';
+import { CalendarCheck, Search, ArrowRight, CheckCircle2, ShieldCheck, Clock, MapPin, Phone, Mail, Wind, ChevronRight, FileText, ChevronDown, Check, X, HelpCircle, User, Camera, Printer, RotateCcw, Ticket, Wrench, AlertCircle, Award, ExternalLink, Calendar } from 'lucide-react';
 import { Button } from '../components/ui/button';
 import { Badge } from '../components/ui/badge';
 import CompanyLogo from '../components/CompanyLogo';
 import FAQAccordion from '../components/landing/FAQAccordion';
 import ClientLogoMarquee from '../components/landing/ClientLogoMarquee';
-import GallerySection from '../components/landing/GallerySection';
 import GoogleReviewsSection from '../components/landing/GoogleReviewsSection';
-import DigitalExperienceSection from '../components/landing/DigitalExperienceSection';
 import MobileNav from '../components/landing/MobileNav';
 import AirflowBreeze from '../components/landing/AirflowBreeze';
-import EstimatorCard from '../components/landing/EstimatorCard';
-import TrackerCard from '../components/landing/TrackerCard';
 import HeroInteractiveCard from '../components/landing/HeroInteractiveCard';
-import StickyBottomBooking from '../components/landing/StickyBottomBooking';
-import ScrollToTopButton from '../components/ui/ScrollToTopButton';
+import Footer from '../components/layout/Footer';
+import ChatbotWidget from '../components/ChatbotWidget';
 
 const easeOutCubic = [0.16, 1, 0.3, 1];
 
@@ -89,10 +85,12 @@ export default function LandingPage() {
   }, []);
 
   const [liveServices, setLiveServices] = useState([]);
+  const [servicesLoading, setServicesLoading] = useState(true);
   const [activeCatalogTab, setActiveCatalogTab] = useState('cuci'); // 'cuci' | 'pasang_bongkar' | 'diagnosa'
 
   useEffect(() => {
     let active = true;
+    setServicesLoading(true);
     api.get('/services')
       .then(res => {
         if (!active) return;
@@ -102,6 +100,9 @@ export default function LandingPage() {
         }
       })
       .catch(() => {
+      })
+      .finally(() => {
+        if (active) setServicesLoading(false);
       });
     return () => { active = false; };
   }, []);
@@ -109,20 +110,38 @@ export default function LandingPage() {
   const catalogPackages = useMemo(() => {
     const list = Array.isArray(liveServices) ? liveServices : [];
 
-    // Cuci services
-    const std = list.find(s => s.kode === 'SRV-CUCI-01' || (s.nama_layanan || '').toLowerCase().includes('standard') || s.id === 1);
-    const foam = list.find(s => s.kode === 'SRV-CUCI-051-RMH-FOAM' || (s.nama_layanan || '').toLowerCase().includes('foam') || s.id === 44);
-    const semioh = list.find(s => s.kode === 'SRV-CUCI-CORE' || ((s.nama_layanan || '').toLowerCase().includes('semi') && (s.nama_layanan || '').toLowerCase().includes('overhaul')) || s.id === 4);
-    const overhaul = list.find(s => s.kode === 'SRV-CUCI-FREON' || ((s.nama_layanan || '').toLowerCase().includes('overhaul') && !(s.nama_layanan || '').toLowerCase().includes('semi')) || s.id === 5);
+    // Cuci services (prioritaskan kode unik agar tidak salah tangkap id=1)
+    const std =
+      list.find(s => s.kode === 'SRV-CUCI-01') ||
+      list.find(s => /cuci\s+(biasa|standard)/i.test(s.nama_layanan || ''));
+    const foam =
+      list.find(s => s.kode === 'SRV-CUCI-051-RMH-FOAM') ||
+      list.find(s => (s.nama_layanan || '').toLowerCase().includes('foam'));
+    const semioh =
+      list.find(s => s.kode === 'SRV-CUCI-CORE') ||
+      list.find(s => (s.nama_layanan || '').toLowerCase().includes('semi') && (s.nama_layanan || '').toLowerCase().includes('overhaul'));
+    const overhaul =
+      list.find(s => s.kode === 'SRV-CUCI-FREON') ||
+      list.find(s => (s.nama_layanan || '').toLowerCase().includes('overhaul') && !(s.nama_layanan || '').toLowerCase().includes('semi'));
 
     // Pasang & Bongkar
-    const pasang = list.find(s => s.kode === 'SRV-INST-051-RMH-PASANG' || (s.nama_layanan || '').toLowerCase().includes('pasang') || s.id === 62);
-    const bongkar = list.find(s => s.kode === 'SRV-BONGKAR-01' || (s.nama_layanan || '').toLowerCase().includes('bongkar') || s.id === 2);
+    const pasang =
+      list.find(s => s.kode === 'SRV-INST-051-RMH-PASANG') ||
+      list.find(s => (s.nama_layanan || '').toLowerCase().includes('pasang') && !(s.nama_layanan || '').toLowerCase().includes('bongkar'));
+    const bongkar =
+      list.find(s => s.kode === 'SRV-BONGKAR-01') ||
+      list.find(s => (s.nama_layanan || '').toLowerCase().includes('bongkar'));
 
     // Diagnosa & Freon
-    const cekRingan = list.find(s => s.kode === 'SRV-LAIN-CEK-RINGAN' || s.id === 109);
-    const cekBerat = list.find(s => s.kode === 'SRV-LAIN-CEK-BERAT' || s.id === 110);
-    const freon10 = list.find(s => s.kode === 'SRV-FREON-051-R32-10PSI' || s.id === 57);
+    const cekRingan =
+      list.find(s => s.kode === 'SRV-LAIN-CEK-RINGAN') ||
+      list.find(s => (s.nama_layanan || '').toLowerCase().includes('cek ringan'));
+    const cekBerat =
+      list.find(s => s.kode === 'SRV-LAIN-CEK-BERAT') ||
+      list.find(s => (s.nama_layanan || '').toLowerCase().includes('cek berat'));
+    const freon10 =
+      list.find(s => s.kode === 'SRV-FREON-051-R32-10PSI') ||
+      list.find(s => (s.nama_layanan || '').toLowerCase().includes('tambah freon'));
 
     return {
       cuci: [
@@ -137,7 +156,7 @@ export default function LandingPage() {
           deskripsi: 'Pembersihan filter dan kisi evaporator untuk unit yang masih dingin normal dan rutin diservis berkala.',
           harga: std?.harga !== undefined ? Number(std.harga) : 75000,
           durasi_menit: std?.durasi_menit !== undefined ? Number(std.durasi_menit) : 60,
-          garansi: 'Garansi 14 Hari',
+          garansi: `Garansi ${std?.garansi_hari !== undefined ? Number(std.garansi_hari) : 14} Hari`,
           highlights: [
             'Cuci cover casing & filter',
             'Cuci kisi permukaan evaporator',
@@ -158,7 +177,7 @@ export default function LandingPage() {
           deskripsi: 'Pencucian intensif menggunakan chemical foam agent perontok kerak minyak, jamur & lendir evaporator.',
           harga: foam?.harga !== undefined ? Number(foam.harga) : 115000,
           durasi_menit: foam?.durasi_menit !== undefined ? Number(foam.durasi_menit) : 75,
-          garansi: 'Garansi 14 Hari',
+          garansi: `Garansi ${foam?.garansi_hari !== undefined ? Number(foam.garansi_hari) : 14} Hari`,
           highlights: [
             'SEMUA cakupan Cuci Standard',
             'Chemical foaming agent anti-kerak',
@@ -179,7 +198,7 @@ export default function LandingPage() {
           deskripsi: 'Bongkar talang air & rotor fan blower. Solusi mutlak untuk AC bocor air, bau apek, dan hembusan angin lemah.',
           harga: semioh?.harga !== undefined ? Number(semioh.harga) : 200000,
           durasi_menit: semioh?.durasi_menit !== undefined ? Number(semioh.durasi_menit) : 90,
-          garansi: 'Garansi Nyata 30 Hari',
+          garansi: `Garansi Nyata ${semioh?.garansi_hari !== undefined ? Number(semioh.garansi_hari) : 30} Hari`,
           highlights: [
             'SEMUA cakupan Cuci Foam',
             'Bongkar total rotor fan & talang air',
@@ -201,7 +220,7 @@ export default function LandingPage() {
           deskripsi: 'Bongkar total seluruh unit indoor dan perendaman chemical wash evaporator untuk performa dingin maksimal seperti baru.',
           harga: overhaul?.harga !== undefined ? Number(overhaul.harga) : 350000,
           durasi_menit: overhaul?.durasi_menit !== undefined ? Number(overhaul.durasi_menit) : 120,
-          garansi: 'Garansi Dingin 45 Hari',
+          garansi: `Garansi Dingin ${overhaul?.garansi_hari !== undefined ? Number(overhaul.garansi_hari) : 45} Hari`,
           highlights: [
             'Bongkar total seluruh unit indoor turun ke bawah',
             'Perendaman chemical soak evaporator tuntas',
@@ -224,7 +243,7 @@ export default function LandingPage() {
           deskripsi: 'Pemasangan unit indoor & outdoor waterpass rapi, proses vakum pipa standar pabrikan & uji performa pendinginan.',
           harga: pasang?.harga !== undefined ? Number(pasang.harga) : 300000,
           durasi_menit: pasang?.durasi_menit !== undefined ? Number(pasang.durasi_menit) : 120,
-          garansi: 'Garansi Instalasi 30 Hari',
+          garansi: `Garansi Instalasi ${pasang?.garansi_hari !== undefined ? Number(pasang.garansi_hari) : 30} Hari`,
           highlights: [
             'Bracket indoor & outdoor waterpass presisi',
             'Vakum pipa standar instalasi pabrikan',
@@ -342,12 +361,10 @@ export default function LandingPage() {
             <CompanyLogo dark={false} iconSize="h-8 sm:h-9" />
           </Link>
 
-          <nav className="hidden lg:flex items-center gap-4 xl:gap-7 text-xs xl:text-sm font-bold text-slate-700">
+          <nav className="hidden lg:flex items-center gap-5 xl:gap-7 text-xs xl:text-sm font-bold text-slate-700">
             {[
               { id: 'layanan', label: 'Layanan' },
-              { id: 'keunggulan', label: 'Keunggulan' },
               { id: 'cara-kerja', label: 'Cara Kerja' },
-              { id: 'galeri', label: 'Dokumentasi' },
               { id: 'ulasan', label: 'Ulasan' },
               { id: 'faq', label: 'FAQ' },
             ].map((item) => (
@@ -368,19 +385,20 @@ export default function LandingPage() {
             ))}
           </nav>
 
-          <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
+          <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
             <Link to="/status">
               <Button
                 variant="outline"
                 size="sm"
-                className="border-sky-200 text-slate-700 hover:text-blue-600 hover:bg-sky-50 font-bold rounded-xl px-3 sm:px-3.5 h-9.5 text-xs cursor-pointer shadow-2xs flex items-center gap-1.5"
+                className="border-sky-200 text-slate-700 hover:text-blue-600 hover:bg-sky-50 font-bold rounded-xl px-2.5 sm:px-3.5 h-9 sm:h-9.5 text-xs cursor-pointer shadow-2xs flex items-center gap-1 sm:gap-1.5"
               >
-                <Search className="w-3.5 h-3.5 text-blue-600" />
-                <span>Cek Status</span>
+                <Search className="w-3.5 h-3.5 text-blue-600 shrink-0" />
+                <span className="hidden xs:inline sm:inline">Cek Status</span>
+                <span className="inline xs:hidden sm:hidden">Lacak</span>
               </Button>
             </Link>
 
-            <Link to="/login" className="inline-flex">
+            <Link to="/login" className="hidden sm:inline-flex">
               <Button
                 size="sm"
                 className="bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl px-3.5 sm:px-4.5 h-9.5 text-xs shadow-md shadow-blue-500/20 hover:shadow-lg hover:shadow-blue-500/30 transition-all cursor-pointer flex items-center gap-1.5"
@@ -392,7 +410,7 @@ export default function LandingPage() {
 
             <button
               onClick={() => setMobileMenuOpen(true)}
-              className="lg:hidden p-2 rounded-xl text-slate-700 hover:bg-sky-50 transition-colors cursor-pointer ml-1"
+              className="lg:hidden p-2 rounded-xl text-slate-700 hover:bg-sky-50 transition-colors cursor-pointer"
               aria-label="Buka menu navigasi"
             >
               <div className="flex flex-col gap-1.5 w-5">
@@ -414,7 +432,7 @@ export default function LandingPage() {
       <main id="main-content">
         <section
           id="home"
-          className="relative pt-32 pb-20 md:pt-40 md:pb-28 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-sky-50/90 via-blue-50/40 to-white text-slate-900 overflow-hidden min-h-[92vh] flex items-center"
+          className="relative pt-24 pb-14 sm:pt-36 sm:pb-24 lg:pt-40 lg:pb-28 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-sky-50/90 via-blue-50/40 to-white text-slate-900 overflow-hidden min-h-[85vh] sm:min-h-[92vh] flex items-center"
         >
           <motion.div
             style={{ y: yHeroGlow1 }}
@@ -427,40 +445,21 @@ export default function LandingPage() {
 
           <AirflowBreeze />
 
-          <div
-            className="absolute inset-0 opacity-[0.14] pointer-events-none"
-            style={{
-              backgroundImage: `radial-gradient(circle at 1px 1px, #93C5FD 1px, transparent 0)`,
-              backgroundSize: '36px 36px'
-            }}
-          />
-
-          <div className="max-w-7xl mx-auto w-full relative z-10 grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+          <div className="max-w-7xl mx-auto w-full relative z-10 grid lg:grid-cols-12 gap-8 lg:gap-14 items-center">
 
             <motion.div
               style={{ y: yHeroLeft }}
-              className="lg:col-span-7 space-y-7 text-center lg:text-left"
+              className="lg:col-span-7 min-w-0 space-y-5 sm:space-y-7 text-center lg:text-left"
             >
-
-              <motion.div
-                initial={{ opacity: 0, y: 15 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, ease: easeOutCubic }}
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/95 backdrop-blur-md border border-sky-200 text-blue-700 text-xs sm:text-sm font-semibold shadow-xs"
-              >
-                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                <span>Solusi Perawatan AC Terencana • CV. Nara Teknindotama</span>
-              </motion.div>
-
               <motion.h1
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.1, duration: 0.6, ease: easeOutCubic }}
-                className="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-[1.12] text-slate-900"
+                className="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-[1.15] text-slate-900"
               >
                 Udara Nyaman,<br />
                 Perawatan AC<br />
-                <span className="inline-block relative overflow-hidden pb-2 pt-1">
+                <span className="inline-block relative overflow-hidden pb-1 pt-0.5">
                   <AnimatePresence mode="wait">
                     <motion.span
                       key={rotatingWords[typingIndex]}
@@ -480,7 +479,7 @@ export default function LandingPage() {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.2, duration: 0.6, ease: easeOutCubic }}
-                className="text-slate-600 text-base sm:text-lg lg:text-xl font-normal leading-relaxed max-w-2xl mx-auto lg:mx-0"
+                className="text-slate-600 text-sm sm:text-lg lg:text-xl font-normal leading-relaxed max-w-2xl mx-auto lg:mx-0"
               >
                 Jadwalkan servis AC dengan lebih mudah, pantau proses pengerjaan secara transparan, dan kelola perawatan AC Anda bersama teknisi terverifikasi NARA AC.
               </motion.p>
@@ -489,14 +488,14 @@ export default function LandingPage() {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.3, duration: 0.6, ease: easeOutCubic }}
-                className="flex flex-col sm:flex-row gap-3.5 sm:gap-4 justify-center lg:justify-start pt-2"
+                className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center lg:justify-start pt-1"
               >
-                <Link to="/booking">
+                <Link to="/booking" className="w-full sm:w-auto">
                   <Button
                     size="lg"
-                    className="w-full sm:w-auto bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-2xl px-8 h-13 sm:h-14 text-base shadow-xl shadow-blue-500/25 hover:shadow-2xl hover:shadow-blue-500/35 transition-all cursor-pointer group flex items-center justify-center"
+                    className="w-full sm:w-auto bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-2xl px-8 h-12 sm:h-14 text-sm sm:text-base shadow-xl shadow-blue-500/25 hover:shadow-2xl hover:shadow-blue-500/35 transition-all cursor-pointer group flex items-center justify-center"
                   >
-                    <CalendarCheck className="w-5 h-5 mr-2 group-hover:scale-110 transition-transform" />
+                    <CalendarCheck className="w-4.5 h-4.5 sm:w-5 sm:h-5 mr-2 group-hover:scale-110 transition-transform" />
                     Booking Service Sekarang
                   </Button>
                 </Link>
@@ -504,7 +503,7 @@ export default function LandingPage() {
                 <button
                   type="button"
                   onClick={() => scrollTo('layanan')}
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 h-13 sm:h-14 rounded-2xl bg-white hover:bg-sky-50 text-slate-800 font-bold text-base border border-sky-200 shadow-xs transition-all cursor-pointer group"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 sm:px-7 h-12 sm:h-14 rounded-2xl bg-white hover:bg-sky-50 text-slate-800 font-bold text-sm sm:text-base border border-sky-200 shadow-xs transition-all cursor-pointer group"
                 >
                   <span>Jelajahi Paket & Harga</span>
                   <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform text-blue-600" />
@@ -520,13 +519,11 @@ export default function LandingPage() {
                 <button
                   type="button"
                   onClick={() => scrollTo('ulasan')}
-                  className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-sky-100 shadow-2xs hover:border-blue-300 transition-all cursor-pointer group"
+                  className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-sky-200 shadow-2xs hover:border-blue-300 transition-all cursor-pointer group"
                 >
-                  <span className="flex text-amber-400 text-xs">
-                    {'★'.repeat(5)}
-                  </span>
-                  <span className="font-black text-slate-900 group-hover:text-blue-600 transition-colors">5.0</span>
-                  <span className="text-slate-500 font-medium">(Google Review)</span>
+                  <Award className="w-3.5 h-3.5 text-blue-600" />
+                  <span className="font-bold text-slate-900 group-hover:text-blue-600 transition-colors">Ulasan Pelanggan</span>
+                  <span className="text-slate-600 font-medium">(Google Maps)</span>
                 </button>
                 <div className="flex items-center gap-2">
                   <ShieldCheck className="w-4 h-4 text-emerald-600" />
@@ -545,7 +542,7 @@ export default function LandingPage() {
 
             <motion.div
               style={{ y: yHeroRight }}
-              className="lg:col-span-5 relative"
+              className="lg:col-span-5 min-w-0 w-full relative"
             >
               <HeroInteractiveCard services={liveServices} />
             </motion.div>
@@ -558,57 +555,51 @@ export default function LandingPage() {
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
             <div className="text-center max-w-3xl mx-auto mb-10">
-              <span className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-blue-50 text-blue-700 text-xs font-bold uppercase tracking-widest border border-blue-200 mb-3">
-                KATALOG RESMI & TARIF
-              </span>
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 tracking-tight mb-4">
-                Pilih paket yang tepat untuk Anda.
+              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 tracking-tight">
+                Pilih Paket Layanan AC
               </h2>
-              <p className="text-slate-600 text-base sm:text-lg leading-relaxed">
-                Transparan tanpa biaya tersembunyi. Tersinkronisasi penuh dengan sistem booking resmi NARA AC.
-              </p>
             </div>
 
-            {/* Kategori Tab Filter */}
-            <div className="flex justify-center mb-12">
-              <div className="inline-flex p-1.5 bg-sky-50/80 rounded-2xl border border-sky-100 gap-1.5 shadow-xs flex-wrap justify-center">
+            {/* Kategori Tab Filter Responsive */}
+            <div className="flex justify-center mb-10 sm:mb-12">
+              <div className="w-full max-w-2xl grid grid-cols-1 sm:grid-cols-3 p-1.5 bg-sky-50/80 rounded-2xl border border-sky-100 gap-1.5 shadow-xs">
                 <button
                   type="button"
                   onClick={() => setActiveCatalogTab('cuci')}
-                  className={`px-4 sm:px-6 py-2.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 transition-all cursor-pointer ${
+                  className={`px-3 sm:px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition-all cursor-pointer ${
                     activeCatalogTab === 'cuci'
                       ? 'bg-blue-600 text-white shadow-md shadow-blue-500/20'
                       : 'text-slate-600 hover:text-slate-900 hover:bg-white/60'
                   }`}
                 >
-                  <Sparkles className="w-4 h-4" />
-                  <span>Paket Cuci AC (4 Pilihan)</span>
+                  <Wind className="w-4 h-4 shrink-0" />
+                  <span className="truncate">Paket Cuci AC</span>
                 </button>
 
                 <button
                   type="button"
                   onClick={() => setActiveCatalogTab('pasang_bongkar')}
-                  className={`px-4 sm:px-6 py-2.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 transition-all cursor-pointer ${
+                  className={`px-3 sm:px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition-all cursor-pointer ${
                     activeCatalogTab === 'pasang_bongkar'
                       ? 'bg-blue-600 text-white shadow-md shadow-blue-500/20'
                       : 'text-slate-600 hover:text-slate-900 hover:bg-white/60'
                   }`}
                 >
-                  <Wrench className="w-4 h-4" />
-                  <span>Pasang & Bongkar (2 Layanan)</span>
+                  <Wrench className="w-4 h-4 shrink-0" />
+                  <span className="truncate">Pasang & Bongkar</span>
                 </button>
 
                 <button
                   type="button"
                   onClick={() => setActiveCatalogTab('diagnosa')}
-                  className={`px-4 sm:px-6 py-2.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 transition-all cursor-pointer ${
+                  className={`px-3 sm:px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition-all cursor-pointer ${
                     activeCatalogTab === 'diagnosa'
                       ? 'bg-blue-600 text-white shadow-md shadow-blue-500/20'
                       : 'text-slate-600 hover:text-slate-900 hover:bg-white/60'
                   }`}
                 >
-                  <HelpCircle className="w-4 h-4" />
-                  <span>Perbaikan & Freon (3 Layanan)</span>
+                  <HelpCircle className="w-4 h-4 shrink-0" />
+                  <span className="truncate">Perbaikan & Freon</span>
                 </button>
               </div>
             </div>
@@ -633,7 +624,7 @@ export default function LandingPage() {
                   <motion.div
                     key={pkg.id || pkg.nama_layanan}
                     variants={fadeInUpVariant}
-                    whileHover={{ y: -8, scale: 1.015, transition: { duration: 0.25, ease: easeOutCubic } }}
+                    whileHover={{ y: -4, transition: { duration: 0.2, ease: easeOutCubic } }}
                     className={`rounded-3xl p-6 sm:p-7 flex flex-col justify-between transition-all duration-300 relative group ${isCore
                       ? 'bg-gradient-to-b from-blue-50/70 via-white to-white border-2 border-blue-500 shadow-xl shadow-blue-500/10 lg:-translate-y-2'
                       : 'bg-white border-2 border-sky-100 hover:border-sky-300 shadow-md hover:shadow-xl shadow-sky-900/5'
@@ -646,10 +637,6 @@ export default function LandingPage() {
                     )}
 
                     <div>
-                      <span className="text-xs font-bold uppercase tracking-widest text-slate-500 block mb-1">
-                        {pkg.subtitle}
-                      </span>
-
                       <h3 className="text-xl font-black text-slate-900 mb-2 group-hover:text-blue-600 transition-colors">
                         {pkg.nama_layanan}
                       </h3>
@@ -660,9 +647,13 @@ export default function LandingPage() {
 
                       <div className="mb-6 pb-6 border-b border-sky-100">
                         <div className="flex items-baseline gap-1.5">
-                          <span className="text-2xl sm:text-3xl font-black text-slate-900">
-                            Rp {pkg.harga.toLocaleString('id-ID')}
-                          </span>
+                          {servicesLoading && liveServices.length === 0 ? (
+                            <span className="inline-block h-8 w-36 rounded-lg bg-slate-200 animate-pulse" aria-label="Memuat tarif resmi" />
+                          ) : (
+                            <span className="text-2xl sm:text-3xl font-black text-slate-900">
+                              Rp {pkg.harga.toLocaleString('id-ID')}
+                            </span>
+                          )}
                           <span className="text-xs text-slate-500 font-semibold">/ unit</span>
                         </div>
                         <div className="flex items-center gap-2 mt-1.5">
@@ -706,12 +697,9 @@ export default function LandingPage() {
 
             <div className="p-6 sm:p-8 rounded-3xl bg-sky-50/70 border border-sky-200/80 flex flex-col sm:flex-row items-center justify-between gap-5 text-center sm:text-left">
               <div>
-                <span className="text-xs font-bold tracking-wider uppercase text-blue-600 bg-white px-3 py-1 rounded-full border border-sky-200 inline-block mb-1.5">
-                  Layanan Korporat & Residensial
-                </span>
                 <h4 className="font-black text-slate-900 text-base sm:text-lg">Butuh Servis AC dalam Jumlah Banyak untuk Kantor / Ruko?</h4>
                 <p className="text-xs sm:text-sm text-slate-600 mt-1 max-w-2xl">
-                  Kami menyediakan kontrak pemeliharaan berkala untuk gedung, instansi, dan perumahan dengan invoice resmi dan penawaran harga khusus instansi.
+                  Kontrak pemeliharaan berkala untuk gedung, instansi, dan perumahan dengan invoice resmi CV. Nara Teknindotama.
                 </p>
               </div>
               <a
@@ -734,16 +722,10 @@ export default function LandingPage() {
 
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
 
-            <div className="text-center max-w-3xl mx-auto mb-16">
-              <span className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-blue-50 border border-blue-200 text-blue-700 text-xs font-bold uppercase tracking-widest mb-3">
-                <ShieldCheck className="w-3.5 h-3.5" /> Standar Mutu
-              </span>
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 tracking-tight mb-4">
+            <div className="text-center max-w-3xl mx-auto mb-14">
+              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 tracking-tight">
                 Mengapa Memilih NARA AC?
               </h2>
-              <p className="text-slate-600 text-base sm:text-lg leading-relaxed font-normal">
-                Kami memadukan disiplin teknisi berpengalaman dengan sistem digital terorganisasi untuk kepuasan dan kenyamanan hunian Anda.
-              </p>
             </div>
 
             <motion.div
@@ -756,126 +738,84 @@ export default function LandingPage() {
 
               <motion.div
                 variants={fadeInUpVariant}
-                whileHover={{ y: -6, scale: 1.012, transition: { duration: 0.25, ease: easeOutCubic } }}
-                className="bg-white rounded-3xl p-7 border border-sky-100 hover:border-blue-300 shadow-md hover:shadow-xl shadow-blue-500/5 transition-all duration-300 flex flex-col justify-between"
+                className="lg:col-span-2 bg-slate-900 text-white rounded-3xl p-8 sm:p-10 border border-slate-800 shadow-xl flex flex-col justify-between relative overflow-hidden"
               >
-                <div>
-                  <div className="w-12 h-12 rounded-2xl bg-blue-50 border border-blue-200 text-blue-600 flex items-center justify-center mb-6">
-                    <CalendarCheck className="w-6 h-6" />
-                  </div>
-                  <h3 className="text-xl font-bold text-slate-900 mb-2">Jadwal Pasti & Terjadwal</h3>
-                  <p className="text-slate-600 text-sm leading-relaxed">
-                    Tidak perlu menebak kapan teknisi datang. Pilih tanggal dan jam pengerjaan sesuai kebutuhan Anda langsung dari formulir booking online.
+                <div className="relative z-10">
+                  <h3 className="text-2xl sm:text-3xl font-black text-white mb-3 tracking-tight">
+                    7 Langkah SOP Standar Baku &amp; Garansi Pekerjaan Nyata s.d. 45 Hari
+                  </h3>
+                  <p className="text-slate-300 text-sm sm:text-base leading-relaxed max-w-2xl">
+                    Setiap kunjungan teknisi mengikuti urutan pemeriksaan baku: pembersihan filter, pencucian evaporator bertekanan, pencucian kondensor outdoor, vakum jalur drainase, hingga uji suhu hembusan dan tekanan manifold sebelum serah terima.
                   </p>
-                </div>
-                <div className="mt-6 pt-4 border-t border-sky-50 text-xs font-semibold text-blue-600 flex items-center gap-1">
-                  <span>Manajemen Slot Jam Presisi</span>
+                  <div className="grid sm:grid-cols-2 gap-3.5 mt-6 pt-6 border-t border-slate-800">
+                    <div className="flex items-start gap-2.5">
+                      <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+                      <div>
+                        <p className="text-xs font-bold text-white">Pemeriksaan Ulang Tanpa Biaya</p>
+                        <p className="text-xs text-slate-300 mt-0.5">Kunjungan garansi gratis bila unit kembali meneteskan air atau kurang dingin.</p>
+                      </div>
+                    </div>
+                    <div className="flex items-start gap-2.5">
+                      <Award className="w-4 h-4 text-sky-400 shrink-0 mt-0.5" />
+                      <div>
+                        <p className="text-xs font-bold text-white">Dokumentasi Parameter Teknis</p>
+                        <p className="text-xs text-slate-300 mt-0.5">Foto sebelum/sesudah pengerjaan beserta catatan tekanan PSI dan arus Ampere.</p>
+                      </div>
+                    </div>
+                  </div>
                 </div>
               </motion.div>
 
               <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.1, duration: 0.5, ease: easeOutCubic }}
-                viewport={{ once: true }}
-                className="bg-white rounded-3xl p-7 border border-sky-100 hover:border-sky-300 shadow-md hover:shadow-xl shadow-blue-500/5 transition-all duration-300 flex flex-col justify-between hover:-translate-y-1"
+                variants={fadeInUpVariant}
+                className="bg-white rounded-3xl p-7 border border-slate-200 hover:border-blue-300 shadow-sm hover:shadow-md transition-all duration-200"
               >
-                <div>
-                  <div className="w-12 h-12 rounded-2xl bg-sky-50 border border-sky-200 text-sky-600 flex items-center justify-center mb-6">
-                    <Search className="w-6 h-6" />
-                  </div>
-                  <h3 className="text-xl font-bold text-slate-900 mb-2">Pelacakan Status Digital</h3>
-                  <p className="text-slate-600 text-sm leading-relaxed">
-                    Pantau tiket pengerjaan Anda dari mana saja. Cek apakah tiket berstatus terjadwal, sedang dikerjakan teknisi, atau sudah selesai.
-                  </p>
+                <div className="w-12 h-12 rounded-2xl bg-blue-50 border border-blue-200 text-blue-700 flex items-center justify-center mb-5">
+                  <CalendarCheck className="w-6 h-6" />
                 </div>
-                <div className="mt-6 pt-4 border-t border-sky-50 text-xs font-semibold text-sky-600 flex items-center gap-1">
-                  <span>Terhubung API Sistem Publik</span>
-                </div>
+                <h3 className="text-xl font-bold text-slate-900 mb-2">Jadwal Pasti &amp; Terjadwal</h3>
+                <p className="text-slate-600 text-sm leading-relaxed">
+                  Pilih tanggal dan rentang jam kedatangan teknisi langsung saat pemesanan tanpa menunggu konfirmasi manual.
+                </p>
               </motion.div>
 
               <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.2, duration: 0.5, ease: easeOutCubic }}
-                viewport={{ once: true }}
-                className="bg-white rounded-3xl p-7 border border-sky-100 hover:border-emerald-300 shadow-md hover:shadow-xl shadow-blue-500/5 transition-all duration-300 flex flex-col justify-between hover:-translate-y-1"
+                variants={fadeInUpVariant}
+                className="bg-white rounded-3xl p-7 border border-slate-200 hover:border-blue-300 shadow-sm hover:shadow-md transition-all duration-200"
               >
-                <div>
-                  <div className="w-12 h-12 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-600 flex items-center justify-center mb-6">
-                    <CheckCircle2 className="w-6 h-6" />
-                  </div>
-                  <h3 className="text-xl font-bold text-slate-900 mb-2">7 Langkah SOP Standar Baku</h3>
-                  <p className="text-slate-600 text-sm leading-relaxed">
-                    Bukan servis asal-asalan. Mulai dari pembersihan filter, cuci evaporator bertekanan, cuci outdoor, hingga uji running test dingin sebelum teknisi pamit.
-                  </p>
+                <div className="w-12 h-12 rounded-2xl bg-sky-50 border border-sky-200 text-sky-700 flex items-center justify-center mb-5">
+                  <Search className="w-6 h-6" />
                 </div>
-                <div className="mt-6 pt-4 border-t border-sky-50 text-xs font-semibold text-emerald-600 flex items-center gap-1">
-                  <span>Standar Operasional Tertulis</span>
-                </div>
+                <h3 className="text-xl font-bold text-slate-900 mb-2">Pelacakan Status Digital</h3>
+                <p className="text-slate-600 text-sm leading-relaxed">
+                  Pantau tahapan pengerjaan melalui kode tiket resmi mulai dari penugasan teknisi hingga penerbitan e-Invoice.
+                </p>
               </motion.div>
 
               <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.3, duration: 0.5, ease: easeOutCubic }}
-                viewport={{ once: true }}
-                className="bg-white rounded-3xl p-7 border border-sky-100 hover:border-amber-300 shadow-md hover:shadow-xl shadow-blue-500/5 transition-all duration-300 flex flex-col justify-between hover:-translate-y-1"
+                variants={fadeInUpVariant}
+                className="bg-white rounded-3xl p-7 border border-slate-200 hover:border-blue-300 shadow-sm hover:shadow-md transition-all duration-200"
               >
-                <div>
-                  <div className="w-12 h-12 rounded-2xl bg-amber-50 border border-amber-200 text-amber-600 flex items-center justify-center mb-6">
-                    <ShieldCheck className="w-6 h-6" />
-                  </div>
-                  <h3 className="text-xl font-bold text-slate-900 mb-2">Transparansi Biaya Mutlak</h3>
-                  <p className="text-slate-600 text-sm leading-relaxed">
-                    Tidak ada istilah tembak harga mendadak saat tiba di tempat. Semua biaya jasa mengacu pada katalog resmi tanpa biaya tersembunyi.
-                  </p>
+                <div className="w-12 h-12 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-700 flex items-center justify-center mb-5">
+                  <ShieldCheck className="w-6 h-6" />
                 </div>
-                <div className="mt-6 pt-4 border-t border-sky-50 text-xs font-semibold text-amber-600 flex items-center gap-1">
-                  <span>Katalog Harga Terpublikasi</span>
-                </div>
+                <h3 className="text-xl font-bold text-slate-900 mb-2">Transparansi Biaya Katalog</h3>
+                <p className="text-slate-600 text-sm leading-relaxed">
+                  Seluruh tarif jasa cuci, bongkar-pasang, dan pengisian refrigeran mengacu pada daftar harga resmi CV. Nara Teknindotama.
+                </p>
               </motion.div>
 
               <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.4, duration: 0.5, ease: easeOutCubic }}
-                viewport={{ once: true }}
-                className="bg-white rounded-3xl p-7 border border-sky-100 hover:border-indigo-300 shadow-md hover:shadow-xl shadow-blue-500/5 transition-all duration-300 flex flex-col justify-between hover:-translate-y-1"
+                variants={fadeInUpVariant}
+                className="bg-white rounded-3xl p-7 border border-slate-200 hover:border-blue-300 shadow-sm hover:shadow-md transition-all duration-200"
               >
-                <div>
-                  <div className="w-12 h-12 rounded-2xl bg-indigo-50 border border-indigo-200 text-indigo-600 flex items-center justify-center mb-6">
-                    <FileText className="w-6 h-6" />
-                  </div>
-                  <h3 className="text-xl font-bold text-slate-900 mb-2">Rekam Jejak & Riwayat Unit</h3>
-                  <p className="text-slate-600 text-sm leading-relaxed">
-                    Data unit AC dan riwayat servis Anda tersimpan rapi di sistem. Memudahkan mengetahui kapan jadwal perawatan berkala berikutnya.
-                  </p>
+                <div className="w-12 h-12 rounded-2xl bg-slate-100 border border-slate-200 text-slate-800 flex items-center justify-center mb-5">
+                  <FileText className="w-6 h-6" />
                 </div>
-                <div className="mt-6 pt-4 border-t border-sky-50 text-xs font-semibold text-indigo-600 flex items-center gap-1">
-                  <span>Database Terstruktur</span>
-                </div>
-              </motion.div>
-
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.5, duration: 0.5, ease: easeOutCubic }}
-                viewport={{ once: true }}
-                className="bg-white rounded-3xl p-7 border border-sky-100 hover:border-rose-300 shadow-md hover:shadow-xl shadow-blue-500/5 transition-all duration-300 flex flex-col justify-between hover:-translate-y-1"
-              >
-                <div>
-                  <div className="w-12 h-12 rounded-2xl bg-rose-50 border border-rose-200 text-rose-600 flex items-center justify-center mb-6">
-                    <Sparkles className="w-6 h-6" />
-                  </div>
-                  <h3 className="text-xl font-bold text-slate-900 mb-2">Garansi Pekerjaan Nyata</h3>
-                  <p className="text-slate-600 text-sm leading-relaxed">
-                    Komitmen purna-servis terjamin. Jika terjadi kendala pasca-pengerjaan, teknisi siap datang kembali melakukan pemeriksaan ulang gratis.
-                  </p>
-                </div>
-                <div className="mt-6 pt-4 border-t border-sky-50 text-xs font-semibold text-rose-600 flex items-center gap-1">
-                  <span>Perlindungan Pelanggan Nyata</span>
-                </div>
+                <h3 className="text-xl font-bold text-slate-900 mb-2">Rekam Jejak &amp; Riwayat Unit</h3>
+                <p className="text-slate-600 text-sm leading-relaxed">
+                  Data kapasitas PK, merek, serta riwayat perawatan setiap unit tersimpan terstruktur untuk jadwal pemeliharaan berkala.
+                </p>
               </motion.div>
 
             </motion.div>
@@ -885,16 +825,10 @@ export default function LandingPage() {
         <section id="cara-kerja" className="py-24 bg-white relative border-t border-sky-100/60">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
-            <div className="text-center max-w-3xl mx-auto mb-16">
-              <span className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-blue-50 text-blue-700 text-xs font-bold uppercase tracking-widest border border-blue-200 mb-3">
-                <Clock className="w-3.5 h-3.5" /> Alur Cepat & Praktis
-              </span>
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 tracking-tight mb-4">
-                4 Langkah Mudah Booking Servis AC
+            <div className="text-center max-w-3xl mx-auto mb-14">
+              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 tracking-tight">
+                4 Langkah Booking Servis AC
               </h2>
-              <p className="text-slate-600 text-base sm:text-lg leading-relaxed">
-                Dari pemesanan online hingga teknisi menyelesaikan pengerjaan di tempat Anda.
-              </p>
             </div>
 
             <div className="relative">
@@ -927,24 +861,21 @@ export default function LandingPage() {
                     title: 'Verifikasi & Selesai',
                     desc: 'Uji running test suhu dingin, cek kelancaran drainase, dan riwayat servis tersimpan aman di sistem.'
                   }
-                ].map((st, sIndex) => (
+                ].map((st) => (
                   <motion.div
                     key={st.step}
                     variants={fadeInUpVariant}
-                    whileHover={{ y: -8, scale: 1.015, transition: { duration: 0.25, ease: easeOutCubic } }}
+                    whileHover={{ y: -4, transition: { duration: 0.2, ease: easeOutCubic } }}
                     className="relative group"
                   >
                     <div className="bg-sky-50/60 border border-sky-100 rounded-3xl p-6 sm:p-7 h-full flex flex-col justify-between hover:bg-white hover:border-blue-300 hover:shadow-xl shadow-blue-900/5 transition-all duration-300">
                       <div>
-                        <div className="flex items-center justify-between gap-3 mb-5 pb-4 border-b border-sky-100">
+                        <div className="mb-5">
                           <div className="w-12 h-12 rounded-2xl bg-white border-2 border-sky-200 flex items-center justify-center shadow-sm group-hover:border-blue-500 group-hover:bg-blue-600 transition-colors">
                             <span className="font-mono text-lg font-black text-blue-600 group-hover:text-white transition-colors">
                               {st.step}
                             </span>
                           </div>
-                          <span className="text-xs font-bold tracking-wider uppercase text-blue-700 bg-white px-3 py-1 rounded-full border border-sky-200 shadow-2xs whitespace-nowrap">
-                            Tahap {sIndex + 1}
-                          </span>
                         </div>
                         <h3 className="text-lg font-bold text-slate-900 mb-2 group-hover:text-blue-600 transition-colors">{st.title}</h3>
                         <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">{st.desc}</p>
@@ -958,20 +889,13 @@ export default function LandingPage() {
           </div>
         </section>
 
-        <GallerySection />
-
         <GoogleReviewsSection />
 
-        <DigitalExperienceSection />
-
-        <section id="profil" className="py-24 bg-white relative border-t border-sky-100/60">
+        <section id="profil" className="py-16 sm:py-20 bg-white relative border-t border-sky-100/60">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
 
               <div className="lg:col-span-6 space-y-6">
-                <span className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-blue-50 text-blue-700 text-xs font-bold uppercase tracking-widest border border-blue-200">
-                  <ShieldCheck className="w-3.5 h-3.5" /> Profil Resmi
-                </span>
                 <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 tracking-tight leading-[1.15]">
                   CV. Nara Teknindotama
                 </h2>
@@ -999,11 +923,7 @@ export default function LandingPage() {
 
                 <div className="relative z-10 space-y-6">
                   <div>
-                    <span className="text-xs font-bold text-blue-600 uppercase tracking-widest">Wilayah Layanan</span>
-                    <h3 className="text-2xl font-black text-slate-900 mt-1">Cakupan Wilayah Operasional</h3>
-                    <p className="text-slate-600 text-xs sm:text-sm mt-2 leading-relaxed">
-                      Teknisi NARA AC siap melayani pengerjaan servis langsung ke lokasi di area:
-                    </p>
+                    <h3 className="text-2xl font-black text-slate-900">Cakupan Wilayah Operasional</h3>
                   </div>
 
                   <div className="grid grid-cols-2 gap-2.5 text-xs sm:text-sm">
@@ -1036,16 +956,10 @@ export default function LandingPage() {
         <section id="faq" className="py-24 bg-sky-50/30 border-t border-sky-100/60 relative">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
 
-            <div className="text-center max-w-3xl mx-auto mb-16">
-              <span className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-blue-50 text-blue-700 text-xs font-bold uppercase tracking-widest border border-blue-200 mb-3">
-                <ChevronDown className="w-3.5 h-3.5" /> Tanya Jawab
-              </span>
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 tracking-tight mb-4">
+            <div className="text-center max-w-3xl mx-auto mb-14">
+              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 tracking-tight">
                 Pertanyaan yang Sering Diajukan
               </h2>
-              <p className="text-slate-600 text-base sm:text-lg leading-relaxed">
-                Jawaban ringkas dan jelas seputar cara booking, waktu pengerjaan, dan ketentuan garansi NARA AC.
-              </p>
             </div>
 
             <div className="space-y-4">
@@ -1096,19 +1010,11 @@ export default function LandingPage() {
               <div className="absolute bottom-0 left-0 w-80 h-80 bg-sky-300/20 rounded-full blur-[90px] pointer-events-none" />
 
               <div className="relative z-10 max-w-3xl mx-auto space-y-6">
-                <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/15 backdrop-blur-md text-white text-xs font-bold uppercase tracking-wider border border-white/20">
-                  <Wind className="w-3.5 h-3.5" /> Udara Sejuk, Nyaman, & Sehat
-                </span>
-
                 <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight leading-[1.15]">
-                  Jadwalkan Perawatan AC Anda dengan Lebih Mudah
+                  Jadwalkan Perawatan AC Anda Sekarang
                 </h2>
 
-                <p className="text-blue-50 text-base sm:text-lg leading-relaxed font-normal">
-                  Mulai dengan memilih paket layanan dan menentukan jadwal yang sesuai. Nikmati proses pengerjaan profesional dan transparan bersama CV. Nara Teknindotama.
-                </p>
-
-                <div className="flex flex-col sm:flex-row gap-4 justify-center pt-4">
+                <div className="flex flex-col sm:flex-row gap-4 justify-center pt-2">
                   <Link to="/booking">
                     <Button
                       size="lg"
@@ -1135,8 +1041,8 @@ export default function LandingPage() {
           </div>
         </section>
 
-        <footer className="bg-sky-50/60 text-slate-600 pt-16 pb-28 sm:pb-36 px-4 sm:px-6 lg:px-8 border-t border-sky-100">
-          <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8 pb-12 border-b border-sky-200/70">
+        <section className="bg-sky-50/60 text-slate-600 pt-12 pb-8 sm:pt-16 sm:pb-10 px-4 sm:px-6 lg:px-8 border-t border-sky-100">
+          <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-8">
 
             <div className="lg:col-span-4 space-y-4">
               <Link to="/" className="inline-block">
@@ -1212,7 +1118,7 @@ export default function LandingPage() {
               <ul className="space-y-2.5 text-xs sm:text-sm text-slate-600">
                 <li className="flex items-center gap-2.5">
                   <Phone className="w-4 h-4 text-emerald-600 shrink-0" />
-                  <a href={buildWhatsAppUrl(whatsappNumber)} target="_blank" rel="noreferrer" className="hover:text-blue-600 transition-colors">
+                  <a href={buildWhatsAppUrl(whatsappNumber)} target="_blank" rel="noopener noreferrer" className="hover:text-blue-600 transition-colors">
                     {profile?.phone || 'WhatsApp'} (WhatsApp)
                     <span className="sr-only"> (buka di tab baru)</span>
                   </a>
@@ -1241,27 +1147,11 @@ export default function LandingPage() {
             </div>
 
           </div>
+        </section>
 
-          <div className="max-w-7xl mx-auto pt-8 flex flex-col md:flex-row items-center md:items-start justify-between gap-4 text-xs text-slate-500">
-            <div className="flex flex-col sm:flex-row items-center sm:items-start gap-2 sm:gap-6 text-center sm:text-left">
-              <p>© 2026 CV. Nara Teknindotama. Seluruh hak cipta dilindungi.</p>
-              <div className="flex items-center gap-3 font-medium">
-                <Link to="/terms" className="hover:text-blue-600 transition-colors">
-                  Syarat &amp; Ketentuan
-                </Link>
-                <span className="text-slate-300">&bull;</span>
-                <Link to="/privacy" className="hover:text-blue-600 transition-colors">
-                  Kebijakan Privasi
-                </Link>
-              </div>
-            </div>
-            <div className="hidden lg:block w-72 shrink-0 pointer-events-none" aria-hidden="true" />
-          </div>
-        </footer>
+        <Footer variant="landing" />
 
-        <StickyBottomBooking />
-
-        <ScrollToTopButton />
+        <ChatbotWidget />
       </main>
 
     </div>

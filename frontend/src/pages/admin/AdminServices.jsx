@@ -9,7 +9,6 @@ import {
   Tag,
   Clock,
   ShieldCheck,
-  Sparkles,
   Plus,
   Edit3,
   Check,
@@ -182,6 +181,7 @@ export default function AdminServices() {
   const { error: showError, success: showSuccess } = useToast();
   const [services, setServices] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [fetchError, setFetchError] = useState('');
 
   const [editingService, setEditingService] = useState(null);
   const [isEditModalOpen, setIsEditModalOpen] = useState(false);
@@ -232,7 +232,7 @@ export default function AdminServices() {
       kode: dbSvc.kode || def?.kode || `SRV-${dbSvc.id}`,
       nama: dbSvc.nama_layanan || dbSvc.nama || def?.nama || 'Layanan Servis',
       nama_layanan: dbSvc.nama_layanan || dbSvc.nama || def?.nama || 'Layanan Servis',
-      harga: Number(dbSvc.harga !== undefined ? dbSvc.harga : (def?.harga || 75000)),
+      harga: Number(dbSvc.harga ?? 0),
       durasi_menit: Number(dbSvc.durasi_menit !== undefined ? dbSvc.durasi_menit : (def?.durasi_menit || 60)),
       kategori: kategoriNorm,
       kategori_label: getCategoryLabel(kategoriNorm),
@@ -253,13 +253,15 @@ export default function AdminServices() {
 
   const fetchCatalog = useCallback(async () => {
     setLoading(true);
+    setFetchError('');
     try {
       const res = await api.get('/service-catalog');
       const raw = res?.data?.data || res?.data || res;
-      const list = Array.isArray(raw) && raw.length > 0 ? raw : DEFAULT_SERVICES_META;
+      const list = Array.isArray(raw) ? raw : [];
       setServices(list.map(enrichService));
-    } catch {
-      setServices(DEFAULT_SERVICES_META.map(enrichService));
+    } catch (err) {
+      setServices([]);
+      setFetchError(err?.response?.data?.error?.message || err?.message || 'Gagal memuat katalog layanan dari database.');
     } finally {
       setLoading(false);
     }
@@ -337,7 +339,7 @@ export default function AdminServices() {
       kode: svc.kode || '',
       nama_layanan: svc.nama_layanan || svc.nama || '',
       kategori: mapCategoryValue(svc.kategori),
-      harga: Number(svc.harga || 75000),
+      harga: Number(svc.harga ?? 0),
       durasi_menit: Number(svc.durasi_menit || 60),
       garansi_hari: [14, 30, 45].includes(Number(svc.garansi_hari)) ? Number(svc.garansi_hari) : 14,
       interval_maintenance_hari: Number(svc.interval_maintenance_hari || 90),
@@ -462,9 +464,6 @@ export default function AdminServices() {
           <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
             Katalog Layanan & Tarif Resmi
           </h1>
-          <p className="text-xs sm:text-sm text-slate-500 mt-1">
-            Kelola paket layanan, tarif satuan, durasi pengerjaan, masa garansi (14/30/45 hari), serta interval perawatan berkala.
-          </p>
         </div>
 
         <Button
@@ -481,7 +480,6 @@ export default function AdminServices() {
           <div>
             <p className="text-xs uppercase tracking-wider text-slate-500 font-bold">Total Paket Servis</p>
             <h3 className="text-2xl font-extrabold text-slate-900 mt-1">{services.length} Layanan</h3>
-            <p className="text-xs text-slate-500 mt-0.5">Tersedia di katalog & form booking</p>
           </div>
           <div className="w-11 h-11 bg-blue-50 text-blue-600 rounded-xl flex items-center justify-center">
             <Tag className="w-5 h-5" />
@@ -492,7 +490,6 @@ export default function AdminServices() {
           <div>
             <p className="text-xs uppercase tracking-wider text-emerald-600 font-bold">Opsi Garansi Resmi</p>
             <h3 className="text-2xl font-extrabold text-emerald-700 mt-1">14 / 30 / 45 Hari</h3>
-            <p className="text-xs text-slate-500 mt-0.5">Masa garansi resmi pengerjaan</p>
           </div>
           <div className="w-11 h-11 bg-emerald-50 text-emerald-600 rounded-xl flex items-center justify-center">
             <ShieldCheck className="w-5 h-5" />
@@ -503,10 +500,9 @@ export default function AdminServices() {
           <div>
             <p className="text-xs uppercase tracking-wider text-blue-600 font-bold">Sinkronisasi Tarif</p>
             <h3 className="text-2xl font-extrabold text-blue-700 mt-1">Real-Time</h3>
-            <p className="text-xs text-slate-500 mt-0.5">Tersinkronisasi ke halaman booking</p>
           </div>
           <div className="w-11 h-11 bg-sky-50 text-blue-600 rounded-xl flex items-center justify-center">
-            <Sparkles className="w-5 h-5" />
+            <Layers className="w-5 h-5" />
           </div>
         </div>
       </div>
@@ -605,6 +601,24 @@ export default function AdminServices() {
       {loading ? (
         <div className="bg-white rounded-2xl border border-slate-200 p-12 text-center text-sm text-slate-500">
           Memuat katalog layanan...
+        </div>
+      ) : fetchError ? (
+        <div className="bg-white rounded-2xl border border-rose-200 p-10 text-center space-y-3">
+          <div className="w-12 h-12 bg-rose-50 rounded-full flex items-center justify-center mx-auto text-rose-600">
+            <AlertCircle className="w-6 h-6" />
+          </div>
+          <h3 className="font-bold text-slate-800 text-base">Gagal Memuat Katalog dari Database</h3>
+          <p className="text-xs text-slate-500 max-w-md mx-auto">
+            {fetchError}
+          </p>
+          <Button
+            size="sm"
+            variant="outline"
+            onClick={fetchCatalog}
+            className="rounded-xl text-xs font-bold"
+          >
+            Muat Ulang Katalog
+          </Button>
         </div>
       ) : filteredServices.length === 0 ? (
         <div className="bg-white rounded-2xl border border-dashed border-slate-300 p-12 text-center space-y-3">

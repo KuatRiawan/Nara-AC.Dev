@@ -6,9 +6,11 @@ import api from '../api';
 import { Button } from '../components/ui/button';
 import { Input } from '../components/ui/input';
 import CompanyLogo from '../components/CompanyLogo';
+import PageHeader from '../components/layout/PageHeader';
+import Footer from '../components/layout/Footer';
 import { cn } from '../lib/utils';
 import { useToast } from '../components/ui/toast';
-import { Star, MessageSquare, CheckCircle2, ArrowLeft, Loader2, ShieldCheck, User, Wrench, Sparkles, HeartHandshake, Check, AlertCircle, FileText, Clock } from 'lucide-react';
+import { Star, MessageSquare, CheckCircle2, ArrowLeft, Loader2, ShieldCheck, User, Wrench, HeartHandshake, Check, AlertCircle, FileText, Clock, Award } from 'lucide-react';
 
 export default function FeedbackPage() {
   const handleBack = useContextualBack('/');
@@ -24,7 +26,7 @@ export default function FeedbackPage() {
 
   const [rating, setRating] = useState(5);
   const [hoverRating, setHoverRating] = useState(0);
-  const [selectedTags, setSelectedTags] = useState(['❄️ AC Dingin Maksimal', '👨‍🔧 Teknisi Ramah & Sopan', '🛠️ Kerja Rapi & Bersih']);
+  const [selectedTags, setSelectedTags] = useState(['AC Dingin Maksimal', 'Teknisi Ramah & Sopan', 'Kerja Rapi & Bersih']);
   const [komentar, setKomentar] = useState('');
   const [kontak, setKontak] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -32,14 +34,14 @@ export default function FeedbackPage() {
   const [submitError, setSubmitError] = useState('');
 
   const quickTags = [
-    '❄️ AC Dingin Maksimal',
-    '⏱️ Tepat Waktu',
-    '🛠️ Kerja Rapi & Bersih',
-    '👨‍🔧 Teknisi Ramah & Sopan',
-    '📋 Penjelasan Teknis Jelas',
-    '💰 Biaya Sesuai & Transparan',
-    '🛡️ Garansi Terjamin',
-    '🧹 Area Sekitar Tetap Kering'
+    'AC Dingin Maksimal',
+    'Tepat Waktu',
+    'Kerja Rapi & Bersih',
+    'Teknisi Ramah & Sopan',
+    'Penjelasan Teknis Jelas',
+    'Biaya Sesuai & Transparan',
+    'Garansi Terjamin',
+    'Area Sekitar Tetap Kering'
   ];
 
   useEffect(() => {
@@ -78,16 +80,16 @@ export default function FeedbackPage() {
   const getRatingEmotion = (val) => {
     switch (val) {
       case 1:
-        return { text: 'Sangat Mengecewakan', emoji: '😞', color: 'text-rose-600', bg: 'bg-rose-50 border-rose-200' };
+        return { text: '1/5 : Sangat Mengecewakan', color: 'text-rose-700', bg: 'bg-rose-50 border-rose-200' };
       case 2:
-        return { text: 'Kurang Memuaskan', emoji: '🙁', color: 'text-orange-600', bg: 'bg-orange-50 border-orange-200' };
+        return { text: '2/5 : Kurang Memuaskan', color: 'text-orange-700', bg: 'bg-orange-50 border-orange-200' };
       case 3:
-        return { text: 'Cukup Baik & Berfungsi', emoji: '😐', color: 'text-amber-600', bg: 'bg-amber-50 border-amber-200' };
+        return { text: '3/5 : Cukup Baik & Berfungsi', color: 'text-amber-700', bg: 'bg-amber-50 border-amber-200' };
       case 4:
-        return { text: 'Memuaskan & Rapi', emoji: '🙂', color: 'text-sky-600', bg: 'bg-sky-50 border-sky-200' };
+        return { text: '4/5 : Memuaskan & Rapi', color: 'text-sky-700', bg: 'bg-sky-50 border-sky-200' };
       case 5:
       default:
-        return { text: 'Sangat Puas & AC Dingin Maksimal!', emoji: '🤩', color: 'text-emerald-700', bg: 'bg-emerald-50 border-emerald-200' };
+        return { text: '5/5 : Sangat Puas & AC Dingin Maksimal', color: 'text-emerald-700', bg: 'bg-emerald-50 border-emerald-200' };
     }
   };
 
@@ -137,37 +139,21 @@ export default function FeedbackPage() {
   return (
     <div className="min-h-screen bg-gradient-to-b from-sky-50/60 via-slate-50 to-white font-sans flex flex-col text-slate-800">
       
-      <header className="bg-white/90 backdrop-blur-md border-b border-sky-100/80 sticky top-0 z-40">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 h-18 flex justify-between items-center">
-          <Link to="/" className="flex items-center hover:opacity-90 transition-opacity">
-            <CompanyLogo iconSize="h-8" />
+      <PageHeader onBack={handleBack} backLabel="Kembali">
+        {kode && (
+          <Link to={`/status/${kode}`} className="shrink-0">
+            <Button 
+              variant="outline" 
+              size="sm"
+              className="rounded-xl border-slate-200 text-slate-700 text-xs font-bold hover:bg-slate-100 flex items-center gap-1.5 cursor-pointer h-8.5 sm:h-9 px-2.5 sm:px-3"
+            >
+              <FileText className="w-3.5 h-3.5 text-blue-600" />
+              <span className="hidden xs:inline">Status Tiket</span>
+              <span className="xs:hidden">Status</span>
+            </Button>
           </Link>
-
-          <div className="flex items-center gap-2.5">
-            {kode && (
-              <Link to={`/status/${kode}`}>
-                <Button 
-                  variant="outline" 
-                  size="sm"
-                  className="rounded-xl border-slate-200 text-slate-700 text-xs font-bold hover:bg-slate-100 flex items-center gap-1.5 cursor-pointer"
-                >
-                  <FileText className="w-3.5 h-3.5 text-blue-600" />
-                  <span>Status Tiket</span>
-                </Button>
-              </Link>
-            )}
-
-            <Button onClick={handleBack} 
-                variant="outline" 
-                size="sm"
-                className="rounded-xl border-slate-200 text-slate-700 text-xs font-bold hover:bg-slate-100 flex items-center gap-1.5 cursor-pointer"
-              >
-                <ArrowLeft className="w-3.5 h-3.5" />
-                <span className="hidden sm:inline">Kembali</span>
-              </Button>
-          </div>
-        </div>
-      </header>
+        )}
+      </PageHeader>
 
       <main className="flex-1 max-w-3xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12 flex flex-col justify-center">
 
@@ -276,7 +262,7 @@ export default function FeedbackPage() {
             </div>
             
             <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-black uppercase tracking-wider mb-3">
-              <Sparkles className="w-3.5 h-3.5 text-emerald-600" /> Ulasan Diterima
+              <Award className="w-3.5 h-3.5 text-emerald-600" /> Ulasan Diterima
             </span>
 
             <h2 className="text-3xl font-black text-slate-900 tracking-tight mb-2">
@@ -327,15 +313,11 @@ export default function FeedbackPage() {
             className="space-y-6"
           >
             <div className="text-center max-w-xl mx-auto mb-2">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-bold uppercase tracking-wider border border-blue-200 mb-3">
-                <HeartHandshake className="w-3.5 h-3.5" /> Ulasan Kepuasan Servis
-              </span>
               <h1 className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight mb-2">
                 Bagaimana Hasil Servis AC Anda?
               </h1>
               <p className="text-slate-500 text-xs sm:text-sm">
-                Bantu kami memberikan layanan pendingin udara terbaik dengan memberikan penilaian untuk tiket{' '}
-                <strong className="text-blue-600 font-mono font-bold tracking-wide">{booking.kode_booking}</strong>
+                Tiket <strong className="text-blue-600 font-mono font-bold tracking-wide">{booking.kode_booking}</strong>
               </p>
             </div>
 
@@ -360,7 +342,10 @@ export default function FeedbackPage() {
                   <User className="w-3.5 h-3.5 text-blue-600" />
                   <span>{booking.teknisi_lengkap || booking.teknisi || 'Teknisi NARA AC'}</span>
                 </p>
-                <span className="text-xs text-emerald-600 font-bold block mt-0.5">✓ Terverifikasi SOP 7 Langkah</span>
+                <span className="text-xs text-emerald-600 font-bold inline-flex items-center sm:justify-end gap-1 mt-0.5">
+                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                  <span>Terverifikasi SOP 7 Langkah</span>
+                </span>
               </div>
             </div>
 
@@ -388,7 +373,7 @@ export default function FeedbackPage() {
                         onClick={() => setRating(star)}
                         onMouseEnter={() => setHoverRating(star)}
                         onMouseLeave={() => setHoverRating(0)}
-                        className="p-1 sm:p-2 rounded-2xl hover:bg-amber-50/50 transition-all transform hover:scale-115 active:scale-95 cursor-pointer focus:outline-none"
+                        className="p-1 sm:p-2 rounded-2xl hover:bg-amber-50/50 transition-all transform hover:scale-110 active:scale-95 cursor-pointer focus-visible:outline-2 focus-visible:outline-blue-600"
                         aria-label={`Beri bintang ${star}`}
                       >
                         <Star
@@ -409,19 +394,16 @@ export default function FeedbackPage() {
                       ratingEmotion.bg,
                       ratingEmotion.color
                     )}>
-                      <span className="text-base">{ratingEmotion.emoji}</span>
+                      <Star className="w-3.5 h-3.5 fill-current" />
                       <span>{ratingEmotion.text}</span>
                     </span>
                   </div>
                 </div>
 
                 <div className="pt-6 border-t border-slate-100" role="group" aria-labelledby="feedback-tags-label">
-                  <label id="feedback-tags-label" className="text-xs font-bold text-slate-900 block mb-2">
+                  <label id="feedback-tags-label" className="text-xs font-bold text-slate-900 block mb-3">
                     Apa yang paling memuaskan dari servis kami? (Pilih satu atau lebih):
                   </label>
-                  <p className="text-xs text-slate-500 mb-3.5">
-                    Klik tag untuk menandai hal-hal positif yang Anda rasakan selama pengerjaan.
-                  </p>
 
                   <div className="flex flex-wrap gap-2 sm:gap-2.5">
                     {quickTags.map((tag) => {
@@ -512,7 +494,7 @@ export default function FeedbackPage() {
                       </>
                     ) : (
                       <>
-                        <Sparkles className="w-5 h-5" />
+                        <CheckCircle2 className="w-5 h-5" />
                         <span>Kirim Ulasan Resmi NARA AC</span>
                       </>
                     )}
@@ -531,20 +513,7 @@ export default function FeedbackPage() {
 
       </main>
 
-      <footer className="bg-white border-t border-slate-200/80 py-6 text-xs text-slate-500 mt-auto">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
-          <p>© 2026 CV. Nara Teknindotama. Seluruh hak cipta dilindungi.</p>
-          <div className="flex items-center gap-3 font-medium">
-            <Link to="/terms" className="hover:text-blue-600 transition-colors">
-              Syarat &amp; Ketentuan
-            </Link>
-            <span className="text-slate-300">&bull;</span>
-            <Link to="/privacy" className="hover:text-blue-600 transition-colors">
-              Kebijakan Privasi
-            </Link>
-          </div>
-        </div>
-      </footer>
+      <Footer />
 
     </div>
   );

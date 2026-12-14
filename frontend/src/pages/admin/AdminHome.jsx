@@ -223,7 +223,7 @@ export default function AdminHome({ bookings = [], technicians = [], loading = f
       }
 
       const unit = b.jumlah_unit || 1;
-      const basePrice = b.layanan?.harga || b.harga || 75000;
+      const basePrice = Number(b.layanan?.harga ?? b.harga ?? 0);
       const subtotal = basePrice * unit;
       const isMember = Boolean(b.is_member || b.customer_is_member || b.customer?.has_account);
       const discount = (b.diskon !== undefined && b.diskon !== null) ? Number(b.diskon) : 0;
@@ -512,93 +512,80 @@ export default function AdminHome({ bookings = [], technicians = [], loading = f
           <h1 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
             Dashboard Operasional
           </h1>
-          <p className="text-xs sm:text-sm text-slate-500 mt-1">
-            Pantauan jadwal servis, performa operasional, dan alokasi teknisi: <strong className="text-slate-700 font-bold">{todayFormatted}</strong>
+          <p className="text-xs sm:text-sm text-slate-500 font-semibold mt-1">
+            {todayFormatted}
           </p>
         </div>
 
-        <div className="flex items-center gap-2.5 flex-wrap">
+        <div className="grid grid-cols-2 sm:flex items-center gap-2 sm:gap-2.5 w-full sm:w-auto">
           <Button
             onClick={() => setIsBookingModalOpen(true)}
-            className="bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs sm:text-sm rounded-xl h-10 px-4 cursor-pointer shadow-sm shadow-blue-600/20 flex items-center gap-2 transition-all hover:shadow active:scale-95 whitespace-nowrap"
+            className="bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs sm:text-sm rounded-xl h-10 px-3 sm:px-4 cursor-pointer shadow-sm shadow-blue-600/20 flex items-center justify-center gap-1.5 sm:gap-2 transition-all hover:shadow active:scale-95"
           >
-            <Plus className="w-4 h-4" />
-            <span>Buat Booking Baru</span>
+            <Plus className="w-4 h-4 shrink-0" />
+            <span className="truncate">Booking Baru</span>
           </Button>
 
           <Button
             onClick={() => navigate('/admin/invoices')}
             variant="outline"
-            className="bg-white hover:bg-slate-50 text-slate-700 border-slate-200 font-bold text-xs sm:text-sm rounded-xl h-10 px-4 cursor-pointer flex items-center gap-2 transition-all shadow-2xs whitespace-nowrap"
+            className="bg-white hover:bg-slate-50 text-slate-700 border-slate-200 font-bold text-xs sm:text-sm rounded-xl h-10 px-3 sm:px-4 cursor-pointer flex items-center justify-center gap-1.5 sm:gap-2 transition-all shadow-2xs"
           >
-            <Receipt className="w-4 h-4 text-blue-600" />
-            <span>E-Invoice</span>
+            <Receipt className="w-4 h-4 text-blue-600 shrink-0" />
+            <span className="truncate">E-Invoice</span>
           </Button>
         </div>
       </div>
 
-      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5 sm:gap-4">
+      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4">
         
         <div 
           onClick={() => navigate('/admin/schedule')}
-          className="bg-white p-5 rounded-3xl border border-slate-200/80 shadow-sm hover:shadow-md transition-all cursor-pointer group flex flex-col justify-between"
+          className="bg-white p-3.5 sm:p-5 rounded-2xl sm:rounded-3xl border border-slate-200/80 shadow-sm hover:shadow-md transition-all cursor-pointer group flex flex-col justify-between"
         >
-          <div className="flex justify-between items-start mb-3">
-            <span className="text-xs font-bold uppercase tracking-wider text-slate-500">Booking Hari Ini</span>
-            <div className="w-10 h-10 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center font-bold group-hover:bg-blue-600 group-hover:text-white transition-colors">
-              <CalendarIcon className="w-4 h-4" />
+          <div className="flex justify-between items-start mb-2 sm:mb-3">
+            <span className="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-slate-500">Booking Hari Ini</span>
+            <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center font-bold group-hover:bg-blue-600 group-hover:text-white transition-colors shrink-0">
+              <CalendarIcon className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
             </div>
           </div>
           <div>
-            <p className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
-              {bookingStats.todayBookings} <span className="text-xs font-semibold text-slate-500">Tiket</span>
-            </p>
-            <p className="text-xs text-slate-500 font-medium mt-1">
-              {bookingStats.todayBookings > 0 
-                ? "Jadwal servis hari ini" 
-                : (upcomingPending.length > 0 
-                    ? `0 hari ini • ${upcomingPending.length} terjadwal besok` 
-                    : "Jadwal servis terdaftar")}
+            <p className="text-xl sm:text-3xl font-black text-slate-900 tracking-tight">
+              {bookingStats.todayBookings} <span className="text-[11px] sm:text-xs font-semibold text-slate-500">Tiket</span>
             </p>
           </div>
         </div>
 
         <div 
           onClick={() => navigate('/admin/bookings')}
-          className="bg-white p-5 rounded-3xl border border-slate-200/80 shadow-sm hover:shadow-md transition-all cursor-pointer group flex flex-col justify-between"
+          className="bg-white p-3.5 sm:p-5 rounded-2xl sm:rounded-3xl border border-slate-200/80 shadow-sm hover:shadow-md transition-all cursor-pointer group flex flex-col justify-between"
         >
-          <div className="flex justify-between items-start mb-3">
-            <span className="text-xs font-bold uppercase tracking-wider text-sky-600">On Process</span>
-            <div className="w-10 h-10 rounded-2xl bg-sky-50 text-sky-600 flex items-center justify-center font-bold group-hover:bg-sky-600 group-hover:text-white transition-colors">
-              <Clock className="w-4 h-4" />
+          <div className="flex justify-between items-start mb-2 sm:mb-3">
+            <span className="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-sky-600">On Process</span>
+            <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl bg-sky-50 text-sky-600 flex items-center justify-center font-bold group-hover:bg-sky-600 group-hover:text-white transition-colors shrink-0">
+              <Clock className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
             </div>
           </div>
           <div>
-            <p className="text-2xl sm:text-3xl font-black text-sky-600 tracking-tight">
-              {bookingStats.onProcess} <span className="text-xs font-semibold text-slate-500">Tiket</span>
-            </p>
-            <p className="text-xs text-slate-500 font-medium mt-1">
-              Sedang dikerjakan teknisi
+            <p className="text-xl sm:text-3xl font-black text-sky-600 tracking-tight">
+              {bookingStats.onProcess} <span className="text-[11px] sm:text-xs font-semibold text-slate-500">Tiket</span>
             </p>
           </div>
         </div>
 
         <div 
           onClick={() => navigate('/admin/bookings')}
-          className="bg-white p-5 rounded-3xl border border-slate-200/80 shadow-sm hover:shadow-md transition-all cursor-pointer group flex flex-col justify-between"
+          className="bg-white p-3.5 sm:p-5 rounded-2xl sm:rounded-3xl border border-slate-200/80 shadow-sm hover:shadow-md transition-all cursor-pointer group flex flex-col justify-between"
         >
-          <div className="flex justify-between items-start mb-3">
-            <span className="text-xs font-bold uppercase tracking-wider text-emerald-600">Selesai Hari Ini</span>
-            <div className="w-10 h-10 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center font-bold group-hover:bg-emerald-600 group-hover:text-white transition-colors">
-              <CheckCircle className="w-4 h-4" />
+          <div className="flex justify-between items-start mb-2 sm:mb-3">
+            <span className="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-emerald-600">Selesai Hari Ini</span>
+            <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center font-bold group-hover:bg-emerald-600 group-hover:text-white transition-colors shrink-0">
+              <CheckCircle className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
             </div>
           </div>
           <div>
-            <p className="text-2xl sm:text-3xl font-black text-emerald-600 tracking-tight">
-              {bookingStats.doneToday} <span className="text-xs font-semibold text-slate-500">Tiket</span>
-            </p>
-            <p className="text-xs text-slate-500 font-medium mt-1">
-              Pengerjaan tuntas & beres
+            <p className="text-xl sm:text-3xl font-black text-emerald-600 tracking-tight">
+              {bookingStats.doneToday} <span className="text-[11px] sm:text-xs font-semibold text-slate-500">Tiket</span>
             </p>
           </div>
         </div>
@@ -619,7 +606,7 @@ export default function AdminHome({ bookings = [], technicians = [], loading = f
             }
           }}
           className={cn(
-            "p-5 rounded-3xl border shadow-sm hover:shadow-md transition-all cursor-pointer group flex flex-col justify-between bg-white",
+            "p-3.5 sm:p-5 rounded-2xl sm:rounded-3xl border shadow-sm hover:shadow-md transition-all cursor-pointer group flex flex-col justify-between bg-white",
             bookingStats.pendingAssign > 0 
               ? "border-rose-300 ring-1 ring-rose-200" 
               : (upcomingPending.length > 0 
@@ -627,9 +614,9 @@ export default function AdminHome({ bookings = [], technicians = [], loading = f
                   : "border-slate-200/80")
           )}
         >
-          <div className="flex justify-between items-start mb-3">
+          <div className="flex justify-between items-start mb-2 sm:mb-3">
             <span className={cn(
-              "text-xs font-bold uppercase tracking-wider",
+              "text-[11px] sm:text-xs font-bold uppercase tracking-wider",
               bookingStats.pendingAssign > 0 
                 ? "text-rose-600" 
                 : (upcomingPending.length > 0 ? "text-amber-600" : "text-slate-500")
@@ -637,24 +624,24 @@ export default function AdminHome({ bookings = [], technicians = [], loading = f
               Belum Ditugaskan
             </span>
             <div className={cn(
-              "w-10 h-10 rounded-2xl flex items-center justify-center font-bold transition-colors",
+              "w-8 h-8 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl flex items-center justify-center font-bold transition-colors shrink-0",
               bookingStats.pendingAssign > 0 
                 ? "bg-rose-100 text-rose-600" 
                 : (upcomingPending.length > 0 ? "bg-amber-100 text-amber-700" : "bg-slate-100 text-slate-500")
             )}>
-              <AlertTriangle className="w-4 h-4" />
+              <AlertTriangle className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
             </div>
           </div>
           <div>
             <p className={cn(
-              "text-2xl sm:text-3xl font-black tracking-tight",
+              "text-xl sm:text-3xl font-black tracking-tight",
               bookingStats.pendingAssign > 0 
                 ? "text-rose-600" 
                 : (upcomingPending.length > 0 ? "text-amber-700" : "text-slate-900")
             )}>
-              {bookingStats.pendingAssign + upcomingPending.length} <span className="text-xs font-semibold text-slate-500">Tiket</span>
+              {bookingStats.pendingAssign + upcomingPending.length} <span className="text-[11px] sm:text-xs font-semibold text-slate-500">Tiket</span>
             </p>
-            <p className="text-xs text-slate-500 font-medium mt-1">
+            <p className="text-[11px] sm:text-xs text-slate-500 font-medium mt-1">
               {bookingStats.pendingAssign > 0 
                 ? `${bookingStats.pendingAssign} tiket hari ini perlu teknisi!` 
                 : (upcomingPending.length > 0 
@@ -666,20 +653,17 @@ export default function AdminHome({ bookings = [], technicians = [], loading = f
 
         <div 
           onClick={() => navigate('/admin/invoices')}
-          className="col-span-2 sm:col-span-1 lg:col-span-1 bg-white p-5 rounded-3xl border border-slate-200/80 shadow-sm hover:shadow-md transition-all cursor-pointer group flex flex-col justify-between"
+          className="col-span-2 sm:col-span-1 lg:col-span-1 bg-white p-3.5 sm:p-5 rounded-2xl sm:rounded-3xl border border-slate-200/80 shadow-sm hover:shadow-md transition-all cursor-pointer group flex flex-col justify-between"
         >
-          <div className="flex justify-between items-start mb-3">
-            <span className="text-xs font-bold uppercase tracking-wider text-indigo-600">Estimasi Nilai Servis</span>
-            <div className="w-10 h-10 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center font-bold group-hover:bg-indigo-600 group-hover:text-white transition-colors">
-              <CreditCard className="w-4 h-4" />
+          <div className="flex justify-between items-start mb-2 sm:mb-3">
+            <span className="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-indigo-600">Estimasi Nilai Servis</span>
+            <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center font-bold group-hover:bg-indigo-600 group-hover:text-white transition-colors shrink-0">
+              <CreditCard className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
             </div>
           </div>
           <div>
-            <p className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight font-mono">
+            <p className="text-lg sm:text-2xl font-black text-slate-900 tracking-tight font-mono">
               Rp {bookingStats.todayOmzet.toLocaleString('id-ID')}
-            </p>
-            <p className="text-xs text-slate-500 font-medium mt-1">
-              Akumulasi tiket hari ini
             </p>
           </div>
         </div>
@@ -692,7 +676,7 @@ export default function AdminHome({ bookings = [], technicians = [], loading = f
           <div>
             <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 mb-4">
               <div className="flex-1 min-w-0 sm:pr-4">
-                <div className="flex items-center gap-2.5 flex-wrap mb-1">
+                <div className="flex items-center gap-2.5 flex-wrap">
                   <h2 className="text-base sm:text-xl font-black text-slate-900 tracking-tight leading-snug">
                     {chartViewConfigs[activeChartTab]?.title || 'Tren Kunjungan Servis'}
                   </h2>
@@ -703,9 +687,6 @@ export default function AdminHome({ bookings = [], technicians = [], loading = f
                     {chartViewConfigs[activeChartTab]?.badge}
                   </span>
                 </div>
-                <p className="text-xs sm:text-sm text-slate-500 font-medium leading-relaxed">
-                  {chartViewConfigs[activeChartTab]?.subtitle}
-                </p>
               </div>
 
               <div className="flex flex-col items-start sm:items-end gap-2 shrink-0">
@@ -1151,9 +1132,6 @@ export default function AdminHome({ bookings = [], technicians = [], loading = f
                 <h3 className="text-base font-black text-slate-900 tracking-tight">
                   Kapasitas Teknisi Hari Ini
                 </h3>
-                <p className="text-xs text-slate-500 font-medium mt-0.5">
-                  Beban alokasi tugas per teknisi
-                </p>
               </div>
               <Button 
                 size="sm"
@@ -1226,9 +1204,6 @@ export default function AdminHome({ bookings = [], technicians = [], loading = f
             <h3 className="text-base font-black text-slate-900 tracking-tight">
               Status Distribusi Tiket
             </h3>
-            <p className="text-xs text-slate-500 font-medium mt-0.5">
-              Proporsi pengerjaan aktif hari ini
-            </p>
           </div>
 
           <div className="h-[210px] w-full relative flex items-center justify-center my-3">
@@ -1295,7 +1270,6 @@ export default function AdminHome({ bookings = [], technicians = [], loading = f
                 </div>
                 <div>
                   <h3 className="font-black text-slate-900 text-base">Pusat Tindakan & Perhatian</h3>
-                  <p className="text-xs text-slate-500">Status alokasi penugasan dan antrian prioritas</p>
                 </div>
               </div>
               <Badge className={cn(
@@ -1310,7 +1284,7 @@ export default function AdminHome({ bookings = [], technicians = [], loading = f
                   ? `${todayPending.length} Hari Ini Perlu Alokasi` 
                   : (upcomingPending.length > 0
                       ? `${upcomingPending.length} Jadwal Mendatang Perlu Alokasi`
-                      : 'Hari Ini Terkendali ✓')}
+                      : 'Hari Ini Terkendali')}
               </Badge>
             </div>
 

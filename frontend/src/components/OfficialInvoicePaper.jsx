@@ -84,7 +84,7 @@ export default function OfficialInvoicePaper({ booking, isPaidOverride, paymentS
     || (typeof b.nama_layanan === 'string' ? b.nama_layanan : '')
     || 'Cuci AC Standard';
 
-  const basePrice = Number(b.harga || b.layanan?.harga || b.basePrice || 75000);
+  const basePrice = Number(b.harga ?? b.layanan?.harga ?? b.basePrice ?? 0);
 
   const invoiceItems = useMemo(() => {
     const sourceItems = Array.isArray(b.service_items) && b.service_items.length > 0
@@ -97,11 +97,11 @@ export default function OfficialInvoicePaper({ booking, isPaidOverride, paymentS
       return sourceItems.map((it) => ({
         nama: it.nama_layanan || it.nama || namaLayanan,
         units: Number(it.jumlah_unit || 1),
-        hargaSatuan: Number(it.harga_satuan || it.harga || basePrice),
+        hargaSatuan: Number(it.harga_satuan ?? it.harga ?? basePrice),
         subtotal: Number(
           it.subtotal != null
             ? it.subtotal
-            : Number(it.harga_satuan || it.harga || basePrice) * Number(it.jumlah_unit || 1)
+            : Number(it.harga_satuan ?? it.harga ?? basePrice) * Number(it.jumlah_unit || 1)
         ),
         catatan: it.catatan || '',
       }));

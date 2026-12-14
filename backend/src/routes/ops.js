@@ -70,10 +70,54 @@ router.post('/ai/predict-intent', optionalAuth, aiLimiter, validate(msgSchema), 
   });
 }));
 
+const resetSchema = Joi.object({
+  conversationId: Joi.string().trim().min(1).max(100),
+  session_id: Joi.string().trim().min(1).max(100),
+}).or('conversationId', 'session_id');
+
 router.post('/ai/answer', optionalAuth, aiLimiter, validate(msgSchema), wrap(async (req, res) => {
   const userId = req.user ? req.user.id : (req.body.conversationId || null);
   const userRole = req.user ? req.user.role : null;
   res.json(await chat.handleChat(req.body.text || req.body.message, userId, userRole));
+}));
+
+router.post('/ai/reset', optionalAuth, aiLimiter, validate(resetSchema), wrap(async (req, res) => {
+  const sessionId = req.user ? String(req.user.id) : (req.body.conversationId || req.body.session_id);
+  res.json(await chat.resetSession(sessionId));
+}));
+
+const estimateSchema = Joi.object({
+  tipe_customer: Joi.string().valid('Bisnis/Kantor', 'Rumah Tangga').required(),
+  tipe_ac: Joi.string().valid('Cassette', 'Split Inverter', 'Split Standard', 'Standing Floor').required(),
+  kapasitas_pk: Joi.number().greater(0).max(10).required(),
+  usia_ac_tahun: Joi.number().integer().min(0).max(50).required(),
+  keluhan_utama: Joi.string().valid(
+    'AC Kurang Dingin',
+    'AC Mati Total / Error',
+    'Bocor Air / Menetes',
+    'Cuci Rutin / Berdebu',
+    'Suara Berisik / Bau'
+  ).required(),
+  penggantian_sparepart: Joi.number().valid(0, 1).default(0),
+  freon_ditambahkan: Joi.number().valid(0, 1).default(0),
+});
+
+router.post('/ai/estimate', optionalAuth, aiLimiter, validate(estimateSchema), wrap(async (req, res) => {
+  res.json(await aiClient.estimate(req.body));
+}));
+
+const segmentSchema = Joi.object({
+  recency_hari: Joi.number().required(),
+  frequency_total_order: Joi.number().min(0).required(),
+  monetary_total_kotor: Joi.number().min(0).required(),
+  rata_rata_jeda_order_hari: Joi.number().min(0).allow(null).optional(),
+});
+
+// WARISAN/kompatibilitas: UI admin kini memakai POST /admin/customers/:id/segment
+// (hasil tersimpan di DB via segmentationService). Rute ini tetap tersedia untuk
+// pemanggilan langsung tanpa persistensi.
+router.post('/ai/segment', requireAuth(['admin']), aiLimiter, validate(segmentSchema), wrap(async (req, res) => {
+  res.json(await aiClient.segment(req.body));
 }));
 
 router.get('/ai/status', requireAuth(['admin']), validate(Joi.object({}), 'query'), wrap(async (_req, res) => {
@@ -149,5 +193,74 @@ router.get('/analytics/b2b-projects', requireAuth(['admin']), validate(Joi.objec
 
 router.get('/predictions/latest', requireAuth(['admin']), validate(Joi.object({}), 'query'), handlePredictions);
 router.get('/analytics/predictions', requireAuth(['admin']), validate(Joi.object({}), 'query'), handlePredictions);
+
+// =========================================================================
+// DATA SCIENCE INTEGRATION ENDPOINTS (API_CONTRACT_DS.md)
+// =========================================================================
+
+router.post('/predict-cost', optionalAuth, validate(Joi.object({
+  tipe_customer: Joi.string().allow('', null).default('Rumah Tangga'),
+  tipe_ac: Joi.string().allow('', null).default('Split Standard'),
+  kapasitas_pk: Joi.number().min(0.5).max(10).default(1.0),
+  usia_ac_tahun: Joi.number().integer().min(0).max(30).default(3),
+  keluhan_utama: Joi.string().allow('', null).default('AC Kurang Dingin'),
+})), wrap(async (req, res) => {
+  try {
+    const resp = await aiClient.predictCost(req.body);
+    return res.json(resp);
+  } catch (_err) {
+    // Fallback cerdas sesuai data science formula
+    const pk = Number(req.body.kapasitas_pk) || 1.0;
+    const usia = Number(req.body.usia_ac_tahun) || 3;
+    let base = 150000;
+    if (req.body.tipe_ac === 'Cassette') base += 100000;
+    if (req.body.tipe_ac === 'Standing Floor') base += 80000;
+    if (req.body.tipe_customer === 'Bisnis/Kantor') base += 30000;
+    base += Math.round(pk * 45000);
+    base += Math.round(usia * 15000);
+    if (req.body.keluhan_utama?.includes('Freon') || req.body.keluhan_utama?.includes('Dingin')) base += 50000;
+    const est = Math.round(base / 1000) * 1000;
+    return res.json({
+      status: 'success',
+      data: {
+        estimated_cost: est,
+        lower_bound: Math.max(75000, est - 36000),
+        upper_bound: est + 36000,
+        currency: 'IDR',
+        disclaimer: 'Estimasi awal ini dihitung berdasarkan gejala keluhan dan kapasitas unit. Biaya final ditentukan setelah pengecekan fisik di lokasi.'
+      }
+    });
+  }
+}));
+
+router.post('/predict-maintenance', optionalAuth, validate(Joi.object({
+  tipe_customer: Joi.string().allow('', null).default('Rumah Tangga'),
+  tipe_ac: Joi.string().allow('', null).default('Split Standard'),
+  kapasitas_pk: Joi.number().min(0.5).max(10).default(1.0),
+  usia_ac_tahun: Joi.number().integer().min(0).max(30).default(3),
+  jenis_layanan: Joi.string().allow('', null).default('Cuci Standar'),
+  freon_ditambahkan: Joi.number().valid(0, 1).default(0),
+  penggantian_sparepart: Joi.number().valid(0, 1).default(0),
+  service_completion_date: Joi.string().pattern(/^\d{4}-\d{2}-\d{2}$/).allow(null, '')
+})), wrap(async (req, res) => {
+  try {
+    const resp = await aiClient.predictMaintenance(req.body);
+    return res.json(resp);
+  } catch (_err) {
+    const days = req.body.tipe_customer === 'Bisnis/Kantor' ? 45 : 90;
+    const baseDate = req.body.service_completion_date ? new Date(req.body.service_completion_date) : new Date();
+    const nextDate = new Date(baseDate.getTime() + days * 86400000);
+    const nextDateStr = nextDate.toISOString().slice(0, 10);
+    return res.json({
+      status: 'success',
+      data: {
+        recommended_interval_days: days,
+        next_maintenance_date: nextDateStr,
+        urgency_level: days < 70 ? 'Tinggi (<70 hari)' : 'Standar (70-100 hari)',
+        reminder_message_template: `Halo Pelanggan CV Nara Teknindotama, berdasarkan riwayat perawatan unit AC Anda, kami merekomendasikan jadwal perawatan berkala berikutnya sekitar ${days} hari lagi pada ${nextDateStr}.`
+      }
+    });
+  }
+}));
 
 module.exports = router;

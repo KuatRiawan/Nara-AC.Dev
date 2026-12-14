@@ -1,4 +1,4 @@
-import { useState, useEffect, useContext, useRef, useCallback } from 'react';
+import { useState, useEffect, useContext, useRef, useCallback, lazy, Suspense } from 'react';
 import { useNavigate, Routes, Route, useLocation, Navigate } from 'react-router-dom';
 import axios from 'axios';
 import api from '../api';
@@ -9,22 +9,22 @@ import { useToast } from '../components/ui/toast';
 import { getErrorMessage } from '../utils/errors';
 import DashboardLayout from '../components/layout/DashboardLayout';
 
-import AdminHome from './admin/AdminHome';
-import AdminCustomers from './admin/AdminCustomers';
-import AdminACUnits from './admin/AdminACUnits';
-import AdminTechnicians from './admin/AdminTechnicians';
-import AdminSchedule from './admin/AdminSchedule';
-import AdminBookings from './admin/AdminBookings';
-import AdminInventory from './admin/AdminInventory';
-import AdminReports from './admin/AdminReports';
-import AdminNotifications from './admin/AdminNotifications';
-import AdminInvoices from './admin/AdminInvoices';
-import AdminFeedback from './admin/AdminFeedback';
-import AdminServices from './admin/AdminServices';
-import AdminAnalytics from './admin/AdminAnalytics';
-import AdminSettings from './admin/AdminSettings';
-import AdminClaims from './admin/AdminClaims';
-import AdminWhatsApp from './admin/AdminWhatsApp';
+const AdminHome = lazy(() => import('./admin/AdminHome'));
+const AdminCustomers = lazy(() => import('./admin/AdminCustomers'));
+const AdminACUnits = lazy(() => import('./admin/AdminACUnits'));
+const AdminTechnicians = lazy(() => import('./admin/AdminTechnicians'));
+const AdminSchedule = lazy(() => import('./admin/AdminSchedule'));
+const AdminBookings = lazy(() => import('./admin/AdminBookings'));
+const AdminInventory = lazy(() => import('./admin/AdminInventory'));
+const AdminReports = lazy(() => import('./admin/AdminReports'));
+const AdminNotifications = lazy(() => import('./admin/AdminNotifications'));
+const AdminInvoices = lazy(() => import('./admin/AdminInvoices'));
+const AdminFeedback = lazy(() => import('./admin/AdminFeedback'));
+const AdminServices = lazy(() => import('./admin/AdminServices'));
+const AdminAnalytics = lazy(() => import('./admin/AdminAnalytics'));
+const AdminSettings = lazy(() => import('./admin/AdminSettings'));
+const AdminClaims = lazy(() => import('./admin/AdminClaims'));
+const AdminWhatsApp = lazy(() => import('./admin/AdminWhatsApp'));
 
 export default function AdminDashboard() {
   const { error: showError, success: showSuccess } = useToast();
@@ -225,6 +225,7 @@ export default function AdminDashboard() {
   return (
     <DashboardLayout role="admin" onOpenNotif={() => setIsNotifOpen(true)} unreadCount={unreadNotifs}>
       <div className="flex-1 flex flex-col min-w-0">
+        <Suspense fallback={<div className="p-8 text-center text-xs text-slate-500 font-medium">Memuat halaman admin...</div>}>
         <Routes>
           <Route path="/" element={<AdminHome bookings={bookings} technicians={technicians} loading={loading} handleStatus={handleStatus} handleAssign={handleAssign} isAdmin={isAdmin} onBookingCreated={handleBookingCreated} />} />
           <Route path="/bookings" element={<AdminBookings bookings={bookings} technicians={technicians} loading={loading} handleStatus={handleStatus} handleAssign={handleAssign} isAdmin={isAdmin} onBookingCreated={handleBookingCreated} />} />
@@ -244,6 +245,7 @@ export default function AdminDashboard() {
           <Route path="/profile" element={<AdminSettings />} />
           <Route path="/notifications" element={<AdminNotifications onRefreshCount={fetchUnreadNotifs} />} />
         </Routes>
+        </Suspense>
       </div>
 
       {isNotifOpen && (
@@ -274,7 +276,6 @@ export default function AdminDashboard() {
                       </span>
                     )}
                   </h3>
-                  <p className="text-xs text-slate-500">Pemberitahuan aktivitas & operasional</p>
                 </div>
               </div>
               <button 
@@ -286,11 +287,13 @@ export default function AdminDashboard() {
               </button>
             </div>
             <div className="flex-1 overflow-y-auto p-4 sm:p-5 custom-scrollbar">
-              <AdminNotifications 
-                isDrawer={true} 
-                onClose={() => setIsNotifOpen(false)} 
-                onRefreshCount={fetchUnreadNotifs} 
-              />
+              <Suspense fallback={<div className="p-6 text-center text-xs text-slate-500 font-medium">Memuat notifikasi...</div>}>
+                <AdminNotifications 
+                  isDrawer={true} 
+                  onClose={() => setIsNotifOpen(false)} 
+                  onRefreshCount={fetchUnreadNotifs} 
+                />
+              </Suspense>
             </div>
           </div>
         </>
