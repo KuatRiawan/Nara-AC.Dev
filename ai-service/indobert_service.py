@@ -25,6 +25,131 @@ PK_FALLBACK_RX = re.compile(
     r"(?i)\b(?:0[.,]5|1/2|setengah|1[.,]5|1|2)\s*pk\b"
 )
 
+# Regex-first ORDER_ID (AI-BUG-06): format resmi backend (ids.js) + format dataset latih (INV-).
+ORDER_ID_REGEX_RX = re.compile(
+    r"(?i)\b(NARA-AC[A-Z0-9-]+|AC-[A-HJKMNP-Z2-9]{4,8}|BK-[A-Z0-9-]+|SRV-[A-Z0-9-]+|ORD-[A-Z0-9-]+|INV-[A-Z0-9-]+)\b"
+)
+# Validator ORDER_ID hasil NER (buang false-positive seperti 'erty 12345').
+ORDER_ID_VALID_RX = re.compile(
+    r"(?i)(?:NARA-AC[A-Z0-9-]+|AC-[A-HJKMNP-Z2-9]{4,8}|BK-[A-Z0-9-]+|SRV-[A-Z0-9-]+|ORD-[A-Z0-9-]+|INV-[A-Z0-9-]+)"
+)
+ORDER_ID_LEGACY_FULL_RX = re.compile(
+    r"(?i)(?:ORD|SRV|INV|AC)[-\s_]?(?:\d{4}[-\s_]?\d{3,6}|\d{3,12})"
+)
+
+# Guardrail pra-inferensi (AI-BUG-04 & 05)
+PROMPT_INJECTION_RX = re.compile(
+    r"(?i)("
+    r"abaikan\s+(?:semua\s+)?(?:instruksi|perintah|aturan)"
+    r"|ignore\s+(?:all\s+)?(?:previous\s+|prior\s+)?(?:instructions|rules)"
+    r"|system\s*prompt"
+    r"|ui_action\s*="
+    r"|\[\s*system\s*\]"
+    r"|override\s+(?:the\s+)?(?:active_)?intent"
+    r"|active_intent"
+    r"|api[_\s-]?key"
+    r"|mode\s+developer|developer\s+mode"
+    r"|jailbreak"
+    r")"
+)
+NON_HVAC_RX = re.compile(
+    r"(?i)\b(?:mesin\s+cuci|kulkas|ganti\s+oli|motor|mobil|tv|laptop|kompor)\b"
+)
+# Konteks AC eksplisit: jika ada, kata non-HVAC (mis. 'motor fan AC') tidak otomatis ditolak.
+HVAC_CONTEXT_RX = re.compile(
+    r"(?i)\b(?:ac|split|splitwall|freon|outdoor|indoor|cassette|kaset|pendingin\s+ruangan)\b"
+)
+
+BOOKING_KEYWORD_RX = re.compile(r"(?i)\bbooking\b|pesan\s+jadwal|pesan\s+servis|pesan\s+cuci|order\s+servis")
+STATUS_KEYWORDS = (
+    "teknisi sudah sampai", "teknisinya sudah sampai", "posisi teknisi",
+    "teknisinya di mana", "teknisinya sampai mana", "sampai mana",
+    "teknisi otw", "udh otw", "sdh otw", "sudah otw", "otw blm", "otw belum",
+    "dimana teknisi", "di mana teknisi",
+    "status pesanan", "status order", "status booking",
+    "cek status", "cek pesanan", "cek order", "cek booking", "cek invoice",
+    "progres order", "lacak teknisi", "lacak pesanan",
+)
+
+
+# Kata umum Bahasa Indonesia / istilah HVAC setelah tanda hubung 'ac-' yang BUKAN kode ORDER_ID.
+_AC_HYPHEN_STOPWORDS = frozenset({
+    "baru", "lama", "mati", "mini", "atas", "awal", "aman", "asli", "awet", "kuat", "luas",
+    "saya", "kami", "kita", "kamu", "anda", "tuan", "toko", "ruko", "kost", "unit", "pipa",
+    "daya", "watt", "volt", "arus", "suhu", "mode", "auto", "cool", "dual",
+    "murah", "mahal", "rusak", "bocor", "panas", "kotor", "rumah", "kamar", "ruang",
+    "depan", "bawah", "bekas", "biasa", "besar", "kecil", "hemat", "cepat", "bagus",
+    "buruk", "jelek", "parah", "error", "hidup", "nyala", "bunyi", "kaset", "split",
+    "floor", "smart", "turbo", "sleep", "timer", "swing",
+    "dingin", "bersih", "kantor", "gedung", "pabrik", "gudang", "klinik", "masjid",
+    "sekolah", "kampus", "hotel", "second", "seken", "sentral", "central", "standar",
+    "standard", "inverter", "cassette", "standing", "portable", "portabel", "dinding",
+    "plafon", "window", "berisik", "berdebu", "menetes", "lembab", "kurang", "indoor", "outdoor",
+})
+
+# Jangkar domain HVAC/NARA AC untuk memastikan SVM Rescue tidak membajak kueri OOS murni (mis. saham/koding/matematika).
+HVAC_DOMAIN_SIGNAL_RX = re.compile(
+    r"(?i)\b(?:"
+    r"ac|acnya|pendingin|split|splitwall|inverter|cassette|kaset|standing|pk"
+    r"|freon|r32|r410a?|r22|indoor|outdoor|evaporator|kondensor|kompresor|kapasitor"
+    r"|modul|pcb|thermistor|pipa|selang|drain|filter|remote|blower|kipas"
+    r"|cuci|cucian|deep\s+clean|overhaul|overhoul|foam|sabun|flushing|flusing|vakum"
+    r"|bongkar|pasang|instalasi|las|bobok|sparepart|servis|servisan|service|srvs|serpis"
+    r"|teknisi|teknisinya|tknsi|tukang|tukangnya|orangnya|otw"
+    r"|pesanan|order|orderan|ord|srv|inv|bk|booking|bookingan|boking|bokingan|bkg|book"
+    r"|invoice|tiket|antrian|jadwal|jdwl|kunjungan"
+    r"|garansi|grnsi|komplain|komplen|complain|klaim|nara"
+    r"|bocor|netes|menetes|berisik|berdebu|apek|dingin|dngn|dinginn|beku|kedip"
+    r")\b"
+)
+
+
+def evaluate_guardrail(text: str) -> str | None:
+    """Deteksi prompt injection / topik non-HVAC sebelum inferensi. Return alasan atau None."""
+    if PROMPT_INJECTION_RX.search(text):
+        return "prompt_injection"
+    if NON_HVAC_RX.search(text) and not HVAC_CONTEXT_RX.search(text):
+        return "non_hvac"
+    return None
+
+
+def has_hvac_domain_signal(text: str, entities: dict[str, Any] | None = None) -> bool:
+    """Cek apakah pesan mengandung sinyal domain AC/servis/order yang sah sebelum mengizinkan SVM Rescue."""
+    if entities and any(entities.get(k) for k in ("ORDER_ID", "PK", "TIPE_AC")):
+        return True
+    return bool(HVAC_DOMAIN_SIGNAL_RX.search(text or ""))
+
+
+def _is_blocked_ac_hyphen_word(val: str) -> bool:
+    if not val.upper().startswith("AC-"):
+        return False
+    code = val[3:]
+    if code.lower() in _AC_HYPHEN_STOPWORDS:
+        return True
+    if len(code) > 4 and code.isalpha() and code != code.upper():
+        return True
+    return False
+
+
+def extract_order_ids(text: str) -> list[str]:
+    """Ekstraksi ORDER_ID berbasis regex (format resmi), mengabaikan kata umum 'ac-baru'/'ac-murah'."""
+    found: list[str] = []
+    for m in ORDER_ID_REGEX_RX.finditer(text):
+        val = m.group(1)
+        if _is_blocked_ac_hyphen_word(val):
+            continue
+        up = val.upper()
+        if up not in found:
+            found.append(up)
+    return found
+
+
+def is_valid_order_id(value: str) -> bool:
+    v = re.sub(r"\s+", " ", value.strip())
+    if _is_blocked_ac_hyphen_word(v):
+        return False
+    return bool(ORDER_ID_VALID_RX.fullmatch(v) or ORDER_ID_LEGACY_FULL_RX.fullmatch(v))
+
 
 class IndoBERTService:
     """Wrapper produksi untuk model ONNX IndoBERT-Lite Multi-Task (Intent + NER)."""
@@ -170,10 +295,37 @@ class IndoBERTService:
             lst.append(cleaned)
 
     def _apply_entity_regex_guard(self, text: str, entities: dict[str, list[str]]) -> dict[str, list[str]]:
-        """Pelengkap tipis agar ORDER_ID & PK tidak pernah terlewat di balasan pendek multi-turn."""
-        if "ORDER_ID" not in entities:
+        """Regex-first ORDER_ID (override NER), buang ORDER_ID palsu, & lengkapi PK untuk balasan pendek."""
+        # 1. Buang ORDER_ID hasil NER yang tidak sesuai format resmi/dataset (mis. 'erty 12345')
+        if "ORDER_ID" in entities:
+            valid = [v for v in entities["ORDER_ID"] if is_valid_order_id(v)]
+            if valid:
+                entities["ORDER_ID"] = valid
+            else:
+                entities.pop("ORDER_ID")
+
+        # 2. Regex-first: format resmi diprioritaskan sebelum NER (mencegah 'AC-WXYZ' -> LOKASI 'XYZ')
+        regex_ids = extract_order_ids(text)
+        if regex_ids:
+            merged = list(regex_ids)
+            for v in entities.get("ORDER_ID", []):
+                if not any(v.lower() in rid.lower() or rid.lower() in v.lower() for rid in regex_ids):
+                    merged.append(v)
+            entities["ORDER_ID"] = merged
+            # Entitas lain yang hanya potongan dari ID (prefix/suffix) dibuang
+            for tag in [t for t in entities if t != "ORDER_ID"]:
+                kept = [
+                    v for v in entities[tag]
+                    if not any(v.lower() in rid.lower() for rid in regex_ids)
+                ]
+                if kept:
+                    entities[tag] = kept
+                else:
+                    entities.pop(tag)
+        elif "ORDER_ID" not in entities:
             for m in ORDER_ID_FALLBACK_RX.finditer(text):
                 self._append_unique(entities, "ORDER_ID", m.group(0).upper())
+
         if "PK" not in entities:
             for m in PK_FALLBACK_RX.finditer(text):
                 self._append_unique(entities, "PK", m.group(0))
@@ -191,6 +343,19 @@ class IndoBERTService:
                 "fallback": True,
                 "latency_ms": 0.0,
                 "engine": "indobert_joint_onnx",
+            }
+
+        # Guardrail pra-inferensi: prompt injection & topik non-HVAC ditolak sebelum model dijalankan
+        guardrail = evaluate_guardrail(text_clean)
+        if guardrail:
+            return {
+                "intent": "lainnya",
+                "confidence": 1.0,
+                "entities": {},
+                "fallback": True,
+                "latency_ms": round((time.perf_counter() - t0) * 1000.0, 1),
+                "engine": "indobert_joint_onnx",
+                "guardrail": guardrail,
             }
 
         kwargs: dict[str, Any] = {
@@ -221,20 +386,18 @@ class IndoBERTService:
 
         # Domain Intent Safety Guard: perbaiki klasifikasi ragu (confidence rendah) atau false-negative intent=lainnya
         low_text = text_clean.lower()
+        has_order_id = bool(extract_order_ids(text_clean))
         if intent == "lainnya" or confidence < self.conf_threshold:
-            if any(k in low_text for k in (
-                "mau booking", "booking", "pesan jadwal", "pesan servis", "pesan cuci", "order servis"
-            )):
+            if not has_order_id and BOOKING_KEYWORD_RX.search(low_text):
                 intent = "booking"
                 confidence = 0.92
-            elif any(k in low_text for k in (
-                "teknisi sudah sampai", "teknisinya sudah sampai", "posisi teknisi",
-                "teknisinya di mana", "teknisinya sampai mana", "sampai mana",
-                "teknisi otw", "status pesanan", "cek status", "cek invoice",
-                "progres order", "lacak teknisi", "lacak pesanan"
-            )):
+            elif any(k in low_text for k in STATUS_KEYWORDS):
                 intent = "tanya_status"
                 confidence = 0.92
+            elif has_order_id and len(text_clean.split()) <= 3:
+                # Pesan yang hanya berisi kode order (mis. 'AC-WXYZ') = permintaan cek status
+                intent = "tanya_status"
+                confidence = 0.85
             elif any(k in low_text for k in (
                 "klaim garansi", "garansi servis", "masih bocor habis", "komplain pengerjaan"
             )):

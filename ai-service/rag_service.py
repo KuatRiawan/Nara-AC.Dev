@@ -23,6 +23,33 @@ load_dotenv()
 
 BASE_DIR = Path(__file__).resolve().parent
 DEFAULT_PRICELIST_PATH = BASE_DIR / "data" / "PRICELIST_INTERNAL_NARA_AC_SPLITWALL_CLEAN.csv"
+# Diseragamkan dengan docker-compose.yml (ai-service & backend)
+DEFAULT_GEMINI_MODEL = "gemini-flash-lite-latest"
+
+NON_SPLITWALL_DISCLAIMER = (
+    "Perlu diketahui, daftar harga standar NARA AC hanya berlaku untuk AC Splitwall 0,5–2 PK. "
+    "Untuk AC Cassette/Standing Floor atau kapasitas di atas 2 PK, biayanya ditentukan setelah survei teknisi."
+)
+_NON_SPLITWALL_TYPE_RX = re.compile(
+    r"(?i)\b(?:cassette|casette|kaset|standing\s*floor|floor\s*standing|standing)\b"
+)
+_PK_TEXT_RX = re.compile(r"(?i)(\d+(?:[.,]\d+)?|1/2|setengah)\s*pk\b")
+
+
+def _present(value: Any) -> bool:
+    return value is not None and str(value).strip().lower() not in ("", "none", "nan", "null")
+
+
+def _parse_pk_value(raw: Any) -> float | None:
+    if raw is None or isinstance(raw, bool):
+        return None
+    if isinstance(raw, (int, float)):
+        return float(raw)
+    s = str(raw).lower().strip()
+    if "setengah" in s or "1/2" in s:
+        return 0.5
+    m = re.search(r"(\d+(?:[.,]\d+)?)", s)
+    return float(m.group(1).replace(",", ".")) if m else None
 
 
 class NaraPricelistRAG:
@@ -37,7 +64,7 @@ class NaraPricelistRAG:
         self.full_catalog_text = self._format_rows(self.df)
 
         api_key = os.getenv("GEMINI_API_KEY", "").strip()
-        primary_model = os.getenv("GEMINI_MODEL", "gemini-3.8-flash").strip()
+        primary_model = os.getenv("GEMINI_MODEL", DEFAULT_GEMINI_MODEL).strip()
         fallback_model = os.getenv("GEMINI_FALLBACK_MODEL", "").strip()
         self.model_candidates = [m for m in [primary_model, fallback_model] if m]
 
@@ -56,24 +83,50 @@ class NaraPricelistRAG:
         return "\n".join(lines).strip()
 
     @staticmethod
-    def _detect_pk_bucket(text: str, entities: dict[str, Any] | None = None) -> str | None:
-        raw_pk = ""
+    def _extract_pk_value(text: str, entities: dict[str, Any] | None = None) -> float | None:
+        """Ambil nilai PK numerik dari entitas/slot (PK, PK_RAW) lalu dari teks bebas."""
         if entities:
-            pk_val = entities.get("PK")
-            if isinstance(pk_val, list) and pk_val:
-                raw_pk = str(pk_val[0]).lower()
-            elif pk_val is not None:
-                raw_pk = str(pk_val).lower()
-        target = f"{raw_pk} {text.lower()}"
-        if re.search(r"\b(0[.,]5|0[.,]75|1/2|setengah|1(?:\.0)?)\s*(?:pk)?\b", raw_pk) or re.search(
-            r"\b(0[.,]5|0[.,]75|1/2|setengah|1)\s*pk\b", target
-        ):
+            for key in ("PK", "PK_RAW"):
+                val = entities.get(key)
+                if isinstance(val, list):
+                    val = val[0] if val else None
+                parsed = _parse_pk_value(val)
+                if parsed is not None:
+                    return parsed
+        m = _PK_TEXT_RX.search(text or "")
+        return _parse_pk_value(m.group(1)) if m else None
+
+    @staticmethod
+    def _detect_pk_bucket(text: str, entities: dict[str, Any] | None = None) -> str | None:
+        """Bucket pricelist Splitwall. PK > 2 TIDAK dipetakan ke bucket mana pun (AI-BUG-08)."""
+        pk = NaraPricelistRAG._extract_pk_value(text, entities)
+        if pk is None:
+            return None
+        if pk <= 1.0:
             return "0,5PK-1PK"
-        if re.search(r"\b(1[.,]5|2(?:\.0)?)\s*(?:pk)?\b", raw_pk) or re.search(
-            r"\b(1[.,]5|2)\s*pk\b", target
-        ):
+        if pk <= 2.0:
             return "1,5PK-2PK"
         return None
+
+    @staticmethod
+    def _detect_unsupported_scope(text: str, entities: dict[str, Any] | None = None) -> dict[str, Any] | None:
+        """Deteksi query di luar cakupan pricelist (Cassette/Standing Floor atau kapasitas > 2 PK)."""
+        tipe_text = text or ""
+        if entities:
+            tipe_val = entities.get("TIPE_AC")
+            if isinstance(tipe_val, list):
+                tipe_val = " ".join(str(x) for x in tipe_val)
+            if tipe_val:
+                tipe_text = f"{tipe_text} {tipe_val}"
+        type_match = _NON_SPLITWALL_TYPE_RX.search(tipe_text)
+        pk = NaraPricelistRAG._extract_pk_value(text, entities)
+        over_capacity = pk is not None and pk > 2.0
+        if not type_match and not over_capacity:
+            return None
+        return {
+            "tipe": type_match.group(0).lower() if type_match else None,
+            "pk": pk if over_capacity else None,
+        }
 
     @staticmethod
     def _detect_tempat_hint(text: str, entities: dict[str, Any] | None = None) -> str | None:
@@ -246,25 +299,49 @@ class NaraPricelistRAG:
 
         history_str = self._format_history(history)
         slots_str = json.dumps(collected_slots, ensure_ascii=False)
+        # AI-BUG-08: unit non-Splitwall / > 2 PK harus disertai disclaimer eksplisit
+        scope_issue = (
+            self._detect_unsupported_scope(user_message, collected_slots)
+            if intent in ("tanya_layanan", "booking")
+            else None
+        )
 
         if intent == "tanya_layanan":
-            context_text, retrieved_count = self.retrieve_context(user_message, collected_slots)
+            if scope_issue:
+                generic_df = self.df[self.df["UKURAN AC"] == "SEMUA UKURAN"]
+                context_text, retrieved_count = self._format_rows(generic_df), len(generic_df)
+            else:
+                context_text, retrieved_count = self.retrieve_context(user_message, collected_slots)
             system_instruction = base_rules + (
                 "4. Jawab HANYA berdasarkan DATA TARIF RESMI NARA AC yang diberikan.\n"
                 "5. Jika pelanggan belum menyebut PK (0,5-1 PK vs 1,5-2 PK) atau lokasi (Rumah/Apartemen/Kantor), "
                 "tampilkan opsi relevan lalu tanyakan detail tersebut agar lebih akurat atau tawarkan booking.\n"
             )
+            if scope_issue:
+                system_instruction += (
+                    "6. WAJIB sampaikan: daftar harga standar HANYA untuk AC Splitwall 0,5-2 PK; unit Cassette/"
+                    "Standing Floor atau di atas 2 PK dihitung setelah survei teknisi. JANGAN menyebut tarif Splitwall "
+                    "sebagai harga unit tersebut.\n"
+                )
             prompt = (
                 f"RIWAYAT CHAT:\n{history_str}\n\n"
                 f"ENTITAS TERDETEKSI: {slots_str}\n\n"
                 f"DATA TARIF RESMI NARA AC:\n{context_text}\n\n"
                 f"PESAN TERBARU PELANGGAN:\n{user_message}"
             )
-            fallback_reply = (
-                "Berikut rincian tarif resmi NARA AC yang paling relevan dengan pertanyaan Kakak:\n\n"
-                f"{context_text}\n\n"
-                "Boleh infokan ukuran PK dan lokasi unit (Rumah/Apartemen/Kantor) jika Kakak ingin sekalian jadwalkan teknisi?"
-            )
+            if scope_issue:
+                fallback_reply = (
+                    f"{NON_SPLITWALL_DISCLAIMER}\n\n"
+                    "Biaya layanan umum yang berlaku untuk semua ukuran:\n\n"
+                    f"{context_text}\n\n"
+                    "Jika Kakak berkenan, kami bisa jadwalkan survei teknisi untuk menghitung estimasi biayanya."
+                )
+            else:
+                fallback_reply = (
+                    "Berikut rincian tarif resmi NARA AC yang paling relevan dengan pertanyaan Kakak:\n\n"
+                    f"{context_text}\n\n"
+                    "Boleh infokan ukuran PK dan lokasi unit (Rumah/Apartemen/Kantor) jika Kakak ingin sekalian jadwalkan teknisi?"
+                )
 
         elif intent == "booking":
             if missing_slots:
@@ -342,10 +419,23 @@ class NaraPricelistRAG:
                     f"PESAN TERBARU PELANGGAN:\n{user_message}"
                 )
                 if order_info and order_info.get("found"):
+                    details = []
+                    if _present(order_info.get("tanggal")):
+                        details.append(f"Tanggal: {order_info.get('tanggal')}")
+                    if _present(order_info.get("jenis_layanan")):
+                        details.append(f"Layanan: {order_info.get('jenis_layanan')}")
+                    unit_parts = []
+                    if _present(order_info.get("tipe_ac")):
+                        unit_parts.append(str(order_info.get("tipe_ac")))
+                    if _present(order_info.get("kapasitas_pk")):
+                        unit_parts.append(f"{order_info.get('kapasitas_pk')} PK")
+                    if unit_parts:
+                        details.append(f"Unit: {' '.join(unit_parts)}")
+                    status_txt = order_info.get("status_pekerjaan") if _present(order_info.get("status_pekerjaan")) else "sedang diproses"
                     fallback_reply = (
-                        f"Status pesanan {order_id}: **{order_info.get('status_pekerjaan')}** "
-                        f"(Tanggal: {order_info.get('tanggal')}, Layanan: {order_info.get('jenis_layanan')}, "
-                        f"Unit: {order_info.get('tipe_ac')} {order_info.get('kapasitas_pk')} PK)."
+                        f"Status pesanan {order_id}: **{status_txt}**"
+                        + (f" ({', '.join(details)})" if details else "")
+                        + "."
                     )
                 else:
                     fallback_reply = (
@@ -408,6 +498,16 @@ class NaraPricelistRAG:
             )
 
         reply_text, used_model, err = self._call_gemini(system_instruction, prompt)
+        if scope_issue and intent == "booking" and not missing_slots:
+            booking_note = (
+                "Catatan: estimasi ini bersifat perkiraan awal karena unit non-Splitwall/di atas 2 PK; "
+                "biaya final ditentukan setelah survei teknisi."
+            )
+            fallback_reply = f"{fallback_reply} {booking_note}"
+            if reply_text and "survei" not in reply_text.lower():
+                reply_text = f"{reply_text}\n\n{booking_note}"
+        if scope_issue and intent == "tanya_layanan" and reply_text and "splitwall" not in reply_text.lower():
+            reply_text = f"{NON_SPLITWALL_DISCLAIMER}\n\n{reply_text}"
         if reply_text:
             return {
                 "reply": reply_text,

@@ -29,12 +29,12 @@ services:
   # -----------------------------------------------------------------------
   ai-service:
     build:
-      context: ./ai-service
-      dockerfile: Dockerfile
+      context: .
+      dockerfile: ai-service/Dockerfile
     container_name: nara-ai-service
     restart: always
     environment:
-      NODE_ENV: production
+      APP_ENV: production
       AI_API_KEY: ${AI_API_KEY:-nara_internal_ai_key_2026}
       AI_CONFIDENCE_THRESHOLD: ${AI_CONFIDENCE_THRESHOLD:-0.55}
       GEMINI_API_KEY: ${GEMINI_API_KEY:-}
