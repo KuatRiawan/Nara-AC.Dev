@@ -10,10 +10,40 @@ from datetime import datetime, timedelta
 # Konfigurasi Halaman
 st.set_page_config(
     page_title="CV Nara Teknindotama - Analytics & Predictive Maintenance",
-    page_icon="❄️",
     layout="wide",
     initial_sidebar_state="expanded"
 )
+
+st.markdown("""
+<style>
+  .block-container {
+    padding-top: 2.25rem !important;
+    padding-bottom: 2rem !important;
+    max-width: 1400px;
+  }
+  [data-testid="stMetric"] {
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 14px 16px;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  }
+  [data-testid="stMetricLabel"] {
+    font-size: 0.78rem !important;
+    font-weight: 700 !important;
+    color: #475569 !important;
+  }
+  [data-testid="stMetricValue"],
+  [data-testid="stMetricValue"] > div {
+    font-size: 1.35rem !important;
+    font-weight: 800 !important;
+    color: #0f172a !important;
+    overflow: visible !important;
+    text-overflow: unset !important;
+    white-space: nowrap !important;
+  }
+</style>
+""", unsafe_allow_html=True)
 
 # Direktori Data & Model
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -63,16 +93,16 @@ df = load_data()
 cost_model, maint_model = load_models()
 
 # Header Aplikasi
-st.title("❄️ Dasbor Operasional & Predictive Maintenance Servis AC")
+st.title("Dasbor Operasional & Predictive Maintenance Servis AC")
 st.caption("Capstone Project Tim A26-CS054 | Kasus: CV Nara Teknindotama | Data Science Track: Rosi Saidah & Komang Duta")
 
 st.info(
-    "📌 **Catatan Integritas Data:** Seluruh visualisasi dan model menggunakan dataset sintetis terlabel "
+    "**Catatan Integritas Data:** Seluruh visualisasi dan model menggunakan dataset sintetis terlabel "
     "untuk keperluan prototipe sebelum verifikasi lapangan bersama PIC UMKM CV Nara Teknindotama."
 )
 
 # Sidebar Filter
-st.sidebar.header("🔍 Filter Operasional")
+st.sidebar.header("Filter Operasional")
 
 all_types = ["Semua"] + sorted(list(df['tipe_customer'].unique()))
 selected_type = st.sidebar.selectbox("Tipe Pelanggan:", all_types)
@@ -99,11 +129,11 @@ if selected_urgency != "Semua":
 
 # Tabs Utama
 tab1, tab2, tab3, tab4, tab5 = st.tabs([
-    "📊 Ringkasan KPI Operasional",
-    "📈 Analisis Tren & Keluhan",
-    "👷 Performa Teknisi",
-    "💰 Simulator Estimasi Biaya (Booking)",
-    "🗓️ Prediksi Servis Berkala (Maintenance)"
+    "Ringkasan KPI Operasional",
+    "Analisis Tren & Keluhan",
+    "Performa Teknisi",
+    "Simulator Estimasi Biaya (Booking)",
+    "Prediksi Servis Berkala (Maintenance)"
 ])
 
 # ==========================================
@@ -121,12 +151,14 @@ with tab1:
     avg_rating = valid_ratings.mean() if len(valid_ratings) > 0 else 0
     avg_cycle = df_filtered['siklus_servis_hari'].mean()
 
-    col1, col2, col3, col4, col5 = st.columns(5)
-    col1.metric("Total Pemesanan", f"{total_orders:,} tiket")
-    col2.metric("Total Pendapatan", f"Rp {total_revenue:,.0f}")
+    col1, col2, col3, col4, col5 = st.columns([1.0, 1.55, 1.0, 1.0, 1.0])
+    rev_str = f"Rp {total_revenue:,.0f}".replace(",", ".")
+    orders_str = f"{total_orders:,}".replace(",", ".")
+    col1.metric("Total Pemesanan", f"{orders_str} tiket")
+    col2.metric("Total Pendapatan", rev_str)
     col3.metric("Penyelesaian (Done)", f"{completion_rate:.1f}%")
-    col4.metric("Rata-rata Rating", f"⭐ {avg_rating:.2f} / 5.0")
-    col5.metric("Rata-rata Siklus Servis", f"⏱️ {avg_cycle:.0f} hari")
+    col4.metric("Rata-rata Rating", f"{avg_rating:.2f} / 5.0")
+    col5.metric("Rata-rata Siklus Servis", f"{avg_cycle:.0f} hari")
 
     st.markdown("---")
     
