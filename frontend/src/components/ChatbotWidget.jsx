@@ -752,7 +752,7 @@ export default function ChatbotWidget({
                 <div className="pt-2">
                   <div className="p-3 rounded-xl bg-amber-50/70 border border-amber-200/80 text-[11px] text-amber-900 leading-normal">
                     <strong>Butuh bantuan teknis darurat?</strong>
-                    <p className="text-amber-700 mt-0.5">Teknisi kami siap melayani kunjungan darurat ke lokasi Anda.</p>
+                    <p className="text-amber-700 mt-0.5">Teknisi kami siap melayani kunjungan darurat di area Jabodetabek.</p>
                   </div>
                 </div>
               </aside>

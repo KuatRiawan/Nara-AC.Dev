@@ -921,29 +921,19 @@ export default function LandingPage() {
               <div className="lg:col-span-6 bg-gradient-to-br from-sky-50 via-blue-50/70 to-sky-100/60 text-slate-900 rounded-3xl p-8 sm:p-10 shadow-xl shadow-blue-500/5 border border-sky-200 relative overflow-hidden">
                 <div className="absolute top-0 right-0 w-64 h-64 bg-blue-200/40 rounded-full blur-[80px] pointer-events-none" />
 
-                <div className="relative z-10 space-y-6">
+                <div className="relative z-10 space-y-5">
                   <div>
-                    <h3 className="text-2xl font-black text-slate-900">Cakupan Wilayah Operasional</h3>
-                  </div>
-
-                  <div className="grid grid-cols-2 gap-2.5 text-xs sm:text-sm">
-                    {[
-                      'Ciangsana & Gunung Putri',
-                      'Kota Wisata & Cibubur',
-                      'Cikeas & Bojong Kulur',
-                      'Kab. Bogor & Sekitarnya',
-                      'Kota Depok Bagian Timur',
-                      'Jakarta Timur & Sekitarnya'
-                    ].map((area, aIdx) => (
-                      <div key={aIdx} className="flex items-center gap-2 p-2.5 rounded-xl bg-white/90 border border-sky-100 text-slate-700 shadow-2xs">
-                        <MapPin className="w-3.5 h-3.5 text-blue-600 shrink-0" />
-                        <span className="truncate">{area}</span>
-                      </div>
-                    ))}
+                    <h3 className="text-2xl font-black text-slate-900">Layanan Teknisi ke Lokasi Anda</h3>
+                    <p className="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed">
+                      Kami melayani panggilan servis, perawatan berkala, hingga instalasi AC untuk rumah, apartemen, ruko, dan perkantoran di area <strong>Jabodetabek dan sekitarnya</strong>.
+                    </p>
+                    <p className="mt-2.5 text-sm text-slate-600 leading-relaxed">
+                      Cukup pilih layanan dan jadwal kunjungan secara online, teknisi internal kami akan datang sesuai waktu yang disepakati dengan peralatan lengkap dan standar kerja rapi.
+                    </p>
                   </div>
 
                   <div className="pt-4 border-t border-sky-200/60 text-xs text-slate-600 leading-relaxed">
-                    <strong className="text-slate-900">Alamat Kantor & Workshop:</strong><br />
+                    <strong className="text-slate-900">Alamat Kantor &amp; Workshop:</strong><br />
                     Jl. Teluk Langsa RT.002 RW.016, Ciangsana, Kec. Gunung Putri, Kabupaten Bogor, Jawa Barat.
                   </div>
                 </div>
@@ -1049,7 +1039,7 @@ export default function LandingPage() {
                 <CompanyLogo dark={false} iconSize="h-10" />
               </Link>
               <p className="text-slate-600 text-xs sm:text-sm leading-relaxed max-w-sm">
-                Sistem Pengelolaan Jadwal & Perawatan AC Terpercaya oleh <strong>CV. Nara Teknindotama</strong>. Melayani cuci AC, perbaikan, isi freon, dan instalasi AC untuk rumah maupun kantor.
+                Sistem Pengelolaan Jadwal & Perawatan AC Terpercaya oleh <strong>CV. Nara Teknindotama</strong>. Melayani cuci AC, perbaikan, isi freon, dan instalasi di area Jabodetabek.
               </p>
             </div>
 
@@ -1100,10 +1090,6 @@ export default function LandingPage() {
                 <li>
                   <strong className="text-slate-900">Workshop & Kantor:</strong><br />
                   Jl. Teluk Langsa RT.002 RW.016, Ciangsana, Kec. Gunung Putri, Kab. Bogor
-                </li>
-                <li>
-                  <strong className="text-slate-900">Cakupan Wilayah:</strong><br />
-                  Ciangsana, Kota Wisata, Cibubur, Cikeas, Depok, dan Jakarta Timur
                 </li>
               </ul>
             </div>

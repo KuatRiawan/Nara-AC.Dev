@@ -259,7 +259,7 @@ export default function AddressSelector({
                 : 'text-slate-600 hover:text-slate-900'
             }`}
           >
-            <span className="truncate">Pilih Wilayah</span>
+            <span className="truncate">Pilih Wilayah (Jabodetabek)</span>
           </button>
           <button
             type="button"
