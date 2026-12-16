@@ -137,7 +137,7 @@ export default function PrivacyPolicyPage() {
                 <strong>Kami tidak pernah menjual atau memperdagangkan data pribadi Anda kepada pihak ketiga.</strong> Dalam menyelenggarakan layanan, sistem dapat berinteraksi secara terbatas dengan komponen pendukung berikut:
               </p>
               <ul className="list-disc pl-5 space-y-1.5">
-                <li><strong>Penyedia Gateway WhatsApp (Fonnte / Wablas / WhatsApp Business API):</strong> Digunakan khusus untuk mengirimkan pesan pengingat H-1, pengingat perawatan berkala, salinan invoice, serta merespons pesan pelanggan.</li>
+                <li><strong>Gateway WhatsApp (OpenWA):</strong> Digunakan khusus untuk mengirimkan pesan konfirmasi booking, pengingat H-1, pengingat perawatan berkala, salinan invoice, serta merespons pesan pelanggan.</li>
                 <li><strong>Layanan Asisten AI &amp; Klasifikasi Intent:</strong> Memproses teks pertanyaan pelanggan untuk mengidentifikasi kebutuhan layanan atau mengecek ketersediaan jadwal tanpa menyimpan atau membagikan data keuangan pribadi kepada pihak eksternal yang tidak berwenang.</li>
               </ul>
             </div>

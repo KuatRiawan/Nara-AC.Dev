@@ -1,7 +1,7 @@
 const { withTx, query } = require('../db/pool');
 const { E } = require('../errors');
 const {
-  generateBookingCode, normalizePhone, maskPhone, maskCustomerName, generateFeedbackToken,
+  generateBookingCode, nextSequentialBookingCode, normalizePhone, maskPhone, maskCustomerName, generateFeedbackToken,
 } = require('../utils/ids');
 const { audit, notify } = require('./common');
 const {
@@ -335,7 +335,7 @@ async function createBooking(input, actor = { label: 'customer' }, now = new Dat
 
     let booking;
     for (let i = 0; i < 8 && !booking; i += 1) {
-      const code = generateBookingCode(undefined, i);
+      const code = await nextSequentialBookingCode(client, new Date(), i);
       const feedbackToken = generateFeedbackToken();
       const ins = await client.query(
         `INSERT INTO bookings (kode_booking, customer_id, layanan_id, jadwal_mulai, jadwal_selesai, alamat, keluhan, kontak, created_by, jumlah_unit, idempotency_key, feedback_token, skema_pembayaran, metode_pembayaran)

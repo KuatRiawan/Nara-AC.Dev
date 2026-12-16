@@ -50,7 +50,7 @@ const listSchema = Joi.object({
 });
 
 const idParam = Joi.object({ id: Joi.number().integer().positive().required().label('ID') });
-const KODE_REGEX = /^(NARA-AC[A-Za-z0-9-]+|AC-[A-Za-z0-9-]+|BK-[A-Za-z0-9-]+)$/i;
+const KODE_REGEX = /^(NARA-\d{10}|NARA-AC[A-Za-z0-9-]+|AC-[A-Za-z0-9-]+|BK-[A-Za-z0-9-]+)$/i;
 
 router.get('/services', validate(Joi.object({
   aktif: Joi.boolean().default(true),

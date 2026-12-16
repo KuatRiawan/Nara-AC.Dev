@@ -1,6 +1,7 @@
 const { query, withTransaction } = require('../db/pool');
 const { E } = require('../errors');
 const { notify } = require('./common');
+const { nextSequentialBookingCode } = require('../utils/ids');
 
 const VALID_NOTIFICATION_TYPES = new Set(['booking', 'inventory', 'system', 'feedback', 'reminder']);
 
@@ -411,8 +412,7 @@ async function convertToPaidBooking(claimId, { layanan_id, jadwal_mulai }, _user
 
     const origBooking = (await client.query('SELECT * FROM bookings WHERE id = $1', [claim.booking_id])).rows[0];
 
-    const randomSuffix = Math.random().toString(36).substring(2, 6).toUpperCase();
-    const kodeBooking = `NARA-AC${Date.now().toString(36).toUpperCase()}-${randomSuffix}`;
+    const kodeBooking = await nextSequentialBookingCode(client, new Date(), 0);
     const targetLayananId = layanan_id || origBooking.layanan_id;
 
     const newBookingRes = await client.query(`

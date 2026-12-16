@@ -69,12 +69,12 @@ describe('Suite Remediasi Keamanan', () => {
       expect(res.body.is_verified_ownership).toBe(true);
     });
 
-    test('Cryptographic randomness in booking code prevents time enumeration (>= 128 bits entropy)', () => {
-      const code1 = generateBookingCode();
-      const code2 = generateBookingCode();
-      expect(code1).not.toBe(code2);
-      // 128-bit random hex string is 32 characters
-      expect(code1).toMatch(/^NARA-AC\d{12}-[A-F0-9]{32}/);
+    test('Sequential booking code format follows NARA-YYMMDDXXXX', () => {
+      const code1 = generateBookingCode(new Date('2026-12-16T05:00:00Z'), 0);
+      const code2 = generateBookingCode(new Date('2026-12-16T05:00:00Z'), 1);
+      expect(code1).toBe('NARA-2612160001');
+      expect(code2).toBe('NARA-2612160002');
+      expect(code1).toMatch(/^NARA-\d{10}$/);
     });
   });
 

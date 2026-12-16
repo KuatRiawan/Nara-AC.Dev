@@ -99,7 +99,7 @@ export default function AdminWhatsApp() {
   }, [fetchConversations, fetchGatewayConfig]);
 
   useEffect(() => {
-    if (activeTab !== 'gateway' || gatewayConfig.provider !== 'openwa') return undefined;
+    if (activeTab !== 'gateway') return undefined;
     fetchOpenwaStatus(false);
     const id = setInterval(() => {
       if (typeof document === 'undefined' || !document.hidden) {
@@ -107,32 +107,16 @@ export default function AdminWhatsApp() {
       }
     }, 5000);
     return () => clearInterval(id);
-  }, [activeTab, gatewayConfig.provider, fetchOpenwaStatus]);
-
-  const handleProviderChange = (newProvider) => {
-    let url = gatewayConfig.api_url;
-    if (newProvider === 'openwa') {
-      url = 'http://openwa:8002/api/messages/sendText';
-    } else if (newProvider === 'fonnte') {
-      url = 'https://api.fonnte.com/send';
-    } else if (newProvider === 'wablas') {
-      url = 'https://bdg.wablas.com/api/send-message';
-    }
-    setGatewayConfig({
-      ...gatewayConfig,
-      provider: newProvider,
-      api_url: url
-    });
-  };
+  }, [activeTab, fetchOpenwaStatus]);
 
   const handleSaveGateway = async (e) => {
     e.preventDefault();
     setSavingGateway(true);
     try {
-      const res = await api.put('/whatsapp/gateway-config', gatewayConfig);
-      const savedData = res.data?.data || gatewayConfig;
-      setGatewayConfig(prev => ({ ...prev, ...savedData }));
-      showSuccess('Konfigurasi Gateway WhatsApp berhasil disimpan.');
+      const res = await api.put('/whatsapp/gateway-config', { ...gatewayConfig, provider: 'openwa' });
+      const savedData = res.data?.data || { ...gatewayConfig, provider: 'openwa' };
+      setGatewayConfig(prev => ({ ...prev, ...savedData, provider: 'openwa' }));
+      showSuccess('Konfigurasi Gateway OpenWA berhasil disimpan.');
     } catch (err) {
       const errMsg = getErrorMessage(err, 'Gagal menyimpan gateway.');
       showError(errMsg);
@@ -146,9 +130,6 @@ export default function AdminWhatsApp() {
     if (!testForm.phone) {
       return showError('Masukkan nomor WhatsApp tujuan uji coba.');
     }
-    if (!gatewayConfig.api_token && gatewayConfig.provider !== 'openwa') {
-      return showError('Masukkan API Token di kolom formulir terlebih dahulu.');
-    }
 
     setTestingConnection(true);
     setTestResult(null);
@@ -156,7 +137,7 @@ export default function AdminWhatsApp() {
       const res = await api.post('/whatsapp/test-connection', {
         phone: testForm.phone,
         message: testForm.message,
-        provider: gatewayConfig.provider,
+        provider: 'openwa',
         api_url: gatewayConfig.api_url,
         api_token: gatewayConfig.api_token
       });
@@ -563,31 +544,9 @@ export default function AdminWhatsApp() {
                   <label className="block text-xs font-bold text-slate-700 mb-2">
                     Penyedia Layanan (Provider Gateway)
                   </label>
-                  <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
-                    {[
-                      { id: 'openwa', label: 'OpenWA' },
-                      { id: 'fonnte', label: 'Fonnte' },
-                      { id: 'wablas', label: 'Wablas' },
-                      { id: 'twilio', label: 'Twilio' },
-                      { id: 'custom', label: 'Kustom' }
-                    ].map((p) => {
-                      const isSelected = gatewayConfig.provider === p.id;
-                      return (
-                        <button
-                          key={p.id}
-                          type="button"
-                          onClick={() => handleProviderChange(p.id)}
-                          className={cn(
-                            "p-3 rounded-2xl border text-center transition-all cursor-pointer",
-                            isSelected
-                              ? "bg-blue-50/80 border-blue-500 ring-2 ring-blue-500/20 text-blue-900"
-                              : "bg-slate-50/60 border-slate-200/80 hover:bg-slate-100 text-slate-700"
-                          )}
-                        >
-                          <p className="font-black text-xs">{p.label}</p>
-                        </button>
-                      );
-                    })}
+                  <div className="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl border bg-blue-50/80 border-blue-500 ring-2 ring-blue-500/20 text-blue-900">
+                    <span className="w-2 h-2 rounded-full bg-blue-600" />
+                    <span className="font-black text-xs">OpenWA (Self-Hosted Gateway)</span>
                   </div>
                 </div>
 
@@ -601,14 +560,14 @@ export default function AdminWhatsApp() {
                     required
                     value={gatewayConfig.api_url}
                     onChange={(e) => setGatewayConfig({ ...gatewayConfig, api_url: e.target.value })}
-                    placeholder={gatewayConfig.provider === 'openwa' ? 'http://openwa:8002/api/messages/sendText' : 'https://api.fonnte.com/send'}
+                    placeholder="http://openwa:8002/api/messages/sendText"
                     className="h-10 text-xs font-mono font-medium rounded-xl border-slate-200 bg-white"
                   />
                 </div>
 
                 <div>
                   <label htmlFor="wa-api-token" className="block text-xs font-bold text-slate-700 mb-1">
-                    {gatewayConfig.provider === 'openwa' ? 'OpenWA API Key (Opsional untuk lokal)' : 'API Token / Secret Key *'}
+                    OpenWA API Key (Opsional untuk lokal)
                   </label>
                   <div className="relative">
                     <Input
@@ -616,7 +575,7 @@ export default function AdminWhatsApp() {
                       type={showToken ? 'text' : 'password'}
                       value={gatewayConfig.api_token}
                       onChange={(e) => setGatewayConfig({ ...gatewayConfig, api_token: e.target.value })}
-                      placeholder="Masukkan Token API WhatsApp dari dashboard provider"
+                      placeholder="Kosongkan jika OpenWA lokal tidak memakai API Key"
                       className="pr-10 h-10 text-xs font-mono font-medium rounded-xl border-slate-200 bg-white"
                     />
                     <button
@@ -826,18 +785,12 @@ export default function AdminWhatsApp() {
 
                 <Button
                   type="submit"
-                  disabled={testingConnection || (!gatewayConfig.api_token && gatewayConfig.provider !== 'openwa')}
+                  disabled={testingConnection}
                   className="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-black rounded-xl h-10 text-xs shadow-xs cursor-pointer flex items-center justify-center gap-2"
                 >
                   <Send className="w-3.5 h-3.5" />
                   <span>{testingConnection ? 'Mengirim Pesan Tes...' : 'Kirim Pesan Uji Coba Sekarang'}</span>
                 </Button>
-
-                {!gatewayConfig.api_token && gatewayConfig.provider !== 'openwa' && (
-                  <p className="text-[11px] text-amber-700 font-medium text-center">
-                    Harap masukkan API Token di form kiri dan simpan sebelum melakukan tes.
-                  </p>
-                )}
 
                 {testResult && (
                   <div className={cn(
@@ -878,7 +831,7 @@ export default function AdminWhatsApp() {
 
               <div className="p-5 space-y-3.5 text-xs">
                 <p className="text-slate-600 leading-relaxed">
-                  Salin tautan webhook ini ke menu <strong>Webhook Settings</strong> pada dashboard provider WhatsApp Anda (Fonnte / Wablas):
+                  Tautan webhook aktif yang digunakan oleh layanan <strong>OpenWA Gateway</strong> untuk meneruskan pesan masuk pelanggan ke sistem:
                 </p>
 
                 <div className="p-3 rounded-2xl bg-blue-950 text-sky-200 font-mono text-[11px] break-all flex items-center justify-between gap-2 border border-slate-800">

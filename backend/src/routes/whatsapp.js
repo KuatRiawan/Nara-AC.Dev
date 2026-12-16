@@ -191,11 +191,11 @@ router.get('/gateway-config', requireAuth(['admin']), wrap(async (_req, res) => 
   };
 
   const current = row ? { ...defaultConfig, ...row.value } : defaultConfig;
-  if (current.provider === 'openwa' && current.api_url && /\/sendText$/i.test(current.api_url) && !current.api_url.includes('/api/')) {
+  current.provider = 'openwa';
+  if (!current.api_url || /fonnte\.com|wablas\.com|twilio\.com/i.test(current.api_url)) {
+    current.api_url = 'http://openwa:8002/api/messages/sendText';
+  } else if (/\/sendText$/i.test(current.api_url) && !current.api_url.includes('/api/')) {
     current.api_url = current.api_url.replace(/\/sendText$/i, '/api/messages/sendText');
-  }
-  if (current.api_url && current.api_url.includes('fonnte.com/send_message')) {
-    current.api_url = 'https://api.fonnte.com/send';
   }
 
   res.json({
@@ -205,7 +205,7 @@ router.get('/gateway-config', requireAuth(['admin']), wrap(async (_req, res) => 
 }));
 
 router.put('/gateway-config', requireAuth(['admin']), validate(Joi.object({
-  provider: Joi.string().valid('openwa', 'fonnte', 'wablas', 'twilio', 'custom').default('openwa'),
+  provider: Joi.string().valid('openwa').default('openwa'),
   api_url: Joi.string().uri().allow('', null).optional(),
   api_token: Joi.string().allow('', null).optional(),
   sender_number: Joi.string().trim().allow('', null).optional(),
@@ -215,14 +215,10 @@ router.put('/gateway-config', requireAuth(['admin']), validate(Joi.object({
   auto_invoice: Joi.boolean().default(true),
   ai_bot_enabled: Joi.boolean().default(true),
 })), wrap(async (req, res) => {
-  const val = req.body;
-  if (val.provider === 'openwa') {
-    if (!val.api_url) val.api_url = 'http://openwa:8002/api/messages/sendText';
-    else if (/\/sendText$/i.test(val.api_url) && !val.api_url.includes('/api/')) {
-      val.api_url = val.api_url.replace(/\/sendText$/i, '/api/messages/sendText');
-    }
-  } else if (val.provider === 'fonnte' && (!val.api_url || val.api_url.includes('/send_message'))) {
-    val.api_url = 'https://api.fonnte.com/send';
+  const val = { ...req.body, provider: 'openwa' };
+  if (!val.api_url) val.api_url = 'http://openwa:8002/api/messages/sendText';
+  else if (/\/sendText$/i.test(val.api_url) && !val.api_url.includes('/api/')) {
+    val.api_url = val.api_url.replace(/\/sendText$/i, '/api/messages/sendText');
   }
 
   await query(`
@@ -251,80 +247,28 @@ router.put('/gateway-config', requireAuth(['admin']), validate(Joi.object({
 router.post('/test-connection', requireAuth(['admin']), validate(Joi.object({
   phone: Joi.string().trim().required().label('Nomor WhatsApp Penerima'),
   message: Joi.string().trim().min(1).max(500).required().label('Pesan Tes'),
-  provider: Joi.string().valid('openwa', 'fonnte', 'wablas', 'twilio', 'custom').optional(),
+  provider: Joi.string().valid('openwa').optional(),
   api_url: Joi.string().uri().allow('', null).optional(),
   api_token: Joi.string().allow('', null).optional(),
 })), wrap(async (req, res) => {
-  const { phone, message, provider, api_url, api_token } = req.body;
+  const { phone, message, api_url, api_token } = req.body;
   const row = (await query("SELECT value FROM settings WHERE key='whatsapp_gateway_config'")).rows[0];
   const cfg = row?.value || {};
 
   const effectiveToken = (api_token && api_token.trim()) || cfg.api_token || '';
-  const effectiveProvider = provider || cfg.provider || 'openwa';
-  let apiUrl = api_url || cfg.api_url;
-
-  if (!effectiveToken && effectiveProvider !== 'openwa') {
-    return res.status(400).json({
-      error: {
-        code: 'MISSING_API_TOKEN',
-        message: 'Token API WhatsApp belum diatur. Silakan masukkan API Token di kolom formulir terlebih dahulu.'
-      }
-    });
+  let apiUrl = api_url || cfg.api_url || 'http://openwa:8002/api/messages/sendText';
+  if (/\/sendText$/i.test(apiUrl) && !apiUrl.includes('/api/')) {
+    apiUrl = apiUrl.replace(/\/sendText$/i, '/api/messages/sendText');
   }
 
-  if (effectiveProvider === 'openwa') {
-    if (!apiUrl) apiUrl = 'http://openwa:8002/api/messages/sendText';
-    else if (/\/sendText$/i.test(apiUrl) && !apiUrl.includes('/api/')) {
-      apiUrl = apiUrl.replace(/\/sendText$/i, '/api/messages/sendText');
-    }
-  } else if (effectiveProvider === 'fonnte') {
-    if (!apiUrl || apiUrl.includes('/send_message')) {
-      apiUrl = 'https://api.fonnte.com/send';
-    }
-  } else if (!apiUrl) {
-    apiUrl = 'http://openwa:8002/api/messages/sendText';
-  }
-
-  let headers = {};
-  let payload = {};
-
-  if (effectiveProvider === 'openwa') {
-    headers = {
-      'Content-Type': 'application/json',
-      ...(effectiveToken ? { api_key: effectiveToken } : {}),
-    };
-    payload = {
-      to: formatOpenWaChatId(phone),
-      content: message,
-    };
-  } else if (effectiveProvider === 'fonnte' || apiUrl.includes('fonnte.com')) {
-    headers = {
-      'Authorization': effectiveToken,
-      'Content-Type': 'application/json',
-    };
-    payload = {
-      target: phone,
-      message: message,
-    };
-  } else if (effectiveProvider === 'wablas' || apiUrl.includes('wablas.com')) {
-    headers = {
-      'Authorization': effectiveToken,
-      'Content-Type': 'application/json',
-    };
-    payload = {
-      phone: phone,
-      message: message,
-    };
-  } else {
-    headers = {
-      'Authorization': `Bearer ${effectiveToken}`,
-      'Content-Type': 'application/json',
-    };
-    payload = {
-      phone: phone,
-      message: message,
-    };
-  }
+  const headers = {
+    'Content-Type': 'application/json',
+    ...(effectiveToken ? { api_key: effectiveToken } : {}),
+  };
+  const payload = {
+    to: formatOpenWaChatId(phone),
+    content: message,
+  };
 
   try {
     const apiRes = await fetch(apiUrl, {

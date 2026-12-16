@@ -43,59 +43,23 @@ async function whatsappSend(phone, text) {
     const ctrl = new AbortController();
     const timer = setTimeout(() => ctrl.abort(), 10000);
     try {
-      if (provider === 'openwa') {
-        const targetUrl = (/\/sendText$/i.test(apiUrl) && !apiUrl.includes('/api/'))
-          ? apiUrl.replace(/\/sendText$/i, '/api/messages/sendText')
-          : apiUrl;
-        const waDigits = cleanPhone.startsWith('0') ? `62${cleanPhone.slice(1)}` : cleanPhone;
-        const res = await fetch(targetUrl, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            ...(apiToken ? { api_key: apiToken } : {}),
-          },
-          body: JSON.stringify({
-            to: `${waDigits}@c.us`,
-            content: text,
-          }),
-          signal: ctrl.signal,
-        });
-        if (!res.ok) throw new Error(`OpenWA Gateway Error HTTP ${res.status}`);
-      } else if (provider === 'fonnte' || apiUrl.includes('fonnte.com')) {
-        const targetUrl = apiUrl.includes('/send_message') ? 'https://api.fonnte.com/send' : (apiUrl || 'https://api.fonnte.com/send');
-        const res = await fetch(targetUrl, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'Authorization': apiToken,
-          },
-          body: JSON.stringify({ target: cleanPhone, message: text }),
-          signal: ctrl.signal,
-        });
-        if (!res.ok) throw new Error(`WhatsApp Gateway Error HTTP ${res.status}`);
-      } else if (provider === 'wablas' || apiUrl.includes('wablas.com')) {
-        const res = await fetch(apiUrl, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'Authorization': apiToken,
-          },
-          body: JSON.stringify({ phone: cleanPhone, message: text }),
-          signal: ctrl.signal,
-        });
-        if (!res.ok) throw new Error(`WhatsApp Gateway Error HTTP ${res.status}`);
-      } else {
-        const res = await fetch(apiUrl, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'Authorization': `Bearer ${apiToken}`,
-          },
-          body: JSON.stringify({ to: cleanPhone, message: text }),
-          signal: ctrl.signal,
-        });
-        if (!res.ok) throw new Error(`WhatsApp Gateway Error HTTP ${res.status}`);
-      }
+      const targetUrl = (/\/sendText$/i.test(apiUrl) && !apiUrl.includes('/api/'))
+        ? apiUrl.replace(/\/sendText$/i, '/api/messages/sendText')
+        : (apiUrl || 'http://openwa:8002/api/messages/sendText');
+      const waDigits = cleanPhone.startsWith('0') ? `62${cleanPhone.slice(1)}` : cleanPhone;
+      const res = await fetch(targetUrl, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          ...(apiToken ? { api_key: apiToken } : {}),
+        },
+        body: JSON.stringify({
+          to: `${waDigits}@c.us`,
+          content: text,
+        }),
+        signal: ctrl.signal,
+      });
+      if (!res.ok) throw new Error(`OpenWA Gateway Error HTTP ${res.status}`);
     } finally {
       clearTimeout(timer);
     }

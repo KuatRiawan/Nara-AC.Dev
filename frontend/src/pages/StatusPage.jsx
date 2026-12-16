@@ -949,7 +949,7 @@ export default function StatusPage({ initialInvoiceOpen = false }) {
                 type="text"
                 value={kodeInput}
                 onChange={(e) => setKodeInput(e.target.value.toUpperCase())}
-                placeholder="Kode tiket: AC-... / BK-..."
+                placeholder="Kode tiket: NARA-2612160001"
                 className="h-12 pl-10 pr-3 uppercase font-mono font-bold tracking-wider rounded-2xl border-slate-200 bg-white shadow-xs focus:ring-2 focus:ring-blue-500 text-xs sm:text-sm"
                 required
                 aria-label="Kode booking"
@@ -967,7 +967,7 @@ export default function StatusPage({ initialInvoiceOpen = false }) {
 
           {!booking && !loading && (
             <p className="mt-3 text-xs text-slate-600">
-              Kode tiket dikirim lewat WhatsApp setelah booking (contoh: <span className="font-mono font-bold text-slate-800">AC-2026-0001</span>).{' '}
+              Kode tiket dikirim lewat WhatsApp setelah booking (contoh: <span className="font-mono font-bold text-slate-800">NARA-2612160001</span>).{' '}
               Lupa kode?{' '}
               <Link to="/login" className="text-blue-700 hover:underline font-semibold">
                 Masuk Portal Member
