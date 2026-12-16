@@ -137,8 +137,11 @@ services:
     environment:
       STREAMLIT_SERVER_HEADLESS: "true"
       STREAMLIT_BROWSER_GATHER_USAGE_STATS: "false"
+      STREAMLIT_SERVER_BASE_URL_PATH: "ds"
+      STREAMLIT_SERVER_ENABLE_CORS: "false"
+      STREAMLIT_SERVER_ENABLE_XSRF_PROTECTION: "false"
     healthcheck:
-      test: ["CMD", "curl", "-f", "http://127.0.0.1:8501/_stcore/health"]
+      test: ["CMD", "curl", "-f", "http://127.0.0.1:8501/ds/_stcore/health"]
       interval: 15s
       timeout: 5s
       retries: 3

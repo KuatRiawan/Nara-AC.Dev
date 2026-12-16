@@ -78,6 +78,9 @@ export default function AdminAnalytics() {
   const streamlitUrl = useMemo(() => {
     if (import.meta.env.VITE_STREAMLIT_URL) return import.meta.env.VITE_STREAMLIT_URL;
     if (typeof window !== 'undefined' && window.location) {
+      if (import.meta.env.PROD || window.location.protocol === 'https:') {
+        return `${window.location.origin}/ds/`;
+      }
       return `${window.location.protocol}//${window.location.hostname}:8501`;
     }
     return 'http://localhost:8501';
