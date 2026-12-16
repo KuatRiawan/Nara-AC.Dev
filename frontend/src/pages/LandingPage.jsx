@@ -3,7 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence, useScroll, useTransform, useSpring } from 'framer-motion';
 import api from '../api';
 import { useBusinessProfile, buildWhatsAppUrl } from '../hooks/useBusinessProfile';
-import { CalendarCheck, Search, ArrowRight, CheckCircle2, ShieldCheck, Clock, MapPin, Phone, Mail, Wind, ChevronRight, FileText, ChevronDown, Check, X, HelpCircle, User, Camera, Printer, RotateCcw, Ticket, Wrench, AlertCircle, Award, ExternalLink, Calendar } from 'lucide-react';
+import { CalendarCheck, Search, ArrowRight, CheckCircle2, ShieldCheck, Clock, MapPin, Phone, Mail, Wind, ChevronLeft, ChevronRight, FileText, ChevronDown, Check, X, HelpCircle, User, Camera, Printer, RotateCcw, Ticket, Wrench, AlertCircle, Award, ExternalLink, Calendar } from 'lucide-react';
 import { Button } from '../components/ui/button';
 import { Badge } from '../components/ui/badge';
 import CompanyLogo from '../components/CompanyLogo';
@@ -43,6 +43,25 @@ export default function LandingPage() {
   const { whatsappNumber, profile } = useBusinessProfile();
 
   const [isScrolled, setIsScrolled] = useState(false);
+  const [activeSlide, setActiveSlide] = useState(0);
+  const [isSlidePaused, setIsSlidePaused] = useState(false);
+
+  const techSlides = useMemo(() => [
+    { src: '/images/gallery/1.jpg', title: 'Cuci AC Steam Bertekanan', desc: 'Pembersihan evaporator dan filter secara menyeluruh di lokasi pelanggan.' },
+    { src: '/images/gallery/2.jpg', title: 'Pengecekan Tekanan Freon', desc: 'Pengukuran tekanan refrigeran presisi dengan manifold gauge standar.' },
+    { src: '/images/gallery/3.jpg', title: 'Perawatan Unit Indoor & Blower', desc: 'Bongkar talang air dan kipas blower untuk aliran udara lebih dingin.' },
+    { src: '/images/gallery/4.jpg', title: 'Perbaikan & Instalasi Unit AC', desc: 'Pemasangan rapi dan perbaikan teknis oleh teknisi internal berpengalaman.' },
+    { src: '/images/gallery/5.jpg', title: 'Servis AC Kantor & Komersial', desc: 'Perawatan berkala unit split, inverter, dan cassette untuk bisnis.' },
+    { src: '/images/gallery/6.jpg', title: 'Uji Suhu & Kontrol Kualitas', desc: 'Running test akhir untuk memastikan performa dingin optimal dan bebas bocor.' },
+  ], []);
+
+  useEffect(() => {
+    if (isSlidePaused) return undefined;
+    const timer = setInterval(() => {
+      setActiveSlide((prev) => (prev + 1) % techSlides.length);
+    }, 5000);
+    return () => clearInterval(timer);
+  }, [isSlidePaused, techSlides.length]);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('home');
   const [typingIndex, setTypingIndex] = useState(0);
@@ -918,22 +937,73 @@ export default function LandingPage() {
                 </div>
               </div>
 
-              <div className="lg:col-span-6 bg-gradient-to-br from-sky-50 via-blue-50/70 to-sky-100/60 text-slate-900 rounded-3xl p-8 sm:p-10 shadow-xl shadow-blue-500/5 border border-sky-200 relative overflow-hidden">
-                <div className="absolute top-0 right-0 w-64 h-64 bg-blue-200/40 rounded-full blur-[80px] pointer-events-none" />
+              <div
+                className="lg:col-span-6 bg-white rounded-3xl p-4 sm:p-5 shadow-xl shadow-blue-900/5 border border-sky-200/80 space-y-4"
+                onMouseEnter={() => setIsSlidePaused(true)}
+                onMouseLeave={() => setIsSlidePaused(false)}
+              >
+                <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl bg-slate-100">
+                  <AnimatePresence mode="wait">
+                    <motion.img
+                      key={techSlides[activeSlide].src}
+                      src={techSlides[activeSlide].src}
+                      alt={techSlides[activeSlide].title}
+                      initial={{ opacity: 0, x: 24 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      exit={{ opacity: 0, x: -24 }}
+                      transition={{ duration: 0.35, ease: easeOutCubic }}
+                      loading="lazy"
+                      className="w-full h-full object-cover"
+                    />
+                  </AnimatePresence>
 
-                <div className="relative z-10 space-y-5">
-                  <div>
-                    <h3 className="text-2xl font-black text-slate-900">Layanan Teknisi ke Lokasi Anda</h3>
-                    <p className="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed">
-                      Kami melayani panggilan servis, perawatan berkala, hingga instalasi AC untuk rumah, apartemen, ruko, dan perkantoran di area <strong>Jabodetabek dan sekitarnya</strong>.
-                    </p>
-                    <p className="mt-2.5 text-sm text-slate-600 leading-relaxed">
-                      Cukup pilih layanan dan jadwal kunjungan secara online, teknisi internal kami akan datang sesuai waktu yang disepakati dengan peralatan lengkap dan standar kerja rapi.
-                    </p>
+                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/80 via-slate-950/35 to-transparent p-4 pt-10 text-white">
+                    <p className="text-sm sm:text-base font-bold leading-snug">{techSlides[activeSlide].title}</p>
+                    <p className="text-xs text-slate-200 mt-0.5 line-clamp-1">{techSlides[activeSlide].desc}</p>
                   </div>
 
-                  <div className="pt-4 border-t border-sky-200/60 text-xs text-slate-600 leading-relaxed">
-                    <strong className="text-slate-900">Alamat Kantor &amp; Workshop:</strong><br />
+                  <button
+                    type="button"
+                    onClick={() => setActiveSlide((prev) => (prev - 1 + techSlides.length) % techSlides.length)}
+                    aria-label="Foto kegiatan sebelumnya"
+                    className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/90 hover:bg-white text-slate-800 shadow-md flex items-center justify-center transition-all cursor-pointer"
+                  >
+                    <ChevronLeft className="w-5 h-5" />
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => setActiveSlide((prev) => (prev + 1) % techSlides.length)}
+                    aria-label="Foto kegiatan berikutnya"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/90 hover:bg-white text-slate-800 shadow-md flex items-center justify-center transition-all cursor-pointer"
+                  >
+                    <ChevronRight className="w-5 h-5" />
+                  </button>
+                </div>
+
+                <div className="flex items-center justify-center gap-2 pt-1" role="tablist" aria-label="Navigasi slide foto kegiatan teknisi">
+                  {techSlides.map((slide, idx) => {
+                    const isActive = idx === activeSlide;
+                    return (
+                      <button
+                        key={slide.src}
+                        type="button"
+                        role="tab"
+                        aria-selected={isActive}
+                        aria-label={`Slide ${idx + 1}: ${slide.title}`}
+                        onClick={() => setActiveSlide(idx)}
+                        className={`h-2.5 rounded-full transition-all cursor-pointer ${
+                          isActive ? 'w-7 bg-blue-600' : 'w-2.5 bg-slate-300 hover:bg-slate-400'
+                        }`}
+                      />
+                    );
+                  })}
+                </div>
+
+                <div className="pt-3 border-t border-slate-100 text-xs text-slate-600 leading-relaxed flex items-start gap-2">
+                  <MapPin className="w-4 h-4 text-blue-600 shrink-0 mt-0.5" />
+                  <div>
+                    <strong className="text-slate-900">Alamat Kantor &amp; Workshop:</strong>{' '}
                     Jl. Teluk Langsa RT.002 RW.016, Ciangsana, Kec. Gunung Putri, Kabupaten Bogor, Jawa Barat.
                   </div>
                 </div>
