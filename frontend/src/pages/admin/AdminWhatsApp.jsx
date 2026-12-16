@@ -47,6 +47,8 @@ export default function AdminWhatsApp() {
   });
   const [testingConnection, setTestingConnection] = useState(false);
   const [testResult, setTestResult] = useState(null);
+  const [openwaStatus, setOpenwaStatus] = useState(null);
+  const [loadingOpenwa, setLoadingOpenwa] = useState(false);
 
   const fetchConversations = useCallback(async () => {
     setLoading(true);
@@ -79,10 +81,33 @@ export default function AdminWhatsApp() {
     }
   }, [showError, testForm.phone]);
 
+  const fetchOpenwaStatus = useCallback(async (silent = false) => {
+    if (!silent) setLoadingOpenwa(true);
+    try {
+      const res = await api.get('/whatsapp/openwa-status');
+      setOpenwaStatus(res?.data || res || null);
+    } catch {
+      setOpenwaStatus({ available: false, connected: false, state: 'OFFLINE', qr_data_url: null });
+    } finally {
+      if (!silent) setLoadingOpenwa(false);
+    }
+  }, []);
+
   useEffect(() => {
     fetchConversations();
     fetchGatewayConfig();
   }, [fetchConversations, fetchGatewayConfig]);
+
+  useEffect(() => {
+    if (activeTab !== 'gateway' || gatewayConfig.provider !== 'openwa') return undefined;
+    fetchOpenwaStatus(false);
+    const id = setInterval(() => {
+      if (typeof document === 'undefined' || !document.hidden) {
+        fetchOpenwaStatus(true);
+      }
+    }, 5000);
+    return () => clearInterval(id);
+  }, [activeTab, gatewayConfig.provider, fetchOpenwaStatus]);
 
   const handleProviderChange = (newProvider) => {
     let url = gatewayConfig.api_url;
@@ -690,7 +715,73 @@ export default function AdminWhatsApp() {
           </div>
 
           <div className="lg:col-span-3 space-y-6">
-            
+            {gatewayConfig.provider === 'openwa' && (
+              <div className="bg-white rounded-3xl border border-slate-200/80 shadow-xs overflow-hidden">
+                <div className="p-5 border-b border-slate-100 bg-blue-50/60 flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-2.5">
+                    <div className="w-8 h-8 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center">
+                      <Smartphone className="w-4 h-4" />
+                    </div>
+                    <div>
+                      <h2 className="font-black text-slate-900 text-xs sm:text-sm">Pairing QR WhatsApp (OpenWA)</h2>
+                      <p className="text-[11px] text-slate-500">
+                        {openwaStatus?.connected
+                          ? 'Sesi WhatsApp aktif dan siap kirim pesan'
+                          : 'Scan dari WhatsApp HP: Perangkat Tertaut'}
+                      </p>
+                    </div>
+                  </div>
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant="outline"
+                    onClick={() => fetchOpenwaStatus(false)}
+                    disabled={loadingOpenwa}
+                    className="h-8 rounded-xl text-xs font-bold cursor-pointer"
+                  >
+                    <RefreshCw className={cn("w-3.5 h-3.5", loadingOpenwa && "animate-spin")} />
+                  </Button>
+                </div>
+
+                <div className="p-5 flex flex-col items-center justify-center text-center space-y-3">
+                  {openwaStatus?.connected ? (
+                    <div className="py-4 space-y-2">
+                      <div className="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto">
+                        <CheckCircle2 className="w-6 h-6" />
+                      </div>
+                      <p className="text-sm font-black text-emerald-800">WhatsApp OpenWA Terhubung</p>
+                      <p className="text-xs text-slate-500">
+                        Status: <span className="font-mono font-bold text-emerald-700">{openwaStatus.state}</span>
+                      </p>
+                    </div>
+                  ) : openwaStatus?.qr_data_url ? (
+                    <>
+                      <div className="p-3 bg-white rounded-2xl border-2 border-slate-200 shadow-xs">
+                        <img
+                          src={openwaStatus.qr_data_url}
+                          alt="QR Code Pairing WhatsApp OpenWA"
+                          className="w-56 h-56 object-contain"
+                        />
+                      </div>
+                      <p className="text-[11px] text-slate-600 max-w-xs leading-relaxed">
+                        Buka <strong>WhatsApp</strong> di HP → <strong>Perangkat Tertaut</strong> → <strong>Tautkan Perangkat</strong> lalu arahkan ke QR di atas. QR diperbarui otomatis tiap 5 detik.
+                      </p>
+                    </>
+                  ) : (
+                    <div className="py-6 space-y-2 text-xs text-slate-500">
+                      <WifiOff className="w-8 h-8 text-amber-500 mx-auto" />
+                      <p className="font-bold text-slate-700">
+                        {openwaStatus?.available ? `Menyiapkan sesi OpenWA (${openwaStatus.state})...` : 'Layanan OpenWA belum terhubung'}
+                      </p>
+                      <p className="text-[11px] text-slate-500">
+                        Klik tombol refresh di atas jika QR belum muncul dalam beberapa detik.
+                      </p>
+                    </div>
+                  )}
+                </div>
+              </div>
+            )}
+
             <div className="bg-white rounded-3xl border border-slate-200/80 shadow-xs overflow-hidden">
               <div className="p-5 border-b border-slate-100 bg-emerald-50/60 flex items-center gap-2.5">
                 <div className="w-8 h-8 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center">
@@ -735,14 +826,14 @@ export default function AdminWhatsApp() {
 
                 <Button
                   type="submit"
-                  disabled={testingConnection || !gatewayConfig.api_token}
+                  disabled={testingConnection || (!gatewayConfig.api_token && gatewayConfig.provider !== 'openwa')}
                   className="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-black rounded-xl h-10 text-xs shadow-xs cursor-pointer flex items-center justify-center gap-2"
                 >
                   <Send className="w-3.5 h-3.5" />
                   <span>{testingConnection ? 'Mengirim Pesan Tes...' : 'Kirim Pesan Uji Coba Sekarang'}</span>
                 </Button>
 
-                {!gatewayConfig.api_token && (
+                {!gatewayConfig.api_token && gatewayConfig.provider !== 'openwa' && (
                   <p className="text-[11px] text-amber-700 font-medium text-center">
                     Harap masukkan API Token di form kiri dan simpan sebelum melakukan tes.
                   </p>

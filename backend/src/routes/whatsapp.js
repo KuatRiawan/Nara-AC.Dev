@@ -1,4 +1,5 @@
 const express = require('express');
+const QRCode = require('qrcode');
 const { Joi, validate } = require('../middleware/validate');
 const { requireAuth, optionalAuth } = require('../middleware/auth');
 const { wrap } = require('../middleware/errorHandler');
@@ -368,6 +369,67 @@ router.post('/test-connection', requireAuth(['admin']), validate(Joi.object({
         message: `Gagal menghubungi endpoint WhatsApp API (${apiUrl}): ${err.message}`
       }
     });
+  }
+}));
+
+router.get('/openwa-status', requireAuth(['admin']), wrap(async (_req, res) => {
+  const row = (await query("SELECT value FROM settings WHERE key='whatsapp_gateway_config'")).rows[0];
+  const cfg = row?.value || {};
+  const rawUrl = cfg.api_url || 'http://openwa:8002/sendText';
+  let baseUrl = 'http://openwa:8002';
+  try {
+    const parsed = new URL(rawUrl);
+    baseUrl = `${parsed.protocol}//${parsed.host}`;
+  } catch (_) {}
+
+  const headers = cfg.api_token ? { api_key: cfg.api_token } : {};
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 5000);
+
+  try {
+    const healthRes = await fetch(`${baseUrl}/health`, { headers, signal: ctrl.signal });
+    const health = await healthRes.json();
+    const connected = Boolean(health.connected);
+    const state = health.session?.state || (connected ? 'CONNECTED' : 'STARTING');
+    let qrText = health.qr || null;
+
+    if (!connected && !qrText) {
+      try {
+        const qrRes = await fetch(`${baseUrl}/qr`, { headers, signal: ctrl.signal });
+        if (qrRes.ok) {
+          const qrJson = await qrRes.json();
+          qrText = qrJson.qr || null;
+        }
+      } catch (_) {}
+    }
+
+    const qrDataUrl = !connected && qrText
+      ? await QRCode.toDataURL(qrText, { width: 260, margin: 2 })
+      : null;
+
+    return res.json({
+      success: true,
+      data: {
+        available: true,
+        connected,
+        state,
+        version: health.version || null,
+        qr_data_url: qrDataUrl,
+      },
+    });
+  } catch (err) {
+    return res.json({
+      success: true,
+      data: {
+        available: false,
+        connected: false,
+        state: 'OFFLINE',
+        qr_data_url: null,
+        message: err.message,
+      },
+    });
+  } finally {
+    clearTimeout(timer);
   }
 }));
 
