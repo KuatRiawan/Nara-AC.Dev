@@ -14,15 +14,15 @@ import {
   XCircle, Maximize2, ZoomIn, Calendar
 } from 'lucide-react';
 
-const API_ORIGIN = (import.meta.env.VITE_API_URL && !import.meta.env.VITE_API_URL.startsWith('/')) 
-  ? new URL(import.meta.env.VITE_API_URL).origin 
-  : 'http://localhost:4000';
+const API_ORIGIN = (import.meta.env.VITE_API_URL && !import.meta.env.VITE_API_URL.startsWith('/'))
+  ? new URL(import.meta.env.VITE_API_URL).origin
+  : (import.meta.env.PROD ? '' : 'http://localhost:4000');
 
 const getFileUrl = (url) => {
   if (!url) return '';
   if (url.startsWith('http://') || url.startsWith('https://')) return url;
   const clean = url.startsWith('/') ? url : `/${url}`;
-  if (typeof window !== 'undefined' && window.location.port === '5173' && clean.startsWith('/api/')) {
+  if (import.meta.env.PROD || (typeof window !== 'undefined' && window.location.port === '5173' && clean.startsWith('/api/'))) {
     return clean;
   }
   return `${API_ORIGIN}${clean}`;
