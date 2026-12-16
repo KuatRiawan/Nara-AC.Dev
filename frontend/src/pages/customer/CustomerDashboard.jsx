@@ -215,9 +215,9 @@ export default function CustomerDashboard({ onOpenNotif }) {
               </span>
             </div>
 
-            <h1 className="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight text-white">
+            <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
               Halo, {user?.nama || user?.name || 'Pelanggan Setia'}
-            </h1>
+            </h2>
 
             <div className="flex flex-wrap items-center gap-4 text-xs text-sky-100 pt-1">
               <span>WhatsApp: <strong className="text-white">{user?.kontak || '0813-8529-3137'}</strong></span>

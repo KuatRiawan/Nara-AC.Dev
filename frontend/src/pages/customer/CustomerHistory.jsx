@@ -92,7 +92,7 @@ export default function CustomerHistory() {
     e.preventDefault();
     if (!claimModalBooking) return;
     if (!reviewRating || reviewRating < 1 || reviewRating > 5) {
-      setReviewError('Silakan pilih rating bintang (1–5).');
+      setReviewError('Silakan pilih rating bintang (1-5).');
       return;
     }
     if (!reviewComment || reviewComment.trim().length < 3) {
