@@ -32,8 +32,8 @@ if [ "${FORCE_HTTPS:-true}" = "false" ]; then
     index index.html;
     location / { try_files $uri $uri/ /index.html; }
     location ~* \.(?:css|js|woff2?|ttf|eot|svg|png|jpe?g|webp|gif|ico)$ { expires 30d; }
-    location /api/ { proxy_pass http://backend:4000; proxy_set_header Host $host; proxy_set_header X-Forwarded-Proto $scheme; client_max_body_size 10M; }
-    location /ai/ { proxy_pass http://ai-service:8000/; proxy_set_header Host $host; }')
+    location ^~ /api/ { proxy_pass http://backend:4000; proxy_set_header Host $host; proxy_set_header X-Forwarded-Proto $scheme; client_max_body_size 10M; }
+    location ^~ /ai/ { proxy_pass http://ai-service:8000/; proxy_set_header Host $host; }')
 else
     HTTP80_MODE=$(printf '    # Redirect all other HTTP traffic to HTTPS
     location / { return 301 https://$host$request_uri; }')
