@@ -1020,9 +1020,9 @@ export default function AdminAnalytics() {
             </div>
           </div>
 
-          <div className="overflow-x-auto">
+          <div className="overflow-x-auto max-h-[380px] overflow-y-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-slate-50 border-b border-slate-100 text-slate-500 uppercase font-bold text-[11px]">
+              <thead className="sticky top-0 z-10 bg-slate-50 border-b border-slate-100 text-slate-500 uppercase font-bold text-[11px]">
                 <tr>
                   <th className="py-3 px-4">Paket Layanan</th>
                   <th className="py-3 px-4 text-center">Order</th>
@@ -1139,9 +1139,9 @@ export default function AdminAnalytics() {
         </div>
 
         {inferenceLogs.length > 0 && (
-          <div className="overflow-x-auto">
+          <div className="overflow-x-auto max-h-[380px] overflow-y-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-slate-50 border-b border-slate-100 text-slate-500 uppercase font-bold text-[11px]">
+              <thead className="sticky top-0 z-10 bg-slate-50 border-b border-slate-100 text-slate-500 uppercase font-bold text-[11px]">
                 <tr>
                   <th className="py-3 px-5">Waktu</th>
                   <th className="py-3 px-5">Intent</th>
