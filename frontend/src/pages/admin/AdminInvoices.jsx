@@ -205,7 +205,7 @@ export default function AdminInvoices({ bookings: propBookings, onBookingUpdated
           statusMapFromAPI[b.id] = b.status === 'done';
         }
       });
-      setPaidStatusMap(prev => ({ ...statusMapFromAPI, ...prev }));
+      setPaidStatusMap(statusMapFromAPI);
     } catch (err) {
       showError('Gagal memuat data faktur: ' + (err?.error?.message || err?.response?.data?.error?.message || err?.message));
     } finally {
@@ -253,12 +253,9 @@ export default function AdminInvoices({ bookings: propBookings, onBookingUpdated
       const basePrice = Number(b.layanan?.harga ?? b.harga ?? 0);
       const subtotal = basePrice * unit;
       
-      const isMember = Boolean(b.is_member || b.customer_is_member || b.customer?.has_account);
-      const discount = (b.diskon !== undefined && b.diskon !== null) ? Number(b.diskon) : 0;
-      
       const total = b.total_biaya !== undefined && b.total_biaya !== null 
         ? Number(b.total_biaya) 
-        : (subtotal - discount);
+        : subtotal;
 
       const isPaid = paidStatusMap[b.id] !== undefined 
         ? paidStatusMap[b.id] 
@@ -272,7 +269,6 @@ export default function AdminInvoices({ bookings: propBookings, onBookingUpdated
         unit,
         basePrice,
         subtotal,
-        discount,
         total,
         isPaid
       };
@@ -404,9 +400,24 @@ export default function AdminInvoices({ bookings: propBookings, onBookingUpdated
         nominal_disetujui: disetujui ? Number(verifyNominal || selectedVerifyBooking.total) : 0,
         catatan: verifyCatatan.trim(),
       });
-      showSuccess(res.data?.message || `Bukti bayar berhasil ${disetujui ? 'diverifikasi & ditandai lunas' : 'ditolak'}.`);
+      const updatedBooking = res?.booking || res?.data?.booking || res?.data || res;
+      const isNowPaid = updatedBooking?.status_pembayaran === 'paid' || (disetujui && updatedBooking?.status_pembayaran !== 'pending');
+      if (disetujui) {
+        setPaidStatusMap(prev => ({ ...prev, [selectedVerifyBooking.id]: isNowPaid }));
+        setBookings(prev => prev.map(b => (
+          b.id === selectedVerifyBooking.id
+            ? {
+                ...b,
+                status_verifikasi_pembayaran: 'diverifikasi',
+                status_pembayaran: isNowPaid ? 'paid' : b.status_pembayaran,
+                total_dibayar: updatedBooking?.total_dibayar ?? b.total_dibayar,
+              }
+            : b
+        )));
+      }
+      showSuccess(res?.message || res?.data?.message || `Bukti bayar berhasil ${disetujui ? 'diverifikasi & ditandai lunas' : 'ditolak'}.`);
       setIsVerifyModalOpen(false);
-      fetchInvoices(search);
+      await fetchInvoices(search, periodFilter);
       if (onBookingUpdated) onBookingUpdated();
     } catch (err) {
       showError('Gagal memverifikasi bukti bayar: ' + (err?.response?.data?.error?.message || err?.message));
@@ -878,7 +889,6 @@ export default function AdminInvoices({ bookings: propBookings, onBookingUpdated
                 <th className="py-3.5 px-5">No. Invoice &amp; Tiket</th>
                 <th className="py-3.5 px-5">Pelanggan</th>
                 <th className="py-3.5 px-5">Layanan &amp; Unit</th>
-                <th className="py-3.5 px-5">Total Biaya (Diskon Member)</th>
                 <th className="py-3.5 px-5">Status Bayar &amp; Verifikasi</th>
                 <th className="py-3.5 px-5 text-right">Aksi Admin</th>
               </tr>
@@ -886,13 +896,13 @@ export default function AdminInvoices({ bookings: propBookings, onBookingUpdated
             <tbody className="divide-y divide-slate-100 font-medium text-slate-700">
               {loading ? (
                 <tr>
-                  <td colSpan="6" className="py-12 text-center text-slate-500">
+                  <td colSpan="5" className="py-12 text-center text-slate-500">
                     Memuat data invoice...
                   </td>
                 </tr>
               ) : filteredInvoices.length === 0 ? (
                 <tr>
-                  <td colSpan="6" className="py-12 text-center text-slate-500">
+                  <td colSpan="5" className="py-12 text-center text-slate-500">
                     Tidak ada faktur invoice yang cocok dengan pencarian.
                   </td>
                 </tr>
@@ -915,18 +925,9 @@ export default function AdminInvoices({ bookings: propBookings, onBookingUpdated
 
                     <td className="py-3.5 px-5">
                       <p className="font-semibold text-slate-800">{inv.layanan?.nama || inv.nama_layanan || 'Cuci AC Standard'}</p>
-                      <p className="text-xs text-slate-500">{inv.unit} Unit AC</p>
-                    </td>
-
-                    <td className="py-3.5 px-5">
-                      <p className="font-bold text-slate-900 text-sm">
-                        Rp {inv.total.toLocaleString('id-ID')}
+                      <p className="text-xs text-slate-500">
+                        {inv.unit} Unit AC &bull; <strong className="text-slate-900">Rp {inv.total.toLocaleString('id-ID')}</strong>
                       </p>
-                      {inv.discount > 0 && (
-                        <p className="text-[11px] text-emerald-600 font-bold">
-                          Hemat Rp {inv.discount.toLocaleString('id-ID')}
-                        </p>
-                      )}
                       {(Number(inv.refund_nominal || 0) > 0 || inv.refund_status === 'processed') && (
                         <span className="text-[10px] text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded font-bold border border-emerald-200 block mt-0.5 w-fit">
                           Refund Rp {Number(inv.refund_nominal || 0).toLocaleString('id-ID')}

@@ -57,7 +57,7 @@ export default function PrivacyPolicyPage() {
                   <strong>Inventaris Unit AC &amp; Riwayat Teknis:</strong> Identitas per unit AC (merk, model, kapasitas PK, lokasi ruangan, tanggal pemasangan), foto kondisi unit sebelum &amp; sesudah pengerjaan, checklist SOP, diagnosis teknisi, serta pemakaian suku cadang.
                 </li>
                 <li>
-                  <strong>Data Transaksi, Invoice &amp; Bukti Pembayaran:</strong> Rincian estimasi biaya, diskon membership, invoice awal &amp; final, skema/metode pembayaran, serta berkas/tautan bukti transfer bank yang diunggah untuk verifikasi manual Admin. Kami <em>tidak mengumpulkan atau menyimpan</em> nomor kartu kredit/debit maupun PIN perbankan Anda.
+                  <strong>Data Transaksi, Invoice &amp; Bukti Pembayaran:</strong> Rincian estimasi biaya, invoice awal &amp; final, skema/metode pembayaran, serta berkas/tautan bukti transfer bank yang diunggah untuk verifikasi manual Admin. Kami <em>tidak mengumpulkan atau menyimpan</em> nomor kartu kredit/debit maupun PIN perbankan Anda.
                 </li>
                 <li>
                   <strong>Data Percakapan Layanan Pelanggan:</strong> Pesan yang dikirimkan melalui fitur Chatbot web atau WhatsApp CS Resmi guna menjawab pertanyaan layanan, cek jadwal, dan eskalasi tiket bantuan ke Admin.

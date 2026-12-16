@@ -451,7 +451,7 @@ export default function OfficialInvoicePaper({ booking, isPaidOverride, paymentS
 
           {subtotalSparepart > 0 && (
             <div className="flex justify-between text-slate-600">
-              <span>Subtotal Suku Cadang (0% Diskon)</span>
+              <span>Subtotal Suku Cadang</span>
               <span className="font-mono font-semibold text-slate-900">Rp {subtotalSparepart.toLocaleString('id-ID')}</span>
             </div>
           )}

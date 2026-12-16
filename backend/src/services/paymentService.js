@@ -212,6 +212,9 @@ async function verifyPaymentProof(bookingId, { disetujui, catatan, nominal_diset
 
     let updated;
     if (disetujui) {
+      if (booking.status_pembayaran === 'paid' && booking.status_verifikasi_pembayaran === 'diverifikasi') {
+        throw E.badRequest('Pembayaran untuk booking ini sudah diverifikasi dan lunas.');
+      }
       const itemsRes = await client.query(`
         SELECT bi.*, COALESCE(bi.nama_item, sc.nama_layanan) AS nama_layanan,
                COALESCE(bi.jenis, sc.kategori, 'jasa') AS jenis, sc.kategori
