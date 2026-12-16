@@ -80,8 +80,8 @@ export function AuthProvider({ children }) {
     return res;
   }, [fetchCsrfToken]);
 
-  const staffLogin = useCallback(async (email, password) => {
-    const res = await api.post('/auth/staff/login', { email, password });
+  const staffLogin = useCallback(async (username, password) => {
+    const res = await api.post('/auth/staff/login', { username, password });
     setUser(res.user);
     await fetchCsrfToken();
     return res;

@@ -635,4 +635,168 @@ router.post('/customers/:id/account', validate(idParam, 'params'), validate(Joi.
   res.status(201).json(out);
 }));
 
+// =========================================================================
+// MANAJEMEN USER LOGIN & ROLE (Admin, Teknisi, Pelanggan)
+// =========================================================================
+
+router.get('/users', validate(Joi.object({
+  q: Joi.string().trim().max(120).allow('').optional(),
+  role: Joi.string().valid('admin', 'technician', 'customer', '').optional(),
+}), 'query'), wrap(async (req, res) => {
+  const { q, role } = req.valid.query;
+  const where = [];
+  const params = [];
+  if (role) {
+    params.push(role);
+    where.push(`u.role = $${params.length}`);
+  }
+  if (q) {
+    params.push(`%${q}%`);
+    where.push(`(u.nama ILIKE $${params.length} OR u.username ILIKE $${params.length} OR u.email ILIKE $${params.length})`);
+  }
+  const whereSql = where.length ? `WHERE ${where.join(' AND ')}` : '';
+  const rows = (await query(`
+    SELECT u.id, u.nama, u.username, u.email, u.role, u.kontak, u.aktif,
+           u.technician_id, t.nama AS technician_nama, u.customer_id, u.created_at
+    FROM users u
+    LEFT JOIN technicians t ON t.id = u.technician_id
+    ${whereSql}
+    ORDER BY (u.role = 'admin') DESC, (u.role = 'technician') DESC, u.id ASC
+  `, params)).rows;
+  res.json({ data: rows });
+}));
+
+const createUserSchema = Joi.object({
+  nama: Joi.string().trim().min(2).max(120).required().label('Nama'),
+  username: Joi.string().trim().pattern(/^[a-zA-Z0-9._-]{3,50}$/).required().label('Username')
+    .messages({ 'string.pattern.base': 'Username hanya boleh huruf, angka, titik, garis bawah, atau tanda hubung (3-50 karakter).' }),
+  email: Joi.string().email({ tlds: { allow: false } }).max(120).allow('', null).optional().label('Email'),
+  password: Joi.string().min(6).max(100).required().label('Password'),
+  role: Joi.string().valid('admin', 'technician', 'customer').required().label('Role'),
+  technician_id: Joi.number().integer().positive().allow(null, '').optional().label('Teknisi'),
+  aktif: Joi.boolean().default(true),
+});
+
+router.post('/users', validate(createUserSchema), wrap(async (req, res) => {
+  const out = await withTx(async (c) => {
+    const username = req.body.username.trim().toLowerCase();
+    const email = (req.body.email && req.body.email.trim())
+      ? req.body.email.trim().toLowerCase()
+      : `${username}@nara-ac.local`;
+    const role = req.body.role;
+    const techId = role === 'technician' && req.body.technician_id ? Number(req.body.technician_id) : null;
+
+    if (techId) {
+      const tech = (await c.query('SELECT id, nama FROM technicians WHERE id = $1', [techId])).rows[0];
+      if (!tech) throw E.notFound('Teknisi yang dipilih tidak ditemukan.');
+      const linked = (await c.query('SELECT id, username FROM users WHERE technician_id = $1', [techId])).rows[0];
+      if (linked) {
+        throw E.conflict(`Teknisi ini sudah tertaut ke akun "${linked.username || linked.id}". Edit akun tersebut atau lepaskan tautannya terlebih dahulu.`);
+      }
+    }
+
+    const hash = await bcrypt.hash(req.body.password, 10);
+    let inserted;
+    try {
+      inserted = (await c.query(`
+        INSERT INTO users (nama, username, email, password_hash, role, technician_id, aktif)
+        VALUES ($1, $2, $3, $4, $5, $6, $7)
+        RETURNING id, nama, username, email, role, technician_id, aktif, created_at
+      `, [req.body.nama.trim(), username, email, hash, role, techId, req.body.aktif])).rows[0];
+    } catch (e) {
+      if (e.code === '23505') {
+        throw E.conflict('Username atau email sudah digunakan akun lain.');
+      }
+      throw e;
+    }
+
+    await audit(c, req.user, 'user_created', 'user', inserted.id, { metadata: { username, role, technician_id: techId } });
+    return inserted;
+  });
+  res.status(201).json({ data: out, message: `User "${out.username}" berhasil dibuat.` });
+}));
+
+const updateUserSchema = Joi.object({
+  nama: Joi.string().trim().min(2).max(120).optional().label('Nama'),
+  username: Joi.string().trim().pattern(/^[a-zA-Z0-9._-]{3,50}$/).optional().label('Username')
+    .messages({ 'string.pattern.base': 'Username hanya boleh huruf, angka, titik, garis bawah, atau tanda hubung (3-50 karakter).' }),
+  email: Joi.string().email({ tlds: { allow: false } }).max(120).allow('', null).optional().label('Email'),
+  password: Joi.string().min(6).max(100).allow('', null).optional().label('Password Baru'),
+  role: Joi.string().valid('admin', 'technician', 'customer').optional().label('Role'),
+  technician_id: Joi.number().integer().positive().allow(null, '').optional().label('Teknisi'),
+  aktif: Joi.boolean().optional(),
+}).min(1);
+
+router.patch('/users/:id', validate(idParam, 'params'), validate(updateUserSchema), wrap(async (req, res) => {
+  const targetId = Number(req.params.id);
+  const out = await withTx(async (c) => {
+    const existing = (await c.query('SELECT * FROM users WHERE id = $1 FOR UPDATE', [targetId])).rows[0];
+    if (!existing) throw E.notFound('User tidak ditemukan.');
+
+    if (targetId === Number(req.user.id)) {
+      if (req.body.aktif === false) {
+        throw E.badRequest('Anda tidak dapat menonaktifkan akun Anda sendiri.');
+      }
+      if (req.body.role && req.body.role !== 'admin') {
+        throw E.badRequest('Anda tidak dapat menurunkan role Admin milik Anda sendiri.');
+      }
+    }
+
+    const nextRole = req.body.role !== undefined ? req.body.role : existing.role;
+    const nextNama = req.body.nama !== undefined ? req.body.nama.trim() : existing.nama;
+    const nextUsername = req.body.username !== undefined ? req.body.username.trim().toLowerCase() : existing.username;
+    const nextEmail = req.body.email !== undefined && req.body.email !== null && req.body.email.trim() !== ''
+      ? req.body.email.trim().toLowerCase()
+      : existing.email;
+    const nextAktif = req.body.aktif !== undefined ? req.body.aktif : existing.aktif;
+
+    let nextTechId = existing.technician_id;
+    if (nextRole !== 'technician') {
+      nextTechId = null;
+    } else if (req.body.technician_id !== undefined) {
+      nextTechId = req.body.technician_id ? Number(req.body.technician_id) : null;
+    }
+
+    if (nextTechId) {
+      const tech = (await c.query('SELECT id FROM technicians WHERE id = $1', [nextTechId])).rows[0];
+      if (!tech) throw E.notFound('Teknisi yang dipilih tidak ditemukan.');
+      const conflictUser = (await c.query('SELECT id, username FROM users WHERE technician_id = $1 AND id <> $2', [nextTechId, targetId])).rows[0];
+      if (conflictUser) {
+        throw E.conflict(`Teknisi ini sudah tertaut ke akun "${conflictUser.username || conflictUser.id}".`);
+      }
+    }
+
+    const nextHash = (req.body.password && req.body.password.trim())
+      ? await bcrypt.hash(req.body.password.trim(), 10)
+      : existing.password_hash;
+
+    let updated;
+    try {
+      updated = (await c.query(`
+        UPDATE users
+        SET nama = $1, username = $2, email = $3, password_hash = $4, role = $5, technician_id = $6, aktif = $7
+        WHERE id = $8
+        RETURNING id, nama, username, email, role, technician_id, aktif, created_at
+      `, [nextNama, nextUsername, nextEmail, nextHash, nextRole, nextTechId, nextAktif, targetId])).rows[0];
+    } catch (e) {
+      if (e.code === '23505') {
+        throw E.conflict('Username atau email sudah digunakan akun lain.');
+      }
+      throw e;
+    }
+
+    await audit(c, req.user, 'user_updated', 'user', targetId, {
+      metadata: {
+        username: nextUsername,
+        role: nextRole,
+        technician_id: nextTechId,
+        aktif: nextAktif,
+        password_changed: Boolean(req.body.password && req.body.password.trim()),
+      },
+    });
+    return updated;
+  });
+  res.json({ data: out, message: `User "${out.username || out.nama}" berhasil diperbarui.` });
+}));
+
 module.exports = router;

@@ -33,7 +33,7 @@ import {
 
 export default function StaffLoginPage() {
   const handleBack = useContextualBack('/');
-  const [email, setEmail] = useState('');
+  const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState('');
@@ -45,8 +45,8 @@ export default function StaffLoginPage() {
 
   const handleStaffLogin = async (e) => {
     e.preventDefault();
-    if (!email.trim() || !password) {
-      setError('Email dan kata sandi staf wajib diisi.');
+    if (!username.trim() || !password) {
+      setError('Username dan kata sandi staf wajib diisi.');
       return;
     }
 
@@ -54,7 +54,7 @@ export default function StaffLoginPage() {
     setIsLoading(true);
 
     try {
-      const res = await staffLogin(email.trim(), password);
+      const res = await staffLogin(username.trim(), password);
       setTimeout(() => {
         if (res.user.role === 'technician') {
           navigate('/technician/dashboard');
@@ -69,7 +69,7 @@ export default function StaffLoginPage() {
         err?.response?.data?.error?.message ||
         err?.error?.message ||
         err?.message ||
-        'Email atau kata sandi staf tidak sesuai. Silakan hubungi tim Admin IT.';
+        'Username atau kata sandi staf tidak sesuai. Silakan hubungi tim Admin IT.';
       setError(errMsg);
       setIsLoading(false);
     }
@@ -209,21 +209,21 @@ export default function StaffLoginPage() {
 
               <form onSubmit={handleStaffLogin} className="space-y-4 relative z-10">
                 <div className="space-y-1.5">
-                  <label htmlFor="staff-login-email" className="text-xs font-bold text-slate-700 block">
-                    Email Akun Staf
+                  <label htmlFor="staff-login-username" className="text-xs font-bold text-slate-700 block">
+                    Username Staf / Admin
                   </label>
                   <div className="relative">
-                    <Mail className="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                    <User className="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                     <Input
-                      id="staff-login-email"
-                      type="email"
-                      placeholder="nama@narateknindotama.com"
-                      value={email}
-                      onChange={(e) => setEmail(e.target.value)}
+                      id="staff-login-username"
+                      type="text"
+                      placeholder="Contoh: admin atau budi"
+                      value={username}
+                      onChange={(e) => setUsername(e.target.value)}
                       className="h-11 pl-10 text-xs font-semibold rounded-xl border-slate-200 bg-slate-50/50 focus:bg-white focus:ring-2 focus:ring-blue-500/20 focus:border-blue-600 transition-all"
                       required
                       disabled={isLoading}
-                      autoComplete="email"
+                      autoComplete="username"
                     />
                   </div>
                 </div>

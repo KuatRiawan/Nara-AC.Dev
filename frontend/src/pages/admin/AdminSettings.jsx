@@ -27,7 +27,14 @@ import {
   Trash2,
   Check,
   Shield,
-  Sliders
+  Sliders,
+  Users,
+  Search,
+  UserPlus,
+  Pencil,
+  Wrench,
+  X,
+  Power
 } from 'lucide-react';
 import { cn } from '../../lib/utils';
 
@@ -115,6 +122,176 @@ export default function AdminSettings() {
   });
   const [loadingBusiness, setLoadingBusiness] = useState(false);
   const [savingBusiness, setSavingBusiness] = useState(false);
+
+  // Manajemen User & Role
+  const [usersList, setUsersList] = useState([]);
+  const [usersLoading, setUsersLoading] = useState(false);
+  const [userSearch, setUserSearch] = useState('');
+  const [userRoleFilter, setUserRoleFilter] = useState('');
+  const [techniciansList, setTechniciansList] = useState([]);
+  const [showUserModal, setShowUserModal] = useState(false);
+  const [editingUser, setEditingUser] = useState(null);
+  const [savingUser, setSavingUser] = useState(false);
+  const [togglingUserId, setTogglingUserId] = useState(null);
+  const [showUserPassword, setShowUserPassword] = useState(false);
+  const [userForm, setUserForm] = useState({
+    nama: '',
+    username: '',
+    email: '',
+    password: '',
+    role: 'technician',
+    technician_id: '',
+    aktif: true
+  });
+
+  const fetchUsersList = useCallback(async (qValue, roleValue) => {
+    setUsersLoading(true);
+    try {
+      const params = new URLSearchParams();
+      if (qValue && qValue.trim()) params.set('q', qValue.trim());
+      if (roleValue) params.set('role', roleValue);
+      const qs = params.toString();
+      const res = await api.get(`/admin/users${qs ? `?${qs}` : ''}`);
+      const rows = Array.isArray(res?.data) ? res.data : (Array.isArray(res) ? res : []);
+      setUsersList(rows);
+    } catch (err) {
+      showError(getErrorMessage(err, 'Gagal memuat daftar user.'));
+    } finally {
+      setUsersLoading(false);
+    }
+  }, [showError]);
+
+  const fetchTechniciansForUsers = useCallback(async () => {
+    try {
+      const res = await api.get('/technicians?limit=100');
+      const raw = res?.data?.data || res?.data || res;
+      const list = Array.isArray(raw) ? raw : (Array.isArray(raw?.rows) ? raw.rows : []);
+      setTechniciansList(list);
+    } catch {
+      setTechniciansList([]);
+    }
+  }, []);
+
+  useEffect(() => {
+    if (activeTab !== 'users') return;
+    fetchTechniciansForUsers();
+  }, [activeTab, fetchTechniciansForUsers]);
+
+  useEffect(() => {
+    if (activeTab !== 'users') return;
+    const timer = setTimeout(() => {
+      fetchUsersList(userSearch, userRoleFilter);
+    }, 200);
+    return () => clearTimeout(timer);
+  }, [activeTab, userSearch, userRoleFilter, fetchUsersList]);
+
+  useEffect(() => {
+    if (!showUserModal) return;
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape' && !savingUser) setShowUserModal(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [showUserModal, savingUser]);
+
+  const openCreateUserModal = () => {
+    setEditingUser(null);
+    setShowUserPassword(false);
+    setUserForm({
+      nama: '',
+      username: '',
+      email: '',
+      password: '',
+      role: 'technician',
+      technician_id: '',
+      aktif: true
+    });
+    setShowUserModal(true);
+  };
+
+  const openEditUserModal = (target) => {
+    setEditingUser(target);
+    setShowUserPassword(false);
+    setUserForm({
+      nama: target.nama || '',
+      username: target.username || '',
+      email: target.email || '',
+      password: '',
+      role: target.role || 'admin',
+      technician_id: target.technician_id ? String(target.technician_id) : '',
+      aktif: Boolean(target.aktif)
+    });
+    setShowUserModal(true);
+  };
+
+  const handleSaveUser = async (e) => {
+    e.preventDefault();
+    const cleanUsername = userForm.username.trim().toLowerCase();
+    if (!userForm.nama.trim()) {
+      showError('Nama lengkap wajib diisi.');
+      return;
+    }
+    if (!/^[a-zA-Z0-9._-]{3,50}$/.test(cleanUsername)) {
+      showError('Username harus 3-50 karakter (huruf, angka, titik, garis bawah, atau tanda hubung).');
+      return;
+    }
+    if (!editingUser && userForm.password.trim().length < 6) {
+      showError('Password minimal 6 karakter.');
+      return;
+    }
+    if (editingUser && userForm.password.trim() && userForm.password.trim().length < 6) {
+      showError('Password baru minimal 6 karakter.');
+      return;
+    }
+
+    setSavingUser(true);
+    try {
+      const payload = {
+        nama: userForm.nama.trim(),
+        username: cleanUsername,
+        email: userForm.email.trim(),
+        role: userForm.role,
+        technician_id: userForm.role === 'technician' && userForm.technician_id ? Number(userForm.technician_id) : null,
+        aktif: Boolean(userForm.aktif)
+      };
+      if (userForm.password.trim()) {
+        payload.password = userForm.password.trim();
+      }
+
+      if (editingUser) {
+        await api.patch(`/admin/users/${editingUser.id}`, payload);
+        showSuccess(`Akun "${cleanUsername}" berhasil diperbarui.`);
+      } else {
+        await api.post('/admin/users', payload);
+        showSuccess(`Akun "${cleanUsername}" berhasil dibuat.`);
+      }
+
+      setShowUserModal(false);
+      fetchUsersList(userSearch, userRoleFilter);
+    } catch (err) {
+      showError(getErrorMessage(err, 'Gagal menyimpan data user.'));
+    } finally {
+      setSavingUser(false);
+    }
+  };
+
+  const handleToggleUserActive = async (target) => {
+    if (Number(target.id) === Number(user?.id)) {
+      showError('Anda tidak dapat menonaktifkan akun Anda sendiri.');
+      return;
+    }
+    setTogglingUserId(target.id);
+    try {
+      const nextStatus = !target.aktif;
+      await api.patch(`/admin/users/${target.id}`, { aktif: nextStatus });
+      showSuccess(`Akun "${target.username || target.nama}" berhasil ${nextStatus ? 'diaktifkan' : 'dinonaktifkan'}.`);
+      fetchUsersList(userSearch, userRoleFilter);
+    } catch (err) {
+      showError(getErrorMessage(err, 'Gagal mengubah status aktif user.'));
+    } finally {
+      setTogglingUserId(null);
+    }
+  };
 
   const fetchAllSettings = useCallback(async () => {
     setLoadingOps(true);
@@ -494,6 +671,20 @@ export default function AdminSettings() {
         >
           <Lock className="w-4 h-4 text-emerald-600" />
           <span>Kata Sandi & Keamanan</span>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => setActiveTab('users')}
+          className={cn(
+            "px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 cursor-pointer shrink-0",
+            activeTab === 'users'
+              ? "bg-white text-slate-900 shadow-sm"
+              : "text-slate-500 hover:text-slate-900 hover:bg-white/50"
+          )}
+        >
+          <Users className="w-4 h-4 text-blue-600" />
+          <span>Manajemen User & Role</span>
         </button>
 
         <button
@@ -1282,6 +1473,386 @@ export default function AdminSettings() {
             </form>
           </div>
 
+        </div>
+      )}
+
+      {activeTab === 'users' && (
+        <div className="space-y-5">
+          <div className="p-6 bg-white rounded-3xl border border-slate-200/80 shadow-sm space-y-5">
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-100 pb-4">
+              <div>
+                <h2 className="text-base font-black text-slate-900 flex items-center gap-2">
+                  <Users className="w-5 h-5 text-blue-600" />
+                  <span>Master User Login &amp; Role</span>
+                </h2>
+                <p className="text-xs text-slate-500 mt-1">
+                  Kelola akun Admin, Teknisi Lapangan (tertaut ke data teknisi), dan Pelanggan. Login staf/admin menggunakan username.
+                </p>
+              </div>
+              <Button
+                type="button"
+                onClick={openCreateUserModal}
+                className="rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs h-10 px-4 flex items-center gap-2 cursor-pointer shadow-sm shrink-0"
+              >
+                <UserPlus className="w-4 h-4" />
+                <span>Tambah User</span>
+              </Button>
+            </div>
+
+            <div className="flex flex-col md:flex-row gap-3 items-stretch md:items-center justify-between">
+              <div className="relative flex-1 max-w-md">
+                <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <Input
+                  type="text"
+                  value={userSearch}
+                  onChange={(e) => setUserSearch(e.target.value)}
+                  placeholder="Cari nama, username, atau email..."
+                  className="h-10 pl-10 text-xs rounded-xl border-slate-200"
+                />
+              </div>
+
+              <div className="flex items-center gap-1.5 flex-wrap">
+                {[
+                  { val: '', label: 'Semua Role' },
+                  { val: 'admin', label: 'Admin' },
+                  { val: 'technician', label: 'Teknisi' },
+                  { val: 'customer', label: 'Pelanggan' }
+                ].map((opt) => (
+                  <button
+                    key={opt.val || 'all'}
+                    type="button"
+                    onClick={() => setUserRoleFilter(opt.val)}
+                    className={cn(
+                      "px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer border",
+                      userRoleFilter === opt.val
+                        ? "bg-blue-600 text-white border-blue-600 shadow-xs"
+                        : "bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100"
+                    )}
+                  >
+                    {opt.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className="overflow-x-auto rounded-2xl border border-slate-200/80">
+              <table className="w-full text-left border-collapse">
+                <thead>
+                  <tr className="bg-slate-50/90 border-b border-slate-200/80 text-[11px] font-extrabold uppercase tracking-wider text-slate-500">
+                    <th className="py-3 px-4">Pengguna &amp; Username</th>
+                    <th className="py-3 px-4">Role</th>
+                    <th className="py-3 px-4">Teknisi Tertaut</th>
+                    <th className="py-3 px-4">Status</th>
+                    <th className="py-3 px-4 text-right">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-100 text-xs">
+                  {usersLoading ? (
+                    <tr>
+                      <td colSpan={5} className="py-10 text-center text-slate-500 font-semibold">
+                        <RefreshCw className="w-4 h-4 animate-spin inline mr-2 text-blue-600" />
+                        Memuat daftar user...
+                      </td>
+                    </tr>
+                  ) : usersList.length === 0 ? (
+                    <tr>
+                      <td colSpan={5} className="py-10 text-center text-slate-500 font-semibold">
+                        Tidak ada akun user yang cocok dengan filter pencarian.
+                      </td>
+                    </tr>
+                  ) : (
+                    usersList.map((u) => {
+                      const isSelf = Number(u.id) === Number(user?.id);
+                      const roleBadge =
+                        u.role === 'admin'
+                          ? { label: 'Admin', cls: 'bg-blue-50 text-blue-700 border-blue-200' }
+                          : u.role === 'technician'
+                            ? { label: 'Teknisi', cls: 'bg-emerald-50 text-emerald-700 border-emerald-200' }
+                            : { label: 'Pelanggan', cls: 'bg-slate-100 text-slate-700 border-slate-200' };
+
+                      return (
+                        <tr key={u.id} className={cn("hover:bg-slate-50/60 transition-colors", !u.aktif && "opacity-65 bg-slate-50/40")}>
+                          <td className="py-3.5 px-4">
+                            <div className="font-bold text-slate-900 flex items-center gap-2 flex-wrap">
+                              <span>{u.nama}</span>
+                              {isSelf && (
+                                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-100 text-blue-700">
+                                  Anda
+                                </span>
+                              )}
+                            </div>
+                            <div className="mt-1 flex items-center gap-2 flex-wrap">
+                              <span className="font-mono text-[11px] font-bold px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 border border-slate-200">
+                                @{u.username || '-'}
+                              </span>
+                              <span className="text-[11px] text-slate-500">{u.email}</span>
+                            </div>
+                          </td>
+                          <td className="py-3.5 px-4">
+                            <span className={cn("inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-bold border", roleBadge.cls)}>
+                              {roleBadge.label}
+                            </span>
+                          </td>
+                          <td className="py-3.5 px-4">
+                            {u.role === 'technician' ? (
+                              u.technician_nama ? (
+                                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 font-semibold text-[11px]">
+                                  <Wrench className="w-3 h-3" />
+                                  <span>{u.technician_nama}</span>
+                                </span>
+                              ) : (
+                                <span className="text-[11px] font-semibold text-amber-700 bg-amber-50 border border-amber-200 px-2.5 py-1 rounded-lg">
+                                  Belum ditautkan
+                                </span>
+                              )
+                            ) : (
+                              <span className="text-slate-400">-</span>
+                            )}
+                          </td>
+                          <td className="py-3.5 px-4">
+                            <span
+                              className={cn(
+                                "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold border",
+                                u.aktif
+                                  ? "bg-emerald-50 text-emerald-700 border-emerald-200"
+                                  : "bg-rose-50 text-rose-700 border-rose-200"
+                              )}
+                            >
+                              <span className={cn("w-1.5 h-1.5 rounded-full", u.aktif ? "bg-emerald-500" : "bg-rose-500")} />
+                              {u.aktif ? 'Aktif' : 'Nonaktif'}
+                            </span>
+                          </td>
+                          <td className="py-3.5 px-4 text-right">
+                            <div className="inline-flex items-center gap-2 justify-end">
+                              <button
+                                type="button"
+                                onClick={() => openEditUserModal(u)}
+                                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-200 font-bold text-[11px] transition-colors cursor-pointer"
+                              >
+                                <Pencil className="w-3.5 h-3.5" />
+                                <span>Edit / Password</span>
+                              </button>
+                              <button
+                                type="button"
+                                disabled={isSelf || togglingUserId === u.id}
+                                onClick={() => handleToggleUserActive(u)}
+                                title={isSelf ? 'Akun yang sedang aktif digunakan' : (u.aktif ? 'Nonaktifkan user' : 'Aktifkan user')}
+                                className={cn(
+                                  "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl font-bold text-[11px] border transition-colors",
+                                  isSelf
+                                    ? "bg-slate-100 text-slate-400 border-slate-200 cursor-not-allowed"
+                                    : u.aktif
+                                      ? "bg-rose-50 hover:bg-rose-100 text-rose-700 border-rose-200 cursor-pointer"
+                                      : "bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border-emerald-200 cursor-pointer"
+                                )}
+                              >
+                                <Power className="w-3.5 h-3.5" />
+                                <span>{u.aktif ? 'Nonaktifkan' : 'Aktifkan'}</span>
+                              </button>
+                            </div>
+                          </td>
+                        </tr>
+                      );
+                    })
+                  )}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {showUserModal && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4"
+          onClick={() => { if (!savingUser) setShowUserModal(false); }}
+        >
+          <div
+            className="bg-white rounded-3xl border border-slate-200 shadow-2xl w-full max-w-lg max-h-[90vh] overflow-y-auto p-6 space-y-5"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between border-b border-slate-100 pb-4">
+              <div>
+                <h3 className="text-base font-black text-slate-900">
+                  {editingUser ? 'Edit User & Reset Password' : 'Tambah User Baru'}
+                </h3>
+                <p className="text-xs text-slate-500 mt-0.5">
+                  {editingUser
+                    ? `Mengubah akun @${editingUser.username || editingUser.nama}`
+                    : 'Buat akun baru untuk Admin, Teknisi Lapangan, atau Pelanggan.'}
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setShowUserModal(false)}
+                disabled={savingUser}
+                className="p-2 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100 cursor-pointer"
+                aria-label="Tutup modal"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            <form onSubmit={handleSaveUser} className="space-y-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div className="space-y-1.5">
+                  <label htmlFor="user-modal-nama" className="text-xs font-bold text-slate-700 block">
+                    Nama Lengkap *
+                  </label>
+                  <Input
+                    id="user-modal-nama"
+                    value={userForm.nama}
+                    onChange={(e) => setUserForm((prev) => ({ ...prev, nama: e.target.value }))}
+                    placeholder="Contoh: Budi Santoso"
+                    className="h-10 rounded-xl text-xs"
+                    required
+                  />
+                </div>
+
+                <div className="space-y-1.5">
+                  <label htmlFor="user-modal-username" className="text-xs font-bold text-slate-700 block">
+                    Username Login *
+                  </label>
+                  <Input
+                    id="user-modal-username"
+                    value={userForm.username}
+                    onChange={(e) => setUserForm((prev) => ({ ...prev, username: e.target.value.replace(/\s+/g, '') }))}
+                    placeholder="Contoh: budi_teknisi"
+                    className="h-10 rounded-xl text-xs font-mono"
+                    required
+                  />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div className="space-y-1.5">
+                  <label htmlFor="user-modal-role" className="text-xs font-bold text-slate-700 block">
+                    Role Akses *
+                  </label>
+                  <select
+                    id="user-modal-role"
+                    value={userForm.role}
+                    disabled={editingUser && Number(editingUser.id) === Number(user?.id)}
+                    onChange={(e) => setUserForm((prev) => ({
+                      ...prev,
+                      role: e.target.value,
+                      technician_id: e.target.value === 'technician' ? prev.technician_id : ''
+                    }))}
+                    className="w-full h-10 px-3 rounded-xl border border-slate-200 bg-white text-xs font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-600 disabled:bg-slate-100"
+                  >
+                    <option value="admin">Admin</option>
+                    <option value="technician">Teknisi Lapangan</option>
+                    <option value="customer">Pelanggan</option>
+                  </select>
+                </div>
+
+                <div className="space-y-1.5">
+                  <label htmlFor="user-modal-email" className="text-xs font-bold text-slate-700 block">
+                    Email (Opsional)
+                  </label>
+                  <Input
+                    id="user-modal-email"
+                    type="email"
+                    value={userForm.email}
+                    onChange={(e) => setUserForm((prev) => ({ ...prev, email: e.target.value }))}
+                    placeholder="Otomatis @nara-ac.local jika kosong"
+                    className="h-10 rounded-xl text-xs"
+                  />
+                </div>
+              </div>
+
+              {userForm.role === 'technician' && (
+                <div className="space-y-1.5 p-3.5 rounded-2xl bg-emerald-50/70 border border-emerald-200/80">
+                  <label htmlFor="user-modal-tech" className="text-xs font-bold text-emerald-900 flex items-center gap-1.5">
+                    <Wrench className="w-3.5 h-3.5 text-emerald-700" />
+                    <span>Kaitkan dengan Master Teknisi</span>
+                  </label>
+                  <select
+                    id="user-modal-tech"
+                    value={userForm.technician_id}
+                    onChange={(e) => {
+                      const val = e.target.value;
+                      const chosen = techniciansList.find((t) => String(t.id) === val);
+                      setUserForm((prev) => ({
+                        ...prev,
+                        technician_id: val,
+                        nama: !prev.nama.trim() && chosen ? chosen.nama : prev.nama
+                      }));
+                    }}
+                    className="w-full h-10 px-3 rounded-xl border border-emerald-200 bg-white text-xs font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600"
+                  >
+                    <option value="">-- Pilih Teknisi yang Sudah Ada --</option>
+                    {techniciansList.map((t) => (
+                      <option key={t.id} value={String(t.id)}>
+                        {t.nama}{t.kontak ? ` (${t.kontak})` : ''}{t.aktif === false ? ' [Nonaktif]' : ''}
+                      </option>
+                    ))}
+                  </select>
+                  <p className="text-[11px] text-emerald-800">
+                    Menautkan user ke data teknisi membuat seluruh penugasan &amp; SPK teknisi tersebut langsung muncul di Portal Teknisi saat login.
+                  </p>
+                </div>
+              )}
+
+              <div className="space-y-1.5">
+                <label htmlFor="user-modal-password" className="text-xs font-bold text-slate-700 block">
+                  {editingUser ? 'Password Baru (Kosongkan jika tidak ingin mengubah)' : 'Password Login *'}
+                </label>
+                <div className="relative">
+                  <Input
+                    id="user-modal-password"
+                    type={showUserPassword ? 'text' : 'password'}
+                    value={userForm.password}
+                    onChange={(e) => setUserForm((prev) => ({ ...prev, password: e.target.value }))}
+                    placeholder={editingUser ? 'Isi minimal 6 karakter untuk reset password' : 'Minimal 6 karakter'}
+                    className="h-10 pr-10 rounded-xl text-xs font-mono"
+                    required={!editingUser}
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowUserPassword((prev) => !prev)}
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 p-1 cursor-pointer"
+                    aria-label={showUserPassword ? 'Sembunyikan password' : 'Tampilkan password'}
+                  >
+                    {showUserPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                  </button>
+                </div>
+              </div>
+
+              <label className="flex items-center gap-2.5 p-3 rounded-2xl bg-slate-50 border border-slate-200 cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={userForm.aktif}
+                  disabled={editingUser && Number(editingUser.id) === Number(user?.id)}
+                  onChange={(e) => setUserForm((prev) => ({ ...prev, aktif: e.target.checked }))}
+                  className="w-4 h-4 rounded accent-blue-600"
+                />
+                <span className="text-xs font-bold text-slate-700">
+                  Akun Aktif (dapat login ke sistem)
+                </span>
+              </label>
+
+              <div className="flex items-center justify-end gap-2.5 pt-2 border-t border-slate-100">
+                <Button
+                  type="button"
+                  variant="outline"
+                  onClick={() => setShowUserModal(false)}
+                  disabled={savingUser}
+                  className="rounded-xl text-xs font-bold h-10 px-4 cursor-pointer"
+                >
+                  Batal
+                </Button>
+                <Button
+                  type="submit"
+                  disabled={savingUser}
+                  className="rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold h-10 px-5 flex items-center gap-2 cursor-pointer"
+                >
+                  {savingUser ? <RefreshCw className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
+                  <span>{editingUser ? 'Simpan Perubahan' : 'Buat User'}</span>
+                </Button>
+              </div>
+            </form>
+          </div>
         </div>
       )}
 

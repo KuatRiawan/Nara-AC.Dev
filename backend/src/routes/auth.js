@@ -49,6 +49,12 @@ const loginSchema = Joi.object({
   password: Joi.string().min(8).max(100).required().label('Password'),
 });
 
+const staffLoginSchema = Joi.object({
+  username: Joi.string().trim().min(2).max(120).label('Username'),
+  email: Joi.string().trim().min(2).max(120).label('Email'),
+  password: Joi.string().min(6).max(100).required().label('Password'),
+}).or('username', 'email');
+
 router.post('/login', loginLimiter, validate(loginSchema), wrap(async (req, res) => {
   const u = (await query('SELECT * FROM users WHERE lower(email)=lower($1)', [req.body.email])).rows[0];
   const bad = () => E.unauthorized('Email atau password salah.');
@@ -103,9 +109,13 @@ router.post('/customer/login', loginLimiter, validate(loginSchema), wrap(async (
   });
 }));
 
-router.post('/staff/login', loginLimiter, validate(loginSchema), wrap(async (req, res) => {
-  const u = (await query('SELECT * FROM users WHERE lower(email)=lower($1)', [req.body.email])).rows[0];
-  const bad = () => E.unauthorized('Email atau password staf salah.');
+router.post('/staff/login', loginLimiter, validate(staffLoginSchema), wrap(async (req, res) => {
+  const identifier = (req.body.username || req.body.email || '').trim();
+  const u = (await query(
+    'SELECT * FROM users WHERE lower(username)=lower($1) OR lower(email)=lower($1) LIMIT 1',
+    [identifier]
+  )).rows[0];
+  const bad = () => E.unauthorized('Username atau password staf salah.');
   if (!u || !u.aktif) throw bad();
   if (!(await bcrypt.compare(req.body.password, u.password_hash))) throw bad();
 
@@ -117,6 +127,7 @@ router.post('/staff/login', loginLimiter, validate(loginSchema), wrap(async (req
   const user = {
     id: u.id,
     nama: u.nama,
+    username: u.username || null,
     email: u.email,
     role: u.role,
     kontak: u.kontak || null,
@@ -348,7 +359,7 @@ router.get('/me', optionalAuth, wrap(async (req, res) => {
   if (!req.user) {
     return res.json({ user: null });
   }
-  const u = (await query('SELECT id, nama, email, role, kontak, technician_id, customer_id, aktif, created_at FROM users WHERE id=$1', [req.user.id])).rows[0];
+  const u = (await query('SELECT id, nama, username, email, role, kontak, technician_id, customer_id, aktif, created_at FROM users WHERE id=$1', [req.user.id])).rows[0];
   if (!u || !u.aktif) return res.json({ user: null });
   res.json({ user: u });
 }));
