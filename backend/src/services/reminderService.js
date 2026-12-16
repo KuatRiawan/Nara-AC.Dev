@@ -32,7 +32,7 @@ async function whatsappSend(phone, text) {
   try {
     const row = (await query("SELECT value FROM settings WHERE key='whatsapp_gateway_config'")).rows[0];
     if (row && row.value && row.value.enabled && (row.value.api_token || row.value.provider === 'openwa')) {
-      apiUrl = row.value.api_url || (row.value.provider === 'openwa' ? 'http://localhost:8002/sendText' : apiUrl);
+      apiUrl = row.value.api_url || (row.value.provider === 'openwa' ? 'http://openwa:8002/api/messages/sendText' : apiUrl);
       apiToken = row.value.api_token || '';
       provider = row.value.provider || 'openwa';
     }
@@ -44,18 +44,19 @@ async function whatsappSend(phone, text) {
     const timer = setTimeout(() => ctrl.abort(), 10000);
     try {
       if (provider === 'openwa') {
+        const targetUrl = (/\/sendText$/i.test(apiUrl) && !apiUrl.includes('/api/'))
+          ? apiUrl.replace(/\/sendText$/i, '/api/messages/sendText')
+          : apiUrl;
         const waDigits = cleanPhone.startsWith('0') ? `62${cleanPhone.slice(1)}` : cleanPhone;
-        const res = await fetch(apiUrl, {
+        const res = await fetch(targetUrl, {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
             ...(apiToken ? { api_key: apiToken } : {}),
           },
           body: JSON.stringify({
-            args: {
-              to: `${waDigits}@c.us`,
-              content: text,
-            },
+            to: `${waDigits}@c.us`,
+            content: text,
           }),
           signal: ctrl.signal,
         });

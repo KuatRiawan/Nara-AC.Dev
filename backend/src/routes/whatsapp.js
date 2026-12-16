@@ -180,7 +180,7 @@ router.get('/gateway-config', requireAuth(['admin']), wrap(async (_req, res) => 
   
   const defaultConfig = {
     provider: 'openwa',
-    api_url: 'http://localhost:8002/sendText',
+    api_url: 'http://openwa:8002/api/messages/sendText',
     api_token: '',
     sender_number: '081385293137',
     admin_whatsapp: aiRow?.value?.admin_whatsapp || '081385293137',
@@ -191,6 +191,9 @@ router.get('/gateway-config', requireAuth(['admin']), wrap(async (_req, res) => 
   };
 
   const current = row ? { ...defaultConfig, ...row.value } : defaultConfig;
+  if (current.provider === 'openwa' && current.api_url && /\/sendText$/i.test(current.api_url) && !current.api_url.includes('/api/')) {
+    current.api_url = current.api_url.replace(/\/sendText$/i, '/api/messages/sendText');
+  }
   if (current.api_url && current.api_url.includes('fonnte.com/send_message')) {
     current.api_url = 'https://api.fonnte.com/send';
   }
@@ -213,8 +216,11 @@ router.put('/gateway-config', requireAuth(['admin']), validate(Joi.object({
   ai_bot_enabled: Joi.boolean().default(true),
 })), wrap(async (req, res) => {
   const val = req.body;
-  if (val.provider === 'openwa' && !val.api_url) {
-    val.api_url = 'http://localhost:8002/sendText';
+  if (val.provider === 'openwa') {
+    if (!val.api_url) val.api_url = 'http://openwa:8002/api/messages/sendText';
+    else if (/\/sendText$/i.test(val.api_url) && !val.api_url.includes('/api/')) {
+      val.api_url = val.api_url.replace(/\/sendText$/i, '/api/messages/sendText');
+    }
   } else if (val.provider === 'fonnte' && (!val.api_url || val.api_url.includes('/send_message'))) {
     val.api_url = 'https://api.fonnte.com/send';
   }
@@ -267,13 +273,16 @@ router.post('/test-connection', requireAuth(['admin']), validate(Joi.object({
   }
 
   if (effectiveProvider === 'openwa') {
-    if (!apiUrl) apiUrl = 'http://localhost:8002/sendText';
+    if (!apiUrl) apiUrl = 'http://openwa:8002/api/messages/sendText';
+    else if (/\/sendText$/i.test(apiUrl) && !apiUrl.includes('/api/')) {
+      apiUrl = apiUrl.replace(/\/sendText$/i, '/api/messages/sendText');
+    }
   } else if (effectiveProvider === 'fonnte') {
     if (!apiUrl || apiUrl.includes('/send_message')) {
       apiUrl = 'https://api.fonnte.com/send';
     }
   } else if (!apiUrl) {
-    apiUrl = 'http://localhost:8002/sendText';
+    apiUrl = 'http://openwa:8002/api/messages/sendText';
   }
 
   let headers = {};
@@ -285,10 +294,8 @@ router.post('/test-connection', requireAuth(['admin']), validate(Joi.object({
       ...(effectiveToken ? { api_key: effectiveToken } : {}),
     };
     payload = {
-      args: {
-        to: formatOpenWaChatId(phone),
-        content: message,
-      },
+      to: formatOpenWaChatId(phone),
+      content: message,
     };
   } else if (effectiveProvider === 'fonnte' || apiUrl.includes('fonnte.com')) {
     headers = {

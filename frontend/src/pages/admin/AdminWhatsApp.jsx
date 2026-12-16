@@ -27,7 +27,7 @@ export default function AdminWhatsApp() {
 
   const [gatewayConfig, setGatewayConfig] = useState({
     provider: 'openwa',
-    api_url: 'http://localhost:8002/sendText',
+    api_url: 'http://openwa:8002/api/messages/sendText',
     api_token: '',
     sender_number: '081385293137',
     admin_whatsapp: '081385293137',
@@ -112,7 +112,7 @@ export default function AdminWhatsApp() {
   const handleProviderChange = (newProvider) => {
     let url = gatewayConfig.api_url;
     if (newProvider === 'openwa') {
-      url = 'http://localhost:8002/sendText';
+      url = 'http://openwa:8002/api/messages/sendText';
     } else if (newProvider === 'fonnte') {
       url = 'https://api.fonnte.com/send';
     } else if (newProvider === 'wablas') {
@@ -601,7 +601,7 @@ export default function AdminWhatsApp() {
                     required
                     value={gatewayConfig.api_url}
                     onChange={(e) => setGatewayConfig({ ...gatewayConfig, api_url: e.target.value })}
-                    placeholder={gatewayConfig.provider === 'openwa' ? 'http://localhost:8002/sendText' : 'https://api.fonnte.com/send'}
+                    placeholder={gatewayConfig.provider === 'openwa' ? 'http://openwa:8002/api/messages/sendText' : 'https://api.fonnte.com/send'}
                     className="h-10 text-xs font-mono font-medium rounded-xl border-slate-200 bg-white"
                   />
                 </div>
