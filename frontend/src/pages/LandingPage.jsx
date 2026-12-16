@@ -1049,7 +1049,7 @@ export default function LandingPage() {
                 <CompanyLogo dark={false} iconSize="h-10" />
               </Link>
               <p className="text-slate-600 text-xs sm:text-sm leading-relaxed max-w-sm">
-                Sistem Pengelolaan Jadwal & Perawatan AC Terpercaya oleh <strong>CV. Nara Teknindotama</strong>. Melayani cuci AC, perbaikan, isi freon, dan instalasi di area Jabodetabek.
+                Sistem Pengelolaan Jadwal & Perawatan AC Terpercaya oleh <strong>CV. Nara Teknindotama</strong>. Melayani cuci AC, perbaikan, isi freon, dan instalasi AC untuk rumah maupun kantor.
               </p>
             </div>
 
