@@ -254,6 +254,45 @@ class NaraPricelistRAG:
         return None, None, last_error
 
     @staticmethod
+    def _format_slots_human(collected_slots: dict[str, Any]) -> str:
+        if not collected_slots:
+            return ""
+        parts: list[str] = []
+        layanan = collected_slots.get("LAYANAN")
+        if isinstance(layanan, list) and layanan:
+            parts.append(f"- Layanan: {', '.join(str(x).title() for x in layanan)}")
+        elif isinstance(layanan, str) and layanan.strip():
+            parts.append(f"- Layanan: {layanan.strip().title()}")
+
+        keluhan = collected_slots.get("KELUHAN")
+        if isinstance(keluhan, list) and keluhan:
+            parts.append(f"- Keluhan: {', '.join(str(x).capitalize() for x in keluhan)}")
+        elif isinstance(keluhan, str) and keluhan.strip():
+            parts.append(f"- Keluhan: {keluhan.strip().capitalize()}")
+
+        pk_raw = collected_slots.get("PK_RAW")
+        pk_val = collected_slots.get("PK")
+        if pk_raw:
+            parts.append(f"- Kapasitas: {str(pk_raw).upper()}")
+        elif pk_val is not None:
+            pk_str = str(int(pk_val)) if float(pk_val).is_integer() else str(pk_val)
+            parts.append(f"- Kapasitas: {pk_str} PK")
+
+        tipe_ac = collected_slots.get("TIPE_AC")
+        if tipe_ac:
+            parts.append(f"- Tipe AC: {str(tipe_ac).title()}")
+
+        lokasi = collected_slots.get("LOKASI")
+        if lokasi:
+            parts.append(f"- Lokasi: {str(lokasi).title()}")
+
+        jumlah = collected_slots.get("JUMLAH_UNIT")
+        if jumlah:
+            parts.append(f"- Jumlah Unit: {jumlah} unit")
+
+        return "\n".join(parts)
+
+    @staticmethod
     def _format_history(history: list[dict[str, str]] | None) -> str:
         if not history:
             return "(Belum ada riwayat percakapan sebelumnya)"
@@ -369,33 +408,33 @@ class NaraPricelistRAG:
             else:
                 est_json = json.dumps(estimation or {}, ensure_ascii=False)
                 system_instruction = base_rules + (
-                    "4. Seluruh data utama booking sudah lengkap dan estimasi biaya & durasi sudah dihitung oleh Engine B.\n"
-                    "5. Rangkum detail pesanan pelanggan, sebutkan estimasi biaya, rentang biaya, dan estimasi durasi "
-                    "PERSIS sesuai data Engine B.\n"
-                    "6. Jika ada `assumed_defaults` (misal tipe AC diasumsikan Split Standard / usia AC 3 tahun), "
-                    "sebutkan singkat sebagai asumsi estimasi awal.\n"
+                    "4. Seluruh data utama booking sudah lengkap dan estimasi biaya & durasi sudah dihitung oleh sistem.\n"
+                    "5. Rangkum detail pesanan pelanggan dalam bahasa Indonesia yang rapi (JANGAN pernah menampilkan JSON atau nama variabel teknis seperti LAYANAN/PK_RAW/tipe_ac/Engine B), lalu sebutkan estimasi biaya, rentang biaya, dan estimasi durasi PERSIS sesuai data estimasi.\n"
+                    "6. Jika ada asumsi standar (misal tipe AC Split Standard atau usia AC 3 tahun), sebutkan secara alami tanpa nama variabel kode.\n"
                     "7. Arahkan pelanggan menekan tombol konfirmasi form booking yang muncul di layar.\n"
                 )
                 prompt = (
                     f"RIWAYAT CHAT:\n{history_str}\n\n"
                     f"DATA BOOKING TERKUMPUL: {slots_str}\n"
-                    f"HASIL ESTIMASI ENGINE B: {est_json}\n\n"
+                    f"HASIL ESTIMASI: {est_json}\n\n"
                     f"PESAN TERBARU PELANGGAN:\n{user_message}"
                 )
                 est_biaya = (estimation or {}).get("estimasi_biaya_formatted", "-")
                 est_rentang = (estimation or {}).get("estimasi_rentang_biaya", "-")
                 est_durasi = (estimation or {}).get("estimasi_durasi_menit", "-")
+                human_summary = self._format_slots_human(collected_slots)
+                summary_block = f"\n{human_summary}\n\n" if human_summary else " "
                 fallback_reply = (
-                    f"Siap Kak! Detail pesanan sudah kami catat ({slots_str}). "
-                    f"Estimasi biaya sekitar {est_biaya} (rentang {est_rentang}) dengan estimasi durasi ±{est_durasi} menit. "
-                    "Silakan klik tombol Form Booking untuk mengonfirmasi alamat dan jadwal teknisi ya Kak."
+                    f"Siap Kak! Detail pesanan sudah kami catat:{summary_block}"
+                    f"Estimasi biaya sekitar **{est_biaya}** (rentang {est_rentang}) dengan perkiraan pengerjaan sekitar **±{est_durasi} menit**.\n\n"
+                    "Silakan klik tombol **Isi Form Booking Sekarang** di bawah untuk melengkapi alamat dan memilih jadwal teknisi ya Kak."
                 )
 
         elif intent == "tanya_status":
             if missing_slots:
                 system_instruction = base_rules + (
                     "4. Pelanggan ingin mengecek status pesanan/teknisi tetapi belum menyebutkan nomor booking/invoice.\n"
-                    "5. Minta dengan sopan nomor bookingnya (contoh: BK-20261014-0001 atau AC-WXYZ).\n"
+                    "5. Minta dengan sopan nomor bookingnya (contoh: NARA-2612160001).\n"
                 )
                 prompt = (
                     f"RIWAYAT CHAT:\n{history_str}\n\n"
@@ -403,7 +442,7 @@ class NaraPricelistRAG:
                 )
                 fallback_reply = (
                     "Siap Kak, saya bantu cek progres pesanannya. "
-                    "Boleh infokan nomor booking-nya dulu (contoh: BK-20261014-0001 atau AC-WXYZ)?"
+                    "Boleh infokan nomor booking-nya dulu (contoh: NARA-2612160001)?"
                 )
             else:
                 order_id = collected_slots.get("ORDER_ID", "-")

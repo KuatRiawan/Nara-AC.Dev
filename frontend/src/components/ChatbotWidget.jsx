@@ -329,14 +329,14 @@ export default function ChatbotWidget({
     },
     {
       icon: Wrench,
-      title: 'Kalkulator Estimasi (Engine B)',
+      title: 'Estimasi Biaya & Durasi',
       desc: 'Hitung otomatis durasi & biaya sesuai PK dan keluhan',
       query: 'Mau booking servis cuci AC di rumah',
     },
     {
       icon: Truck,
       title: 'Lacak Progres Teknisi',
-      desc: 'Ketik nomor booking (contoh: BK-20261014-0001 / AC-WXYZ)',
+      desc: 'Ketik nomor booking (contoh: NARA-2612160001)',
       query: 'Saya mau cek status teknisi untuk pesanan saya',
     },
     {
@@ -475,56 +475,69 @@ export default function ChatbotWidget({
                             <p className="text-[13.5px] sm:text-sm whitespace-pre-wrap leading-relaxed">{m.text}</p>
                           )}
 
-                          {/* Interactive Estimation Card (Engine B) */}
+                          {/* Interactive Estimation Card */}
                           {m.estimation && (
-                            <div className="mt-3 p-3.5 rounded-xl bg-gradient-to-br from-blue-50 to-sky-50/80 border border-blue-200/90 text-slate-800">
-                              <div className="flex items-center justify-between pb-2 mb-2.5 border-b border-blue-200/60 text-xs font-semibold text-blue-900">
-                                <span className="flex items-center gap-1.5">
-                                  <Sparkles className="w-3.5 h-3.5 text-blue-600" />
-                                  Kalkulasi Estimasi Layanan (Engine B)
+                            <div className="mt-3 p-3.5 rounded-2xl bg-gradient-to-br from-blue-50/90 to-sky-50/70 border border-blue-200/80 text-slate-800 space-y-2.5">
+                              <div className="flex items-center justify-between gap-2 pb-2 border-b border-blue-200/60">
+                                <span className="flex items-center gap-1.5 text-xs font-bold text-blue-950">
+                                  <Sparkles className="w-3.5 h-3.5 text-blue-600 shrink-0" />
+                                  <span>Estimasi Biaya &amp; Waktu</span>
                                 </span>
-                                <span className="text-[11px] font-normal text-blue-700 bg-blue-100/70 px-2 py-0.5 rounded-full">
+                                <span className="text-[10px] font-bold text-blue-700 bg-blue-100/80 px-2 py-0.5 rounded-full shrink-0">
                                   Otomatis
                                 </span>
                               </div>
-                              <div className="grid grid-cols-2 gap-2 text-xs">
-                                <div className="bg-white/80 p-2.5 rounded-lg border border-blue-100">
+                              <div className="grid grid-cols-2 gap-2.5 text-xs">
+                                <div className="bg-white p-2.5 rounded-xl border border-blue-100/90 shadow-2xs">
                                   <div className="text-[11px] text-slate-500 font-medium">Estimasi Biaya</div>
-                                  <div className="text-sm font-bold text-blue-700 mt-0.5">
+                                  <div className="text-sm font-black text-blue-700 mt-0.5 leading-snug">
                                     {m.estimation.estimasi_biaya_formatted}
                                   </div>
-                                  <div className="text-[10px] text-slate-500 mt-0.5">
+                                  <div className="text-[10px] text-slate-500 mt-1 leading-tight">
                                     Rentang: {m.estimation.estimasi_rentang_biaya}
                                   </div>
                                 </div>
-                                <div className="bg-white/80 p-2.5 rounded-lg border border-blue-100">
+                                <div className="bg-white p-2.5 rounded-xl border border-blue-100/90 shadow-2xs">
                                   <div className="text-[11px] text-slate-500 font-medium">Estimasi Waktu</div>
-                                  <div className="text-sm font-bold text-slate-800 mt-0.5 flex items-center gap-1">
-                                    <Clock className="w-3.5 h-3.5 text-amber-500" />
-                                    ±{m.estimation.estimasi_durasi_menit} Menit
+                                  <div className="text-sm font-black text-slate-800 mt-0.5 flex items-center gap-1 leading-snug">
+                                    <Clock className="w-3.5 h-3.5 text-amber-500 shrink-0" />
+                                    <span>±{m.estimation.estimasi_durasi_menit} Menit</span>
                                   </div>
-                                  <div className="text-[10px] text-slate-500 mt-0.5">
+                                  <div className="text-[10px] text-slate-500 mt-1 leading-tight">
                                     Rentang: {m.estimation.rentang_durasi_menit}
                                   </div>
                                 </div>
                               </div>
-                              {m.estimation.assumed_defaults?.length > 0 && (
-                                <p className="text-[11px] text-slate-500 mt-2 italic flex items-center gap-1">
-                                  <Info className="w-3 h-3 shrink-0 text-slate-400" />
-                                  Asumsi awal: {m.estimation.assumed_defaults.join(', ')}
-                                </p>
-                              )}
-                              <p className="text-[11px] text-amber-800 bg-amber-50 border border-amber-200/80 rounded-lg px-2.5 py-1.5 mt-2.5 flex items-start gap-1.5">
-                                <Info className="w-3 h-3 shrink-0 mt-0.5 text-amber-600" />
+                              {m.estimation.assumed_defaults?.length > 0 && (() => {
+                                const defaultLabels = {
+                                  tipe_ac: 'Tipe AC Split Standard',
+                                  usia_ac_tahun: 'Usia unit ±3 tahun',
+                                  kapasitas_pk: 'Kapasitas 1 PK',
+                                  jumlah_unit: '1 unit AC',
+                                  tipe_pelanggan: 'Lokasi Rumah',
+                                  tingkat_kerusakan: 'Kondisi standar',
+                                };
+                                const readableAssumptions = m.estimation.assumed_defaults
+                                  .map((k) => defaultLabels[k] || k.replace(/_/g, ' '))
+                                  .join(', ');
+                                return (
+                                  <p className="text-[11px] text-slate-600 flex items-start gap-1.5 leading-snug">
+                                    <Info className="w-3.5 h-3.5 shrink-0 mt-0.5 text-slate-400" />
+                                    <span>Perkiraan standar: {readableAssumptions}.</span>
+                                  </p>
+                                );
+                              })()}
+                              <p className="text-[11px] text-amber-800 bg-amber-50/90 border border-amber-200/80 rounded-xl px-2.5 py-2 flex items-start gap-1.5 leading-snug">
+                                <Info className="w-3.5 h-3.5 shrink-0 mt-0.5 text-amber-600" />
                                 <span>
-                                  Ini masih estimasi. Untuk lebih jelasnya hubungi{' '}
+                                  Nominal di atas adalah estimasi awal. Untuk kepastian biaya, silakan hubungi{' '}
                                   <a
                                     href={buildWhatsAppUrl('6281385293137', 'Halo Admin NARA AC, saya ingin konfirmasi estimasi biaya dari chatbot.')}
                                     target="_blank"
                                     rel="noreferrer"
                                     className="font-bold underline underline-offset-2"
                                   >
-                                    admin
+                                    admin kami
                                   </a>.
                                 </span>
                               </p>
