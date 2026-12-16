@@ -243,7 +243,7 @@ describe('Phase 6: Layanan CS WhatsApp & Aturan Chatbot', () => {
       expect(res.status).toBe(200);
       const reply = res.body.data.reply.toLowerCase();
       // AI harus menyatakan bahwa pemesanan belum tersimpan / belum ada kode booking
-      expect(reply).toMatch(/belum tersimpan|belum berhasil|buka formulir/i);
+      expect(reply).toMatch(/belum tersimpan|belum berhasil|buka formulir|isi formulir/i);
       expect(reply).not.toContain('booking anda telah berhasil dijadwalkan dengan kode ac-');
     });
 

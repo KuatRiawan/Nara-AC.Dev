@@ -194,6 +194,17 @@ router.get('/analytics/b2b-projects', requireAuth(['admin']), validate(Joi.objec
 router.get('/predictions/latest', requireAuth(['admin']), validate(Joi.object({}), 'query'), handlePredictions);
 router.get('/analytics/predictions', requireAuth(['admin']), validate(Joi.object({}), 'query'), handlePredictions);
 
+router.post('/analytics/training-dataset/generate', requireAuth(['admin']), validate(Joi.object({
+  include_synthetic: Joi.boolean().default(true),
+  save_to_disk: Joi.boolean().default(true),
+})), wrap(async (req, res) => {
+  const result = await analytics.generateTrainingDataset({
+    includeSynthetic: req.body.include_synthetic,
+    saveToDisk: req.body.save_to_disk,
+  });
+  res.json(result);
+}));
+
 // =========================================================================
 // DATA SCIENCE INTEGRATION ENDPOINTS (API_CONTRACT_DS.md)
 // =========================================================================

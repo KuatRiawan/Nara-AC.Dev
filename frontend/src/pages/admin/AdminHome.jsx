@@ -509,9 +509,9 @@ export default function AdminHome({ bookings = [], technicians = [], loading = f
       
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
+          <h2 className="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">
             Dashboard Operasional
-          </h1>
+          </h2>
           <p className="text-xs sm:text-sm text-slate-500 font-semibold mt-1">
             {todayFormatted}
           </p>
@@ -539,11 +539,12 @@ export default function AdminHome({ bookings = [], technicians = [], loading = f
 
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4">
         
-        <div 
+        <button
+          type="button"
           onClick={() => navigate('/admin/schedule')}
-          className="bg-white p-3.5 sm:p-5 rounded-2xl sm:rounded-3xl border border-slate-200/80 shadow-sm hover:shadow-md transition-all cursor-pointer group flex flex-col justify-between"
+          className="text-left bg-white p-3.5 sm:p-5 rounded-2xl sm:rounded-3xl border border-slate-200/80 shadow-sm hover:shadow-md transition-all cursor-pointer group flex flex-col justify-between"
         >
-          <div className="flex justify-between items-start mb-2 sm:mb-3">
+          <div className="flex justify-between items-start mb-2 sm:mb-3 w-full">
             <span className="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-slate-500">Booking Hari Ini</span>
             <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center font-bold group-hover:bg-blue-600 group-hover:text-white transition-colors shrink-0">
               <CalendarIcon className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
@@ -554,13 +555,14 @@ export default function AdminHome({ bookings = [], technicians = [], loading = f
               {bookingStats.todayBookings} <span className="text-[11px] sm:text-xs font-semibold text-slate-500">Tiket</span>
             </p>
           </div>
-        </div>
+        </button>
 
-        <div 
+        <button
+          type="button"
           onClick={() => navigate('/admin/bookings')}
-          className="bg-white p-3.5 sm:p-5 rounded-2xl sm:rounded-3xl border border-slate-200/80 shadow-sm hover:shadow-md transition-all cursor-pointer group flex flex-col justify-between"
+          className="text-left bg-white p-3.5 sm:p-5 rounded-2xl sm:rounded-3xl border border-slate-200/80 shadow-sm hover:shadow-md transition-all cursor-pointer group flex flex-col justify-between"
         >
-          <div className="flex justify-between items-start mb-2 sm:mb-3">
+          <div className="flex justify-between items-start mb-2 sm:mb-3 w-full">
             <span className="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-sky-600">On Process</span>
             <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl bg-sky-50 text-sky-600 flex items-center justify-center font-bold group-hover:bg-sky-600 group-hover:text-white transition-colors shrink-0">
               <Clock className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
@@ -571,13 +573,14 @@ export default function AdminHome({ bookings = [], technicians = [], loading = f
               {bookingStats.onProcess} <span className="text-[11px] sm:text-xs font-semibold text-slate-500">Tiket</span>
             </p>
           </div>
-        </div>
+        </button>
 
-        <div 
+        <button
+          type="button"
           onClick={() => navigate('/admin/bookings')}
-          className="bg-white p-3.5 sm:p-5 rounded-2xl sm:rounded-3xl border border-slate-200/80 shadow-sm hover:shadow-md transition-all cursor-pointer group flex flex-col justify-between"
+          className="text-left bg-white p-3.5 sm:p-5 rounded-2xl sm:rounded-3xl border border-slate-200/80 shadow-sm hover:shadow-md transition-all cursor-pointer group flex flex-col justify-between"
         >
-          <div className="flex justify-between items-start mb-2 sm:mb-3">
+          <div className="flex justify-between items-start mb-2 sm:mb-3 w-full">
             <span className="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-emerald-600">Selesai Hari Ini</span>
             <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center font-bold group-hover:bg-emerald-600 group-hover:text-white transition-colors shrink-0">
               <CheckCircle className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
@@ -588,9 +591,10 @@ export default function AdminHome({ bookings = [], technicians = [], loading = f
               {bookingStats.doneToday} <span className="text-[11px] sm:text-xs font-semibold text-slate-500">Tiket</span>
             </p>
           </div>
-        </div>
+        </button>
 
-        <div 
+        <button
+          type="button"
           onClick={() => {
             if (bookingStats.pendingAssign > 0) {
               setFilterTodayStatus('unassigned');
@@ -606,7 +610,7 @@ export default function AdminHome({ bookings = [], technicians = [], loading = f
             }
           }}
           className={cn(
-            "p-3.5 sm:p-5 rounded-2xl sm:rounded-3xl border shadow-sm hover:shadow-md transition-all cursor-pointer group flex flex-col justify-between bg-white",
+            "text-left p-3.5 sm:p-5 rounded-2xl sm:rounded-3xl border shadow-sm hover:shadow-md transition-all cursor-pointer group flex flex-col justify-between bg-white",
             bookingStats.pendingAssign > 0 
               ? "border-rose-300 ring-1 ring-rose-200" 
               : (upcomingPending.length > 0 
@@ -614,7 +618,7 @@ export default function AdminHome({ bookings = [], technicians = [], loading = f
                   : "border-slate-200/80")
           )}
         >
-          <div className="flex justify-between items-start mb-2 sm:mb-3">
+          <div className="flex justify-between items-start mb-2 sm:mb-3 w-full">
             <span className={cn(
               "text-[11px] sm:text-xs font-bold uppercase tracking-wider",
               bookingStats.pendingAssign > 0 
@@ -649,13 +653,14 @@ export default function AdminHome({ bookings = [], technicians = [], loading = f
                     : "Semua tiket bertugas")}
             </p>
           </div>
-        </div>
+        </button>
 
-        <div 
+        <button
+          type="button"
           onClick={() => navigate('/admin/invoices')}
-          className="col-span-2 sm:col-span-1 lg:col-span-1 bg-white p-3.5 sm:p-5 rounded-2xl sm:rounded-3xl border border-slate-200/80 shadow-sm hover:shadow-md transition-all cursor-pointer group flex flex-col justify-between"
+          className="text-left col-span-2 sm:col-span-1 lg:col-span-1 bg-white p-3.5 sm:p-5 rounded-2xl sm:rounded-3xl border border-slate-200/80 shadow-sm hover:shadow-md transition-all cursor-pointer group flex flex-col justify-between"
         >
-          <div className="flex justify-between items-start mb-2 sm:mb-3">
+          <div className="flex justify-between items-start mb-2 sm:mb-3 w-full">
             <span className="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-indigo-600">Estimasi Nilai Servis</span>
             <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center font-bold group-hover:bg-indigo-600 group-hover:text-white transition-colors shrink-0">
               <CreditCard className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
@@ -666,7 +671,7 @@ export default function AdminHome({ bookings = [], technicians = [], loading = f
               Rp {bookingStats.todayOmzet.toLocaleString('id-ID')}
             </p>
           </div>
-        </div>
+        </button>
 
       </div>
 
@@ -834,7 +839,7 @@ export default function AdminHome({ bookings = [], technicians = [], loading = f
                       strokeWidth={3} 
                       fillOpacity={1} 
                       fill="url(#naraTotalGrad)" 
-                      dot={{ r: 4, fill: '#2563eb', strokeWidth: 2, stroke: '#fff' }} 
+                      dot={{ r: 4, fill: '#2563eb', strokeWidth: 2, stroke: '#f8fafc' }} 
                       activeDot={{ r: 6 }} 
                     />
                     <Area 
@@ -845,7 +850,7 @@ export default function AdminHome({ bookings = [], technicians = [], loading = f
                       strokeWidth={3} 
                       fillOpacity={1} 
                       fill="url(#naraDoneGrad)" 
-                      dot={{ r: 4, fill: '#10b981', strokeWidth: 2, stroke: '#fff' }} 
+                      dot={{ r: 4, fill: '#10b981', strokeWidth: 2, stroke: '#f8fafc' }} 
                     />
                   </AreaChart>
                 )}
@@ -996,7 +1001,7 @@ export default function AdminHome({ bookings = [], technicians = [], loading = f
                       strokeWidth={3} 
                       fillOpacity={1} 
                       fill="url(#naraRevGrad)" 
-                      dot={{ r: 4, fill: '#10b981', strokeWidth: 2, stroke: '#fff' }} 
+                      dot={{ r: 4, fill: '#10b981', strokeWidth: 2, stroke: '#f8fafc' }} 
                       activeDot={{ r: 6 }} 
                     />
                   </AreaChart>
@@ -1105,7 +1110,7 @@ export default function AdminHome({ bookings = [], technicians = [], loading = f
                       strokeWidth={3} 
                       fillOpacity={1} 
                       fill="url(#naraBookGrad)" 
-                      dot={{ r: 4, fill: '#f59e0b', strokeWidth: 2, stroke: '#fff' }} 
+                      dot={{ r: 4, fill: '#f59e0b', strokeWidth: 2, stroke: '#f8fafc' }} 
                       activeDot={{ r: 6 }} 
                     />
                     <Area 
@@ -1116,7 +1121,7 @@ export default function AdminHome({ bookings = [], technicians = [], loading = f
                       strokeWidth={3} 
                       fillOpacity={1} 
                       fill="url(#naraDoneMonthGrad)" 
-                      dot={{ r: 4, fill: '#10b981', strokeWidth: 2, stroke: '#fff' }} 
+                      dot={{ r: 4, fill: '#10b981', strokeWidth: 2, stroke: '#f8fafc' }} 
                     />
                   </AreaChart>
                 )}

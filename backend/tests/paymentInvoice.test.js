@@ -172,12 +172,16 @@ describe('Phase 5: Pembayaran & Invoice', () => {
   });
 
   test('Invoice final diterbitkan saat selesai dan kelebihan bayar dikembalikan', async () => {
-    // Simulasikan booking selesai dengan pembayaran berlebih (misal total bayar 150.000, tapi biaya hanya 90.000)
+    const bookingCurrent = (await query(`${bookingService.BOOKING_SELECT} WHERE b.id = $1`, [bookingId])).rows[0];
+    const currentInvoice = bookingService.calculateInvoice(bookingCurrent);
+    const overpaidAmount = Math.max(150000, Number(currentInvoice.total || 0) + 50000);
+
+    // Simulasikan booking selesai dengan pembayaran berlebih di atas total tagihan aktual
     await query(`
       UPDATE bookings
-      SET status = 'done', selesai_aktual = now(), total_dibayar = 150000
+      SET status = 'done', selesai_aktual = now(), total_dibayar = $2
       WHERE id = $1
-    `, [bookingId]);
+    `, [bookingId, overpaidAmount]);
 
     const bookingDone = (await query(`${bookingService.BOOKING_SELECT} WHERE b.id = $1`, [bookingId])).rows[0];
     const invoiceFinal = bookingService.calculateInvoice(bookingDone);

@@ -52,6 +52,7 @@ export default function AdminDashboard() {
   }, []);
 
   const fetchUnreadNotifs = useCallback(async () => {
+    if (typeof document !== 'undefined' && document.hidden) return;
     try {
       const res = await api.get('/admin/notifications?unread=true&limit=1');
       const total = res?.meta?.total ?? res?.data?.meta?.total ?? (Array.isArray(res?.data) ? res.data.length : (Array.isArray(res) ? res.length : 0));
@@ -64,10 +65,13 @@ export default function AdminDashboard() {
     }
   }, [showSuccess]);
 
-  const fetchBookings = useCallback(async () => {
+  const fetchBookings = useCallback(async (force = false) => {
     if (!isMountedRef.current) return;
+    if (!force && typeof document !== 'undefined' && document.hidden) return;
     try {
-      const res = await api.get('/bookings', { params: { dari: '2026-10-01', limit: 1000 } });
+      const d = new Date(Date.now() - 90 * 86400000);
+      const dari = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+      const res = await api.get('/bookings', { params: { dari, limit: 1000 } });
       const rawBookings = res?.data?.data || res?.data || res;
       const finalBookings = Array.isArray(rawBookings) ? rawBookings : (rawBookings?.data && Array.isArray(rawBookings.data) ? rawBookings.data : []);
       if (isMountedRef.current) {
@@ -93,15 +97,18 @@ export default function AdminDashboard() {
 
   useEffect(() => {
     fetchUnreadNotifs();
-    const notifInterval = setInterval(fetchUnreadNotifs, 5000);
+    const notifInterval = setInterval(fetchUnreadNotifs, 30000);
     return () => clearInterval(notifInterval);
   }, [fetchUnreadNotifs]);
 
+  const needsBookingsPoll = location.pathname === '/admin' || location.pathname === '/admin/' || location.pathname.startsWith('/admin/bookings');
+
   useEffect(() => {
-    fetchBookings();
-    const bookingInterval = setInterval(fetchBookings, 5000);
+    if (!needsBookingsPoll) return undefined;
+    fetchBookings(true);
+    const bookingInterval = setInterval(() => fetchBookings(false), 30000);
     return () => clearInterval(bookingInterval);
-  }, [fetchBookings]);
+  }, [fetchBookings, needsBookingsPoll]);
 
   useEffect(() => {
     const handleGlobalUpdate = () => {
@@ -176,7 +183,7 @@ export default function AdminDashboard() {
       }
     };
     fetchData();
-  }, [user, authLoading, navigate, showError, location.pathname]);
+  }, [user, authLoading, navigate, showError]);
 
   const handleAssign = useCallback(async (id, teknisi_id) => {
     try {

@@ -418,7 +418,7 @@ export default function AdminBookings({
     <div className="flex-1 p-4 sm:p-6 lg:p-8 space-y-6 sm:space-y-8 bg-slate-50/50 relative min-w-0 font-sans">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">Daftar Booking Service</h1>
+          <h2 className="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">Daftar Booking Service</h2>
         </div>
 
         <div className="flex items-center gap-2.5 flex-wrap">
@@ -1725,7 +1725,7 @@ export default function AdminBookings({
             margin: 8mm 10mm 10mm 10mm;
           }
           html, body {
-            background: #ffffff !important;
+            background: #f8fafc !important;
             color: #0f172a !important;
             margin: 0 !important;
             padding: 0 !important;
@@ -1765,7 +1765,7 @@ export default function AdminBookings({
             border: none !important;
             border-radius: 0 !important;
             box-shadow: none !important;
-            background: #ffffff !important;
+            background: #f8fafc !important;
             height: auto !important;
             max-height: none !important;
             overflow: visible !important;
@@ -1780,7 +1780,7 @@ export default function AdminBookings({
             padding: 0 !important;
             border: none !important;
             box-shadow: none !important;
-            background: #ffffff !important;
+            background: #f8fafc !important;
           }
         }
       `}</style>

@@ -62,16 +62,20 @@ describe('Phase 4: Klaim Garansi & Pemeliharaan Unit AC', () => {
     `, [customerId]);
     unitId = unitRes.rows[0].id;
 
+    // Ambil layanan bergaransi 30 hari secara dinamis dari katalog
+    const svc30 = await query('SELECT id FROM service_catalog WHERE garansi_hari = 30 AND aktif = true ORDER BY id LIMIT 1');
+    const coreLayananId = svc30.rows[0]?.id || 1;
+
     // Buat booking selesai baru-baru ini (garansi aktif)
     const bDone = await query(`
       INSERT INTO bookings (
         kode_booking, customer_id, ac_unit_id, layanan_id, jadwal_mulai, jadwal_selesai,
         selesai_aktual, alamat, kontak, keluhan, status, status_pembayaran
       ) VALUES (
-        $1, $2, $3, 4, now() - interval '3 days', now() - interval '3 days' + interval '90 minutes',
+        $1, $2, $3, $5, now() - interval '3 days', now() - interval '3 days' + interval '90 minutes',
         now() - interval '3 days', 'Jl. Garansi No. 123', $4, 'AC bocor air', 'done', 'paid'
       ) RETURNING id
-    `, [`NARA-AC-GARANSI-AKTIF-${testSuffix}`, customerId, unitId, testPhone]);
+    `, [`NARA-AC-GARANSI-AKTIF-${testSuffix}`, customerId, unitId, testPhone, coreLayananId]);
     doneBookingId = bDone.rows[0].id;
 
     // Buat booking selesai yang sudah lampau (garansi kadaluarsa > 45 hari)

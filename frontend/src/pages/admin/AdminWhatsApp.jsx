@@ -26,8 +26,8 @@ export default function AdminWhatsApp() {
   const [reminderResult, setReminderResult] = useState(null);
 
   const [gatewayConfig, setGatewayConfig] = useState({
-    provider: 'fonnte',
-    api_url: 'https://api.fonnte.com/send',
+    provider: 'openwa',
+    api_url: 'http://localhost:8002/sendText',
     api_token: '',
     sender_number: '081385293137',
     admin_whatsapp: '081385293137',
@@ -86,7 +86,9 @@ export default function AdminWhatsApp() {
 
   const handleProviderChange = (newProvider) => {
     let url = gatewayConfig.api_url;
-    if (newProvider === 'fonnte') {
+    if (newProvider === 'openwa') {
+      url = 'http://localhost:8002/sendText';
+    } else if (newProvider === 'fonnte') {
       url = 'https://api.fonnte.com/send';
     } else if (newProvider === 'wablas') {
       url = 'https://bdg.wablas.com/api/send-message';
@@ -119,7 +121,7 @@ export default function AdminWhatsApp() {
     if (!testForm.phone) {
       return showError('Masukkan nomor WhatsApp tujuan uji coba.');
     }
-    if (!gatewayConfig.api_token) {
+    if (!gatewayConfig.api_token && gatewayConfig.provider !== 'openwa') {
       return showError('Masukkan API Token di kolom formulir terlebih dahulu.');
     }
 
@@ -153,7 +155,8 @@ export default function AdminWhatsApp() {
   };
 
   const handleCopyWebhook = () => {
-    const webhookUrl = `${window.location.origin.replace(':5173', ':5000')}/api/v1/whatsapp/webhook`;
+    const apiBase = import.meta.env.VITE_API_URL || `${window.location.origin.replace(':5173', ':4000')}/api/v1`;
+    const webhookUrl = `${apiBase.replace(/\/$/, '')}/whatsapp/webhook`;
     navigator.clipboard.writeText(webhookUrl);
     setCopiedWebhook(true);
     showSuccess('URL Webhook disalin ke clipboard');
@@ -201,7 +204,9 @@ export default function AdminWhatsApp() {
     }
   };
 
-  const isGatewayConnected = Boolean(gatewayConfig.enabled && gatewayConfig.api_token);
+  const isGatewayConnected = Boolean(
+    gatewayConfig.enabled && (gatewayConfig.provider === 'openwa' ? gatewayConfig.api_url : gatewayConfig.api_token)
+  );
 
   return (
     <div className="flex-1 p-4 sm:p-6 lg:p-8 space-y-6 sm:space-y-8 bg-slate-50/50 min-w-0">
@@ -211,9 +216,9 @@ export default function AdminWhatsApp() {
           <span className="p-2 bg-emerald-100 text-emerald-700 rounded-xl">
             <MessageSquare className="w-5 h-5" />
           </span>
-          <h1 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
+          <h2 className="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">
             Pusat Integrasi &amp; Gateway WhatsApp CS
-          </h1>
+          </h2>
         </div>
 
         <div className="w-full sm:w-auto grid grid-cols-2 sm:flex items-center gap-1.5 p-1 bg-white rounded-2xl border border-slate-200/80 shadow-2xs">
@@ -533,12 +538,13 @@ export default function AdminWhatsApp() {
                   <label className="block text-xs font-bold text-slate-700 mb-2">
                     Penyedia Layanan (Provider Gateway)
                   </label>
-                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                  <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
                     {[
+                      { id: 'openwa', label: 'OpenWA' },
                       { id: 'fonnte', label: 'Fonnte' },
                       { id: 'wablas', label: 'Wablas' },
                       { id: 'twilio', label: 'Twilio' },
-                      { id: 'custom', label: 'Kustom / Baileys' }
+                      { id: 'custom', label: 'Kustom' }
                     ].map((p) => {
                       const isSelected = gatewayConfig.provider === p.id;
                       return (
@@ -570,14 +576,14 @@ export default function AdminWhatsApp() {
                     required
                     value={gatewayConfig.api_url}
                     onChange={(e) => setGatewayConfig({ ...gatewayConfig, api_url: e.target.value })}
-                    placeholder="https://api.fonnte.com/send"
+                    placeholder={gatewayConfig.provider === 'openwa' ? 'http://localhost:8002/sendText' : 'https://api.fonnte.com/send'}
                     className="h-10 text-xs font-mono font-medium rounded-xl border-slate-200 bg-white"
                   />
                 </div>
 
                 <div>
                   <label htmlFor="wa-api-token" className="block text-xs font-bold text-slate-700 mb-1">
-                    API Token / Secret Key *
+                    {gatewayConfig.provider === 'openwa' ? 'OpenWA API Key (Opsional untuk lokal)' : 'API Token / Secret Key *'}
                   </label>
                   <div className="relative">
                     <Input

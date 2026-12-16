@@ -13,7 +13,7 @@ services:
     environment:
       POSTGRES_DB: ${POSTGRES_DB:-nara_ac}
       POSTGRES_USER: ${POSTGRES_USER:-nara_user}
-      POSTGRES_PASSWORD: ${DB_PASSWORD:-nara_secure_pass_2026}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?DB_PASSWORD wajib diisi di file .env}
     volumes:
       - pgdata:/var/lib/postgresql/data
     healthcheck:
@@ -35,7 +35,7 @@ services:
     restart: always
     environment:
       APP_ENV: production
-      AI_API_KEY: ${AI_API_KEY:-nara_internal_ai_key_2026}
+      AI_API_KEY: ${AI_API_KEY:?AI_API_KEY wajib diisi di file .env}
       AI_CONFIDENCE_THRESHOLD: ${AI_CONFIDENCE_THRESHOLD:-0.55}
       GEMINI_API_KEY: ${GEMINI_API_KEY:-}
       GEMINI_MODEL: ${GEMINI_MODEL:-gemini-flash-lite-latest}
@@ -71,16 +71,16 @@ services:
     environment:
       NODE_ENV: production
       PORT: 4000
-      DATABASE_URL: postgres://${POSTGRES_USER:-nara_user}:${DB_PASSWORD:-nara_secure_pass_2026}@postgres:5432/${POSTGRES_DB:-nara_ac}
-      JWT_SECRET: ${JWT_SECRET:-d9482f7c0a1b3e5d7f9a2c4e6b8a0c2e4f6a8b0d2e4f6a8c0e2d4f6a8b0c2e4f}
+      DATABASE_URL: postgres://${POSTGRES_USER:-nara_user}:${DB_PASSWORD:?DB_PASSWORD wajib diisi di file .env}@postgres:5432/${POSTGRES_DB:-nara_ac}
+      JWT_SECRET: ${JWT_SECRET:?JWT_SECRET wajib diisi di file .env}
       JWT_EXPIRES_IN: ${JWT_EXPIRES_IN:-24h}
       AI_SERVICE_URL: http://ai-service:8000
-      AI_API_KEY: ${AI_API_KEY:-nara_internal_ai_key_2026}
+      AI_API_KEY: ${AI_API_KEY:?AI_API_KEY wajib diisi di file .env}
       AI_CONFIDENCE_THRESHOLD: ${AI_CONFIDENCE_THRESHOLD:-0.55}
       AI_TIMEOUT_MS: ${AI_TIMEOUT_MS:-6000}
       SEGMENT_SCORER: ${SEGMENT_SCORER:-auto}
       SEGMENT_KMEANS_MIN_CUSTOMERS: ${SEGMENT_KMEANS_MIN_CUSTOMERS:-150}
-      DEMO_PASSWORD: ${DEMO_PASSWORD:-Admin123NaraSecure!}
+      DEMO_PASSWORD: ${DEMO_PASSWORD:?DEMO_PASSWORD wajib diisi di file .env}
       CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost,http://localhost:80,http://127.0.0.1}
       SCHEDULER_ENABLED: ${SCHEDULER_ENABLED:-true}
       WHATSAPP_MODE: ${WHATSAPP_MODE:-mock}

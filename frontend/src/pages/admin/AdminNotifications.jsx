@@ -35,8 +35,10 @@ export default function AdminNotifications({ isDrawer = false, onClose, onRefres
   useEffect(() => {
     fetchNotifications(false);
     const interval = setInterval(() => {
-      fetchNotifications(true);
-    }, 5000);
+      if (typeof document === 'undefined' || !document.hidden) {
+        fetchNotifications(true);
+      }
+    }, 30000);
 
     const handleSync = () => {
       fetchNotifications(true);
@@ -233,14 +235,14 @@ export default function AdminNotifications({ isDrawer = false, onClose, onRefres
       {!isDrawer && (
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <h1 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight flex items-center gap-2.5">
+            <h2 className="text-lg sm:text-xl font-bold text-slate-900 tracking-tight flex items-center gap-2.5">
               <span>Pusat Notifikasi Sistem</span>
               {unreadCount > 0 && (
                 <span className="px-2.5 py-0.5 rounded-full text-xs font-black bg-rose-50 text-rose-700 border border-rose-200">
                   {unreadCount} Baru
                 </span>
               )}
-            </h1>
+            </h2>
           </div>
 
           <div className="flex items-center gap-2">

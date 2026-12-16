@@ -1,4 +1,4 @@
-import { LayoutDashboard, Calendar as CalendarIcon, CalendarCheck, User, Users, Wrench, Settings, MoreHorizontal, ClipboardList, History, Package, Bot, AirVent, Receipt, Star, Tag, ShieldCheck, Bell } from 'lucide-react';
+import { LayoutDashboard, Calendar as CalendarIcon, CalendarCheck, User, Users, Wrench, Settings, MoreHorizontal, ClipboardList, History, Package, Bot, AirVent, Receipt, Star, Tag, ShieldCheck, Bell, MessageSquare } from 'lucide-react';
 
 export const adminNavItems = [
   {
@@ -104,6 +104,14 @@ export const adminNavItems = [
     icon: Bot,
     priority: 'secondary',
     group: 'Analitik'
+  },
+  {
+    name: 'WhatsApp CS',
+    shortName: 'WhatsApp',
+    path: '/admin/whatsapp-cs',
+    icon: MessageSquare,
+    priority: 'secondary',
+    group: 'Sistem'
   },
   {
     name: 'Pengaturan & Profil',

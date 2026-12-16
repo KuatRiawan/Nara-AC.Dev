@@ -280,7 +280,7 @@ export default function AdminTechnicians() {
     <div className="flex-1 p-4 sm:p-6 lg:p-8 space-y-6 sm:space-y-8 bg-slate-50/50 relative min-w-0 font-sans">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">Manajemen Teknisi Lapangan</h1>
+          <h2 className="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">Manajemen Teknisi Lapangan</h2>
         </div>
 
         <div className="flex items-center gap-2.5 flex-wrap">
@@ -868,7 +868,7 @@ export default function AdminTechnicians() {
                       <span className="text-xl font-black text-amber-600 mt-1 block">
                         {selectedTech.rating?.jumlah || 0} Review
                       </span>
-                      <span className="text-xs text-amber-700 mt-1 block">Rating rata-rata ⭐ {selectedTech.rating?.rata || '5.0'}</span>
+                      <span className="text-xs text-amber-700 mt-1 block">Rating rata-rata {selectedTech.rating?.rata || '5.0'} / 5</span>
                     </div>
                   </div>
 

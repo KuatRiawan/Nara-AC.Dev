@@ -389,9 +389,9 @@ export default function AdminCustomers() {
                 </div>
                 <div>
                   <div className="flex items-center gap-2 flex-wrap">
-                    <h1 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">
+                    <h2 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">
                       {(selectedCustomer.nama || '').replace(/\s*\(CUST-\d+\)/i, '')}
-                    </h1>
+                    </h2>
                     <Badge variant="outline" className="bg-slate-50 text-slate-700 font-mono text-xs font-bold">
                       {selectedCustomer.kode_pelanggan || `CUST-${String(selectedCustomer.id).padStart(3, '0')}`}
                     </Badge>
@@ -867,7 +867,7 @@ export default function AdminCustomers() {
       <>
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <h1 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">Data Pelanggan & Unit AC</h1>
+            <h2 className="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">Data Pelanggan & Unit AC</h2>
           </div>
 
           <div className="flex items-center gap-2.5 flex-wrap">

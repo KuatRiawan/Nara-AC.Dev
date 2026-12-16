@@ -48,7 +48,7 @@ const DEFAULT_SERVICES_META = [
     kode: 'SRV-CUCI-01',
     nama: 'Cuci AC Standard',
     kategori: 'cuci',
-    badge: 'Perawatan Rutin 2–3 Bulan',
+    badge: 'Perawatan Rutin 2-3 Bulan',
     harga: 75000,
     durasi_menit: 60,
     garansi_hari: 14,
@@ -147,7 +147,7 @@ function validateServiceForm(form, isCreate = false) {
     if (!kode) {
       errors.kode = 'Kode layanan wajib diisi.';
     } else if (!/^[a-zA-Z0-9-]{2,40}$/.test(kode)) {
-      errors.kode = 'Kode hanya boleh berisi huruf, angka, dan tanda hubung (2–40 karakter).';
+      errors.kode = 'Kode hanya boleh berisi huruf, angka, dan tanda hubung (2-40 karakter).';
     }
   }
   const nama = String(form.nama_layanan || '').trim();
@@ -461,9 +461,9 @@ export default function AdminServices() {
     <div className="flex-1 p-4 sm:p-6 lg:p-8 space-y-6 bg-slate-50/50 relative min-w-0">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+          <h2 className="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">
             Katalog Layanan & Tarif Resmi
-          </h1>
+          </h2>
         </div>
 
         <Button
@@ -573,8 +573,8 @@ export default function AdminServices() {
           </span>
           {[
             { id: 'all', label: 'Semua Kapasitas & Segmen' },
-            { id: '0.5-1', label: 'AC 0.5 PK – 1 PK' },
-            { id: '1.5-2', label: 'AC 1.5 PK – 2 PK' },
+            { id: '0.5-1', label: 'AC 0.5 PK - 1 PK' },
+            { id: '1.5-2', label: 'AC 1.5 PK - 2 PK' },
             { id: 'khusus', label: 'Sparepart & Layanan Khusus' },
           ].map((sub) => (
             <button
@@ -855,7 +855,7 @@ export default function AdminServices() {
                         className="rounded-xl border-slate-200 h-10 font-bold text-slate-900"
                         required
                       />
-                      <p className="text-[11px] text-slate-500 mt-1">Rentang: 15–480 menit per unit</p>
+                      <p className="text-[11px] text-slate-500 mt-1">Rentang: 15-480 menit per unit</p>
                       {editErrors.durasi_menit && (
                         <p className="text-[11px] text-rose-600 mt-1">{editErrors.durasi_menit}</p>
                       )}

@@ -75,7 +75,7 @@ describe('Admin management & technician workflow', () => {
     let booking;
 
     beforeAll(async () => {
-      booking = await create('2026-12-10T10:00:00+07:00');
+      booking = await create('2027-01-28T10:00:00+07:00');
       const assign = await request(app).patch(`/api/v1/bookings/${booking.id}/assign`)
         .set(adminHeaders).send({ teknisi_id: techId });
       expect(assign.status).toBe(200);

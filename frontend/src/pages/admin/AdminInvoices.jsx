@@ -565,9 +565,9 @@ export default function AdminInvoices({ bookings: propBookings, onBookingUpdated
       
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
+          <h2 className="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">
             E-Invoice &amp; Kas Pembayaran
-          </h1>
+          </h2>
         </div>
 
         <div className="flex items-center gap-2.5 flex-wrap">
@@ -1064,7 +1064,7 @@ export default function AdminInvoices({ bookings: propBookings, onBookingUpdated
             margin: 10mm 10mm 10mm 10mm;
           }
           html, body {
-            background: #ffffff !important;
+            background: #f8fafc !important;
             color: #0f172a !important;
             margin: 0 !important;
             padding: 0 !important;
@@ -1114,7 +1114,7 @@ export default function AdminInvoices({ bookings: propBookings, onBookingUpdated
             border: none !important;
             border-radius: 0 !important;
             box-shadow: none !important;
-            background: #ffffff !important;
+            background: #f8fafc !important;
             height: auto !important;
             max-height: none !important;
             overflow: visible !important;
@@ -1131,7 +1131,7 @@ export default function AdminInvoices({ bookings: propBookings, onBookingUpdated
             padding: 4mm 0 !important;
             border: none !important;
             box-shadow: none !important;
-            background: #ffffff !important;
+            background: #f8fafc !important;
             overflow: visible !important;
             color: #0f172a !important;
             box-sizing: border-box !important;

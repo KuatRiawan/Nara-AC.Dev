@@ -22,7 +22,7 @@ describe('Booking rules, lifecycle, auth, and DB integrity', () => {
     nama: 'Rules Tester',
     kontak: contact(),
     layanan_id: 1,
-    jadwal_mulai: '2026-11-16T09:00:00+07:00', // Senin
+    jadwal_mulai: '2027-02-02T09:00:00+07:00', // Selasa (bebas bentrok dengan suite lain)
     alamat: 'Jl. Aturan No. 1',
     jumlah_unit: 1,
     ...over,
@@ -73,13 +73,13 @@ describe('Booking rules, lifecycle, auth, and DB integrity', () => {
     });
 
     test('menolak jam di luar operasional', async () => {
-      const res = await post(basePayload({ jadwal_mulai: '2026-11-16T05:00:00+07:00' }));
+      const res = await post(basePayload({ jadwal_mulai: '2027-01-18T05:00:00+07:00' }));
       expect(res.status).toBe(400);
       expect(res.body.error.detail.jadwal_mulai).toMatch(/operasional/i);
     });
 
     test('menolak hari Minggu', async () => {
-      const res = await post(basePayload({ jadwal_mulai: '2026-11-15T09:00:00+07:00' }));
+      const res = await post(basePayload({ jadwal_mulai: '2027-01-17T09:00:00+07:00' }));
       expect(res.status).toBe(400);
       expect(res.body.error.detail.jadwal_mulai).toMatch(/Minggu/);
     });
@@ -90,7 +90,7 @@ describe('Booking rules, lifecycle, auth, and DB integrity', () => {
     });
 
     test('keluhan opsional: booking tanpa keluhan berhasil (bukan 500)', async () => {
-      const res = await post(basePayload({ jadwal_mulai: '2026-12-01T13:00:00+07:00' }));
+      const res = await post(basePayload({ jadwal_mulai: '2027-01-19T13:00:00+07:00' }));
       expect(res.status).toBe(201);
       expect(res.body.keluhan).toBe('');
     });
@@ -100,7 +100,7 @@ describe('Booking rules, lifecycle, auth, and DB integrity', () => {
     test('menolak booking ketika kapasitas slot penuh (409)', async () => {
       const cap = (await query('SELECT COUNT(*)::int AS n FROM technicians WHERE aktif = true')).rows[0].n;
       expect(cap).toBeGreaterThan(0);
-      const slot = '2026-11-23T09:00:00+07:00'; // Senin
+      const slot = '2027-01-25T09:00:00+07:00'; // Senin
       for (let i = 0; i < cap; i++) {
         const ok = await post(basePayload({ jadwal_mulai: slot }));
         expect(ok.status).toBe(201);
@@ -116,7 +116,7 @@ describe('Booking rules, lifecycle, auth, and DB integrity', () => {
     let teknisiId;
 
     beforeAll(async () => {
-      const res = await post(basePayload({ jadwal_mulai: '2026-11-30T10:00:00+07:00' }));
+      const res = await post(basePayload({ jadwal_mulai: '2027-02-01T10:00:00+07:00' }));
       expect(res.status).toBe(201);
       booking = res.body;
       teknisiId = (await query('SELECT id FROM technicians WHERE aktif = true ORDER BY id LIMIT 1')).rows[0].id;
@@ -175,14 +175,14 @@ describe('Booking rules, lifecycle, auth, and DB integrity', () => {
     const kontak = `${PREFIX}777888`;
 
     beforeAll(async () => {
-      const res = await post(basePayload({ kontak, jadwal_mulai: '2026-12-07T10:00:00+07:00' }));
+      const res = await post(basePayload({ kontak, jadwal_mulai: '2027-01-28T10:00:00+07:00' }));
       expect(res.status).toBe(201);
       booking = res.body;
     });
 
     const patchReschedule = (k) =>
       request(app).patch(`/api/v1/public/bookings/${booking.kode_booking}/reschedule`)
-        .send({ jadwal_mulai: '2026-12-08T10:00:00+07:00', kontak: k });
+        .send({ jadwal_mulai: '2027-01-29T10:00:00+07:00', kontak: k });
 
     test('kontak dengan 6 digit terakhir salah → 403', async () => {
       const res = await patchReschedule('000000');
@@ -206,7 +206,7 @@ describe('Booking rules, lifecycle, auth, and DB integrity', () => {
     });
 
     test('booking terotentikasi (admin) berhasil', async () => {
-      const res = await post(basePayload({ jadwal_mulai: '2026-12-09T10:00:00+07:00' }), adminHeaders);
+      const res = await post(basePayload({ jadwal_mulai: '2027-01-27T10:00:00+07:00' }), adminHeaders);
       expect(res.status).toBe(201);
     });
 
@@ -244,30 +244,38 @@ describe('Booking rules, lifecycle, auth, and DB integrity', () => {
 
   describe('Skenario C: Multi-service items dalam satu booking', () => {
     test('berhasil membuat booking dengan beberapa unit dan jenis layanan berbeda (items)', async () => {
+      const s1 = (await query("SELECT id, harga FROM service_catalog WHERE kode = 'SRV-CUCI-01' LIMIT 1")).rows[0];
+      const s2 = (await query("SELECT id, harga FROM service_catalog WHERE kode = 'SRV-BONGKAR-01' LIMIT 1")).rows[0];
+      const id1 = s1?.id || 1;
+      const id2 = s2?.id || 2;
+      const h1 = Number(s1?.harga || 75000);
+      const h2 = Number(s2?.harga || 150000);
+      const expectedTotal = h1 * 2 + h2;
+
       const res = await post({
         nama: 'Multi Service Tester',
         kontak: contact(),
-        jadwal_mulai: '2026-11-25T09:00:00+07:00',
+        jadwal_mulai: '2027-01-27T09:00:00+07:00',
         alamat: 'Jl. Multi Layanan No. 5',
         items: [
-          { layanan_id: 1, jumlah_unit: 2, catatan: 'AC Ruang Tamu & Kamar Utama' },
-          { layanan_id: 2, jumlah_unit: 1, catatan: 'AC Ruang Kerja' },
+          { layanan_id: id1, jumlah_unit: 2, catatan: 'AC Ruang Tamu & Kamar Utama' },
+          { layanan_id: id2, jumlah_unit: 1, catatan: 'AC Ruang Kerja' },
         ],
       });
       expect(res.status).toBe(201);
       expect(res.body).toHaveProperty('kode_booking');
       expect(res.body.jumlah_unit).toBe(3);
       expect(res.body.items).toHaveLength(2);
-      expect(res.body.items[0]).toMatchObject({ layanan_id: 1, jumlah_unit: 2, harga_satuan: 75000, subtotal: 150000 });
-      expect(res.body.items[1]).toMatchObject({ layanan_id: 2, jumlah_unit: 1, harga_satuan: 150000, subtotal: 150000 });
+      expect(res.body.items[0]).toMatchObject({ layanan_id: id1, jumlah_unit: 2, harga_satuan: h1, subtotal: h1 * 2 });
+      expect(res.body.items[1]).toMatchObject({ layanan_id: id2, jumlah_unit: 1, harga_satuan: h2, subtotal: h2 });
 
       // Verifikasi invoice publik
       const invRes = await request(app).get(`/api/v1/public/bookings/${res.body.kode_booking}/invoice`);
       expect(invRes.status).toBe(200);
       expect(invRes.body.units).toBe(3);
-      expect(invRes.body.subtotal).toBe(300000);
+      expect(invRes.body.subtotal).toBe(expectedTotal);
       expect(invRes.body.discount).toBe(0); // Diskon eksklusif hanya untuk member
-      expect(invRes.body.total).toBe(300000);
+      expect(invRes.body.total).toBe(expectedTotal);
       expect(invRes.body.items).toHaveLength(2);
 
       // Verifikasi detail admin
@@ -280,7 +288,7 @@ describe('Booking rules, lifecycle, auth, and DB integrity', () => {
       const res = await post({
         nama: 'Duration Tester',
         kontak: contact(),
-        jadwal_mulai: '2026-11-24T09:00:00+07:00',
+        jadwal_mulai: '2027-01-26T09:00:00+07:00',
         alamat: 'Jl. Durasi Akumulatif No. 10',
         items: [
           { layanan_id: 1, jumlah_unit: 2 },

@@ -41,6 +41,8 @@ import {
   ArrowUpRight,
   BarChart3,
   AlertCircle,
+  Database,
+  Download,
 } from 'lucide-react';
 
 function getWibDateStr(daysOffset = 0) {
@@ -52,7 +54,7 @@ function getWibDateStr(daysOffset = 0) {
 }
 
 export default function AdminAnalytics() {
-  const { error: showError } = useToast();
+  const { success: showSuccess, error: showError } = useToast();
 
   const [loading, setLoading] = useState(true);
   const [errorMsg, setErrorMsg] = useState('');
@@ -68,6 +70,10 @@ export default function AdminAnalytics() {
   const [b2bFilter, setB2bFilter] = useState('all'); // 'all', 'profit', 'loss'
   const [b2bSearch, setB2bSearch] = useState('');
   const [showAllB2b, setShowAllB2b] = useState(false);
+  const [showDatasetModal, setShowDatasetModal] = useState(false);
+  const [includeSynthetic, setIncludeSynthetic] = useState(true);
+  const [generatingDataset, setGeneratingDataset] = useState(false);
+  const [datasetResult, setDatasetResult] = useState(null);
 
   const streamlitUrl = useMemo(() => {
     if (import.meta.env.VITE_STREAMLIT_URL) return import.meta.env.VITE_STREAMLIT_URL;
@@ -79,11 +85,44 @@ export default function AdminAnalytics() {
 
   useEffect(() => {
     const handleKeyDown = (e) => {
-      if (e.key === 'Escape') setShowStreamlitModal(false);
+      if (e.key === 'Escape') {
+        setShowStreamlitModal(false);
+        setShowDatasetModal(false);
+      }
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, []);
+
+  const handleGenerateDataset = async () => {
+    setGeneratingDataset(true);
+    try {
+      const res = await api.post('/analytics/training-dataset/generate', {
+        include_synthetic: includeSynthetic,
+        save_to_disk: true,
+      });
+      setDatasetResult(res);
+      showSuccess(`Data latih berhasil dibentuk (${res?.summary?.total_rows || 0} baris).`);
+    } catch (err) {
+      const msg = err?.error?.message || err?.message || 'Gagal membentuk data latih.';
+      showError(msg);
+    } finally {
+      setGeneratingDataset(false);
+    }
+  };
+
+  const handleDownloadDatasetCsv = () => {
+    if (!datasetResult?.csv_content) return;
+    const blob = new Blob([datasetResult.csv_content], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = datasetResult.filename || 'data_servis_ac_ssot.csv';
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+  };
 
   const fetchData = useCallback(async (fromDate = dari, toDate = sampai) => {
     setLoading(true);
@@ -304,9 +343,9 @@ export default function AdminAnalytics() {
     <div className="flex-1 p-4 sm:p-6 lg:p-8 space-y-6 bg-slate-50/50 relative min-w-0">
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+          <h2 className="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">
             Analitik Operasional, Keuangan & Data Science
-          </h1>
+          </h2>
         </div>
 
         <div className="flex flex-col sm:flex-row sm:items-center gap-2.5 w-full lg:w-auto">
@@ -360,6 +399,15 @@ export default function AdminAnalytics() {
                 90 Hari
               </button>
             </div>
+
+            <Button
+              onClick={() => setShowDatasetModal(true)}
+              variant="outline"
+              className="rounded-xl border-emerald-200 bg-emerald-50/70 text-emerald-700 hover:bg-emerald-100 font-bold text-xs flex items-center gap-1.5 cursor-pointer h-9 shrink-0"
+            >
+              <Database className="w-4 h-4 text-emerald-600" />
+              <span>Data Latih DS</span>
+            </Button>
 
             <Button
               onClick={() => {
@@ -1126,6 +1174,133 @@ export default function AdminAnalytics() {
 
       {typeof document !== 'undefined' && createPortal(
         <>
+          {showDatasetModal && (
+            <div
+              onClick={(e) => {
+                if (e.target === e.currentTarget) setShowDatasetModal(false);
+              }}
+              className="fixed inset-0 z-[9999] overflow-y-auto bg-slate-950/70 backdrop-blur-xs flex justify-center items-center p-3 sm:p-4"
+            >
+              <div className="bg-white rounded-2xl sm:rounded-3xl max-w-xl w-full shadow-2xl border border-slate-200 overflow-hidden">
+                <div className="p-4 sm:p-5 bg-gradient-to-r from-emerald-600 to-teal-700 text-white flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-2.5 min-w-0">
+                    <div className="p-2 bg-white/15 rounded-xl shrink-0">
+                      <Database className="w-4 h-4 sm:w-5 sm:h-5" />
+                    </div>
+                    <div className="min-w-0">
+                      <h3 className="font-bold text-sm text-white">Generate Data Latih DS (SSOT)</h3>
+                      <p className="text-xs text-emerald-100">Ekspor CSV 18 kolom dari PostgreSQL untuk pelatihan model</p>
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setShowDatasetModal(false)}
+                    className="p-1.5 rounded-xl text-emerald-100 hover:text-white hover:bg-white/10 cursor-pointer"
+                    aria-label="Tutup modal data latih"
+                  >
+                    <X className="w-5 h-5" />
+                  </button>
+                </div>
+
+                <div className="p-5 space-y-4">
+                  <p className="text-xs text-slate-600 leading-relaxed">
+                    Sistem akan menggabungkan transaksi selesai (<code className="px-1 py-0.5 bg-slate-100 rounded text-slate-800">status = done</code>) dengan data master pelanggan, unit AC, katalog layanan, teknisi, dan ulasan menjadi CSV berformat standar Data Science tanpa menimpa model produksi.
+                  </p>
+
+                  <label className="flex items-start gap-3 p-3.5 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer hover:bg-slate-100/70 transition-colors">
+                    <input
+                      type="checkbox"
+                      checked={includeSynthetic}
+                      onChange={(e) => setIncludeSynthetic(e.target.checked)}
+                      className="mt-0.5 h-4 w-4 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500"
+                    />
+                    <div className="text-xs">
+                      <span className="font-bold text-slate-800 block">Sertakan data historis sintetis</span>
+                      <span className="text-slate-500">
+                        Hapus centang jika hanya ingin mengekspor transaksi operasional asli (<code className="text-slate-700">is_synthetic = false</code>).
+                      </span>
+                    </div>
+                  </label>
+
+                  <div className="flex flex-wrap items-center gap-2.5">
+                    <Button
+                      type="button"
+                      onClick={handleGenerateDataset}
+                      disabled={generatingDataset}
+                      className="rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs h-10 px-4 flex items-center gap-2 cursor-pointer"
+                    >
+                      <RefreshCw className={`w-4 h-4 ${generatingDataset ? 'animate-spin' : ''}`} />
+                      <span>{generatingDataset ? 'Membentuk CSV...' : 'Generate Data Latih'}</span>
+                    </Button>
+
+                    {datasetResult?.csv_content && (
+                      <Button
+                        type="button"
+                        onClick={handleDownloadDatasetCsv}
+                        variant="outline"
+                        className="rounded-xl border-emerald-300 text-emerald-700 hover:bg-emerald-50 font-bold text-xs h-10 px-4 flex items-center gap-2 cursor-pointer"
+                      >
+                        <Download className="w-4 h-4" />
+                        <span>Download CSV</span>
+                      </Button>
+                    )}
+                  </div>
+
+                  {datasetResult?.summary && (
+                    <div className="p-4 rounded-xl bg-emerald-50/70 border border-emerald-200 space-y-3 text-xs">
+                      <div className="flex items-center justify-between">
+                        <span className="font-bold text-emerald-900 flex items-center gap-1.5">
+                          <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+                          Dataset Siap Digunakan
+                        </span>
+                        <span className="font-mono text-[11px] text-emerald-700">
+                          {datasetResult.summary.date_range?.min || '-'} s/d {datasetResult.summary.date_range?.max || '-'}
+                        </span>
+                      </div>
+
+                      <div className="grid grid-cols-3 gap-2">
+                        <div className="p-2.5 rounded-lg bg-white border border-emerald-100">
+                          <span className="text-[11px] text-slate-500 block">Total Baris</span>
+                          <span className="text-base font-extrabold text-slate-900">{datasetResult.summary.total_rows}</span>
+                        </div>
+                        <div className="p-2.5 rounded-lg bg-white border border-emerald-100">
+                          <span className="text-[11px] text-slate-500 block">Transaksi Asli</span>
+                          <span className="text-base font-extrabold text-emerald-700">{datasetResult.summary.real_rows}</span>
+                        </div>
+                        <div className="p-2.5 rounded-lg bg-white border border-emerald-100">
+                          <span className="text-[11px] text-slate-500 block">Historis Sintetis</span>
+                          <span className="text-base font-extrabold text-blue-700">{datasetResult.summary.synthetic_rows}</span>
+                        </div>
+                      </div>
+
+                      {Object.keys(datasetResult.summary.complaint_distribution || {}).length > 0 && (
+                        <div>
+                          <span className="text-[11px] font-bold text-slate-700 block mb-1.5">Distribusi 5 Kategori Keluhan:</span>
+                          <div className="flex flex-wrap gap-1.5">
+                            {Object.entries(datasetResult.summary.complaint_distribution).map(([label, count]) => (
+                              <span
+                                key={label}
+                                className="px-2 py-1 rounded-lg bg-white border border-slate-200 text-[11px] font-semibold text-slate-700"
+                              >
+                                {label}: <strong className="text-slate-900">{count}</strong>
+                              </span>
+                            ))}
+                          </div>
+                        </div>
+                      )}
+
+                      {datasetResult.saved_path && (
+                        <p className="text-[11px] text-emerald-800 font-mono">
+                          Tersimpan di server: {datasetResult.saved_path}
+                        </p>
+                      )}
+                    </div>
+                  )}
+                </div>
+              </div>
+            </div>
+          )}
+
           {showStreamlitModal && (
             <div
               onClick={(e) => {

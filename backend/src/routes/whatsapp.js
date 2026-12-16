@@ -45,6 +45,31 @@ function verifyWebhookSignature(req) {
   return false;
 }
 
+function formatOpenWaChatId(phone) {
+  const raw = String(phone || '').trim();
+  if (raw.endsWith('@c.us') || raw.endsWith('@g.us')) return raw;
+  let digits = raw.replace(/\D/g, '');
+  if (digits.startsWith('0')) digits = '62' + digits.slice(1);
+  return `${digits}@c.us`;
+}
+
+function normalizeOpenWaIncoming(req, _res, next) {
+  if (req.body && !req.body.sender && !req.body.message) {
+    const src = req.body.data && typeof req.body.data === 'object' ? req.body.data : req.body;
+    const from = src.from || src.sender?.id || src.chatId;
+    const body = src.body || src.content || src.text;
+    const msgId = src.id || src.message_id;
+    if (from && body) {
+      req.body = {
+        sender: String(from).replace(/@(c|g)\.us$/i, ''),
+        message: String(body),
+        message_id: msgId ? String(msgId) : undefined,
+      };
+    }
+  }
+  next();
+}
+
 const handleIncoming = async (req, res) => {
   if (!verifyWebhookSignature(req)) {
     throw E.unauthorized('Signature atau token webhook WhatsApp tidak valid.');
@@ -57,8 +82,8 @@ const handleIncoming = async (req, res) => {
   });
 };
 
-router.post('/webhook', validate(messageSchema), wrap(handleIncoming));
-router.post('/message', validate(messageSchema), wrap(handleIncoming));
+router.post('/webhook', normalizeOpenWaIncoming, validate(messageSchema), wrap(handleIncoming));
+router.post('/message', normalizeOpenWaIncoming, validate(messageSchema), wrap(handleIncoming));
 
 router.post('/check-availability', validate(Joi.object({
   tanggal: Joi.string().pattern(/^\d{4}-\d{2}-\d{2}$/).optional().label('Tanggal Servis (YYYY-MM-DD)'),
@@ -153,8 +178,8 @@ router.get('/gateway-config', requireAuth(['admin']), wrap(async (_req, res) => 
   const aiRow = (await query("SELECT value FROM settings WHERE key='ai_whatsapp_config'")).rows[0];
   
   const defaultConfig = {
-    provider: 'fonnte',
-    api_url: 'https://api.fonnte.com/send',
+    provider: 'openwa',
+    api_url: 'http://localhost:8002/sendText',
     api_token: '',
     sender_number: '081385293137',
     admin_whatsapp: aiRow?.value?.admin_whatsapp || '081385293137',
@@ -176,7 +201,7 @@ router.get('/gateway-config', requireAuth(['admin']), wrap(async (_req, res) => 
 }));
 
 router.put('/gateway-config', requireAuth(['admin']), validate(Joi.object({
-  provider: Joi.string().valid('fonnte', 'wablas', 'twilio', 'custom').default('fonnte'),
+  provider: Joi.string().valid('openwa', 'fonnte', 'wablas', 'twilio', 'custom').default('openwa'),
   api_url: Joi.string().uri().allow('', null).optional(),
   api_token: Joi.string().allow('', null).optional(),
   sender_number: Joi.string().trim().allow('', null).optional(),
@@ -187,7 +212,9 @@ router.put('/gateway-config', requireAuth(['admin']), validate(Joi.object({
   ai_bot_enabled: Joi.boolean().default(true),
 })), wrap(async (req, res) => {
   const val = req.body;
-  if (val.provider === 'fonnte' && (!val.api_url || val.api_url.includes('/send_message'))) {
+  if (val.provider === 'openwa' && !val.api_url) {
+    val.api_url = 'http://localhost:8002/sendText';
+  } else if (val.provider === 'fonnte' && (!val.api_url || val.api_url.includes('/send_message'))) {
     val.api_url = 'https://api.fonnte.com/send';
   }
 
@@ -217,7 +244,7 @@ router.put('/gateway-config', requireAuth(['admin']), validate(Joi.object({
 router.post('/test-connection', requireAuth(['admin']), validate(Joi.object({
   phone: Joi.string().trim().required().label('Nomor WhatsApp Penerima'),
   message: Joi.string().trim().min(1).max(500).required().label('Pesan Tes'),
-  provider: Joi.string().valid('fonnte', 'wablas', 'twilio', 'custom').optional(),
+  provider: Joi.string().valid('openwa', 'fonnte', 'wablas', 'twilio', 'custom').optional(),
   api_url: Joi.string().uri().allow('', null).optional(),
   api_token: Joi.string().allow('', null).optional(),
 })), wrap(async (req, res) => {
@@ -225,11 +252,11 @@ router.post('/test-connection', requireAuth(['admin']), validate(Joi.object({
   const row = (await query("SELECT value FROM settings WHERE key='whatsapp_gateway_config'")).rows[0];
   const cfg = row?.value || {};
 
-  const effectiveToken = (api_token && api_token.trim()) || cfg.api_token;
-  const effectiveProvider = provider || cfg.provider || 'fonnte';
+  const effectiveToken = (api_token && api_token.trim()) || cfg.api_token || '';
+  const effectiveProvider = provider || cfg.provider || 'openwa';
   let apiUrl = api_url || cfg.api_url;
 
-  if (!effectiveToken) {
+  if (!effectiveToken && effectiveProvider !== 'openwa') {
     return res.status(400).json({
       error: {
         code: 'MISSING_API_TOKEN',
@@ -238,18 +265,31 @@ router.post('/test-connection', requireAuth(['admin']), validate(Joi.object({
     });
   }
 
-  if (effectiveProvider === 'fonnte') {
+  if (effectiveProvider === 'openwa') {
+    if (!apiUrl) apiUrl = 'http://localhost:8002/sendText';
+  } else if (effectiveProvider === 'fonnte') {
     if (!apiUrl || apiUrl.includes('/send_message')) {
       apiUrl = 'https://api.fonnte.com/send';
     }
   } else if (!apiUrl) {
-    apiUrl = 'https://api.fonnte.com/send';
+    apiUrl = 'http://localhost:8002/sendText';
   }
 
   let headers = {};
   let payload = {};
 
-  if (effectiveProvider === 'fonnte' || apiUrl.includes('fonnte.com')) {
+  if (effectiveProvider === 'openwa') {
+    headers = {
+      'Content-Type': 'application/json',
+      ...(effectiveToken ? { api_key: effectiveToken } : {}),
+    };
+    payload = {
+      args: {
+        to: formatOpenWaChatId(phone),
+        content: message,
+      },
+    };
+  } else if (effectiveProvider === 'fonnte' || apiUrl.includes('fonnte.com')) {
     headers = {
       'Authorization': effectiveToken,
       'Content-Type': 'application/json',

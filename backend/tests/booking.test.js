@@ -55,7 +55,7 @@ describe('Booking P0 Regression Tests', () => {
           nama: 'Test Booking User',
           kontak,
           layanan_id: 1,
-          jadwal_mulai: '2026-11-10T10:00:00+07:00',
+          jadwal_mulai: '2027-01-12T10:00:00+07:00',
           alamat: 'Jl. Test Booking No. 1',
           keluhan: 'AC tidak dingin',
           jumlah_unit: 1,
@@ -82,7 +82,7 @@ describe('Booking P0 Regression Tests', () => {
           nama: 'Persist Test User',
           kontak,
           layanan_id: 1,
-          jadwal_mulai: '2026-11-11T10:00:00+07:00',
+          jadwal_mulai: '2027-01-13T10:00:00+07:00',
           alamat: 'Jl. Persist Test',
           keluhan: 'Test persist',
           jumlah_unit: 2,
@@ -107,7 +107,7 @@ describe('Booking P0 Regression Tests', () => {
           nama: 'Admin List Test',
           kontak,
           layanan_id: 1,
-          jadwal_mulai: '2026-11-12T10:00:00+07:00',
+          jadwal_mulai: '2027-01-14T10:00:00+07:00',
           alamat: 'Jl. Admin List',
           keluhan: 'Test admin list',
           jumlah_unit: 1,
@@ -137,7 +137,7 @@ describe('Booking P0 Regression Tests', () => {
           nama: 'No Tech Test',
           kontak,
           layanan_id: 1,
-          jadwal_mulai: '2026-11-13T10:00:00+07:00',
+          jadwal_mulai: '2027-01-15T10:00:00+07:00',
           alamat: 'Jl. No Tech',
           keluhan: 'Test no technician',
           jumlah_unit: 1,
@@ -164,7 +164,7 @@ describe('Booking P0 Regression Tests', () => {
           nama: 'Scheduled Status Test',
           kontak,
           layanan_id: 1,
-          jadwal_mulai: '2026-11-14T10:00:00+07:00',
+          jadwal_mulai: '2027-01-16T10:00:00+07:00',
           alamat: 'Jl. Scheduled Test',
           keluhan: 'Test scheduled status',
           jumlah_unit: 1,
@@ -187,16 +187,24 @@ describe('Booking P0 Regression Tests', () => {
   describe('P0-2: Customer Invoice Access & Printing', () => {
     let testBookingKode;
     let testBookingKontak;
+    let stdLayananId;
+    let coreLayananId;
+    let freonLayananId;
 
     beforeAll(async () => {
+      const cat = (await query("SELECT id, kode FROM service_catalog WHERE kode IN ('SRV-CUCI-01','SRV-CUCI-CORE','SRV-CUCI-FREON')")).rows;
+      stdLayananId = cat.find((r) => r.kode === 'SRV-CUCI-01')?.id || 1;
+      coreLayananId = cat.find((r) => r.kode === 'SRV-CUCI-CORE')?.id || 4;
+      freonLayananId = cat.find((r) => r.kode === 'SRV-CUCI-FREON')?.id || 5;
+
       testBookingKontak = nextContact();
       const res = await request(app)
         .post('/api/v1/bookings')
         .send({
           nama: 'Invoice Test User',
           kontak: testBookingKontak,
-          layanan_id: 1,
-          jadwal_mulai: '2026-10-26T10:00:00+07:00', // Monday
+          layanan_id: stdLayananId,
+          jadwal_mulai: '2027-01-18T10:00:00+07:00', // Monday
           alamat: 'Jl. Invoice Test',
           keluhan: 'Test invoice',
           jumlah_unit: 3,
@@ -240,8 +248,8 @@ describe('Booking P0 Regression Tests', () => {
         .send({
           nama: 'Single Unit Invoice',
           kontak: nextContact(),
-          layanan_id: 1,
-          jadwal_mulai: '2026-10-26T14:00:00+07:00',
+          layanan_id: stdLayananId,
+          jadwal_mulai: '2027-01-18T14:00:00+07:00',
           alamat: 'Jl. Single Unit',
           keluhan: 'Single unit test',
           jumlah_unit: 1,
@@ -263,8 +271,8 @@ describe('Booking P0 Regression Tests', () => {
         .send({
           nama: 'Two Unit Invoice',
           kontak: nextContact(),
-          layanan_id: 1,
-          jadwal_mulai: '2026-10-27T10:00:00+07:00',
+          layanan_id: stdLayananId,
+          jadwal_mulai: '2027-01-19T10:00:00+07:00',
           alamat: 'Jl. Two Unit',
           keluhan: 'Two unit test',
           jumlah_unit: 2,
@@ -286,8 +294,8 @@ describe('Booking P0 Regression Tests', () => {
         .send({
           nama: 'Core Service Test',
           kontak: nextContact(),
-          layanan_id: 4, // Cuci AC Core (Deep Clean)
-          jadwal_mulai: '2026-10-28T10:00:00+07:00',
+          layanan_id: coreLayananId, // Cuci AC Core (Deep Clean)
+          jadwal_mulai: '2027-01-20T10:00:00+07:00',
           alamat: 'Jl. Core Test',
           keluhan: 'Core test',
           jumlah_unit: 1,
@@ -305,8 +313,8 @@ describe('Booking P0 Regression Tests', () => {
         .send({
           nama: 'Freon Core Test',
           kontak: nextContact(),
-          layanan_id: 5, // Paket Core + Isi Freon
-          jadwal_mulai: '2026-10-29T10:00:00+07:00',
+          layanan_id: freonLayananId, // Paket Core + Isi Freon
+          jadwal_mulai: '2027-01-21T10:00:00+07:00',
           alamat: 'Jl. Freon Test',
           keluhan: 'Freon test',
           jumlah_unit: 1,
@@ -328,7 +336,7 @@ describe('Booking P0 Regression Tests', () => {
           nama: 'Customer A',
           kontak: kontakA,
           layanan_id: 1,
-          jadwal_mulai: '2026-10-30T10:00:00+07:00',
+          jadwal_mulai: '2027-01-22T10:00:00+07:00',
           alamat: 'Jl. Customer A',
           keluhan: 'Test A',
           jumlah_unit: 1,
@@ -338,7 +346,7 @@ describe('Booking P0 Regression Tests', () => {
       const res = await request(app)
         .patch(`/api/v1/public/bookings/${resA.body.kode_booking}/reschedule`)
         .send({
-          jadwal_mulai: '2026-10-31T10:00:00+07:00',
+          jadwal_mulai: '2027-01-23T10:00:00+07:00',
           kontak: kontakB,
         });
 
@@ -353,7 +361,7 @@ describe('Booking P0 Regression Tests', () => {
           nama: 'Customer B',
           kontak,
           layanan_id: 1,
-          jadwal_mulai: '2026-10-30T14:00:00+07:00',
+          jadwal_mulai: '2027-01-22T14:00:00+07:00',
           alamat: 'Jl. Customer B',
           keluhan: 'Test B',
           jumlah_unit: 1,
@@ -393,7 +401,7 @@ describe('Booking P0 Regression Tests', () => {
           nama: 'Idempotency Test',
           kontak,
           layanan_id: 1,
-          jadwal_mulai: '2026-11-02T10:00:00+07:00', // Monday
+          jadwal_mulai: '2027-01-04T10:00:00+07:00', // Monday
           alamat: 'Jl. Idempotency',
           keluhan: 'Test idempotency',
           jumlah_unit: 1,
@@ -409,7 +417,7 @@ describe('Booking P0 Regression Tests', () => {
           nama: 'Idempotency Test',
           kontak,
           layanan_id: 1,
-          jadwal_mulai: '2026-11-02T10:00:00+07:00', // Monday
+          jadwal_mulai: '2027-01-04T10:00:00+07:00', // Monday
           alamat: 'Jl. Idempotency',
           keluhan: 'Test idempotency',
           jumlah_unit: 1,
@@ -429,7 +437,7 @@ describe('Booking P0 Regression Tests', () => {
           nama: 'Duplicate Test',
           kontak,
           layanan_id: 1,
-          jadwal_mulai: '2026-11-03T10:00:00+07:00',
+          jadwal_mulai: '2027-01-05T10:00:00+07:00',
           alamat: 'Jl. Duplicate',
           keluhan: 'Test duplicate',
           jumlah_unit: 1,
@@ -444,7 +452,7 @@ describe('Booking P0 Regression Tests', () => {
           nama: 'Duplicate Test',
           kontak,
           layanan_id: 1,
-          jadwal_mulai: '2026-11-03T10:00:00+07:00',
+          jadwal_mulai: '2027-01-05T10:00:00+07:00',
           alamat: 'Jl. Duplicate',
           keluhan: 'Test duplicate',
           jumlah_unit: 1,

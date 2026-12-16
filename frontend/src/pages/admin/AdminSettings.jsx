@@ -387,9 +387,9 @@ export default function AdminSettings() {
       
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
+          <h2 className="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">
             Pengaturan & Profil Admin
-          </h1>
+          </h2>
         </div>
 
         <div className="flex items-center gap-2.5">
@@ -443,7 +443,7 @@ export default function AdminSettings() {
           </div>
           <div>
             <p className="text-xl font-black text-amber-700">
-              {opsForm.open} – {opsForm.close} WIB
+              {opsForm.open} - {opsForm.close} WIB
             </p>
             <p className="text-xs font-medium text-amber-600/80 mt-1">
               {opsForm.days.length} hari aktif / minggu

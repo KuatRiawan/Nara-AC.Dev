@@ -244,9 +244,9 @@ export default function AdminClaims() {
     <div className="flex-1 p-4 sm:p-6 lg:p-8 space-y-6 bg-slate-50/50 min-w-0">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+          <h2 className="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">
             Manajemen Klaim Garansi Servis
-          </h1>
+          </h2>
         </div>
       </div>
 
@@ -694,7 +694,7 @@ export default function AdminClaims() {
 
         <div className="p-4 bg-slate-50/70 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500 font-medium">
           <div>
-            Menampilkan <strong className="text-slate-900">{filteredClaims.length === 0 ? 0 : (currentPage - 1) * itemsPerPage + 1}</strong> –{' '}
+            Menampilkan <strong className="text-slate-900">{filteredClaims.length === 0 ? 0 : (currentPage - 1) * itemsPerPage + 1}</strong> -{' '}
             <strong className="text-slate-900">{Math.min(filteredClaims.length, currentPage * itemsPerPage)}</strong> dari{' '}
             <strong className="text-slate-900">{filteredClaims.length}</strong> klaim garansi
           </div>
@@ -772,7 +772,7 @@ export default function AdminClaims() {
                   </div>
 
                   <div>
-                    <label className="font-bold text-slate-700 block mb-1">Jam Kedatangan (08:00–18:00 WIB)</label>
+                    <label className="font-bold text-slate-700 block mb-1">Jam Kedatangan (08:00-18:00 WIB)</label>
                     <Input
                       type="time"
                       min="08:00"

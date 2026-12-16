@@ -27,7 +27,7 @@ describe('Arah 2: AdminCustomers Engine C Live Integration', () => {
     vi.clearAllMocks();
   });
 
-  test('Tombol Analisis AI CRM memanggil /ai/segment dan menampilkan segmen Engine C', async () => {
+  test('Tombol Analisis AI CRM memanggil /admin/customers/:id/segment dan menampilkan segmen Engine C', async () => {
     api.get.mockImplementation((url) => {
       if (url.startsWith('/admin/customers/1')) {
         return Promise.resolve({
@@ -72,13 +72,7 @@ describe('Arah 2: AdminCustomers Engine C Live Integration', () => {
     fireEvent.click(btn);
 
     await waitFor(() => {
-      expect(api.post).toHaveBeenCalledWith(
-        '/ai/segment',
-        expect.objectContaining({
-          frequency_total_order: 2,
-          monetary_total_kotor: 2400000,
-        })
-      );
+      expect(api.post).toHaveBeenCalledWith('/admin/customers/1/segment');
     });
 
     expect(await screen.findByText(/Champions \(Cluster 5\)/i)).toBeTruthy();

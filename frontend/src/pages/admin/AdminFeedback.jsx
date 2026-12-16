@@ -86,9 +86,9 @@ export default function AdminFeedback() {
     <div className="flex-1 p-4 sm:p-6 lg:p-8 space-y-6 sm:space-y-8 bg-slate-50/50 relative min-w-0">
       
       <div>
-        <h1 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
+        <h2 className="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">
           Feedback & Ulasan Konsumen
-        </h1>
+        </h2>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">

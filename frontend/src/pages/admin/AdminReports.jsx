@@ -517,9 +517,9 @@ export default function AdminReports() {
       
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
+          <h2 className="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">
             Log Aktivitas Sistem
-          </h1>
+          </h2>
         </div>
 
         <div className="flex items-center gap-2.5">

@@ -68,6 +68,7 @@ export default function DashboardLayout({ children, role, title, onOpenNotif, un
     if (path.startsWith('/admin/technicians')) return 'Manajemen Teknisi Lapangan';
     if (path.startsWith('/admin/invoices')) return 'E-Invoice & Kas Pembayaran';
     if (path.startsWith('/admin/claims')) return 'Manajemen Klaim Garansi';
+    if (path.startsWith('/admin/whatsapp-cs')) return 'WhatsApp CS & Gateway';
     if (path.startsWith('/admin/services')) return 'Katalog Layanan & Tarif Resmi';
     if (path.startsWith('/admin/feedback')) return 'Feedback & Ulasan Konsumen';
     if (path.startsWith('/admin/inventory')) return 'Inventaris Sparepart & Freon';
@@ -105,8 +106,6 @@ export default function DashboardLayout({ children, role, title, onOpenNotif, un
             isSidebarCollapsed ? "w-20" : "w-64 lg:w-72"
           )}
         >
-          <div className="absolute top-0 right-0 w-36 h-36 bg-blue-100 rounded-full blur-[70px] opacity-40 pointer-events-none"></div>
-
           <button
             onClick={toggleSidebar}
             className="absolute -right-3.5 top-5.5 z-40 w-7 h-7 rounded-full bg-white border border-slate-200/90 shadow-md hover:shadow-lg hover:bg-blue-50 text-slate-500 hover:text-blue-600 flex items-center justify-center transition-all duration-200 cursor-pointer group"

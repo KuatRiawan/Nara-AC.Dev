@@ -16,7 +16,10 @@ describe('Suite Remediasi Keamanan', () => {
 
     beforeAll(async () => {
       const uniquePhone = `0812${Math.floor(10000000 + Math.random() * 90000000)}`;
-      await query("DELETE FROM bookings WHERE jadwal_mulai = '2026-11-12T14:00:00+07:00'");
+      const future = new Date(Date.now() + 3 * 86400000);
+      if (future.getDay() === 0) future.setDate(future.getDate() + 1); // hindari hari Minggu
+      const futureSlot = `${future.toISOString().slice(0, 10)}T14:00:00+07:00`;
+      await query('DELETE FROM bookings WHERE jadwal_mulai = $1', [futureSlot]);
       const res = await request(app)
         .post('/api/v1/bookings')
         .send({
@@ -24,7 +27,7 @@ describe('Suite Remediasi Keamanan', () => {
           kontak: uniquePhone,
           alamat: 'Jl. Melati No. 42 Kompleks Asri Jakarta',
           layanan_id: 1,
-          jadwal_mulai: '2026-11-12T14:00:00+07:00',
+          jadwal_mulai: futureSlot,
           keluhan: 'AC bocor dan bau apek',
           jumlah_unit: 1,
         });

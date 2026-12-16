@@ -27,23 +27,40 @@ async function whatsappSend(phone, text) {
 
   let apiUrl = config.whatsappApiUrl;
   let apiToken = config.whatsappApiToken;
-  let provider = 'fonnte';
+  let provider = 'openwa';
 
   try {
     const row = (await query("SELECT value FROM settings WHERE key='whatsapp_gateway_config'")).rows[0];
-    if (row && row.value && row.value.enabled && row.value.api_token) {
-      apiUrl = row.value.api_url;
-      apiToken = row.value.api_token;
-      provider = row.value.provider || 'fonnte';
+    if (row && row.value && row.value.enabled && (row.value.api_token || row.value.provider === 'openwa')) {
+      apiUrl = row.value.api_url || (row.value.provider === 'openwa' ? 'http://localhost:8002/sendText' : apiUrl);
+      apiToken = row.value.api_token || '';
+      provider = row.value.provider || 'openwa';
     }
   } catch (_e) {
   }
 
-  if (apiUrl && apiToken) {
+  if (apiUrl && (apiToken || provider === 'openwa')) {
     const ctrl = new AbortController();
     const timer = setTimeout(() => ctrl.abort(), 10000);
     try {
-      if (provider === 'fonnte' || apiUrl.includes('fonnte.com')) {
+      if (provider === 'openwa') {
+        const waDigits = cleanPhone.startsWith('0') ? `62${cleanPhone.slice(1)}` : cleanPhone;
+        const res = await fetch(apiUrl, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            ...(apiToken ? { api_key: apiToken } : {}),
+          },
+          body: JSON.stringify({
+            args: {
+              to: `${waDigits}@c.us`,
+              content: text,
+            },
+          }),
+          signal: ctrl.signal,
+        });
+        if (!res.ok) throw new Error(`OpenWA Gateway Error HTTP ${res.status}`);
+      } else if (provider === 'fonnte' || apiUrl.includes('fonnte.com')) {
         const targetUrl = apiUrl.includes('/send_message') ? 'https://api.fonnte.com/send' : (apiUrl || 'https://api.fonnte.com/send');
         const res = await fetch(targetUrl, {
           method: 'POST',

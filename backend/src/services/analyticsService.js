@@ -603,4 +603,239 @@ async function dashboardAnalyticsCharts(period = '7d', now = new Date()) {
   };
 }
 
-module.exports = { summary, latestPredictions, trends, dashboardAnalyticsCharts };
+function normalizeComplaintToDs(rawText = '', serviceName = '') {
+  const combined = `${rawText || ''} ${serviceName || ''}`.toLowerCase();
+  if (/mati|error|tidak nyala|konslet|modul|pcb|kapasitor|kompresor/.test(combined)) {
+    return 'AC Mati Total / Error';
+  }
+  if (/bocor|menetes|netes|air|pipa|saluran/.test(combined)) {
+    return 'Bocor Air / Menetes';
+  }
+  if (/berisik|bau|apek|getar|bunyi|bising|overhaul/.test(combined)) {
+    return 'Suara Berisik / Bau';
+  }
+  if (/kurang dingin|tidak dingin|panas|freon|angin pelan/.test(combined)) {
+    return 'AC Kurang Dingin';
+  }
+  return 'Cuci Rutin / Berdebu';
+}
+
+function normalizeCustomerType(raw = '') {
+  const s = String(raw || '').toLowerCase();
+  return /bisnis|kantor|b2b|komersial|korporat/.test(s) ? 'Bisnis/Kantor' : 'Rumah Tangga';
+}
+
+function normalizeAcType(raw = '') {
+  const s = String(raw || '').trim();
+  const valid = ['Split Standard', 'Split Inverter', 'Cassette', 'Standing Floor'];
+  const match = valid.find((v) => v.toLowerCase() === s.toLowerCase());
+  return match || 'Split Standard';
+}
+
+function mapStatusToDs(status = '') {
+  const map = {
+    done: 'Done',
+    scheduled: 'Scheduled',
+    rescheduled: 'Scheduled',
+    'on process': 'On Process',
+    cancelled: 'Cancelled',
+    delayed: 'Delayed',
+  };
+  return map[String(status || '').toLowerCase()] || 'Done';
+}
+
+function csvCell(value) {
+  if (value === null || value === undefined) return '';
+  const str = String(value);
+  if (/[",\r\n]/.test(str)) {
+    return `"${str.replace(/"/g, '""')}"`;
+  }
+  return str;
+}
+
+async function generateTrainingDataset({ includeSynthetic = true, saveToDisk = true } = {}) {
+  const whereSynthetic = includeSynthetic ? '' : 'AND COALESCE(b.is_synthetic, FALSE) = FALSE';
+  const sql = `
+    SELECT
+      b.id,
+      b.kode_booking,
+      to_char((b.jadwal_mulai AT TIME ZONE 'Asia/Jakarta')::date, 'YYYY-MM-DD') AS tanggal_order,
+      b.jadwal_mulai,
+      b.jadwal_selesai,
+      b.mulai_aktual,
+      b.selesai_aktual,
+      b.keluhan,
+      b.status,
+      b.jumlah_unit,
+      b.total_dibayar::float AS total_dibayar,
+      COALESCE(b.biaya_tambahan_jasa, 0)::float AS biaya_tambahan_jasa,
+      COALESCE(b.is_synthetic, FALSE) AS is_synthetic,
+      c.id AS customer_db_id,
+      c.kode_pelanggan,
+      c.segmen_pelanggan,
+      a.tipe AS tipe_ac,
+      a.kapasitas_pk::float AS kapasitas_pk,
+      a.tanggal_pasang,
+      s.nama_layanan,
+      s.harga::float AS harga_layanan,
+      s.durasi_menit AS durasi_katalog,
+      s.interval_maintenance_hari,
+      t.nama AS nama_teknisi,
+      f.rating AS rating_feedback
+    FROM bookings b
+    JOIN customers c ON c.id = b.customer_id
+    JOIN service_catalog s ON s.id = b.layanan_id
+    LEFT JOIN ac_units a ON a.id = b.ac_unit_id
+    LEFT JOIN technicians t ON t.id = b.teknisi_id
+    LEFT JOIN LATERAL (
+      SELECT rating FROM feedback WHERE booking_id = b.id ORDER BY waktu DESC LIMIT 1
+    ) f ON TRUE
+    WHERE b.status = 'done'
+      ${whereSynthetic}
+    ORDER BY b.jadwal_mulai ASC, b.id ASC
+  `;
+
+  const { rows } = await query(sql);
+
+  const headers = [
+    'order_id',
+    'tanggal_order',
+    'customer_id',
+    'tipe_customer',
+    'tipe_ac',
+    'kapasitas_pk',
+    'usia_ac_tahun',
+    'keluhan_utama',
+    'jenis_layanan',
+    'teknisi_id',
+    'penggantian_sparepart',
+    'freon_ditambahkan',
+    'durasi_menit',
+    'total_biaya',
+    'status_pekerjaan',
+    'rating_feedback',
+    'siklus_servis_hari',
+    'tanggal_rekomendasi_servis',
+  ];
+
+  const complaintDist = {};
+  let realRows = 0;
+  let syntheticRows = 0;
+  let minDate = null;
+  let maxDate = null;
+
+  const csvLines = [headers.join(',')];
+
+  for (const r of rows) {
+    if (r.is_synthetic) syntheticRows += 1;
+    else realRows += 1;
+
+    const orderDate = r.tanggal_order || wibDateString(new Date());
+    if (!minDate || orderDate < minDate) minDate = orderDate;
+    if (!maxDate || orderDate > maxDate) maxDate = orderDate;
+
+    const custId = r.kode_pelanggan || `CUST-${String(r.customer_db_id).padStart(4, '0')}`;
+    const tipeCustomer = normalizeCustomerType(r.segmen_pelanggan);
+    const tipeAc = normalizeAcType(r.tipe_ac);
+    const pk = Number(r.kapasitas_pk) > 0 ? Number(r.kapasitas_pk) : 1.0;
+
+    let usiaAc = 3;
+    if (r.tanggal_pasang) {
+      const pasangYear = new Date(r.tanggal_pasang).getFullYear();
+      const orderYear = Number(orderDate.slice(0, 4)) || new Date().getFullYear();
+      if (!Number.isNaN(pasangYear)) {
+        usiaAc = Math.max(1, Math.min(15, orderYear - pasangYear));
+      }
+    }
+
+    const keluhan = normalizeComplaintToDs(r.keluhan, r.nama_layanan);
+    complaintDist[keluhan] = (complaintDist[keluhan] || 0) + 1;
+
+    const layanan = r.nama_layanan || 'Cuci Standar';
+    const combinedText = `${layanan} ${r.keluhan || ''}`.toLowerCase();
+    const freon = /freon/.test(combinedText) ? 1 : 0;
+    const sparepart = /sparepart|kapasitor|modul|pcb|kompresor|ganti/.test(combinedText) ? 1 : 0;
+
+    let durasi = Number(r.durasi_katalog) || 60;
+    const startTs = r.mulai_aktual || r.jadwal_mulai;
+    const endTs = r.selesai_aktual || r.jadwal_selesai;
+    if (startTs && endTs) {
+      const diffMin = Math.round((new Date(endTs).getTime() - new Date(startTs).getTime()) / 60000);
+      if (diffMin >= 15 && diffMin <= 480) durasi = diffMin;
+    }
+
+    const fallbackBiaya = (Number(r.harga_layanan) || 75000) * (Number(r.jumlah_unit) || 1) + (Number(r.biaya_tambahan_jasa) || 0);
+    const totalBiaya = Math.round(Number(r.total_dibayar) > 0 ? Number(r.total_dibayar) : fallbackBiaya);
+
+    const siklus = Number(r.interval_maintenance_hari) > 0
+      ? Number(r.interval_maintenance_hari)
+      : (tipeCustomer === 'Bisnis/Kantor' ? 75 : 115);
+    const tanggalRekomendasi = addDaysWibString(orderDate, siklus);
+
+    const values = [
+      r.kode_booking || `ORD-${r.id}`,
+      orderDate,
+      custId,
+      tipeCustomer,
+      tipeAc,
+      pk,
+      usiaAc,
+      keluhan,
+      layanan,
+      r.nama_teknisi || 'Teknisi Internal',
+      sparepart,
+      freon,
+      durasi,
+      totalBiaya,
+      mapStatusToDs(r.status),
+      r.rating_feedback != null ? r.rating_feedback : '',
+      siklus,
+      tanggalRekomendasi,
+    ];
+
+    csvLines.push(values.map(csvCell).join(','));
+  }
+
+  const csvContent = csvLines.join('\n') + '\n';
+  const filename = includeSynthetic
+    ? `data_servis_ac_ssot_all_${wibDateString(new Date())}.csv`
+    : `data_servis_ac_ssot_operasional_${wibDateString(new Date())}.csv`;
+
+  let savedPath = null;
+  if (saveToDisk) {
+    try {
+      const dsDataDir = path.resolve(__dirname, '../../../data-science/data');
+      if (fs.existsSync(dsDataDir)) {
+        const targetFile = path.join(dsDataDir, 'data_servis_ac_ssot.csv');
+        fs.writeFileSync(targetFile, csvContent, 'utf-8');
+        savedPath = 'data-science/data/data_servis_ac_ssot.csv';
+      }
+    } catch (_) {
+      savedPath = null;
+    }
+  }
+
+  return {
+    filename,
+    saved_path: savedPath,
+    generated_at: new Date().toISOString(),
+    include_synthetic: Boolean(includeSynthetic),
+    summary: {
+      total_rows: rows.length,
+      real_rows: realRows,
+      synthetic_rows: syntheticRows,
+      date_range: { min: minDate, max: maxDate },
+      complaint_distribution: complaintDist,
+      columns: headers,
+    },
+    csv_content: csvContent,
+  };
+}
+
+module.exports = {
+  summary,
+  latestPredictions,
+  trends,
+  dashboardAnalyticsCharts,
+  generateTrainingDataset,
+};
