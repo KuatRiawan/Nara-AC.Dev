@@ -4,72 +4,72 @@ const clientLogos = [
   {
     src: '/images/clients/permata-bank.webp?v=2',
     alt: 'Permata Bank',
-    className: 'max-h-11 sm:max-h-12 max-w-[170px] sm:max-w-[195px]',
+    className: 'h-9 sm:h-10 max-w-[155px] sm:max-w-[175px]',
   },
   {
     src: '/images/clients/resik-cemerlang.webp?v=2',
     alt: 'Resik Cemerlang',
-    className: 'max-h-11 sm:max-h-12 max-w-[160px] sm:max-w-[185px]',
+    className: 'h-9 sm:h-10 max-w-[155px] sm:max-w-[175px]',
   },
   {
     src: '/images/clients/sunat-rusunda.png?v=2',
     alt: 'Klinik Pratama Sunat Rusunda',
-    className: 'max-h-10 sm:max-h-11 max-w-[125px] sm:max-w-[150px]',
+    className: 'h-10 sm:h-11 max-w-[140px] sm:max-w-[160px]',
   },
   {
     src: '/images/clients/vtrans.png?v=2',
     alt: 'VTrans',
-    className: 'max-h-10 sm:max-h-11 max-w-[95px] sm:max-w-[115px]',
+    className: 'h-10 sm:h-11 max-w-[125px] sm:max-w-[145px]',
   },
   {
     src: '/images/clients/badan-gizi-nasional.png?v=2',
     alt: 'Badan Gizi Nasional',
-    className: 'max-h-11 sm:max-h-12 max-w-[50px] sm:max-w-[58px]',
+    className: 'h-12 sm:h-14 max-w-[130px] sm:max-w-[150px]',
   },
   {
     src: '/images/clients/ana-global-solution.png?v=2',
     alt: 'Ana Global Solution',
-    className: 'max-h-10 sm:max-h-11 max-w-[125px] sm:max-w-[150px]',
+    className: 'h-10 sm:h-11 max-w-[145px] sm:max-w-[165px]',
   },
   {
     src: '/images/clients/logicore-indo-techno.png?v=2',
     alt: 'Logicore Indo Techno',
-    className: 'max-h-10 sm:max-h-11 max-w-[120px] sm:max-w-[145px]',
+    className: 'h-10 sm:h-11 max-w-[145px] sm:max-w-[165px]',
   },
   {
     src: '/images/clients/alana-beauty-bar.webp?v=2',
     alt: 'Alana Beauty Bar',
-    className: 'max-h-10 sm:max-h-11 max-w-[120px] sm:max-w-[145px]',
+    className: 'h-10 sm:h-11 max-w-[140px] sm:max-w-[160px]',
   },
   {
     src: '/images/clients/bandar-aneka-teknik.png?v=2',
     alt: 'Bandar Aneka Teknik',
-    className: 'max-h-11 sm:max-h-12 max-w-[50px] sm:max-w-[58px]',
+    className: 'h-12 sm:h-14 max-w-[130px] sm:max-w-[150px]',
   },
   {
     src: '/images/clients/farabi-ichsan-transindo.jpg?v=2',
     alt: 'Farabi Ichsan Transindo',
-    className: 'max-h-10 sm:max-h-11 max-w-[160px] sm:max-w-[185px]',
+    className: 'h-10 sm:h-11 max-w-[155px] sm:max-w-[175px]',
   },
   {
     src: '/images/clients/asephi.webp?v=2',
     alt: 'ASEPHI',
-    className: 'max-h-10 sm:max-h-11 max-w-[120px] sm:max-w-[145px]',
+    className: 'h-10 sm:h-11 max-w-[140px] sm:max-w-[160px]',
   },
   {
     src: '/images/clients/amrita-mahesa-prima.png?v=2',
     alt: 'Amrita Mahesa Prima',
-    className: 'max-h-11 sm:max-h-12 max-w-[50px] sm:max-w-[58px]',
+    className: 'h-12 sm:h-14 max-w-[130px] sm:max-w-[150px]',
   },
   {
     src: '/images/clients/comeumrah.png?v=2',
     alt: 'Come Umrah',
-    className: 'max-h-10 sm:max-h-11 max-w-[155px] sm:max-w-[180px]',
+    className: 'h-10 sm:h-11 max-w-[150px] sm:max-w-[170px]',
   },
   {
     src: '/images/clients/elektro-mini.png?v=2',
     alt: 'Elektro Mini',
-    className: 'max-h-9 sm:max-h-10 max-w-[175px] sm:max-w-[205px]',
+    className: 'h-9 sm:h-10 max-w-[155px] sm:max-w-[175px]',
   },
 ];
 
@@ -86,15 +86,14 @@ export default function ClientLogoMarquee() {
           {displayLogos.map((logo, index) => (
             <div
               key={index}
-              className="flex items-center justify-center h-18 sm:h-20 w-44 sm:w-56 px-4 py-2.5 rounded-2xl bg-white border border-slate-100 shadow-2xs hover:shadow-md hover:border-sky-300 hover:scale-102 transition-all duration-300 shrink-0 group"
+              className="flex items-center justify-center h-20 sm:h-22 w-44 sm:w-52 px-4 py-2.5 rounded-2xl bg-white border border-slate-100 shadow-2xs hover:shadow-md hover:border-sky-300 hover:scale-102 transition-all duration-300 shrink-0 group"
             >
               <img
                 src={logo.src}
                 alt={logo.alt || 'Klien NARA AC'}
-                width={180}
-                height={48}
-                style={{ aspectRatio: '180 / 48' }}
-                className={`${logo.className} w-auto h-auto object-contain opacity-90 group-hover:opacity-100 group-hover:scale-105 transition-all duration-300`}
+                loading="lazy"
+                decoding="async"
+                className={`${logo.className} w-auto object-contain opacity-95 group-hover:opacity-100 group-hover:scale-105 transition-all duration-300`}
               />
             </div>
           ))}

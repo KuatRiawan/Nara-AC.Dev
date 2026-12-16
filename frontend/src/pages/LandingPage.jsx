@@ -1077,11 +1077,6 @@ export default function LandingPage() {
                   </button>
                 </li>
                 <li>
-                  <button onClick={() => scrollTo('galeri')} className="hover:text-blue-600 transition-colors cursor-pointer">
-                    Dokumentasi
-                  </button>
-                </li>
-                <li>
                   <button onClick={() => scrollTo('ulasan')} className="hover:text-blue-600 transition-colors cursor-pointer">
                     Ulasan Google
                   </button>
