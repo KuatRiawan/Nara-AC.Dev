@@ -3,11 +3,17 @@ set -e
 
 mkdir -p /etc/ssl/certs/nara-ac
 
-CERT_PATH="/etc/letsencrypt/live/narateknindotama.duckdns.org/fullchain.pem"
-KEY_PATH="/etc/letsencrypt/live/narateknindotama.duckdns.org/privkey.pem"
+SSL_DOMAIN="${SSL_DOMAIN:-narateknindotama.com}"
+CERT_PATH="/etc/letsencrypt/live/${SSL_DOMAIN}/fullchain.pem"
+KEY_PATH="/etc/letsencrypt/live/${SSL_DOMAIN}/privkey.pem"
+
+if [ ! -f "$CERT_PATH" ] && [ -f "/etc/letsencrypt/live/narateknindotama.duckdns.org/fullchain.pem" ]; then
+    CERT_PATH="/etc/letsencrypt/live/narateknindotama.duckdns.org/fullchain.pem"
+    KEY_PATH="/etc/letsencrypt/live/narateknindotama.duckdns.org/privkey.pem"
+fi
 
 if [ -f "$CERT_PATH" ] && [ -f "$KEY_PATH" ]; then
-    echo "[nginx] Let's Encrypt certificates found. Copying to active SSL path..."
+    echo "[nginx] Let's Encrypt certificates found ($CERT_PATH). Copying to active SSL path..."
     cp -L "$CERT_PATH" /etc/ssl/certs/nara-ac/fullchain.pem
     cp -L "$KEY_PATH" /etc/ssl/certs/nara-ac/privkey.pem
 else
@@ -15,7 +21,7 @@ else
     openssl req -x509 -nodes -days 365 -newkey rsa:2048 \
         -keyout /etc/ssl/certs/nara-ac/privkey.pem \
         -out /etc/ssl/certs/nara-ac/fullchain.pem \
-        -subj "/CN=narateknindotama.duckdns.org" >/dev/null 2>&1 || true
+        -subj "/CN=${SSL_DOMAIN}" >/dev/null 2>&1 || true
 fi
 
 # Render konfigurasi nginx: FORCE_HTTPS=false (dev lokal) menyajikan situs via HTTP

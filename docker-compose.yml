@@ -111,6 +111,7 @@ services:
     restart: always
     environment:
       FORCE_HTTPS: ${FORCE_HTTPS:-true}
+      SSL_DOMAIN: ${SSL_DOMAIN:-narateknindotama.com}
     ports:
       - "${PORT_HTTP:-80}:80"
       - "${PORT_HTTPS:-443}:443"
