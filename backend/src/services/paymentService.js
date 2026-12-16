@@ -4,6 +4,7 @@ const { query, withTx } = require('../db/pool');
 const { E } = require('../errors');
 const { notify } = require('./common');
 const { calculateInvoice } = require('./bookingService');
+const { whatsappSend } = require('./reminderService');
 const { UPLOAD_DIR } = require('../utils/upload');
 
 function verifyCustomerOrPhone(booking, user, kontak, actionLabel = 'mengakses pembayaran booking ini') {
@@ -428,6 +429,10 @@ async function queueAndDispatchWhatsAppInvoice(bookingId, { tipe_invoice = 'auto
       throw new Error('Simulated WhatsApp Gateway Network Timeout');
     }
 
+    if (process.env.NODE_ENV !== 'test') {
+      await whatsappSend(phone, pesan);
+    }
+
     const updatedLog = (await db.query(`
       UPDATE whatsapp_invoice_logs
       SET status = 'sent',
@@ -477,6 +482,10 @@ async function retryFailedWhatsAppInvoices(maxLimit = 20) {
 
   for (const log of failedLogs) {
     try {
+      if (process.env.NODE_ENV !== 'test') {
+        await whatsappSend(log.nomor_whatsapp, log.pesan);
+      }
+
       const updated = (await query(`
         UPDATE whatsapp_invoice_logs
         SET status = 'sent',

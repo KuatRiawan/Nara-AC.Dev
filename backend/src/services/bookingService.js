@@ -218,7 +218,7 @@ async function createBooking(input, actor = { label: 'customer' }, now = new Dat
   const start = parseDateTimeInput(input.jadwal_mulai);
   if (!start) throw E.validation('Jadwal tidak valid.', { jadwal_mulai: 'Format jadwal tidak valid.' });
 
-  return await withTx(async (client) => {
+  const created = await withTx(async (client) => {
     await lockSlots(client);
 
     let rawItems = [];
@@ -381,6 +381,35 @@ async function createBooking(input, actor = { label: 'customer' }, now = new Dat
     )).rows;
     return bMapped;
   });
+
+  if (process.env.NODE_ENV !== 'test' && created?.kontak && !created?.is_synthetic) {
+    const publicBase = (process.env.PUBLIC_URL || 'https://narateknindotama.com').replace(/\/$/, '');
+    const namaCust = created.pelanggan?.nama || created.nama_pelanggan || 'Pelanggan';
+    const layananTxt = Array.isArray(created.items) && created.items.length > 1
+      ? created.items.map((it) => `${it.nama_layanan} (${it.jumlah_unit} unit)`).join(', ')
+      : (created.layanan?.nama_layanan || created.nama_layanan || 'Layanan AC');
+    const jadwalTxt = created.jadwal_mulai ? formatWib(new Date(created.jadwal_mulai)) : '-';
+    const waText = [
+      `Halo ${namaCust}, terima kasih telah memesan layanan di *CV. Nara Teknindotama*!`,
+      '',
+      `Kode Booking: *${created.kode_booking}*`,
+      `Layanan: ${layananTxt}`,
+      `Jadwal: ${jadwalTxt}`,
+      `Alamat: ${created.alamat || '-'}`,
+      '',
+      `Lacak status & E-Invoice Anda di:`,
+      `${publicBase}/status/${created.kode_booking}`,
+    ].join('\n');
+
+    try {
+      const { whatsappSend } = require('./reminderService');
+      whatsappSend(created.kontak, waText).catch((err) => {
+        console.warn('[bookingService] WhatsApp konfirmasi dilewati:', err.message);
+      });
+    } catch (_) {}
+  }
+
+  return created;
 }
 
 async function listBookings(filters, user) {
