@@ -1,6 +1,6 @@
 # 09 — Dokumentasi Frontend
 
-Dokumen ini mendokumentasikan arsitektur, hierarki komponen, manajemen state, dan tata kelola antarmuka pengguna (UI/UX) pada aplikasi web Single-Page Application (SPA) **NARA AC — CV. Nara Teknindotama** (Kode Proyek: **A26-CS054**).
+Penjelasan struktur antarmuka web **NARA AC** (**CV. Nara Teknindotama**, `A26-CS054`) yang dibangun sebagai Single-Page Application (SPA) responsif menggunakan React 19, Vite, dan Tailwind CSS 4. Seluruh rute publik, portal pelanggan, portal teknisi, dan 16 modul admin telah diuji pada layar ponsel kecil (320px) hingga layar desktop lebar (1920px).
 
 ---
 

@@ -1,6 +1,6 @@
 # 12 — Keamanan & Privasi (Security & Privacy)
 
-Dokumen ini mendokumentasikan kerangka kerja keamanan siber, mitigasi kerentanan, proteksi data pribadi (PII), dan matriks risiko pada sistem **NARA AC — CV. Nara Teknindotama** (Kode Proyek: **A26-CS054**).
+Ringkasan mekanisme keamanan, mitigasi kerentanan web, proteksi privasi pelanggan (PII), serta pembatasan keamanan layanan AI pada sistem **NARA AC — CV. Nara Teknindotama** (`A26-CS054`).
 
 ---
 
@@ -11,9 +11,10 @@ NARA AC menerapkan kontrol akses ketat multi-lapisan untuk memastikan prinsip *L
 - **Penyimpanan Kredensial:** Kata sandi di-hash menggunakan algoritma `bcrypt` dengan garam (*salt*) 10 putaran pada saat pendaftaran pengguna baru. Kata sandi mentah (*plain-text*) tidak pernah disimpan maupun dicatat ke dalam log sistem.
 - **Manajemen Token:** Menggunakan JSON Web Token (JWT) dengan algoritma `HS256` dan masa kedaluwarsa terbatas (24 jam untuk pengguna web, 1 jam untuk sesi sensitif). Token diverifikasi di setiap permintaan API terlindungi melalui middleware `backend/src/middleware/auth.js`.
 - **Pemisahan Peran (*Role Separation*):**
-  - **`pelanggan`**: Terisolasi hanya dapat mengakses data diri, aset unit AC miliknya, pesanan booking miliknya, faktur invoice miliknya, serta mengajukan klaim garansi miliknya.
-  - **`teknisi`**: Terisolasi hanya dapat melihat Surat Perintah Kerja (SPK) yang secara eksplisit ditugaskan kepada ID teknisinya oleh admin, mengisi Berita Acara Pekerjaan (BAP), dan mengunggah foto sebelum/sesudah servis.
-  - **`admin`**: Memiliki wewenang manajerial penuh (konfirmasi order, penugasan teknisi, verifikasi keuangan, master inventaris, dan audit sistem).
+  - **`customer`**: Terisolasi hanya dapat mengakses data diri, aset unit AC miliknya, pesanan booking miliknya, faktur invoice miliknya, serta mengajukan klaim garansi miliknya.
+  - **`technician`**: Terisolasi hanya dapat melihat Surat Perintah Kerja (SPK) yang ditugaskan kepada ID teknisinya oleh admin, mengisi laporan pengerjaan, dan mengunggah foto sebelum/sesudah servis.
+  - **`admin`**: Memiliki wewenang penuh operasional (konfirmasi order, penugasan teknisi, verifikasi keuangan, klaim garansi, manajemen user/role, katalog, stok, dan audit sistem).
+- **Keamanan Layanan AI:** Komunikasi Backend → AI Service diamankan menggunakan header `X-AI-API-Key` berpola *fail-closed* di lingkungan produksi (`APP_ENV=production` / `NODE_ENV=production`), disertai proteksi pra-inferensi terhadap *prompt injection* dan pertanyaan di luar domain AC.
 
 ---
 

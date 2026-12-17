@@ -1,6 +1,6 @@
 # 13 — Pengujian & Kualitas Perangkat Lunak (Testing & Quality Assurance)
 
-Dokumen ini mendokumentasikan strategi pengujian, hierarki pengujian mutu perangkat lunak, test suite yang tersedia, serta bukti hasil verifikasi faktual pada sistem **NARA AC — CV. Nara Teknindotama** (Kode Proyek: **A26-CS054**).
+Ringkasan strategi pengujian bertingkat, daftar test suite otomatis, dan hasil verifikasi aktual pada seluruh lapisan aplikasi **NARA AC — CV. Nara Teknindotama** (`A26-CS054`).
 
 ---
 
@@ -28,11 +28,7 @@ Seluruh pengujian berikut telah dieksekusi secara nyata di lingkungan kerja loka
 
 ### 2.1 Pengujian Frontend (Vitest & React Testing Library)
 - **Perintah Eksekusi:** `npm test -- --run` (di dalam folder `frontend/`)
-- **Hasil Eksekusi:**
-  - Total Test Files: **11 Berkas Uji**
-  - Total Pengujian: **48 Test Cases**
-  - Status: **48 PASSED, 0 FAILED** (100% Lulus)
-  - Durasi Eksekusi: ~3.65 detik
+- **Hasil Eksekusi:** **11 Berkas Uji, 50 Test Cases — 100% PASS** (termasuk `aiDirection2.test.jsx` untuk integrasi ChatbotWidget, Estimator, dan Segmentasi Admin).
 - **Cakupan Pengujian:**
   - `LandingPage.test.jsx`: Verifikasi rendering katalog layanan, tombol CTA, dan testimoni.
   - `BookingPage.test.jsx`: Validasi form multi-step, pemilihan unit AC, dan penghitungan estimasi biaya.
@@ -71,15 +67,12 @@ Seluruh pengujian berikut telah dieksekusi secara nyata di lingkungan kerja loka
   - Total Berkas Diperiksa: **39 Berkas JavaScript**
   - Status: **39/39 Bebas Error Sintaksis (Clean Compilation)**
 
-### 2.5 Pengujian Modul AI NLP (Python unittest)
-- **Perintah Eksekusi:** `python3 -m unittest discover -s ai-service -p "test_*.py" -v`
-- **Hasil Eksekusi:**
-  - Total Test Cases: **25 Unit Tests**
-  - Status: **25 PASSED, 0 FAILED** (100% Lulus)
-- **Cakupan Pengujian:**
-  - Evaluasi akurasi klasifikasi 20 intent percakapan bahasa Indonesia.
-  - Validasi regex ekstraksi entitas daya PK (`0.5 PK` hingga `2 PK`) dan nomor invoice.
-  - Verifikasi fallback murni Python (`ml_compat.py`) saat berjalan tanpa dependensi scikit-learn biner.
+### 2.5 Pengujian Modul AI Service v3.0 (Python unittest & Deep QA)
+- **Perintah Eksekusi:**
+  - `python3 -m unittest ai-service/tests/test_api_contract.py -v` (**9/9 PASS**)
+  - `python3 ai-service/test_service.py` (**7/7 PASS**)
+  - `python3 -m unittest ai-service/test_ai_rubric.py -v` (**40/40 PASS**, mencakup 14 uji OOS & prompt injection, monotonisitas Engine B, validasi `ORDER_ID`, dan paritas OpenAPI)
+- **Total:** **56/56 Automated Tests PASS (100%)** dengan status rilis **GO** pasca penutupan seluruh 13 defek QA (`AI-BUG-01` s.d. `AI-BUG-13`). Rincian lengkap tersedia pada [`ai-service/docs/QA_AI_SERVICE_REPORT.md`](../ai-service/docs/QA_AI_SERVICE_REPORT.md).
 
 ### 2.6 Pengujian Pipeline Data Science & Peramalan (Python unittest)
 - **Perintah Eksekusi:** `data-science/.venv/bin/python -m unittest discover -s data-science -p "test_*.py" -v`

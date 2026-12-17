@@ -1,6 +1,6 @@
 # 10 — Dokumentasi Backend
 
-Dokumen ini mendokumentasikan arsitektur backend, lapisan middleware, transaksi basis data, penanganan berkas unggahan, dan strategi error handling pada sistem **NARA AC — CV. Nara Teknindotama** (Kode Proyek: **A26-CS054**).
+Penjelasan arsitektur backend **NARA AC** (**CV. Nara Teknindotama**, `A26-CS054`), mencakup struktur layanan Express, middleware keamanan, transaksi PostgreSQL (24 migrasi), penanganan unggahan berkas, dan strategi penanganan galat.
 
 ---
 
@@ -21,8 +21,9 @@ backend/src/
 ├── errors.js                   # Kelas error kustom (AppError, ValidationError, etc.)
 ├── db/
 │   ├── pool.js                 # Konfigurasi koneksi PostgreSQL pg.Pool
-│   ├── migrate.js              # Runner migrasi SQL terurut
-│   └── seedFromDataScience.js  # Seeder dataset operasional nyata
+│   ├── migrate.js              # Runner migrasi SQL terurut (001 s.d. 024)
+│   ├── seed.js                 # Seeder katalog layanan & akun awal
+│   └── importCleanDataScience.js # Seeder 1.350 transaksi bersih dari Data Science
 ├── middleware/
 │   ├── auth.js                 # Verifikasi JWT & Otorisasi Berbasis Peran (RBAC)
 │   ├── csrf.js                 # Validasi ganda token CSRF (Double-Submit Cookie)

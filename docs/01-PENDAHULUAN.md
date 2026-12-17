@@ -54,7 +54,7 @@ Berdasarkan latar belakang tersebut, permasalahan yang diselesaikan oleh sistem 
 
 ## 5. Ruang Lingkup Sistem
 - **Lingkup Pengguna:**
-  - **Pengunjung / Pelanggan Publik:** Pemesanan cepat tanpa login awal, pelacakan pesanan melalui kode unik `NARA-AC...`, dan pengunduhan faktur resmi.
+  - **Pengunjung / Pelanggan Publik:** Pemesanan cepat tanpa login awal, pelacakan pesanan melalui kode tiket ringkas (`NARA-YYMMDDXXXX`), dan pengunduhan faktur resmi.
   - **Pelanggan Terdaftar (Member):** Manajemen profil unit AC pribadi, riwayat servis seumur hidup, dan hak diskon otomatis 10% pada biaya jasa.
   - **Teknisi Lapangan:** Menerima surat perintah kerja (*work order*), mengubah status penanganan, mengisi formulir pemeriksaan, dan mengunggah foto bukti pengerjaan.
   - **Administrator / Pemilik Usaha:** Konfirmasi pemesanan, penugasan teknisi, verifikasi bukti transfer bank, penyelesaian sengketa garansi, pengaturan katalog tarif, dan pemantauan analitik bisnis.
@@ -64,8 +64,8 @@ Berdasarkan latar belakang tersebut, permasalahan yang diselesaikan oleh sistem 
   - Alur faktur digital dua tahap (Estimasi Awal dan Faktur Final) dengan perlindungan selisih bayar (*kurang bayar* dan *lebih bayar / refund*).
   - Alur garansi purnajual dengan syarat pengisian ulasan kepuasan dan pembatasan maksimal satu klaim aktif per transaksi.
   - Penjadwalan cron harian pukul 07:00 WIB untuk pengingat servis WhatsApp.
-  - Layanan AI klasifikasi 20 intent percakapan dan ekstraksi entitas AC.
-  - Pipeline Data Science untuk pemodelan prediksi deret waktu 14 hari dan dashboard interaktif Streamlit.
+  - Layanan AI v3.0 (IndoBERT-Lite Joint Intent + NER ONNX dengan fallback SVM, estimator biaya/durasi, segmentasi RFM, serta chatbot RAG katalog harga Splitwall + Google Gemini).
+  - Pipeline Data Science untuk estimasi biaya awal, predictive maintenance siklus perawatan berkala, dan dasbor interaktif Streamlit di `/ds/`.
 - **Batasan Sistem (*Out of Scope*):**
   - Sistem tidak memproses gerbang pembayaran kartu kredit otomatis pihak ketiga (menggunakan transfer bank dengan verifikasi manual dan pembayaran tunai di tempat).
   - Sistem tidak melayani pemesanan di luar wilayah operasional terdaftar (Jabodetabek).

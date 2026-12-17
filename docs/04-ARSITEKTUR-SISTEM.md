@@ -85,12 +85,12 @@ flowchart TD
 ### 2.3 Basis Data Relasional (PostgreSQL 14+)
 - **Tanggung Jawab:** Menyimpan data terstruktur secara persisten melingkupi 34 tabel relasional. Menegakkan integritas referensial (foreign keys, check constraints, unique constraints, dan cascading rules) serta memastikan isolasi data multi-pengguna.
 
-### 2.4 Sub-sistem AI NLP (Python FastAPI)
-- **Tanggung Jawab:** Menyediakan inferensi klasifikasi teks cepat (<50 ms) terhadap 20 intent percakapan dan mengekstrak entitas seperti merk AC, kapasitas PK, kuantitas unit, dan kode reservasi. Dilengkapi pustaka mandiri `ml_compat.py` sebagai fallback murni Python.
+### 2.4 Sub-sistem AI Service (Python FastAPI v3.0)
+- **Tanggung Jawab:** Menjalankan arsitektur tiga mesin: Engine A (**IndoBERT-Lite Joint Intent + NER ONNX** dengan fallback **SVM LinearSVC v4** untuk 5 intent utama dan 15 tag BIO), Engine B (**Multi-Output Random Forest** untuk estimasi biaya dan durasi dengan *pricelist guard*), dan Engine C (**K-Means k=6** untuk segmentasi pelanggan RFM), ditambah Layer 2 RAG katalog harga Splitwall + Google Gemini. Mendukung penyimpanan sesi opsional via Redis dan autentikasi `X-AI-API-Key`.
 - **Port Layanan:** Berjalan pada port internal **`8000`**.
 
-### 2.5 Sub-sistem Data Science & Dashboard (Streamlit & Scikit-Learn)
-- **Tanggung Jawab:** Melakukan pembersihan data, tokenisasi PII pada 4 dataset operasional nyata, melatih model peramalan Ridge tanpa kebocoran target (*target leakage*), serta menyajikan dashboard visual analitik operasional terpisah pada port **`8501`**.
+### 2.5 Sub-sistem Data Science & Dasbor (Streamlit & Scikit-Learn)
+- **Tanggung Jawab:** Menjalankan pipeline pembersihan data bebas PII pada 1.350 transaksi sintetis terlabel, melatih dua model `GradientBoostingRegressor` (estimasi biaya pra-servis dan predictive maintenance siklus servis berkala), serta menyajikan dasbor analitik interaktif (`data-science/dashboard/app.py`) pada port **`8501`** yang diproksi Nginx melalui `/ds/`.
 
 ---
 
@@ -98,4 +98,4 @@ flowchart TD
 1. **Komunikasi Frontend ke Backend:** Protokol HTTP/1.1 atau HTTP/2 terenkripsi SSL/TLS (HTTPS) menggunakan format pertukaran data JSON standar RESTful.
 2. **Komunikasi Backend ke Database:** Protokol TCP/IP native PostgreSQL melalui connection pool `pg.Pool` dengan manajemen koneksi efisien (maksimum 20 pool client).
 3. **Komunikasi Backend ke AI Service:** Protokol HTTP internal antarservis (*service-to-service*) pada localhost port 8000 dengan batas waktu *timeout* aman (6000 ms).
-4. **Komunikasi Eksternal WhatsApp:** Protokol HTTPS keluar (*outbound*) menuju gateway penyedia pesan WhatsApp, dan webhook masuk (*inbound webhook*) dengan verifikasi tanda tangan HMAC-SHA256 pada header request.
+4. **Komunikasi Eksternal WhatsApp:** Protokol HTTP/HTTPS keluar menuju gateway **OpenWA** (termasuk live QR pairing dari Admin WhatsApp CS dan pengiriman E-Invoice/konfirmasi booking) dengan fallback mode `mock` untuk pengembangan lokal.

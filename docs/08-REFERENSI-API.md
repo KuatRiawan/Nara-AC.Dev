@@ -1,8 +1,6 @@
-# 08 — Referensi Antarmuka Pemrograman Aplikasi (API Reference)
+# 08 — Referensi API Backend (`/api/v1`)
 
-Dokumen ini mendokumentasikan spesifikasi teknis lengkap dari RESTful Application Programming Interface (API) **NARA AC — CV. Nara Teknindotama** (Kode Proyek: **A26-CS054**).
-
-API dibangun menggunakan **Node.js 18+** dengan framework **Express 4.19.2** pada port `4000`, menggunakan prefiks rute `/api/v1`. Dokumentasi interaktif Swagger UI tersedia pada rute `/api/docs` (berdasarkan `backend/openapi.yaml`).
+Panduan ringkas endpoint REST API backend **NARA AC** (**CV. Nara Teknindotama**, `A26-CS054`). Layanan berjalan dengan **Node.js 18+** dan **Express 4.19.2** pada port `4000` dengan prefiks `/api/v1`. Dokumentasi interaktif Swagger UI dapat dibuka langsung di `/api/docs` (merujuk pada `backend/openapi.yaml`). Untuk kontrak integrasi detail dengan AI Service v3.0, lihat juga [`17-DESAIN-API.md`](17-DESAIN-API.md).
 
 ---
 
@@ -186,7 +184,10 @@ API dibangun menggunakan **Node.js 18+** dengan framework **Express 4.19.2** pad
 
 | Metode | Endpoint | Deskripsi | Autentikasi | Peran Diizinkan | Status Verifikasi |
 |---|---|---|---|---|---|
-| `POST` | `/api/v1/whatsapp/webhook` | Menerima pesan masuk dari Fonnte/Wwebjs | Webhook Key | WhatsApp Provider | Terverifikasi |
-| `POST` | `/api/v1/whatsapp/send-invoice` | Mengirim pesan invoice dan ringkasan tagihan | JWT | Admin, Internal | Terverifikasi |
-| `POST` | `/api/v1/whatsapp/send-reminder`| Mengirim pengingat servis berkala (90 hari) | JWT | Admin, Cron | Terverifikasi |
-| `GET` | `/api/v1/whatsapp/conversations`| Daftar log sesi obrolan pelanggan | JWT | Admin | Terverifikasi |
+| `POST` | `/api/v1/whatsapp/webhook` | Menerima pesan masuk dari gateway OpenWA | Webhook Key | WhatsApp Provider | Terverifikasi |
+| `POST` | `/api/v1/whatsapp/send-invoice` | Mengirim pesan E-Invoice dan ringkasan tagihan via OpenWA | JWT | Admin, Internal | Terverifikasi |
+| `POST` | `/api/v1/whatsapp/send-reminder`| Mengirim pengingat servis berkala | JWT | Admin, Cron | Terverifikasi |
+| `GET` | `/api/v1/whatsapp/conversations`| Daftar log sesi obrolan pelanggan & status QR OpenWA | JWT | Admin | Terverifikasi |
+| `POST` | `/api/v1/chat` | Meneruskan percakapan multi-turn ke AI Service v3.0 (`/chat`) | Opsional | Publik, Pelanggan | Terverifikasi |
+| `POST` | `/api/v1/ai/estimate` | Estimasi biaya dan durasi pengerjaan (Engine B) | Opsional | Publik, Pelanggan | Terverifikasi |
+| `POST` | `/api/v1/ai/segment` | Segmentasi loyalitas pelanggan RFM (Engine C) | JWT | Admin | Terverifikasi |
