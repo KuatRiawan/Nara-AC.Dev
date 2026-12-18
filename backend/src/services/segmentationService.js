@@ -31,6 +31,18 @@ const SEGMENT_RECOMMENDATIONS = {
   'Berisiko Hilang': 'Jalankan kampanye win-back & pengingat perawatan AC berkala.',
 };
 
+// Pemetaan 1-ke-1 label bisnis Engine C ke ID klaster K-Means (k=6) sesuai engine_c_metadata.json
+const SEGMENT_CLUSTER_MAP = {
+  'Berisiko Hilang': 0,
+  'Pelanggan Loyal': 1,
+  'Pelanggan Potensial': 2,
+  'Terdaftar Belum Transaksi': 3,
+  'Potensial Tinggi': 4,
+  Champions: 5,
+};
+
+const VALID_SEGMENTS = Object.keys(SEGMENT_RECOMMENDATIONS);
+
 // Booking yang dihitung sebagai transaksi: selesai atau sedang dikerjakan.
 // 'scheduled'/'cancelled'/'delayed' bukan transaksi selesai.
 const RFM_SQL = `
@@ -121,7 +133,7 @@ async function scoreWithKmeans(rfm) {
     recency_hari: rfm.recency_hari,
     frequency_total_order: rfm.frequency,
     monetary_total_kotor: Number(rfm.monetary),
-    rata_rata_jeda_order_hari: rfm.jeda_hari == null ? null : Math.round(Number(rfm.jeda_hari)),
+    rata_rata_jeda_order_hari: (rfm.jeda_hari === null || rfm.jeda_hari === undefined) ? null : Math.round(Number(rfm.jeda_hari)),
   });
   return { label: out.segmen, cluster: out.cluster, sumber: 'kmeans' };
 }
@@ -140,10 +152,164 @@ async function persistScore(customerId, rfm, scored) {
     [
       scored.label, scored.sumber,
       rfm.recency_hari, rfm.frequency, rfm.monetary,
-      rfm.jeda_hari == null ? null : Math.round(Number(rfm.jeda_hari)),
+      (rfm.jeda_hari === null || rfm.jeda_hari === undefined) ? null : Math.round(Number(rfm.jeda_hari)),
       customerId,
     ],
   );
+}
+
+function isAiServiceUnavailableError(err) {
+  if (!err) return false;
+  if (err.status === 503 || err.code === 'SERVICE_UNAVAILABLE') return true;
+  if (err.aiStatus && err.aiStatus >= 500) return true;
+  return /ECONNREFUSED|fetch failed|unreachable|timeout/i.test(err.message || '');
+}
+
+/**
+ * Normalisasi & perkaya baris pelanggan dengan metrik RFM bertipe numerik bersih,
+ * fallback kuantil deterministik untuk baris yang belum pernah discoring,
+ * serta penambahan `cluster` (0..5 untuk K-Means) dan `rekomendasi_aksi`.
+ *
+ * Catatan tipe: `rfm_jeda_hari` WAJIB mempertahankan `null` (bukan 0) ketika
+ * pelanggan belum pernah repeat order (frequency < 2 atau nilai SQL NULL).
+ */
+function normalizeRawRfm(row) {
+  const hasValidPersistedSegment = Boolean(
+    row.segmen && Object.prototype.hasOwnProperty.call(SEGMENT_RECOMMENDATIONS, row.segmen),
+  );
+  const usePersistedRfm = hasValidPersistedSegment
+    && row.rfm_recency_hari !== null
+    && row.rfm_recency_hari !== undefined;
+
+  const rawFreq = usePersistedRfm
+    ? row.rfm_frequency
+    : (row.live_frequency ?? row.rfm_frequency ?? row.frequency ?? 0);
+  const frequency = (rawFreq === null || rawFreq === undefined || rawFreq === '')
+    ? 0
+    : Math.max(0, Math.trunc(Number(rawFreq) || 0));
+
+  const rawRecency = usePersistedRfm
+    ? row.rfm_recency_hari
+    : (row.live_recency_hari ?? row.rfm_recency_hari ?? row.recency_hari ?? (frequency > 0 ? 0 : -1));
+  const recency_hari = (rawRecency === null || rawRecency === undefined || rawRecency === '')
+    ? (frequency <= 0 ? -1 : 0)
+    : (frequency <= 0 && Number(rawRecency) < 0 ? -1 : Math.trunc(Number(rawRecency)));
+
+  const rawMonetary = usePersistedRfm
+    ? row.rfm_monetary
+    : (row.live_monetary ?? row.rfm_monetary ?? row.monetary ?? row.total_belanja ?? 0);
+  const monetary = (rawMonetary === null || rawMonetary === undefined || rawMonetary === '')
+    ? 0
+    : Number(rawMonetary) || 0;
+
+  const rawJeda = usePersistedRfm
+    ? row.rfm_jeda_hari
+    : (row.live_jeda_hari ?? row.rfm_jeda_hari ?? row.jeda_hari ?? null);
+  const jeda_hari = (rawJeda === null || rawJeda === undefined || rawJeda === '')
+    ? null
+    : Number(rawJeda);
+
+  return {
+    id: row.id,
+    hasValidPersistedSegment,
+    recency_hari,
+    frequency,
+    monetary,
+    jeda_hari: Number.isNaN(jeda_hari) ? null : jeda_hari,
+  };
+}
+
+function enrichCustomerRfmRows(rows, populationRows = null) {
+  if (!Array.isArray(rows) || rows.length === 0) return [];
+
+  const normalizedRows = rows.map(normalizeRawRfm);
+  const needsQuantileFallback = normalizedRows.some((r) => !r.hasValidPersistedSegment);
+
+  let quantileMap = null;
+  if (needsQuantileFallback) {
+    const basePop = Array.isArray(populationRows) && populationRows.length > 0
+      ? populationRows.map(normalizeRawRfm)
+      : normalizedRows;
+    // Pastikan seluruh baris target ada di dalam populasi kuantil
+    const seenIds = new Set(basePop.map((p) => p.id));
+    const mergedPop = [...basePop];
+    for (const nr of normalizedRows) {
+      if (!seenIds.has(nr.id)) {
+        mergedPop.push(nr);
+        seenIds.add(nr.id);
+      }
+    }
+    quantileMap = new Map(classifyQuantile(mergedPop).map((p) => [p.id, p]));
+  }
+
+  return rows.map((row, idx) => {
+    const norm = normalizedRows[idx];
+    const segmen = norm.hasValidPersistedSegment
+      ? row.segmen
+      : (quantileMap?.get(row.id)?.label || 'Terdaftar Belum Transaksi');
+    const segmenSumber = norm.hasValidPersistedSegment
+      ? (row.segmen_sumber || 'quantile')
+      : 'quantile';
+    const cluster = segmenSumber === 'kmeans'
+      && Object.prototype.hasOwnProperty.call(SEGMENT_CLUSTER_MAP, segmen)
+      ? SEGMENT_CLUSTER_MAP[segmen]
+      : null;
+    const rekomendasiAksi = SEGMENT_RECOMMENDATIONS[segmen]
+      || 'Pantau aktivitas pelanggan secara berkala.';
+
+    const rest = { ...row };
+    delete rest.live_frequency;
+    delete rest.live_monetary;
+    delete rest.live_recency_hari;
+    delete rest.live_jeda_hari;
+
+    return {
+      ...rest,
+      rfm_recency_hari: norm.recency_hari,
+      rfm_frequency: norm.frequency,
+      rfm_monetary: norm.monetary,
+      rfm_jeda_hari: norm.jeda_hari,
+      segmen,
+      segmen_sumber: segmenSumber,
+      segmen_discored_at: row.segmen_discored_at || null,
+      segmen_terpersisted: Boolean(norm.hasValidPersistedSegment && row.segmen_discored_at),
+      cluster,
+      rekomendasi_aksi: rekomendasiAksi,
+    };
+  });
+}
+
+function summarizeRfmMeta(enrichedRows = []) {
+  let kmeansCount = 0;
+  let quantileCount = 0;
+  let unscoredFallbackCount = 0;
+  let lastScoredMs = 0;
+  let lastScoredAt = null;
+
+  for (const r of enrichedRows) {
+    if (r.segmen_sumber === 'kmeans') kmeansCount++;
+    else quantileCount++;
+    if (!r.segmen_terpersisted) unscoredFallbackCount++;
+    if (r.segmen_discored_at) {
+      const ts = new Date(r.segmen_discored_at).getTime();
+      if (!Number.isNaN(ts) && ts > lastScoredMs) {
+        lastScoredMs = ts;
+        lastScoredAt = new Date(ts).toISOString();
+      }
+    }
+  }
+
+  let scorerTier = 'quantile';
+  if (kmeansCount > 0 && quantileCount === 0) scorerTier = 'kmeans';
+  else if (kmeansCount > 0 && quantileCount > 0) scorerTier = 'mixed';
+
+  return {
+    scorer_tier: scorerTier,
+    kmeans_count: kmeansCount,
+    quantile_count: quantileCount,
+    unscored_fallback_count: unscoredFallbackCount,
+    last_scored_at: lastScoredAt,
+  };
 }
 
 /** Skor seluruh pelanggan aktif dan simpan ke DB. Dipanggil scheduler/manual. */
@@ -155,25 +321,39 @@ async function runSegmentationBatch() {
 
   const distribusi = {};
   let gagal = 0;
+  let kmeansUnavailable = false;
   for (const row of population) {
     let scored;
-    try {
-      scored = scorer === 'kmeans' ? await scoreWithKmeans(row) : scoreWithQuantile(row, quantileMap);
-    } catch (e) {
-      // AI service mati saat mode kmeans -> fallback kuantil, jangan sampai kolom kosong
-      console.warn('[segmentation] scorer gagal, fallback kuantil utk id', row.id, e.message);
+    if (scorer === 'kmeans' && !kmeansUnavailable) {
+      try {
+        scored = await scoreWithKmeans(row);
+      } catch (e) {
+        // AI service mati saat mode kmeans -> trip circuit breaker & fallback kuantil agar tidak menumpuk timeout
+        console.warn('[segmentation] scorer gagal, fallback kuantil utk id', row.id, e.message);
+        if (isAiServiceUnavailableError(e)) {
+          kmeansUnavailable = true;
+        }
+        scored = scoreWithQuantile(row, quantileMap);
+        gagal++;
+      }
+    } else {
       scored = scoreWithQuantile(row, quantileMap);
-      gagal++;
+      if (scorer === 'kmeans' && kmeansUnavailable) {
+        gagal++;
+      }
     }
     await persistScore(row.id, row, scored);
     distribusi[scored.label] = (distribusi[scored.label] || 0) + 1;
   }
 
+  const effectiveScorer = (scorer === 'kmeans' && kmeansUnavailable) ? 'quantile' : scorer;
   const summary = {
     total: population.length,
     scorer,
+    effective_scorer: effectiveScorer,
     distribusi,
     fallback_count: gagal,
+    last_scored_at: new Date().toISOString(),
     latency_ms: Date.now() - t0,
   };
   console.log('[segmentation] batch selesai:', JSON.stringify(summary));
@@ -197,7 +377,7 @@ async function refreshCustomer(customerId) {
       recency_hari: row.recency_hari,
       frequency: row.frequency,
       monetary: Number(row.monetary),
-      jeda_hari: row.jeda_hari == null ? null : Math.round(Number(row.jeda_hari)),
+      jeda_hari: (row.jeda_hari === null || row.jeda_hari === undefined) ? null : Math.round(Number(row.jeda_hari)),
     },
     segmen: scored.label,
     cluster: scored.cluster,
@@ -232,12 +412,17 @@ function startScheduler() {
 function stopScheduler() { if (timer) { timer.stop(); timer = null; } }
 
 module.exports = {
+  RFM_SQL,
   runSegmentationBatch,
   refreshCustomer,
   classifyQuantile,
   quartileScore,
   resolveScorer,
+  enrichCustomerRfmRows,
+  summarizeRfmMeta,
   startScheduler,
   stopScheduler,
   SEGMENT_RECOMMENDATIONS,
+  SEGMENT_CLUSTER_MAP,
+  VALID_SEGMENTS,
 };

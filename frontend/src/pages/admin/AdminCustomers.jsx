@@ -7,6 +7,7 @@ import { getErrorMessage } from '../../utils/errors';
 import { Button } from '../../components/ui/button';
 import { Badge } from '../../components/ui/badge';
 import { cn } from '../../lib/utils';
+import { getRfmBadge } from '../../utils/rfmSegments';
 import AddressSelector from '../../components/booking/AddressSelector';
 import ConfirmationModal from '../../components/ui/ConfirmationModal';
 
@@ -61,30 +62,6 @@ export default function AdminCustomers() {
     else if (clean.startsWith('8')) clean = '628' + clean.slice(1);
     const text = encodeURIComponent(`Halo Bpk/Ibu ${customerName || ''}, kami dari CV. Nara Teknindotama. Apakah ada kebutuhan perawatan atau servis unit AC Anda?`);
     return `https://wa.me/${clean}?text=${text}`;
-  };
-
-  const getRfmBadge = (segment) => {
-    if (!segment) return null;
-    const s = String(segment).toLowerCase();
-    if (s.includes('champion')) {
-      return { label: segment, bg: 'bg-emerald-50 text-emerald-700 border-emerald-200' };
-    }
-    if (s.includes('loyal')) {
-      return { label: segment, bg: 'bg-blue-50 text-blue-700 border-blue-200' };
-    }
-    if (s.includes('potensial') || s.includes('potential') || s.includes('promising')) {
-      return { label: segment, bg: 'bg-sky-50 text-sky-700 border-sky-200' };
-    }
-    if (s.includes('belum transaksi')) {
-      return { label: segment, bg: 'bg-slate-100 text-slate-700 border-slate-200' };
-    }
-    if (s.includes('berisiko') || s.includes('risk') || s.includes('hibernat') || s.includes('sleep') || s.includes('attention')) {
-      return { label: segment, bg: 'bg-amber-50 text-amber-700 border-amber-200' };
-    }
-    if (s.includes('lost') || s.includes('churn')) {
-      return { label: segment, bg: 'bg-rose-50 text-rose-700 border-rose-200' };
-    }
-    return { label: segment, bg: 'bg-slate-50 text-slate-700 border-slate-200' };
   };
 
   const analyzeCustomerSegment = useCallback(async (cust) => {

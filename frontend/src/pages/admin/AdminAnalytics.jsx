@@ -4,6 +4,7 @@ import api from '../../api';
 import { Button } from '../../components/ui/button';
 import { Input } from '../../components/ui/input';
 import { useToast } from '../../components/ui/toast';
+import AdminRfmSegmentationPanel from '../../components/admin/AdminRfmSegmentationPanel';
 import {
   AreaChart,
   Area,
@@ -1120,6 +1121,8 @@ export default function AdminAnalytics() {
           </div>
         </div>
       </div>
+
+      <AdminRfmSegmentationPanel aiStatus={aiStatus} />
 
       <div className="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden">
         <div className="p-5 border-b border-slate-100 flex items-center justify-between">

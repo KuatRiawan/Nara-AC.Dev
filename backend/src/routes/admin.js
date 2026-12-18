@@ -46,14 +46,52 @@ router.get('/dashboard/kpi', validate(Joi.object({}), 'query'), wrap(async (_req
   });
 }));
 
+const CUSTOMER_RFM_SELECT_SQL = `
+  WITH tx AS (
+    SELECT b.customer_id,
+           b.jadwal_mulai::date AS tgl,
+           COALESCE(SUM(bi.subtotal), 0) AS nilai
+    FROM bookings b
+    LEFT JOIN booking_items bi ON bi.booking_id = b.id
+    WHERE b.status IN ('done', 'on process')
+    GROUP BY b.id, b.customer_id, b.jadwal_mulai
+  ),
+  agg AS (
+    SELECT customer_id,
+           COUNT(*)::int AS live_frequency,
+           MAX(tgl) AS last_tgl,
+           COALESCE(SUM(nilai), 0)::numeric(15,2) AS live_monetary,
+           CASE WHEN COUNT(*) >= 2 THEN
+             ROUND(((MAX(tgl) - MIN(tgl))::numeric / (COUNT(*) - 1)), 1)
+           END AS live_jeda_hari
+    FROM tx
+    GROUP BY customer_id
+  )
+  SELECT c.id, c.nama, c.kontak, c.alamat, c.aktif, c.created_at,
+     c.kode_pelanggan, c.segmen_pelanggan, c.segmen_rfm, c.skor_rfm, c.total_belanja, c.terdaftar_member,
+     c.segmen, c.segmen_sumber, c.segmen_discored_at,
+     c.rfm_recency_hari, c.rfm_frequency, c.rfm_monetary, c.rfm_jeda_hari,
+     COALESCE(a.live_frequency, 0)::int AS live_frequency,
+     COALESCE(a.live_monetary, 0)::numeric(15,2) AS live_monetary,
+     CASE WHEN a.last_tgl IS NULL THEN -1
+          ELSE GREATEST(0, (CURRENT_DATE - a.last_tgl))::int END AS live_recency_hari,
+     a.live_jeda_hari,
+     (SELECT COUNT(*)::int FROM bookings b WHERE b.customer_id=c.id) AS total_booking,
+     (SELECT COUNT(*)::int FROM ac_units u WHERE u.customer_id=c.id AND u.aktif) AS total_unit,
+     (SELECT MAX(b.jadwal_mulai) FROM bookings b WHERE b.customer_id=c.id) AS booking_terakhir,
+     EXISTS (SELECT 1 FROM users u WHERE u.customer_id=c.id) AS punya_akun
+   FROM customers c
+   LEFT JOIN agg a ON a.customer_id = c.id`;
+
 router.get('/customers', validate(Joi.object({
   q: Joi.string().trim().max(80).allow(''),
   aktif: Joi.boolean(),
+  segmen: Joi.string().trim().valid(...segmentation.VALID_SEGMENTS, '').label('Segmen'),
   page: Joi.number().integer().min(1),
   limit: Joi.number().integer().min(1).max(1000),
   all: Joi.boolean(),
 }), 'query'), wrap(async (req, res) => {
-  const { q, aktif, all } = req.valid.query;
+  const { q, aktif, segmen, all } = req.valid.query;
   const requestedLimit = all ? 1000 : (req.valid.query.limit || 1000);
   const { page, limit, offset } = all
     ? { page: 1, limit: 1000, offset: 0 }
@@ -62,18 +100,40 @@ router.get('/customers', validate(Joi.object({
   if (q) { params.push(`%${q}%`); where.push(`(c.nama ILIKE $${params.length} OR c.kontak ILIKE $${params.length} OR c.alamat ILIKE $${params.length} OR c.kode_pelanggan ILIKE $${params.length})`); }
   if (aktif !== undefined) { params.push(aktif); where.push(`c.aktif = $${params.length}`); }
   const w = where.length ? `WHERE ${where.join(' AND ')}` : '';
+
+  // Bila filter ?segmen= disertakan, kita perkaya & saring sebelum menghitung total dan memotong halaman
+  // agar meta.total serta batas LIMIT/OFFSET selalu konsisten (termasuk untuk baris fallback kuantil).
+  if (segmen) {
+    const allRows = (await query(
+      `${CUSTOMER_RFM_SELECT_SQL} ${w} ORDER BY c.created_at DESC, c.id DESC`,
+      params,
+    )).rows;
+    const hasUnscored = allRows.some((r) => !r.segmen || !segmentation.VALID_SEGMENTS.includes(r.segmen));
+    const popRows = (hasUnscored && q) ? (await query(segmentation.RFM_SQL)).rows : null;
+    const enrichedAll = segmentation.enrichCustomerRfmRows(allRows, popRows);
+    const filtered = enrichedAll.filter((r) => r.segmen === segmen);
+    const total = filtered.length;
+    const rows = filtered.slice(offset, offset + limit);
+    return res.json({
+      data: rows,
+      meta: { total, page, limit, rfm_summary: segmentation.summarizeRfmMeta(filtered) },
+    });
+  }
+
   const total = (await query(`SELECT COUNT(*)::int n FROM customers c ${w}`, params)).rows[0].n;
-  const rows = (await query(
-    `SELECT c.id, c.nama, c.kontak, c.alamat, c.aktif, c.created_at,
-       c.kode_pelanggan, c.segmen_pelanggan, c.segmen_rfm, c.skor_rfm, c.total_belanja, c.terdaftar_member,
-       c.segmen, c.segmen_sumber, c.segmen_discored_at,
-       c.rfm_recency_hari, c.rfm_frequency, c.rfm_monetary, c.rfm_jeda_hari,
-       (SELECT COUNT(*)::int FROM bookings b WHERE b.customer_id=c.id) AS total_booking,
-       (SELECT COUNT(*)::int FROM ac_units u WHERE u.customer_id=c.id AND u.aktif) AS total_unit,
-       (SELECT MAX(b.jadwal_mulai) FROM bookings b WHERE b.customer_id=c.id) AS booking_terakhir,
-       EXISTS (SELECT 1 FROM users u WHERE u.customer_id=c.id) AS punya_akun
-     FROM customers c ${w} ORDER BY c.created_at DESC, c.id DESC LIMIT $${params.length + 1} OFFSET $${params.length + 2}`, [...params, limit, offset])).rows;
-  res.json({ data: rows, meta: { total, page, limit } });
+  const rawRows = (await query(
+    `${CUSTOMER_RFM_SELECT_SQL} ${w} ORDER BY c.created_at DESC, c.id DESC LIMIT $${params.length + 1} OFFSET $${params.length + 2}`,
+    [...params, limit, offset],
+  )).rows;
+  const hasUnscored = rawRows.some((r) => !r.segmen || !segmentation.VALID_SEGMENTS.includes(r.segmen));
+  const popRows = (hasUnscored && (rawRows.length < total || Boolean(q)))
+    ? (await query(segmentation.RFM_SQL)).rows
+    : null;
+  const rows = segmentation.enrichCustomerRfmRows(rawRows, popRows);
+  return res.json({
+    data: rows,
+    meta: { total, page, limit, rfm_summary: segmentation.summarizeRfmMeta(rows) },
+  });
 }));
 
 router.get('/customers/:id', validate(idParam, 'params'), wrap(async (req, res) => {
