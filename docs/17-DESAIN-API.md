@@ -1,10 +1,10 @@
 # 17. Desain API & Kontrak Antarmuka (API Design Specification)
 
 **Kode Proyek:** `A26-CS054` — Sistem Pengelolaan Jadwal dan Pengingat Service AC
-**Status Dokumen:** Draf Desain (belum diimplementasikan)
+**Status Dokumen:** Terimplementasi (v3.0 — tersinkron dengan `ai-service/openapi.yaml` & `backend/openapi.yaml`)
 **Cakupan:** AI Service (FastAPI) + Integrasi Backend↔AI + Backend REST `/api/v1`
 
-> Dokumen ini adalah **rancangan**, bukan deskripsi kondisi saat ini. Bagian yang sudah sesuai implementasi ditandai ✅, bagian yang masih berupa usulan ditandai 🔷, dan bagian yang **menyimpang dari implementasi** ditandai ⚠️.
+> Seluruh kontrak inti pada dokumen ini telah diimplementasikan pada cabang `main` (termasuk `/chat`, `/chat/reset`, `/estimate`, `/segment`, `/predict-cost`, `/predict-maintenance`, autentikasi `X-AI-API-Key`, dan optional Redis `SessionStore`). Penanda ✅/🔷/⚠️ di bawah dipertahankan sebagai catatan historis fase perancangan.
 
 ---
 

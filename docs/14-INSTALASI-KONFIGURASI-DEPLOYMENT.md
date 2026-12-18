@@ -1,6 +1,6 @@
 # 14 — Panduan Instalasi, Konfigurasi, & Deployment
 
-Dokumen ini mendokumentasikan panduan langkah demi langkah untuk melakukan instalasi lingkungan pengembangan lokal (*Local Development*), konfigurasi variabel lingkungan (*Environment Variables*), pemeliharaan basis data, serta prosedur penyebaran produksi (*Production Deployment*) sistem **NARA AC — CV. Nara Teknindotama** (Kode Proyek: **A26-CS054**).
+Panduan menyiapkan lingkungan lokal, mengatur variabel lingkungan (`.env`), menjalankan migrasi database, hingga deployment produksi **NARA AC — CV. Nara Teknindotama** (`A26-CS054`) menggunakan Docker Compose, Nginx SSL (`narateknindotama.com`), atau PM2.
 
 ---
 
@@ -91,10 +91,11 @@ Tabel parameter variabel lingkungan pada berkas `backend/.env`:
 | `NODE_ENV` | Ya | `development` | Mode lingkungan (`development` atau `production`). |
 | `DATABASE_URL` | Ya | `postgresql://postgres:postgres@localhost:5432/nara_ac` | URI koneksi basis data PostgreSQL. |
 | `JWT_SECRET` | Ya | `kunci-rahasia-jwt-nara-ac-paling-aman-2026-min32char` | Kunci simetris enkripsi token JWT (minimal 32 karakter acak). |
-| `CLIENT_URL` | Ya | `http://localhost:5173` | Alamat URL frontend yang diizinkan oleh CORS. |
-| `AI_SERVICE_URL`| Tidak | `http://localhost:8000` | URL endpoint microservice FastAPI AI. |
-| `AI_SERVICE_KEY`| Tidak | `nara-ac-internal-ai-key-secret-2026` | Kunci header `X-API-Key` komunikasi backend ke AI. |
-| `WHATSAPP_TOKEN`| Tidak | `dummy_fonnte_token_sample` | Kunci otentikasi API Fonnte / WhatsApp Gateway. |
+| `CORS_ORIGINS` | Ya | `http://localhost:5173` | Daftar domain frontend yang diizinkan oleh CORS (produksi: `https://narateknindotama.com`). |
+| `AI_SERVICE_URL`| Tidak | `http://localhost:8000` | URL endpoint microservice FastAPI AI v3.0. |
+| `AI_API_KEY`| Produksi | `kunci-internal-ai-rahasia` | Kunci header `X-AI-API-Key` komunikasi backend ke AI Service (wajib di produksi). |
+| `WHATSAPP_MODE`| Tidak | `mock` / `openwa` | Mode gateway WhatsApp (`openwa` untuk produksi dengan QR pairing live, `mock` untuk lokal). |
+| `GEMINI_MODEL`| Tidak | `gemini-flash-lite-latest` | Model Google Gemini untuk Layer 2 RAG chatbot. |
 
 > [!CAUTION]
 > Jangan pernah memasukkan nilai kredensial produksi atau kunci rahasia nyata ke dalam repositori git. Seluruh berkas `.env` telah didaftarkan dalam `.gitignore`.
@@ -120,14 +121,16 @@ uvicorn main:app --host 0.0.0.0 --port 8000 --reload
 # TERMINAL 4: Jalankan Dashboard Data Science Streamlit (Port 8501)
 cd data-science
 source .venv/bin/activate
-streamlit run dashboard.py --server.port 8501
+streamlit run dashboard/app.py --server.port 8501
 ```
 
 Akses antarmuka melalui peramban:
-- **Aplikasi Web Utama (Pelanggan / Admin / Teknisi):** `http://localhost:5173`
+- **Aplikasi Web Utama (Lokal / Produksi):** `http://localhost:5173` atau `https://narateknindotama.com`
 - **Dokumentasi API Swagger UI:** `http://localhost:4000/api/docs`
-- **Dashboard Analitik Streamlit:** `http://localhost:8501`
+- **Dashboard Analitik Streamlit:** `http://localhost:8501` (produksi: `https://narateknindotama.com/ds/`)
 - **Health Check Endpoint:** `http://localhost:4000/health`
+
+> **Deployment Cepat dengan Docker Compose:** Salin `.env.production.example` menjadi `.env`, isi kredensial produksi, lalu jalankan `docker compose up -d --build`. Nginx otomatis mengatur proxy `/api/`, `/ai/`, dan `/ds/` di atas HTTPS untuk `narateknindotama.com`.
 
 ---
 

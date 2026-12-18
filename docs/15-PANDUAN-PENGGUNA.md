@@ -1,12 +1,12 @@
 # 15 — Panduan Pengguna Berdasarkan Peran (User Manual)
 
-Dokumen ini mendokumentasikan petunjuk operasional langkah demi langkah bagi setiap peran pengguna pada aplikasi **NARA AC — CV. Nara Teknindotama** (Kode Proyek: **A26-CS054**).
+Panduan operasional langkah demi langkah bagi Pelanggan, Teknisi Lapangan, dan Administrator dalam menggunakan aplikasi **NARA AC — CV. Nara Teknindotama** (`https://narateknindotama.com`).
 
 ---
 
 ## 1. Panduan Pengguna: Pelanggan (Customer)
 
-Portal Pelanggan dirancang intuitif, responsif terhadap perangkat ponsel, dan dapat diakses melalui tautan utama [`http://localhost:5173`](http://localhost:5173) atau domain resmi perusahaan.
+Portal Pelanggan dirancang responsif untuk ponsel maupun desktop dan dapat diakses langsung di **`https://narateknindotama.com`** (atau `http://localhost:5173` saat pengembangan lokal).
 
 ```mermaid
 flowchart LR
@@ -33,12 +33,11 @@ flowchart LR
 4. Klik **Simpan Unit**. Data unit ini dapat langsung dipilih pada formulir pemesanan berikutnya tanpa perlu mengetik ulang spesifikasi.
 
 ### 1.3 Melakukan Pemesanan Servis (`/booking`)
-1. Klik tombol **Pesan Sekarang** pada bilah navigasi atas.
-2. **Langkah 1 (Pilih Layanan):** Pilih paket yang diinginkan (misal: Cuci AC Split, Tambah Freon R32, atau Perbaikan Kebocoran).
-3. **Langkah 2 (Pilih Unit):** Centang unit AC yang telah didaftarkan sebelumnya atau masukkan jumlah unit secara manual.
-4. **Langkah 3 (Jadwal & Waktu):** Pilih tanggal kunjungan yang diinginkan dan pilih slot jam kunjungan yang tersedia (Slot: Pagi `08:00 - 12:00` atau Siang `13:00 - 17:00`).
-5. **Langkah 4 (Alamat & Keluhan):** Konfirmasi alamat domisili dan tuliskan catatan gejala kerusakan (misal: "AC kurang dingin dan keluar tetesan air di indoor").
-6. Klik **Konfirmasi Booking**. Sistem akan menerbitkan **Nomor Invoice** resmi (contoh: `INV/20261025/0014`) dan menampilkan ringkasan biaya.
+1. Klik tombol **Pesan Servis** pada halaman Beranda (atau gunakan bantuan **Asisten Chat NARA** di pojok kanan bawah).
+2. **Langkah 1 (Paket & Unit):** Pilih lokasi properti, kapasitas PK, kategori layanan, paket yang diinginkan, dan jumlah unit AC (Member dapat memilih langsung dari daftar unit tersimpan).
+3. **Langkah 2 (Jadwal Servis):** Pilih tanggal kunjungan (maksimal 60 hari ke depan) dan slot jam operasional `08:00–19:00 WIB`. Durasi otomatis menyesuaikan jumlah unit.
+4. **Langkah 3 (Data & Alamat):** Isi nama, nomor WhatsApp aktif, alamat lengkap, keluhan AC, serta skema pembayaran (`Full` / `DP 50%`) dan metode pembayaran (`Transfer Bank`, `QRIS`, atau `Tunai`).
+5. **Langkah 4 (Konfirmasi):** Periksa ringkasan biaya (Member otomatis memperoleh diskon 10% khusus biaya jasa), lalu klik **Konfirmasi & Buat Pesanan**. Sistem menerbitkan **Kode Booking** ringkas (`NARA-YYMMDDXXXX`) dan **Estimasi Awal**.
 
 ### 1.4 Melacak Status Pesanan & Pembayaran (`/status/:kode`)
 1. Buka halaman pelacakan menggunakan tautan yang dikirimkan via WhatsApp atau melalui menu **Riwayat Booking**.
@@ -53,8 +52,8 @@ flowchart LR
 5. Setelah diverifikasi oleh admin, status berubah menjadi **LUNAS** dan kartu garansi aktif otomatis selama 30 hari.
 
 ### 1.5 Memberikan Ulasan & Mengajukan Klaim Garansi
-- **Ulasan (`/feedback/:kode`):** Berikan rating 1 sampai 5 bintang serta komentar testimoni untuk membantu kami meningkatkan kualitas layanan teknisi.
-- **Klaim Garansi:** Jika dalam kurun waktu 30 hari AC mengalami kendala yang sama, buka menu detail pesanan dan klik tombol **Ajukan Klaim Garansi**. Tuliskan keluhan dan lampirkan foto kendala. Tim admin akan menghubungi untuk kunjungan ulang tanpa biaya servis tambahan (*Zero-Cost Warranty Visit*).
+- **Ulasan (`/feedback/:kode`):** Berikan rating 1 sampai 5 bintang serta komentar testimoni setelah pekerjaan selesai.
+- **Klaim Garansi (2 Tahap di Modal):** Jika dalam masa garansi resmi (14 hari Cuci Standar, 30 hari Deep Clean/Perbaikan, 45 hari Freon) kendala yang sama muncul kembali, buka halaman status dan klik **Ajukan Klaim Garansi**. Lengkapi **Tahap 1** (ulasan servis wajib jika belum pernah mengulas), lalu isi **Tahap 2** (detail keluhan dan foto bukti). Jika disetujui admin, teknisi akan dijadwalkan untuk kunjungan perbaikan ulang **Rp 0 (Gratis)**; jika ditolak karena di luar cakupan, tersedia opsi **Konversi ke Servis Berbayar**.
 
 ---
 
@@ -64,7 +63,7 @@ Portal Teknisi dirancang khusus dengan tombol-tombol berukuran besar yang ramah 
 
 ### 2.1 Masuk ke Portal Teknisi (`/staff/login`)
 1. Buka peramban di ponsel pintar dan akses halaman `/staff/login`.
-2. Masukkan email dinas teknisi dan kata sandi yang telah didaftarkan oleh admin.
+2. Masukkan **username** atau email dinas teknisi beserta kata sandi yang didaftarkan oleh admin.
 3. Sistem secara otomatis mengarahkan ke dashboard utama teknisi (`/technician/dashboard`).
 
 ### 2.2 Melihat Daftar Tugas & Surat Perintah Kerja (SPK)

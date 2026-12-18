@@ -1,145 +1,68 @@
 # 11 — Dokumentasi AI & Data Science
 
-Dokumen ini mendokumentasikan arsitektur, metodologi, model klasifikasi teks, pipeline peramalan permintaan, dan antarmuka analitik pada modul **Kecerdasan Buatan (AI)** dan **Sains Data (Data Science)** sistem **NARA AC — CV. Nara Teknindotama** (Kode Proyek: **A26-CS054**).
+Bagian ini menjelaskan arsitektur, model, dan hasil evaluasi modul **AI Service (FastAPI v3.0)** dan **Data Science (Streamlit & Scikit-Learn)** pada sistem **NARA AC — CV. Nara Teknindotama** (`A26-CS054`).
 
 ---
 
-## 1. Arsitektur Layanan AI (Natural Language Processing)
+## 1. Arsitektur AI Service v3.0 (Triple-Engine + Layer 2 RAG)
 
-Modul AI NARA AC bertindak sebagai asisten virtual cerdas yang terhubung dengan gateway perpesanan WhatsApp untuk melayani pelanggan selama 24 jam sehari.
-
-- **Teknologi Runtime:** Python 3.9+ dengan framework **FastAPI** dan server ASGI **Uvicorn**
-- **Port Layanan:** `8000` (`http://localhost:8000`)
-- **Autentikasi Antar-Layanan:** Header `X-API-Key` yang divalidasi oleh middleware `verify_api_key`
-- **Model Pembelajaran Mesin:** Ekstraksi fitur n-gram teks menggunakan `TfidfVectorizer` dipadukan dengan pengklasifikasi linier (`LinearSVC` / `LogisticRegression`), dengan fallback murni Python (`ml_compat.py`) jika library scikit-learn tidak terinstal.
+Layanan AI berjalan sebagai microservice **Python / FastAPI** pada port `8000` dengan autentikasi header `X-AI-API-Key` (fail-closed di produksi) serta penyimpanan sesi percakapan opsional melalui **Redis** (`SessionStore`).
 
 ```mermaid
 flowchart LR
-    WA["Pelanggan WhatsApp"] --> Backend["Express Backend (:4000)"]
-    Backend -->|"HTTP POST X-API-Key"| AI["FastAPI AI Service (:8000)"]
-    AI --> TFIDF["TF-IDF Vectorizer"]
-    TFIDF --> IntentModel["Intent Classifier (20 Kelas)"]
-    IntentModel --> EntityExt["Entity Extractor (Regex & Rules)"]
-    EntityExt --> IntentRes["Intent & Entitas JSON"]
-    IntentRes --> Backend
-    Backend --> DB[("PostgreSQL")]
-    Backend -->|"Balasan Otomatis / Eskalasi"| WA
+    User["Pelanggan (Web / Chatbot)"] --> Backend["Express Backend (:4000)"]
+    Backend -->|"HTTP + X-AI-API-Key"| FastAPI["FastAPI AI Service v3.0 (:8000)"]
+    FastAPI --> Guard["Guardrail OOS & Anti-Prompt Injection"]
+    Guard --> EngineA["Engine A: IndoBERT-Lite ONNX + SVM v4\n(5 Intent + 15 Tag NER BIO)"]
+    EngineA -->|booking| EngineB["Engine B: Multi-Output RF\n+ Pricelist Guard"]
+    EngineA -->|tanya_layanan| RAG["Layer 2 RAG: CSV Splitwall (75 baris)\n+ Google Gemini (Fallback Deterministik)"]
+    Backend -->|"/ai/segment"| EngineC["Engine C: K-Means k=6 (RFM)"]
+    Backend -->|"/predict-cost & /predict-maintenance"| DSModels["Model Data Science (.joblib)"]
 ```
 
----
+### Komponen Utama AI Service
+1. **Engine A — Klasifikasi Intent & Ekstraksi Entitas (NER):**
+   - *Model Utama:* **IndoBERT-Lite Joint Intent + NER (ONNX)** (`indobenchmark/indobert-lite-base-p1`, `indobert_joint.onnx`), mengenali **5 intent utama** (`booking`, `tanya_layanan`, `tanya_status`, `keluhan`, `lainnya`) sekaligus **15 tag BIO** (`LAYANAN`, `TIPE_AC`, `PK`, `LOKASI`, `KELUHAN`, `WAKTU`, `ORDER_ID`).
+   - *Model Fallback / Tie-Breaker:* **SVM LinearSVC v4** (`nlp_intent_model.pkl`) pada dataset chat berlabel dengan `StratifiedGroupKFold(5)` anti-leakage.
+   - *Ekstraksi Kode Tiket:* Regex-first mendukung format resmi terbaru `NARA-YYMMDDXXXX`, `AC-XXXX`, `BK-`, `SRV-`, `ORD-`, dan `INV-`.
+   - *Hasil Evaluasi:* IndoBERT-Lite holdout accuracy & F1-weighted **0,9609**, NER seqeval F1 **0,9263** (*wild-test* 28 pesan: akurasi **89,3%**); LinearSVC test F1-weighted **0,9435** (*wild-test*: **92,9%**).
+2. **Engine B — Estimator Biaya & Durasi (`POST /estimate`):**
+   - *Algoritma:* **Multi-Output Random Forest Regressor** (`tabular_estimator_model_final.pkl`) pada 1.056 transaksi selesai (split 80/20), mengungguli Gradient Boosting dengan rata-rata $R^2$ **0,9365** (`total_biaya` $R^2 = 0,9096$, MAE `Rp 45.774`; `durasi_menit` $R^2 = 0,9635$, MAE `5,79 menit`).
+   - Dilengkapi interpretasi **SHAP** (`reports/figures/engine_b_shap_*.png`) dan lapisan *post-processing* deterministik **`apply_pricelist_guard()`** berbasis CSV resmi untuk menjamin monotonisitas harga berdasarkan PK, lokasi, dan layanan tambahan.
+3. **Engine C — Segmentasi Pelanggan RFM (`POST /segment`):**
+   - *Algoritma:* Pipeline `RFMPreprocessor` (`log1p` + `StandardScaler`) + **K-Means (`k=6`)** (`customer_segmentation_model_final.pkl`) pada 251 profil agregat bebas PII (Silhouette **0,4130**, Davies-Bouldin **0,7434**).
+   - Memetakan 6 persona bisnis: *Champions*, *Pelanggan Loyal*, *Potensial Tinggi*, *Pelanggan Potensial*, *Terdaftar Belum Transaksi*, dan *Berisiko Hilang* (visualisasi UMAP tersedia di `reports/figures/engine_c_umap_clusters.png`).
+4. **Layer 2 RAG & Guardrail Keamanan (`rag_service.py`):**
+   - Menggunakan katalog harga resmi AC Splitwall (`ai-service/data/PRICELIST_INTERNAL_NARA_AC_SPLITWALL_CLEAN.csv`, 75 baris, 0,5–2 PK) yang dipadukan dengan **Google Gemini** (`gemini-flash-lite-latest`).
+   - Jika API Gemini mengalami timeout atau limit (`429`), layanan otomatis beralih ke `retrieval_fallback` deterministik sehingga respons tetap tersedia.
+   - Unit komersial (*Cassette*, *Standing Floor*, atau kapasitas `> 2 PK`) otomatis disertai disclaimer survei karena katalog standar khusus Splitwall.
+   - Guardrail anti-halusinasi & OOS menolak pertanyaan di luar domain AC (elektronik non-AC, otomotif, prompt injection) secara aman (`14/14` uji OOS/adversarial lulus; lihat `ai-service/docs/QA_AI_SERVICE_REPORT.md`).
 
-## 2. Taksonomi Intent & Ekstraksi Entitas
-
-Model NLP NARA AC dilatih untuk mengenali **20 kelas intensi (intents)** spesifik industri perawatan pendingin ruangan:
-
-| Kategori Intent      | Deskripsi Fungsional                         | Contoh Frasa Masukan Pelanggan                                |
-| -------------------- | -------------------------------------------- | ------------------------------------------------------------- |
-| `greeting`           | Salam pembuka, sapaan, dan sapaan islami     | _"Halo selamat pagi", "Assalamualaikum min"_                  |
-| `tanya_layanan`      | Pertanyaan seputar jenis paket servis AC     | _"Layanan apa saja yang ada di Nara AC?"_                     |
-| `tanya_harga`        | Pertanyaan seputar tarif dan estimasi biaya  | _"Berapa biaya cuci AC 1 PK di daerah Sleman?"_               |
-| `booking_service`    | Niat melakukan pemesanan jadwal servis       | _"Mau pesan servis cuci AC untuk besok jam 10"_               |
-| `tanya_status`       | Pengecekan progres pesanan atau teknisi      | _"Cek status booking saya nomor INV/20261017/0001"_           |
-| `batalkan_booking`   | Permintaan pembatalan pemesanan              | _"Saya mau batalkan jadwal servis besok"_                     |
-| `ubah_jadwal`        | Permintaan penjadwalan ulang kunjungan       | _"Bisa geser jam kunjungannya ke sore jam 3?"_                |
-| `keluhan_ac`         | Pelaporan gejala teknis atau kerusakan AC    | _"AC saya netes air dan hembusan anginnya bau"_               |
-| `tanya_garansi`      | Pertanyaan masa garansi dan klaim servis     | _"Apakah ada garansi cuci AC kalau masih bocor?"_             |
-| `feedback`           | Testimoni, ulasan, atau apresiasi kerja      | _"Teknisinya ramah dan kerjanya sangat bersih, terima kasih"_ |
-| `tanya_teknisi`      | Konfirmasi identitas teknisi yang bertugas   | _"Siapa nama teknisi yang mau datang ke rumah saya?"_         |
-| `tanya_area_layanan` | Pengecekan cakupan wilayah jangkauan         | _"Apakah melayani area Bantul dan Kulon Progo?"_              |
-| `tanya_pembayaran`   | Informasi nomor rekening transfer dan bukti  | _"Pembayarannya transfer ke rekening bank apa ya?"_           |
-| `tanya_prosedur`     | SOP tahapan pengerjaan dan waktu pengerjaan  | _"Berapa lama estimasi pengerjaan cuci besar?"_               |
-| `konfirmasi`         | Persetujuan atas tawaran jadwal atau biaya   | _"Oke saya setuju jadwal tersebut"_                           |
-| `penolakan`          | Penolakan tawaran jadwal atau opsi layanan   | _"Tidak jadi min, terima kasih"_                              |
-| `human_handoff`      | Permintaan berbicara langsung dengan manusia | _"Tolong hubungkan saya dengan admin manusia"_                |
-| `admin_query`        | Perintah manajemen operasional dari staf     | _"Tampilkan ringkasan order hari ini"_                        |
-| `tech_query`         | Permintaan data dari teknisi lapangan        | _"Kirimkan detail alamat pelanggan order #105"_               |
-| `lainnya`            | Pesan di luar cakupan operasional pendingin  | _"Cuaca hari ini panas sekali ya"_                            |
-
-### Aturan Ekstraksi Entitas Otomatis (`extract_entities`)
-
-Sistem secara cerdas mengekstraksi parameter bisnis penting dari teks bebas:
-
-- **Daya AC (PK):** Mendeteksi `0.5 PK`, `1/2 PK`, `1 PK`, `1.5 PK`, `2 PK`.
-- **Tipe AC:** Mendeteksi `Split`, `Cassette`, `Standing`, `Inverter`.
-- **Jumlah Unit:** Mendeteksi angka eksplisit (_"2 unit"_, _"tiga buah AC"_).
-- **Format Tanggal & Waktu:** Mendeteksi hari (_"besok"_, _"lusa"_, _"Senin depan"_) dan jam kunjungan (_"jam 10 pagi"_, _"14:00"_).
-- **Nomor Invoice / Kode Booking:** Regex format `INV/\d{8}/\d+` atau format kode acak.
+### Batasan Keamanan AI (*AI Safety Boundaries*)
+- AI tidak pernah mengesahkan booking, menyatakan bukti transfer lunas, atau menyetujui klaim garansi tanpa proses resmi di backend dan verifikasi admin.
+- Percakapan dengan skor keyakinan rendah (`< 0,55`) atau permintaan berbicara dengan staf otomatis diarahkan ke **Human Handoff** di konsol Admin WhatsApp CS.
 
 ---
 
-## 3. Batasan Keamanan & Etika AI (_AI Safety Boundaries_)
+## 2. Pipeline Data Science & Dasbor Streamlit
 
-Sesuai aturan bisnis ketat NARA AC, modul AI **DILARANG KERAS** mengambil keputusan berikut secara mandiri tanpa verifikasi sistem backend atau admin:
+Modul Data Science berfokus pada analisis pola operasional, estimasi biaya pra-servis tanpa kebocoran data (*anti-leakage*), dan rekomendasi siklus perawatan berkala (*predictive maintenance*).
 
-1. **Dilarang Menyatakan Booking Berhasil:** AI hanya boleh mengonfirmasi bahwa permintaan telah dicatat dan menunggu konfirmasi ketersediaan teknisi.
-2. **Dilarang Memvalidasi Pembayaran:** AI tidak boleh menyatakan bukti transfer sah atau invoice telah lunas sebelum tercatat di basis data oleh admin/bank.
-3. **Dilarang Memberikan Diskon Ilegal:** AI tidak memiliki wewenang menegosiasikan harga di luar katalog resmi.
-4. **Wajib Eskalasi Manusia:** Jika skor kepercayaan (_confidence score_) di bawah `0.55` atau pelanggan mengekspresikan kemarahan/klaim garansi sengketa, AI wajib menyalakan flag `is_escalated_to_admin: true` dan meneruskan percakapan ke admin manusia.
+- **Aplikasi Dasbor:** `data-science/dashboard/app.py` (port `8501`, diakses di produksi lewat **`https://narateknindotama.com/ds/`**)
+- **Notebook Lengkap:** `data-science/notebooks/01_analisis_dan_pemodelan_servis_ac.ipynb`
+- **Kamus Data:** `data-science/data/DATA_DICTIONARY.md`
+- **Dataset Utama:** `data-science/data/data_servis_ac_clean.csv` (**1.350 transaksi sintetis terlabel** bebas PII; 1.235 berstatus `Done`, 74,5% Rumah Tangga dan 25,5% Bisnis/Kantor).
 
----
+### Temuan Utama EDA (1.350 Transaksi Simulasi)
+- Keluhan tertinggi adalah *Cuci Rutin / Berdebu* (`550` transaksi / `40,7%`), diikuti *AC Kurang Dingin* (`367` / `27,2%`) dan *Bocor Air / Menetes* (`221` / `16,4%`).
+- Siklus servis pelanggan **Bisnis/Kantor** jauh lebih rapat (rata-rata **61,4 hari**) dibandingkan **Rumah Tangga** (**104,0 hari**), dengan rata-rata biaya `Rp 239.747` dan rating `4,04 / 5,00`.
 
-## 4. Pipeline Sains Data (Data Science & Analytics)
+### Evaluasi Model Prediktif (Holdout Test 20%)
+Tiga kandidat model dibandingkan pada split yang sama (*Ridge Regression*, *Random Forest*, dan *Gradient Boosting*):
 
-Modul Data Science berfokus pada optimasi operasional, pemeliharaan prediktif, peramalan beban kerja teknisi, dan segmentasi pelanggan.
+| Model & Tujuan | Fitur Input | Model Terbaik | $R^2$ (Test) | MAE (Test) | RMSE (Test) |
+| :--- | :--- | :--- | :---: | :---: | :---: |
+| **Model 1 — Estimasi Biaya (`POST /predict-cost`)** | 5 fitur pra-servis bebas leakage (`tipe_customer`, `tipe_ac`, `kapasitas_pk`, `usia_ac_tahun`, `keluhan_utama`) | **Gradient Boosting** (`best_cost_estimator_model.joblib`) | **0,7966** | **Rp 35.953,52** | Rp 53.507,10 |
+| **Model 2 — Predictive Maintenance (`POST /predict-maintenance`)** | 7 fitur pasca-servis (`tipe_customer`, `tipe_ac`, `kapasitas_pk`, `usia_ac_tahun`, `jenis_layanan`, `freon_ditambahkan`, `penggantian_sparepart`) | **Gradient Boosting** (`best_maintenance_predictor_model.joblib`) | **0,9616** | **3,33 hari** | 4,11 hari |
 
-- **Framework Dashboard:** Streamlit 1.35+ (`data-science/dashboard.py`)
-- **Port Dashboard:** `8501` (`http://localhost:8501`)
-- **Pipeline Pelatihan:** `data-science/ingest_and_train.py`
-- **Kumpulan Data Operasional (CSV):**
-  1. `dataset_transaksi_servis_ac.csv` (1.400+ baris data transaksi servis historis).
-  2. `dataset_timeseries_harian.csv` (Data deret waktu harian untuk peramalan permintaan).
-  3. `dataset_pelanggan_rfm.csv` (Data perilaku transaksi pelanggan untuk analisis RFM).
-  4. `dataset_proyek_b2b_resik.csv` (Data kontrak pemeliharaan gedung B2B).
-
-```mermaid
-flowchart TD
-    RawData["Dataset CSV Operasional"] --> Ingest["Ingestion & Data Cleaning Pipeline"]
-    Ingest --> FeatureEng["Feature Engineering (Lags, DayOfWeek, Rolling Mean)"]
-    FeatureEng --> TrainModel["Pelatihan Model Ridge Regression"]
-    TrainModel --> SaveModel["Penyimpanan Artefak (demand_model_v2_1.pkl)"]
-    SaveModel --> Streamlit["Streamlit Interactive Dashboard (:8501)"]
-    SaveModel --> DBExport["Sinkronisasi ke PostgreSQL (prediction_output)"]
-```
-
----
-
-## 5. Model Peramalan Permintaan Servis (_Demand Forecasting_)
-
-- **Algoritma:** Ridge Regression dengan regularisasi L2 (`alpha=1.0`)
-- **Variabel Masukan (Fitur):**
-  - Rata-rata permintaan 7 hari sebelumnya (_Lag 7_ dan _Lag 14_)
-  - Hari dalam seminggu (_Day of Week_ — mendeteksi lonjakan di akhir pekan)
-  - Bulan dalam tahun (_Seasonality_ — mendeteksi musim kemarau dan kenaikan suhu)
-- **Cakupan Proyeksi:** Peramalan permintaan order servis harian untuk **14 hari ke depan**.
-- **Metrik Evaluasi Model:**
-  - _Mean Absolute Error_ (MAE): `< 1.85 order/hari`
-  - _Root Mean Squared Error_ (RMSE): `< 2.40 order/hari`
-- **Manfaat Bisnis:** Memberikan rekomendasi jumlah teknisi _on-duty_ kepada admin dispatcher untuk menghindari kelebihan kapasitas (_burnout_) atau kekurangan teknisi di hari puncak pemesanan.
-
----
-
-## 6. Fitur Dashboard Analitik Streamlit
-
-Dashboard Streamlit (`data-science/dashboard.py`) terdiri dari 4 tab analitik utama:
-
-1. **📈 Operasional Riil:**
-   - Memantau total booking, pendapatan kumulatif, rasio penyelesaian servis (_completion rate_), dan grafik beban kerja per teknisi.
-2. **🔮 AI Demand Forecasting:**
-   - Grafik interaktif deret waktu yang membandingkan tren permintaan historis dengan proyeksi permintaan 14 hari ke depan lengkap dengan batas estimasi ketidakpastian.
-3. **📦 Inventaris & Feedback:**
-   - Analisis perputaran stok suku cadang gudang (freon R32, R410A, kapasitor 25uF/35uF), peringatan stok di bawah batas minimum (_safety stock_), dan sebaran ulasan kepuasan pelanggan (CSAT / NPS).
-4. **🏢 Proyek B2B & RFM Pelanggan:**
-   - Visualisasi matriks segmentasi pelanggan berdasarkan _Recency_, _Frequency_, dan _Monetary_ (Segmen: _Champions_, _Loyal_, _At Risk_, _Lost_) serta pemantauan siklus pemeliharaan kontrak gedung B2B.
-
----
-
-## 7. Rancang Bangun AI-Service Final (Triple-Engine + GenAI RAG)
-
-Sebagai rancangan final arsitektur cerdas NARA AC, sistem menggabungkan **Triple-Engine** (Engine A NLP IndoBERT/SVM, Engine B Estimator Random Forest, Engine C Segmentasi RFM K-Means) dan **Layer 2 GenAI RAG** (Gemini API + Pricelist CSV):
-- **Dokumen Rancangan Final:** Lihat [rancangan_ai_service_nara_ac.md](../ai-service/rancangan_ai_service_nara_ac.md).
-- **Arsitektur Utama (Engine A):** `indobenchmark/indobert-lite-base-p1` (~47 MB) Multi-Task (5 Intent + 15 BIO Tags) via **ONNX Runtime CPU** dengan *fallback* `LinearSVC v4`.
-- **Engine B (Kalkulator Estimasi):** Multi-Output Random Forest (Biaya & Durasi Pengerjaan) dengan 7 fitur input.
-- **Engine C (Segmentasi CRM):** K-Means $k=6$ pada data RFM pelanggan dengan rekomendasi tindakan bisnis per segmen.
-- **Layer 2 GenAI RAG:** Gemini API dengan *context injection* 75 baris pricelist resmi dan *session slot-filling manager*.
-
-
+> **Catatan Integritas Data:** Karena data latih AI dan Data Science menggunakan dataset sintetis terkontrol (kecuali katalog harga Splitwall resmi), seluruh keluaran prediksi dilabeli sebagai **estimasi**. Detail evaluasi lengkap tersedia pada [`reports/modelling_evaluation_report.md`](../reports/modelling_evaluation_report.md).

@@ -26,7 +26,7 @@ flowchart TB
         end
 
         subgraph AIServiceNode["Python AI Subsystem"]
-            UvicornFastAPI["FastAPI NLP Service (Python 3.9+)<br/>Port Internal: 8000<br/>Model: intent_model.pkl"]
+            UvicornFastAPI["FastAPI AI Service v3.0 (Python)<br/>Port Internal: 8000<br/>IndoBERT ONNX + SVM + RF + KMeans + RAG"]
         end
 
         subgraph DSServiceNode["Data Science Subsystem"]
@@ -44,7 +44,7 @@ flowchart TB
     end
 
     subgraph ExternalGateways["Layanan SaaS Eksternal"]
-        WAGatewaySaaS["WhatsApp Business API Gateway<br/>(Fonnte / Meta Cloud API)"]
+        WAGatewaySaaS["WhatsApp Gateway<br/>(OpenWA / Mock)"]
         GoogleGeminiCloud["Google Gemini AI API<br/>(gemini-flash-lite)"]
     end
 

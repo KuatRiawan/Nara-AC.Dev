@@ -1,6 +1,6 @@
 # 07 — Desain Basis Data (Database Design)
 
-Dokumen ini mendokumentasikan arsitektur basis data relasional sistem **NARA AC — CV. Nara Teknindotama** (Kode Proyek: **A26-CS054**). Seluruh definisi skema didasarkan pada 21 file migrasi SQL aktif (`backend/migrations/001_init.sql` hingga `020_b2b_projects_and_rfm.sql`) pada engine **PostgreSQL 14+**.
+Halaman ini membahas rancangan basis data relasional **NARA AC** milik **CV. Nara Teknindotama** (`A26-CS054`). Skema berjalan di atas **PostgreSQL 14+** dan dikelola melalui **24 file migrasi SQL** berurutan (`backend/migrations/001_init.sql` sampai `024_add_username_to_users.sql`), termasuk dukungan item kustom, tautan inventaris, segmentasi pelanggan persisten, dan kolom `username` untuk login staf.
 
 ---
 
@@ -9,9 +9,8 @@ Dokumen ini mendokumentasikan arsitektur basis data relasional sistem **NARA AC 
 - **Database Management System (DBMS):** PostgreSQL 14+
 - **Nama Basis Data:** `nara_ac`
 - **Schema:** `public`
-- **Jumlah Tabel:** 34 Tabel Relasional
-- **Jumlah Migrasi:** 21 Skrip Migrasi Terurut
-- **Mekanisme Migrasi:** `backend/src/utils/migrate.js` (Menjalankan transaksi `BEGIN ... COMMIT` per file dengan tabel pelacak `migrations`)
+- **Jumlah Migrasi:** 24 Skrip Migrasi Terurut (`001_init.sql` s.d. `024_add_username_to_users.sql`)
+- **Mekanisme Migrasi:** `backend/src/db/migrate.js` (menjalankan transaksi `BEGIN ... COMMIT` per file dengan tabel pelacak `schema_migrations`)
 - **Fitur Kunci:**
   - Foreign Key Constraints dengan `ON DELETE RESTRICT` pada entitas finansial dan histori servis.
   - Idempotency via Unique Constraints (`idempotency_key`, `nomor_invoice`, `serial_number`).
@@ -382,7 +381,7 @@ Log pengiriman link faktur dan invoice PDF via WhatsApp message gateway.
 - `created_at` (TIMESTAMP WITH TIME ZONE, DEFAULT NOW()).
 
 #### 24. `whatsapp_webhook_events`
-Tabel penampung payload webhook mentah dari Fonnte/Wwebjs untuk audit dan replay.
+Tabel penampung payload webhook mentah dari gateway OpenWA untuk audit, idempotensi, dan pelacakan pesan masuk.
 - `id` (SERIAL, PK).
 - `event_type` (VARCHAR(50), NOT NULL).
 - `payload` (JSONB, NOT NULL).
