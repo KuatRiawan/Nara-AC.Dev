@@ -295,4 +295,4 @@ python3 -m unittest discover -s ai-service -p "test_*.py" -v
 ```
 
 ---
-*Dokumen ini disusun sebagai bukti pemenuhan 100% kriteria Capstone / Tugas AI & Data Science NARA AC (Main Quest MVP & Side Quests Nilai Tambah).*
+*Link Google Drive Model AI: [Unduh Model AI NARA AC (Google Drive)](https://drive.google.com/drive/folders/1sGY2BdCQB1KWPTPoaQL0vyCeIte4S1Dx?usp=sharing).*
